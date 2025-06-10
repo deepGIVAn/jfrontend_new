@@ -1,0 +1,20 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="ic:baseline-bolt">
+<foreignObject x="5.30019" y="-1.36387" width="29.4094" height="42.7434"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(3.19px);clip-path:url(#bgblur_0_70_33287_clip_path);height:100%;width:100%"></div></foreignObject><g id="Vector" filter="url(#filter0_i_70_33287)" data-figma-bg-blur-radius="6.37168">
+<path d="M18.3322 35.0078H16.6656L18.3322 23.3411H12.4989C11.5322 23.3411 11.5489 22.8078 11.8656 22.2411C12.1822 21.6745 11.9489 22.1078 11.9822 22.0411C14.1322 18.2411 17.3656 12.5745 21.6656 5.00781H23.3322L21.6656 16.6745H27.4989C28.3156 16.6745 28.4322 17.2245 28.2822 17.5245L28.1656 17.7745C21.5989 29.2578 18.3322 35.0078 18.3322 35.0078Z" fill="#A6B2EB" fill-opacity="0.78"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_i_70_33287" x="5.30019" y="-1.36387" width="29.4094" height="42.7434" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="0.707965"/>
+<feGaussianBlur stdDeviation="3.18584"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.65098 0 0 0 0 0.698039 0 0 0 0 0.921569 0 0 0 0.76 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_70_33287"/>
+</filter>
+<clipPath id="bgblur_0_70_33287_clip_path" transform="translate(-5.30019 1.36387)"><path d="M18.3322 35.0078H16.6656L18.3322 23.3411H12.4989C11.5322 23.3411 11.5489 22.8078 11.8656 22.2411C12.1822 21.6745 11.9489 22.1078 11.9822 22.0411C14.1322 18.2411 17.3656 12.5745 21.6656 5.00781H23.3322L21.6656 16.6745H27.4989C28.3156 16.6745 28.4322 17.2245 28.2822 17.5245L28.1656 17.7745C21.5989 29.2578 18.3322 35.0078 18.3322 35.0078Z"/>
+</clipPath></defs>
+</svg>

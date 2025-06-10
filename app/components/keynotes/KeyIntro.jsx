@@ -1,0 +1,44 @@
+// import React from 'react'
+// import gsap from 'gsap'
+// import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import AnimatedText from "../common/AnimatedText"
+
+// gsap.registerPlugin(ScrollTrigger);
+
+const KeyIntro = () => {
+  const para1 = [
+    "Experience the power of a transformative keynote with Dr. Jerome Joseph, the award-winning brand strategist who has guided over 1,000 brands globally. Known for his engaging storytelling and actionable insights, Jerome's keynotes connect deeply with audiences, energizing them to take action. Whether you're looking to enhance brand strategy, embrace AI, or build an unforgettable customer experience, these sessions are crafted to spark new perspectives and deliver measurable impact."
+  ];
+
+  return (
+    <div className="w-full relative md:h-[44rem] bg-dark-100">
+      <img src="/images/key_intro.png" alt="" className="absolute  left-0 w-[58%] xl:w-[46%] md:h-[70%] xl:h-auto object-cover hidden md:block" />
+      <img src="/images/key_intro_left_up.svg" alt="" className="absolute left-0 top-0 translate-y-[-50%] hidden md:block" />
+      <img src="/images/key_intro_left_down.svg" alt="" className="absolute left-0 bottom-40 xl:bottom-0 translate-y-[38%] w-[80%] hidden md:block" />
+      <img src="/images/key_intro_right.svg" alt="" className="absolute  xl:right-[-10rem] top-[-12rem] min-w-[110%] hidden md:block" />
+      <img src="/images/key_intro_star.png" alt="" className="absolute right-0 top-[-24rem] z-[15] hidden md:block" />
+      <div className="max-w-6xl 2xl:max-w-[1440px] m-auto h-full relative z-[20] flex justify-between flex-col md:flex-row text-white">
+          <div>
+            <div className='relative block md:hidden'>
+              <img src="/images/key_intro.png" alt="" className='w-full' />
+              <img src="/svg/ecs_top.svg" alt="" className='absolute top-0 -translate-y-1/2' />
+              <img src="/svg/ecs_bottom.svg" alt="" className='absolute bottom-0 translate-y-1/2' />
+              <img src="/svg/ecs_left.svg" alt="" className='absolute left-0 -translate-y-1/2 -translate-x-1/3' />
+              <img src="/svg/ecs_right.svg" alt="" className='absolute right-0 -translate-y-1/2' />
+            </div>
+          </div>
+          <div className="w-[100%] !text-justify md:w-[50%] mt-16 md:mt-40 mb-8 md:mb-0 px-4 xl:px-0">
+            {para1.map((line, index)=>(
+              <AnimatedText
+                key={`para1${index}`}
+                text={line}
+                className="text-md leading-5 xl:leading-8 xl:text-[1.3rem] font-medium"
+              />
+            ))}
+          </div>
+      </div>
+    </div>
+  )
+}
+
+export default KeyIntro

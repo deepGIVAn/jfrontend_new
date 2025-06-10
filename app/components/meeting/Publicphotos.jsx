@@ -1,0 +1,76 @@
+// import React from 'react'
+
+import BorderWrapper from "../common/BorderWrapper"
+import SectionTitle from "../SectionTitle"
+
+const Publicphotos = () => {
+	return (
+		<div className="text-white bg-dark-100 relative">
+			<div className="max-w-6xl 2xl:max-w-[1440px] m-auto py-[40px] px-4 xl:px-0">
+				<div className="max-w-6xl 2xl:max-w-[1440px] m-auto">
+					<SectionTitle
+						text="Publicity photos"
+						className="uppercase text-white sf-inter-heading text-center text-3xl md:text-5xl font-bold mb-4"
+					/>
+					<div className="text-sm md:text-lg text-white/60 font-medium text-center mb-6 md:mb-10">
+						High-quality promotional images for marketing and press.
+					</div>
+				</div>
+				<div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 max-w-7xl 2xl:max-w-[1600px] m-auto">
+					<div className="col-span-2 row-span-2">
+						<BorderWrapper>
+							<img src="/images/download2.png" alt="" className="w-full h-full rounded-lg md:rounded-xl object-cover" />
+						</BorderWrapper>
+					</div>
+					<div className="col-span-1 row-span-1">
+						<BorderWrapper>
+						<img src="/images/download4.png" alt="" className="w-full h-full rounded-lg md:rounded-xl object-cover" />
+						</BorderWrapper>
+					</div>
+					<div className="row-span-2">
+					<BorderWrapper>
+						<img src="/images/photo3.png" alt="he" className="w-full h-full rounded-lg md:rounded-xl object-cover" />
+						</BorderWrapper>
+					</div>
+					<div className="col-span-1 row-span-1">
+					<BorderWrapper>
+						<img src="/images/download3.png" alt="" className="w-full h-full rounded-lg md:rounded-xl object-cover" />
+						</BorderWrapper>
+					</div>
+					<div className="col-span-1 row-span-1">
+					<BorderWrapper>
+						<img src="/images/photo5.png" alt="" className="w-full h-full rounded-lg md:rounded-xl object-cover"/>
+						</BorderWrapper>
+					</div>
+					<div className="col-span-2 row-span-2 hidden md:block">
+					<BorderWrapper>
+						<img src="/images/photo6.png" alt="" className="w-full h-full rounded-lg md:rounded-xl object-cover" />
+						</BorderWrapper>
+					</div>
+					<div className="col-span-1 row-span-1">
+					<BorderWrapper>
+						<img src="/images/download5.png" alt="" className="w-full h-full rounded-lg md:rounded-xl object-cover" />
+						</BorderWrapper>
+					</div>
+					<div className="col-span-1 row-span-1">
+						<BorderWrapper>
+							<img src="/images/download4.png" alt="" className="w-full h-full rounded-lg md:rounded-xl object-cover" />
+						</BorderWrapper>
+					</div>
+					<div className="col-span-1 row-span-1">
+					<BorderWrapper>
+						<img src="/images/download6.png" alt="" className="w-full h-full rounded-lg md:rounded-xl object-cover" />
+					</BorderWrapper>
+					</div>
+					<div className="col-span-2 row-span-2 block md:hidden">
+					<BorderWrapper>
+						<img src="/images/photo6.png" alt="" className="w-full h-full rounded-lg md:rounded-xl object-cover" />
+						</BorderWrapper>
+					</div>
+				</div>
+			</div>
+		</div>
+	)
+}
+
+export default Publicphotos

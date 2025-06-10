@@ -1,0 +1,27 @@
+import { Routespath } from "../lib/routes";
+import CourseDetailPage from "../pages/CourseDetailPage";
+import { redirect } from "@remix-run/node";
+
+const VALID_COURSES = [
+	"the-linkedin-personal-branding-masterclass",
+	"global-brand-trends-mini-course",
+	"brand-playbook-course"
+];
+
+export async function loader({ params }) {
+	const { course_slug } = params;
+	
+	if (!VALID_COURSES.includes(course_slug)) {
+		return redirect(Routespath.onlineacademy);
+	}
+
+	return Response.json({ course_slug });
+}
+
+export default function CoursesPage() {
+	return (
+		<>
+			<CourseDetailPage />
+		</>
+	)
+}

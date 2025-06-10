@@ -1,0 +1,247 @@
+export const BooksData = [
+	{
+		id: "684441e0498fae650236abba",
+		title: "Get Aligned: 10 Principles to Grow Your Internal Brand (e-book)",
+		price: 5.00,
+		imgSrc: "/images/Cover Get Aligned_page-0001.jpg",
+		description: [
+			{
+				type: "para",
+				data: "All about Internal Branding packed up in a comprehensive easy-to-read format, broken down to 10 fundamental principles that work. These principles provide the basics to build a successful Brand by aligning employee commitment to delivering the Brand promise of the organisation."
+			},
+			{
+				type: "para",
+				data: "Brands that want to be successful must tap into the full potential of their employees where they can activate their employees as powerful agents of change. For internal Branding to be successful, companies and organisations must begin with a strong Brand strategy that drives the Brand through operating principles in every area of the organisation. This book will provide you with key ideas that you can use to building your internal Brand and make it a permanent fixture in your organisation.",
+			}
+		]
+	},
+	{
+		id: "684441e0498fae650236abbb",
+		title: "Internal Branding: Building your Brand from Within (e-book)",
+		price: 20.00,
+		imgSrc: "/images/Cover Internal Branding_page-0001.jpg",
+		description: [
+			{
+				type: "para",
+				data: "Packed with powerful information and case studies, Internal Branding: Building your Brand from Within shows you how an effective internal Branding Programme can help your enterprise grow and move forward in today’s competitive economy.In this book, we reveal our proprietary Six-Step Internal Brand Strategy Action Plan.",
+			},
+			{
+				type: "list",
+				data: [
+					"Part One will help you to understand why internal Branding is so important. It will teach you the importance of your employees’ willingness to provide an excellent customer experience and the impact they have on your company’s overall performance.",
+					"Part Two focuses on what internal Branding is about. After carefully studying the five Cs of internal Branding you’ll be prepared to take the step towards an aligned internal Brand.",
+					"Part Three introduces the Six-Step Internal Brand Strategy Action plan (IBSA) and shows you step by step how you will get your employees aligned and a strong internal Brand implemented."
+				]
+			},
+			{
+				type: "para",
+				data: "You’ll find fascinating case studies of world-class Brands including Southwest Airlines, Google, Starbucks, Apple, Disney, and many more. At the end of each chapter we present key insights to remember and quick exercises to help you apply the information to your own company."
+			}
+		]
+	},
+	{
+		id: "684441e0498fae650236abbc",
+		title: "Stand Out! 30 Principles to Grow your Personal Brand",
+		price: 5.00,
+		imgSrc: "/images/Cover Stand Out_page-0001.jpg",
+		description: [
+			{
+				type: "para",
+				data: "Personal Branding is creating an asset out of who a person is and what they can do. A personal Brand is a strong personal identity based on a clear perception about what that person stands for and what sets them apart from others.",
+			},
+			{
+				type: "para",
+				data: "The 30 Principles you’ll find in this book will show you the best way to revolutionise your personal Brand, through basic points that are practical and comprehensive."
+			}
+		]
+	},
+	{
+		id: "684441e0498fae650236abbd",
+		title: "The Brand Playbook: 88 Game-Changing Strategies and Ideas To Win in the Marketplace (E-book)",
+		price: 25.00,
+		imgSrc: "/images/Cover Brand Playbook_page-0001.jpg",
+		description: [
+			{
+				type: "para",
+				data: "The Brand Playbook is for organizations and individuals who are driven to Brand success."
+			},
+			{
+				type: "para",
+				data: "No matter what industry you are in or what size organization you work for, branding your products, services and your personal brand effectively, is crucial to achieving success in today’s highly competitive and dynamic business marketplace."
+			},
+			{
+				type: "para",
+				data: "In this playbook, Jerome Joseph, the Brand Guy, draws in his years of experience as a Brand strategist and Brand coach for Fortune 500 companies, MNC’s and SME’s. He outlines 88 plays that you can use to enhance your organization’s brand or your personal brand to gain a competitive edge and win in the marketplace."
+			},
+			{
+				type: "para",
+				data: "Each of the 88 plays in this playbook is broken up into four very practical sections:"
+			},
+			{
+				type: "list",
+				data: [
+					"A brief explanation of what the play is and how to use it;",
+					"Examples of businesses who have successfully used the play;",
+					"An explanation of why the play works;",
+					"A ‘practice this play yourself’ conclusion.",
+				]
+			},
+			{
+				type: "para",
+				data: "(This is the important part. This is where you’re encouraged to apply each strategy to your own brand.)",
+			},
+			{
+				type: "para",
+				data: "This playbook will open your mind to possibilities and help you think outside the box to maximize the value of your Brand. It brings branding strategies to life.",
+			},
+			{
+				type: "para",
+				data: "Are you ready to play?"
+			}
+		],
+	},
+	{
+		id: "684441e0498fae650236abbe",
+		title: "The Brand Theatre: Workbook (e-book)",
+		price: 20.00,
+		imgSrc: "/images/Cover TBT 2_page-0001.jpg",
+		description: [
+			{
+				type: "para",
+				data: "This workbook is the perfect companion to The Brand Theatre: Staging Extraordinary Branded Customer Experiences. It allows you to translate the knowledge you acquired and the ideas that you have into practice through models and templates. This extraordinary book will take you step-by-step through the processes you need to create a Branded experience. This includes:"
+			},
+			{
+				type: "list",
+				data: [
+					"Processes to analyse your present customer experiences",
+					"Processes to create awareness of what makes a truly extraordinary customer experience",
+					"Processes to improve your touchpoints",
+				],
+			},
+			{
+				type: "para",
+				data: "With the combination of these two books, you have all the tools you need to create the ultimate Branded Customer Experience"
+			},
+		]
+	},
+	{
+		id: "684441e0498fae650236abbf",
+		title: "Stand Out! 30 Principles to Grow your Personal Brand (e-book)",
+		price: 5.00,
+		imgSrc: "/images/Cover Stand Out_page-0001.jpg",
+		description: [
+			{
+				type: "para",
+				data: "Personal Branding is creating an asset out of who a person is and what they can do. A personal Brand is a strong personal identity based on a clear perception about what that person stands for and what sets them apart from others.",
+			},
+			{
+				type: "para",
+				data: "The 30 Principles you’ll find in this book will show you the best way to revolutionise your personal Brand, through basic points that are practical and comprehensive."
+			}
+		]
+	},
+	{
+		id: "684441e0498fae650236abc0",
+		title: "Turn Me On: A Guide to Personal Branding (e-book)",
+		price: 20.00,
+		imgSrc: "/images/TurnMeOn.jpg",
+		description: [
+			{
+				type: "para",
+				data: "Differentiate yourself to stand out from the crowd and articulate the unique value proposition you can offer in both the personal and professional spheres – that’s the power of personal Branding. Candid, entertaining and informative, Turn Me On provides crucial advice in how to leverage on our proprietary 5D personal Branding process to:"
+			},
+			{
+				type: "list",
+				data: [
+					"Carry out a rigorous and comprehensive Brand audit so as to discover hidden strengths and downplay potential weaknesses",
+					"Define a viable personal Brand which will resonate strongly with the desired target audience",
+					"Develop a rigorous Brand Blue Print",
+					"Build and deliver a complete and strategic 12-month Brand communication plan by leveraging across a variety of different touchpoints & platforms.",
+					"Keep your Brand relevant, dynamic and sustainable"
+				]
+			},
+			{
+				type: "para",
+				data: "Filled with powerful case studies and applicable examples, this is a must-read book for all professionals who intend to market the most important Brand they will ever manage – themselves."
+			}
+		]
+	},
+	{
+		id: "684441e0498fae650236abc1",
+		title: "Turn Me On: Workbook & Resource Kit (e-book)",
+		price: 20.00,
+		imgSrc: "/images/TurnMeOnWorkbook.jpg",
+		description: [
+			{
+				type: "para",
+				data: "If you have read Turn Me On, this supplementary resource kit will help translate your ideas into practical templates leveraging on our proprietary 5D (Discover, Define, Develop, Deliver and Dynamic) Branding process. Differentiate yourself, stand out from a crowd, and at the same time articulate the unique value proposition you can offer in both the personal and professional spheres."
+			},
+			{
+				type: "para",
+				data: "That's the power of personal Branding. With this in mind, the Workbook version of Turn Me On helps you make the seamless transition to personal Brand success. Candid, entertaining and informative, Turn Me On: The Workbook provides crucial exercises and templates on how to:",
+			},
+			{
+				type: "list",
+				data: [
+					"Carry out a rigorous and comprehensive Brand audit so as to discover hidden strengths and downplay potential weaknesses.",
+					"Define a viable personal Brand which will resonate strongly with the desired target audience.",
+					"Develop a rigorous Brand Blue Print.",
+					"Build and deliver a complete and strategic 12-month strategic Brand communication plan by leveraging across a variety of different touchpoints and platforms.",
+					"Keep your Brand relevant."
+				]
+			},
+			{
+				type: "para",
+				data: "Dynamic and sustainable easy-to-use templates, the latest Branding and communication tools and key ideas make Turn Me On: The Workbook a must-read for all professionals who are intent on marketing the most important Brand they will ever face: themselves."
+			}
+		],
+	},
+	{
+		id: "684441e0498fae650236abc2",
+		title: "The Brand Theatre: Staging Extraordinary Branded Customer Experiences (e-book)",
+		price: 20.00,
+		imgSrc: "/images/Cover TBT_page-0001.jpg",
+		description: [
+			{
+				type: "para",
+				data: "In today’s market, it is no longer sufficient to provide good customer service. You need to differentiate yourself from the competition and provide your customers with an experience that delivers on your Brand promise to build customer loyalty."
+			},
+			{
+				type: "para",
+				data: "The Brand Theatre: Staging Extraordinary Branded Customer Experiences, together with its supplementary workbook, is a comprehensive guide to help you create and deliver the ultimate Branded customer experience for your organisation. The book will take you through."
+			},
+			{
+				type: "para",
+				data: "Reasons service needs to be Branded:"
+			},
+			{
+				type: "list",
+				data: [
+					"Important points to consider as you build your Branded customer experience",
+					"Importance of playing to customers’ emotions",
+					"How to ensure that your Brand is delivered at each and every touchpoint"
+				]
+			},
+			{
+				type: "para",
+				data: "Remember – in today’s highly competitive market, Branding your customer experience is not an option; it is part and parcel of how you run your business."
+			}
+		]
+	},
+	{
+		id: "684441e0498fae650236abc3",
+		title: "Get Aligned: 10 Principles to Grow Your Internal Brand",
+		price: 5.00,
+		imgSrc: "/images/Cover Get Aligned_page-0001.jpg",
+		description: [
+			{
+				type: "para",
+				data: "All about Internal Branding packed up in a comprehensive easy-to-read format, broken down to 10 fundamental principles that work. These principles provide the basics to build a successful Brand by aligning employee commitment to delivering the Brand promise of the organisation."
+			},
+			{
+				type: "para",
+				data: "Brands that want to be successful must tap into the full potential of their employees where they can activate their employees as powerful agents of change. For internal Branding to be successful, companies and organisations must begin with a strong Brand strategy that drives the Brand through operating principles in every area of the organisation. This book will provide you with key ideas that you can use to building your internal Brand and make it a permanent fixture in your organisation."
+			}
+		]
+	},
+]

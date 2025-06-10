@@ -1,0 +1,37 @@
+import AIAvatar from "../components/homepage/AIAvatar";
+import BusinessExcellence from "../components/homepage/BusinessExcellence";
+import Expertise from "../components/homepage/Expertise";
+import Globalpresence from "../components/homepage/Globalpresence";
+import Globalranked from "../components/homepage/Globalranked";
+import Herosection from "../components/homepage/Herosection";
+import Inspiration from "../components/homepage/Inspiration";
+import Testimonials from "../components/homepage/Testimonials";
+import ThoughtLeadership from "../components/homepage/ThoughtLeadership";
+import Whychoose from "../components/homepage/Whychoose";
+import WebLayout from "../layouts/WebLayout";
+import useDeviceType from "../lib/device";
+
+export default function Homepage() {
+  const { isDesktop } =  useDeviceType();
+
+  return (
+    <WebLayout>
+      <div className="bg-dark-100 overflow-hidden">
+        <Herosection />
+        <BusinessExcellence />
+        <Globalranked />
+        <Whychoose />
+        {isDesktop && 
+          <Globalpresence />
+        }
+        <Expertise />
+        {isDesktop && 
+          <AIAvatar />
+        }
+        <ThoughtLeadership />
+        <Inspiration />
+        <Testimonials />
+      </div>
+    </WebLayout>
+  )
+}

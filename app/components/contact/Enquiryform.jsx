@@ -1,0 +1,469 @@
+import 'react-phone-number-input/style.css'
+import SectionTitle from "../SectionTitle"
+import PhoneInput from 'react-phone-number-input'
+import { useState } from 'react'
+import clsx from 'clsx'
+import { inputFloatingClasses, labelFloatingClasses, isValidEmail, isValidName } from '../../lib/utils'
+import { IconPaperclip, IconCheck } from '@tabler/icons-react'
+
+const Enquiryform = () => {
+	// Form state
+	const [formData, setFormData] = useState({
+		fullName: '',
+		email: '',
+		phoneNumber: '+65',
+		subject: '',
+		helpType: '',
+		message: '',
+		attachment: null
+	});
+
+	// Error states
+	const [errors, setErrors] = useState({
+		fullName: '',
+		email: '',
+		phoneNumber: '',
+		subject: '',
+		helpType: ''
+	});
+
+	// Form submission state
+	const [isSubmitting, setIsSubmitting] = useState(false);
+	const [submitSuccess, setSubmitSuccess] = useState(false);
+	const [submitError, setSubmitError] = useState('');
+
+	// Handle input changes
+	const handleChange = (e) => {
+		const { id, value } = e.target;
+		setFormData({
+			...formData,
+			[id]: value
+		});
+
+		// Clear error when user types
+		if (errors[id]) {
+			setErrors({
+				...errors,
+				[id]: ''
+			});
+		}
+	};
+
+	// Handle phone number change
+	const handlePhoneChange = (value) => {
+		setFormData({
+			...formData,
+			phoneNumber: value || ''
+		});
+
+		// Clear error when user changes phone
+		if (errors.phoneNumber) {
+			setErrors({
+				...errors,
+				phoneNumber: ''
+			});
+		}
+	};
+
+	// Handle help type selection
+	const handleHelpTypeChange = (e) => {
+		setFormData({
+			...formData,
+			helpType: e.target.value
+		});
+
+		// Clear error when user selects help type
+		if (errors.helpType) {
+			setErrors({
+				...errors,
+				helpType: ''
+			});
+		}
+	};
+
+	// Handle file attachment
+	const handleFileAttachment = (e) => {
+		const file = e.target.files[0];
+		if (file) {
+			setFormData({
+				...formData,
+				attachment: file
+			});
+		}
+	};
+
+	// Validate form
+	const validateForm = () => {
+		let isValid = true;
+		const newErrors = { ...errors };
+
+		// Validate full name
+		if (!formData.fullName.trim()) {
+			newErrors.fullName = "Full name is required";
+			isValid = false;
+		} else if (!isValidName(formData.fullName)) {
+			newErrors.fullName = "Please enter a valid name";
+			isValid = false;
+		} else {
+			newErrors.fullName = "";
+		}
+
+		// Validate email
+		if (!formData.email.trim()) {
+			newErrors.email = "Email is required";
+			isValid = false;
+		} else if (!isValidEmail(formData.email)) {
+			newErrors.email = "Please enter a valid email address";
+			isValid = false;
+		} else {
+			newErrors.email = "";
+		}
+
+		// Validate phone number
+		if (!formData.phoneNumber) {
+			newErrors.phoneNumber = "Phone number is required";
+			isValid = false;
+		} else {
+			newErrors.phoneNumber = "";
+		}
+
+		// Validate subject
+		if (!formData.subject.trim()) {
+			newErrors.subject = "Subject is required";
+			isValid = false;
+		} else {
+			newErrors.subject = "";
+		}
+
+		// Validate help type
+		if (!formData.helpType) {
+			newErrors.helpType = "Please select how we can help";
+			isValid = false;
+		} else {
+			newErrors.helpType = "";
+		}
+
+		setErrors(newErrors);
+		return isValid;
+	};
+
+	// Handle form submission
+	const handleSubmit = (e) => {
+		e.preventDefault();
+
+		if (validateForm()) {
+			setIsSubmitting(true);
+			setSubmitError('');
+
+			// Simulate API call
+			setTimeout(() => {
+				// In a real application, you would send the form data to your backend
+				console.log("Form submitted:", formData);
+
+				// Show success message
+				setIsSubmitting(false);
+				setSubmitSuccess(true);
+
+				// Reset form after 3 seconds
+				setTimeout(() => {
+					setFormData({
+						fullName: '',
+						email: '',
+						phoneNumber: '+65',
+						subject: '',
+						helpType: '',
+						message: '',
+						attachment: null
+					});
+					setSubmitSuccess(false);
+				}, 3000);
+			}, 1500);
+		}
+	};
+
+
+	return (
+	<div className="bg-dark-100 relative text-white z-10">
+		<div className="max-w-6xl 2xl:max-w-[1440px] m-auto grid grid-cols-1 md:grid-cols-2 gap-8 pb-16 px-4 xl:px-0">
+			<div className="max-w-lg">
+				<SectionTitle text="How Can We Help You?" className="uppercase text-center md:text-start text-2xl md:text-4xl sf-inter-heading font-bold leading-[40px] mb-3" />
+				{/* <div className=""
+					style={headingShadowStyle}
+				>
+				</div> */}
+				<div className="opacity-60 mb-2 md:mb-11 text-sm md:text-lg text-center md:text-start">Whether you&apos;re looking to book Dr. Jerome Joseph for a keynote, masterclass, coaching or strategic consultation, or simply have a question, we&apos;re here to assist. Reach out through the form below or explore other ways to connect.</div>
+				<div className='hidden md:block'>
+					<div className="mb-7">
+						<div className="opacity-60 mb-3">Email</div>
+						<a href="mailto:jerome@jeromejoseph.com" target='_blank' rel="noreferrer" className="text-[#8DC8FF]">jerome@jeromejoseph.com</a>
+					</div>
+					<div className="mb-7">
+						<div className="opacity-60 mb-3">Office address</div>
+						<div className="">55 Serangoon North Ave 4, #01-03<br/>S9 Serangoon North, Singapore 555859</div>
+					</div>
+					<div className="mb-7">
+						<div className="opacity-60 mb-3">Phone</div>
+						<a href="tel:+6592716973" target='_blank' rel="noreferrer" className="">+65 9271 6973</a>
+					</div>
+					<div className="mb-7">
+						<a href="https://web.whatsapp.com/send?phone=+6592716973&text=Hello!" target='_blank' rel="noreferrer" className='hidden md:block hover:opacity-100 transition-all duration-300 ease-in-out relative hover:top-[-3px]'><img src="/images/whatsapp.svg" alt="" className="h-11 w-auto"/></a>
+						<a href="whatsapp://send?phone=+6592716973&text=Hello!" target='_blank' rel="noreferrer" className='md:hidden'><img src="/images/whatsapp.svg" alt="" className="h-11 w-auto"/></a>
+					</div>
+					<div className="max-w-sm">
+						<div className="mb-4">Stay connected and updated on the latest insights and events:</div>
+						<div className="flex gap-8 opacity-80">
+						<a  target="_blank" rel="noreferrer" href="https://www.instagram.com/jeromebrandguy/">
+						<img
+								src="/svg/insta.svg"
+								alt="instagram"
+								width={18}
+								height={18}
+								className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
+								style={{ width: "18px", height: "18px" }}
+							/>
+						</a>
+						<a target="_blank" rel="noreferrer" href="https://www.tiktok.com/@drjeromejoseph">
+						<img
+								src="/svg/tiktok.svg"
+								alt="tiktok"
+								width={18}
+								height={18}
+								className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
+								style={{ width: "18px", height: "18px" }}
+							/>
+						</a>
+						<a  target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/jeromebrandguru/">
+						<img
+								src="/svg/linkedin.svg"
+								alt="linkedin"
+								width={18}
+								height={18}
+								className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
+								style={{ width: "18px", height: "18px" }}
+							/>
+						</a>
+						<a target="_blank" rel="noreferrer" href="https://www.facebook.com/jeromejoseph">
+						<img
+								src="/svg/facebook.svg"
+								alt="facebook"
+								width={18}
+								height={18}
+								className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
+								style={{ width: "18px", height: "18px" }}
+							/>
+						</a>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div className="max-w-lg ms-auto">
+				<div id="contact-form" className="ms-auto w-fit p-0.5 pb-0 rounded-2xl bg-gradient-to-t from-[rgba(55,58,77,0.12)] to-[#86B6FF]/30">
+					<div className="rounded-2xl p-8 md:p-10 bg-dark-100 bg-gradient-to-t from-[rgba(55,58,77,0.6)] to-dark-100">
+						<div className="text-center text-lg md:text-2xl font-semibold sf-inter-heading mb-3">
+							We&apos;d Love to Hear From You!
+						</div>
+						<div className="text-sm md:text-[16px] text-center text-white/60 mb-6">
+							Please fill out the form below, and we&apos;ll get back to you promptly.
+						</div>
+
+						{submitSuccess && (
+							<div className="bg-green-500/20 border border-green-500/30 rounded-md p-4 mb-6 flex items-center">
+								<IconCheck size={20} className="text-green-500 mr-2" />
+								<span>Thank you! Your inquiry has been submitted successfully.</span>
+							</div>
+						)}
+
+						{submitError && (
+							<div className="bg-red-500/20 border border-red-500/30 rounded-md p-4 mb-6">
+								<span className="text-red-400">{submitError}</span>
+							</div>
+						)}
+
+						<form onSubmit={handleSubmit}>
+							<div className="relative mb-4">
+								<input
+									type="text"
+									id="fullName"
+									className={clsx(inputFloatingClasses, errors.fullName && "border-red-500")}
+									placeholder="Full Name"
+									value={formData.fullName}
+									onChange={handleChange}
+								/>
+								<label htmlFor="fullName" className={clsx(labelFloatingClasses)}>Full Name</label>
+								{errors.fullName && <p className="text-red-500 text-xs mt-1">{errors.fullName}</p>}
+							</div>
+
+							<div className="relative mb-4">
+								<input
+									type="email"
+									id="email"
+									className={clsx(inputFloatingClasses, errors.email && "border-red-500")}
+									placeholder="Email address"
+									value={formData.email}
+									onChange={handleChange}
+								/>
+								<label htmlFor="email" className={clsx(labelFloatingClasses)}>Email address</label>
+								{errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
+							</div>
+
+							<div className="relative mb-4">
+								<PhoneInput
+									defaultCountry="SG"
+									id="hs-floating-underline-input-phone"
+									placeholder="Phone number"
+									value={formData.phoneNumber}
+									onChange={handlePhoneChange}
+									className={errors.phoneNumber ? "border-red-500" : ""}
+								/>
+								{errors.phoneNumber && <p className="text-red-500 text-xs mt-1">{errors.phoneNumber}</p>}
+							</div>
+
+							<div className="relative mb-4">
+								<input
+									type="text"
+									id="subject"
+									className={clsx(inputFloatingClasses, errors.subject && "border-red-500")}
+									placeholder="Subject"
+									value={formData.subject}
+									onChange={handleChange}
+								/>
+								<label htmlFor="subject" className={clsx(labelFloatingClasses)}>Subject</label>
+								{errors.subject && <p className="text-red-500 text-xs mt-1">{errors.subject}</p>}
+							</div>
+
+							<div className='relative mb-4'>
+								<select
+									id="helpType"
+									className={clsx(inputFloatingClasses, errors.helpType && "border-red-500")}
+									value={formData.helpType}
+									onChange={handleHelpTypeChange}
+								>
+									<option value="" disabled>Select</option>
+									{["Keynotes","Masterclasses", "Coaching", "Strategic Advisory"].map((item, index) => (
+										<option key={`option_${index}`} className='text-black uppercase' value={item}>{item}</option>
+									))}
+								</select>
+								<label htmlFor="helpType" className={clsx(labelFloatingClasses)}>How can we help?</label>
+								{errors.helpType && <p className="text-red-500 text-xs mt-1">{errors.helpType}</p>}
+							</div>
+
+							<div className="relative mb-4">
+								<textarea
+									rows="2"
+									id="message"
+									className={clsx(inputFloatingClasses)}
+									placeholder="Message (optional)"
+									style={{ resize: "none" }}
+									value={formData.message}
+									onChange={handleChange}
+								></textarea>
+								<label htmlFor="message" className={clsx(labelFloatingClasses)}>Message (optional)</label>
+							</div>
+
+							<div className='relative my-4'>
+								<div className="flex justify-between items-center">
+									<label htmlFor="file-upload" className='cursor-pointer flex gap-1 flex-row items-center'>
+										<IconPaperclip size={16} className='text-[#71A3EE]'/>
+										<span className='text-[#71A3EE] text-sm'>
+											{formData.attachment ? formData.attachment.name : 'Attachment (optional)'}
+										</span>
+									</label>
+									{formData.attachment && (
+										<button
+											type="button"
+											onClick={() => setFormData({...formData, attachment: null})}
+											className="text-red-400 hover:text-red-500 text-xs ml-2 py-1 px-2 rounded-full border border-red-400/30 hover:border-red-400/50 transition-colors"
+										>
+											Remove
+										</button>
+									)}
+								</div>
+								<input
+									id="file-upload"
+									type="file"
+									className="hidden"
+									onChange={handleFileAttachment}
+								/>
+							</div>
+
+							<div className='flex justify-end mt-6'>
+								<button
+									type="submit"
+									className='bg-[#3E414F] py-[10px] md:py-[13px] px-[24px] md:px-[30px] rounded-full font-semibold text-sm md:text-md text-white hover:text-white/90 hover:bg-[#4a4d5d] transition-colors duration-200 flex items-center justify-center'
+									disabled={isSubmitting}
+								>
+									{isSubmitting ? (
+										<>
+											<svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+												<circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+												<path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+											</svg>
+											Processing...
+										</>
+									) : "Submit inquiry"}
+								</button>
+							</div>
+						</form>
+
+					</div>
+				</div>
+
+				<div className='block md:hidden mt-8 text-sm'>
+					<div className="mb-5">
+						<div className="opacity-60 mb-3">Email</div>
+						<div className="text-[#8DC8FF]">contact@jeromejoseph.com</div>
+					</div>
+					<div className="mb-5">
+						<div className="opacity-60 mb-3">Office address</div>
+						<div className="">123 Branding Avenue,<br/>Singapore 123456</div>
+					</div>
+					<div className="mb-5">
+						<div className="opacity-60 mb-3">Phone</div>
+						<div className="">+65 XXXX XXXXXX</div>
+					</div>
+					<div className="mb-5">
+						<img src="/images/whatsapp.svg" alt="" className="h-9 w-auto"/>
+					</div>
+					<div className="max-w-sm">
+						<div className="mb-4">Stay connected and updated on the latest insights and events:</div>
+						<div className="flex gap-8 opacity-60">
+						<img
+							src="/svg/insta.svg"
+							alt="instagram"
+							width={18}
+							height={18}
+							style={{ width: "18px", height: "18px" }}
+						/>
+						<img
+							src="/svg/tiktok.svg"
+							alt="tiktok"
+							width={18}
+							height={18}
+							style={{ width: "18px", height: "18px" }}
+						/>
+						<img
+							src="/svg/linkedin.svg"
+							alt="linkedin"
+							width={18}
+							height={18}
+							style={{ width: "18px", height: "18px" }}
+						/>
+						<img
+							src="/svg/facebook.svg"
+							alt="facebook"
+							width={18}
+							height={18}
+							style={{ width: "18px", height: "18px" }}
+						/>
+						</div>
+					</div>
+				</div>
+
+			</div>
+
+		</div>
+	</div>
+  )
+}
+
+export default Enquiryform

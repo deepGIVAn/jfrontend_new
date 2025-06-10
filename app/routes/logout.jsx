@@ -1,0 +1,29 @@
+import { redirect } from "@remix-run/node";
+import { destroySession, getSession } from "../sessions.server";
+import { Routespath } from "../lib/routes";
+
+export async function action({ request }) {
+  const session = await getSession(request.headers.get("Cookie"));
+  return redirect(Routespath.signin, {
+    headers: {
+      "Set-Cookie": await destroySession(session),
+    },
+  });
+}
+
+export async function loader() {
+  return redirect(Routespath.signin);
+}
+
+export default function Logout() {
+  return (
+    <div className="flex justify-center items-center h-screen">
+      <div className="text-center">
+        <h1 className="text-2xl font-bold mb-4">Logging out...</h1>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900 mx-auto"></div>
+      </div>
+    </div>
+  )
+}
+
+

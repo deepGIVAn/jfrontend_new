@@ -1,0 +1,113 @@
+import { IconPlayerPlayFilled } from "@tabler/icons-react"
+import SectionTitle from "../SectionTitle"
+import BorderWrapper from "../common/BorderWrapper"
+import Button from "../Button"
+import PopupOverlay from "../common/PopupOverlay"
+import { useState } from "react"
+
+const JeromeInAction = () => {
+	const [isVideoPopupOpen, setIsVideoPopupOpen] = useState(false);
+
+	const closeVideoPopup = () => {
+		setIsVideoPopupOpen(false);
+	}
+	
+	const openPopup = (link) => {
+		setIsVideoPopupOpen(link);
+	}
+
+	return (
+		<div className="w-full bg-dark-100 text-white relative">
+			<div className="max-w-6xl 2xl:max-w-[1440px] m-auto pt-[0px] md:pt-[40px] pb-[40px] md:pb-[40px] ">
+				<div className="max-w-5xl 2xl:max-w-6xl m-auto px-4 xl:px-0">
+					<SectionTitle
+							text="WATCH DR JEROME joseph IN ACTION"
+							className="uppercase text-white sf-inter-heading text-center text-3xl md:text-5xl font-bold mb-4"
+						/>
+					<div className="text-sm md:text-lg text-white/60 font-medium text-center mb-6 md:mb-10">
+						Experience the energy, expertise, and impact of Dr. Jerome Joseph live. Check out his Showreel to see him in action as he transforms brands, inspires teams, and delivers compelling insights that shape the future of branding.
+					</div>
+				</div>
+				<div className="pt-[1rem] md:pt-[2rem] px-4 xl:px-0">
+					<div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
+						<BorderWrapper>
+							<img src="/images/jerome_action_one.jpg" alt="" className="h-full w-full rounded-lg md:rounded-xl object-cover" />
+							<div className="absolute top-[50%] left-[50%] transform translate-x-[-50%] translate-y-[-50%]">
+								<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-4 md:p-5" onClick={()=>openPopup('https://res.cloudinary.com/jeromedev/video/upload/v1744566574/videos/DR._JEROME_JOSEPH_SHOWREEL_20231_f8igp4.mp4')} >
+									<IconPlayerPlayFilled className="text-black hidden md:block" size={32} />
+									<IconPlayerPlayFilled className="text-black block md:hidden" size={20}/>
+								</button>
+							</div>
+						</BorderWrapper>
+						<div className="grid grid-cols-2 gap-4 md:gap-8">
+							<div className="relative group">
+								<BorderWrapper>
+									<img src="/images/jerome_action_two.jpg" alt="" className="h-full w-full rounded-lg md:rounded-xl object-cover" />
+									<div className="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] z-50">
+										<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-2 md:p-3  transition-all duration-300 ease-in-out opacity-0 transform group-hover:opacity-100 translate-y-2 group-hover:translate-y-0" onClick={()=>openPopup('https://res.cloudinary.com/jeromedev/video/upload/v1745515944/videos/Crucial_Advice_from_Future_Self-Jerome_IN_Action_muwd5a.mp4')} >
+											<IconPlayerPlayFilled className="text-black hidden md:block" size={20} />
+											<IconPlayerPlayFilled className="text-black block md:hidden" size={16}/>
+										</button>
+									</div>
+								</BorderWrapper>
+							</div>
+							<div className="relative group">
+								<BorderWrapper>
+									<img src="/images/jerome_action_three.jpg" alt="" className="h-full w-full rounded-lg md:rounded-xl object-cover" />
+									<div className="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] z-50">
+										<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-2 md:p-3  transition-all duration-300 ease-in-out opacity-0 transform group-hover:opacity-100 translate-y-2 group-hover:translate-y-0" onClick={()=>openPopup('https://res.cloudinary.com/jeromedev/video/upload/v1745515748/videos/Round_One_Leaders_vs._Technology_-Jerome_IN_Action_uaolfx.mp4')} >
+											<IconPlayerPlayFilled className="text-black hidden md:block" size={20} />
+											<IconPlayerPlayFilled className="text-black block md:hidden" size={16}/>
+										</button>
+									</div>
+								</BorderWrapper>
+							</div>
+							<div className="relative group">
+								<BorderWrapper>
+									<img src="/images/jerome_action_four.jpg" alt="" className="h-full w-full rounded-lg md:rounded-xl object-cover" />
+									<div className="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] z-50">
+										<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-2 md:p-3  transition-all duration-300 ease-in-out opacity-0 transform group-hover:opacity-100 translate-y-2 group-hover:translate-y-0" onClick={()=>openPopup('https://res.cloudinary.com/jeromedev/video/upload/v1745515713/videos/lv_0_20250418012348-Jerome_IN_Action_zvkmev.mp4')} >
+											<IconPlayerPlayFilled className="text-black hidden md:block" size={20} />
+											<IconPlayerPlayFilled className="text-black block md:hidden" size={16}/>
+										</button>
+									</div>
+								</BorderWrapper>
+							</div>
+							<div className="relative group">
+								<BorderWrapper>
+									<img src="/images/jerome_action_five.jpg" alt="" className="h-full w-full rounded-lg md:rounded-xl object-cover" />
+									<div className="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] z-50">
+										<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-2 md:p-3  transition-all duration-300 ease-in-out opacity-0 transform group-hover:opacity-100 translate-y-2 group-hover:translate-y-0" onClick={()=>openPopup('https://res.cloudinary.com/jeromedev/video/upload/v1746619800/videos/Top_Content_Ideas_for_Entrepreneurs_2_x45vid.mp4')} >
+											<IconPlayerPlayFilled className="text-black hidden md:block" size={20} />
+											<IconPlayerPlayFilled className="text-black block md:hidden" size={16}/>
+										</button>
+									</div>
+								</BorderWrapper>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div className="flex justify-center flex-col items-center mt-7 md:mt-14">
+					<a href="https://www.youtube.com/playlist?list=PLZbtv29YLddIiVC3FHTP0qFFxk9N5An7h" rel="noreferrer" target="_blank"><Button text="See More Workshop and Keynote Videos" size="large"/></a>
+				</div>
+
+			</div>
+			<PopupOverlay isOpen={isVideoPopupOpen} onClose={() => closeVideoPopup()} >
+				<div className="w-full h-[100vh] flex items-center justify-center">
+						<div className="max-w-4xl aspect-video">
+							<video
+								src={isVideoPopupOpen}
+								controls
+								autoPlay
+								className="h-full w-full object-contain"
+								preload="metadata"
+								crossOrigin="anonymous"
+							/>
+						</div>
+					</div>
+			</PopupOverlay>
+		</div>
+	)
+}
+
+export default JeromeInAction

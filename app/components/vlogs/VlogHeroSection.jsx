@@ -1,0 +1,30 @@
+// import React from 'react'
+import { headingShadowSecondStyle } from '../../lib/utils';
+
+export default function VlogHeroSection() {
+  return (
+    <div className='bg-dark-100 h-screen relative'>
+      <img src="/svg/vlog_top.svg" loading="lazy" className="absolute top-0 !w-full" alt="" />
+      <div className="relative !z-30 max-w-6xl 2xl:max-w-[1440px] m-auto text-white h-screen">
+        <div className="flex lg:flex-row flex-col-reverse justify-between items-end md:items-center h-screen">
+          <div className="flex flex-col gap-[16px] md:gap-8 px-4 xl:px-0 mb-12 lg:mb-0">
+            <div className="uppercase heading-class sf-inter-heading text-3xl md:text-5xl font-bold leading-none md:leading-[56px]"
+              style={headingShadowSecondStyle}
+            >
+              Brand Talk: Video <br/>Series
+            </div>
+            <div className="text-sm md:text-xl text-white/60 font-normal max-w-[35rem]">
+              Dr. Jerome Joseph&apos;s vlogs offer a dynamic and insightful window into the world of branding and customer experience. Through these video series, Dr. Joseph shares his vast global experiences, providing practical branding strategies.
+            </div>
+          </div>
+          <div className="mt-52 lg:mt-0 w-full lg:w-auto flex justify-center lg:justify-end">
+            <div className="relative overflow-hidden rounded-xl">
+              <iframe className='hidden md:block' width="537.6" height="302.4" src="https://www.youtube.com/embed/V0JsPXl2Jvs?si=wJiIJf0Oeeb3kp_t" title="DR. JEROME JOSEPH SHOWREEL 2023" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              <iframe className='md:hidden' width="336" height="189" src="https://www.youtube.com/embed/V0JsPXl2Jvs?si=wJiIJf0Oeeb3kp_t" title="DR. JEROME JOSEPH SHOWREEL 2023" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
