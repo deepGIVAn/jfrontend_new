@@ -1,40 +1,13 @@
-# Welcome to Remix!
+ssh-keygen -t ed25519 -C "ec2-access-jerome-frontend" -f ~/.ssh/repo-jerome-frontend-key
 
-- 📖 [Remix docs](https://remix.run/docs)
+cat ~/.ssh/repo-jerome-frontend-key.pub
 
-## Development
+nano ~/.ssh/config
 
-Run the dev server:
+Host github.com-jerome-frontend
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/repo-jerome-frontend-key
+  IdentitiesOnly yes
 
-```shellscript
-npm run dev
-```
-
-## Deployment
-
-First, build your app for production:
-
-```sh
-npm run build
-```
-
-Then run the app in production mode:
-
-```sh
-npm start
-```
-
-Now you'll need to pick a host to deploy it to.
-
-### DIY
-
-If you're familiar with deploying Node applications, the built-in Remix app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
-
-- `build/server`
-- `build/client`
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever css framework you prefer. See the [Vite docs on css](https://vitejs.dev/guide/features.html#css) for more information.
+git clone git@github.com-jerome-frontend:deepgivan/jfrontend_new.git
