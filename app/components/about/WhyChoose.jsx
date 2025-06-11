@@ -20,7 +20,7 @@ const WhyChoose = () => {
           <div className="flex flex-col md:flex-row mb-2.5 gap-2.5">
             <div className="md:col-span-6 md:!row-span-1 ">
               <AnimatedBorderWrapper>
-                <img src="/images/about_why_choose1.svg" alt="" className="w-full object-cover h-full aspect-square md:aspect-auto" />
+                <img src="/images/about_why_choose1.avif" alt="" className="w-full object-cover h-full aspect-square md:aspect-auto" />
                 <div className="absolute w-full h-full top-0 left-0 p-4 md:p-6 md:pe-24">
                   <div className="text-md md:!text-xl font-semibold mb-2">Global Impact</div>
                   <div className="opacity-60 text-xs md:text-sm">With a footprint in 37 countries and impacting over 1.2 Million people, Dr. Jerome has influenced diverse markets, adapting branding principles that resonate globally and drive results.</div>

@@ -8,7 +8,7 @@ import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
 
 const RecognitionData = [
 	{ 
-		icon : <img src="/svg/apss.svg" alt="" className="h-14 md:h-16" />,
+		icon : <img src="/svg/apss.avif" alt="" className="h-14 md:h-16" />,
 		title:"Speaker Hall of Fame",
 		description : "Honored with the Speaker Hall of Fame 2022 - Asia's highest lifetime achievement award for exceptional speaking excellence, thought leadership, integrity, and community impact."
 	},
@@ -18,22 +18,22 @@ const RecognitionData = [
 		description : "Which is held by only the top 12% speakers in the world as an award for speaking expertise."
 	},
 	{
-		icon : <img src="/svg/gsf.svg" alt="" className="h-14 md:h-16" />,
+		icon : <img src="/svg/gsf.avif" alt="" className="h-14 md:h-16" />,
 		title:"Global Speaking Fellow (GSF)",
 		description : "Dr. Joseph was awarded the Global Speaking Fellow in 2015, a prestigious designation held by less than 1% of speakers globally. "
 	},
 	{
-		icon : <img src="/svg/apss_emp.svg" alt="" className="h-14 md:h-16" />,
+		icon : <img src="/svg/apss_emp.avif" alt="" className="h-14 md:h-16" />,
 		title:"President, APSS",
 		description : "Dr. Jerome was also President of the Asia Professional Speakers Singapore (APSS) from 2017-2018."
 	},
 	// {
-	// 	icon : <img src="/svg/pmc.svg" alt="" className="h-14 md:h-16" />,
+	// 	icon : <img src="/svg/pmc.avif" alt="" className="h-14 md:h-16" />,
 	// 	title:"Practising Management Consultant (PMC)",
 	// 	description : "Which is held by only the top 12% speakers in the world as an award for speaking expertise"
 	// },
 	{
-		icon : <img src="/svg/ggb.svg" alt="" className="h-14 md:h-16" />,
+		icon : <img src="/svg/ggb.avif" alt="" className="h-14 md:h-16" />,
 		title:"Top 30 Global Gurus in Branding",
 		description : "In 2018, he was recognised as one of the Top 30 Global Gurus in Branding, and in both 2020 and 2021, he was ranked No. 2 in the world."
 	},

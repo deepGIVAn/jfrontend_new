@@ -7,7 +7,7 @@ import SectionTitle from "../SectionTitle"
 const Consultancy = () => {
   return (
     <div className="bg-dark-100 relative text-white">
-        <img src="/images/contact_schedule.svg" alt="" className="h-[34rem] w-full object-cover" />
+        <img src="/images/contact_schedule.avif" alt="" className="h-[34rem] w-full object-cover" />
         <img src="/images/consult_top.svg" alt="" className="absolute top-0 translate-y-[-50%] right-0" />
         <img src="/images/consult_bottom.svg" alt="" className="absolute bottom-0 translate-y-[50%] right-0" />
         <div className="absolute left-0 text-white top-0 w-full h-full px-4 xl:px-0">

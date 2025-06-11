@@ -160,7 +160,7 @@ const OurPackages = [
 	{
 		icon: "/svg/personal_brand.svg",
 		color: "#FF797980",
-		backimg: "/images/package_background1.png",
+		backimg: "/images/package_background1.avif",
 		intro: "The Growth Accelerator",
 		title: "For Entrepreneurs",
 		description: "Transform your business by building a personal brand that resonates with your audience and positions you as a leader in your industry.",
@@ -196,7 +196,7 @@ const OurPackages = [
 	{
 		icon: "/svg/strategic_advisory.svg",
 		color: "#86B6FF80",
-		backimg: "/images/package_background2.png",
+		backimg: "/images/package_background2.avif",
 		intro: "The Influence Amplifier",
 		title: "For Executives",
 		description: "Position yourself as a trusted leader by increasing your visibility, strengthening thought leadership, and leveraging AI to expand your influence.",
@@ -236,7 +236,7 @@ const OurPackages = [
 	{
 		icon: "/svg/trophy_icon.svg",
 		color: "#DB87FF80",
-		backimg: "/images/package_background3.png",
+		backimg: "/images/package_background3.avif",
 		intro: "The Leadership Authority Program",
 		title: "For Leaders",
 		description: "Stand out with a powerful leadership purpose, strengthen your communication, and leave a lasting legacy of authority and influence.",
@@ -280,7 +280,7 @@ const OurPackages = [
 	{
 		icon: "/svg/brand_growth.svg",
 		color: "#DB87FF80",
-		backimg: "/images/package_background4.png",
+		backimg: "/images/package_background4.avif",
 		intro: "For Sales Professionals",
 		title: "For Sales Professionals",
 		description: "Elevate your sales game with a personal brand that establishes trust, credibility, and influence.",

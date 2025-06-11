@@ -13,14 +13,14 @@ const Motivate = () => {
             className="uppercase text-white sf-inter-heading text-center text-5xl font-bold mb-4"
           />
           <div className="text-lg text-white/60 font-medium text-center mb-10">
-            Dr. Jerome Joseph's Brand Transformation Model captures the journey from inspiration to action. It focuses on building cohesive strategies that empower individuals, energize teams, and deliver market success.
+            Dr. Jerome Joseph&apos;s Brand Transformation Model captures the journey from inspiration to action. It focuses on building cohesive strategies that empower individuals, energize teams, and deliver market success.
           </div>
         </div>
         <div className="py-[2rem] max-w-4xl m-auto relative z-[10]">
           <div className="flex mb-2.5 gap-2.5">
             <div className="md:col-span-6 !row-span-1">
               <AnimatedBorderWrapper>
-                <img src="/images/about_why_choose1.svg" alt="" className="w-full object-cover h-full" />
+                <img src="/images/about_why_choose1.avif" alt="" className="w-full object-cover h-full" />
                 <div className="absolute w-full h-full top-0 left-0 p-8 pe-24">
                   <div className="text-xl font-semibold mb-2">Motivation Drives Transformation</div>
                   <div className="opacity-60 text-sm">Inspiring individuals and teams to embrace change and take action.</div>

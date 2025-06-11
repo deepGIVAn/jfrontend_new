@@ -186,7 +186,7 @@ const Globalpresence = () => {
         <div className="my-[80px]">
           <div className="relative w-full" ref={mapRef}>
             <img
-              src="/svg/Vector.svg"
+              src="/svg/Vector.avif"
               alt="global presenece"
               className="w-full"
             />

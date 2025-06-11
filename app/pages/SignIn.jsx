@@ -103,7 +103,7 @@ export default function SignIn() {
       <div className="bg-dark-100 text-white overflow-hidden">
         <div className="min-h-screen flex flex-col md:flex-row">
               {/* Left side - Background image */}
-              <div className="hidden lg:block lg:w-2/5 bg-cover bg-center" style={{ backgroundImage: "url('/images/login_background.jpg')" }}>
+              <div className="hidden lg:block lg:w-2/5 bg-cover bg-center" style={{ backgroundImage: "url('/images/login_background.avif')" }}>
               </div>
               {/* Right side - Login form */}
               <div className="w-full lg:w-3/5 flex flex-col justify-center items-center px-4 pt-16 pb-12 md:py-0">

@@ -10,7 +10,7 @@ const SecondIntro = () => {
    ]
   return (
     <div className='w-full relative h-[40rem] bg-dark-100'>
-      <img src="/images/startegic_intro_image_second.png" alt="" className='absolute top-16 right-0 !max-w-[52%]' />
+      <img src="/images/startegic_intro_image_second.avif" alt="" className='absolute top-16 right-0 !max-w-[52%]' />
       <img src="/images/strategic_second_top_right.svg" alt="" className='absolute top-0 right-0 translate-y-[-50%]' />
       <img src="/images/strategic_second_top_left.svg" alt="" className='absolute top-0 right-[18%]' />
       <img src="/images/strategic_second_bottom_right.svg" alt="" className='absolute bottom-0 right-0 translate-y-[50%]' />

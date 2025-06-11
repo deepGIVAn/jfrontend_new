@@ -7,40 +7,40 @@ import { SwiperCard } from "./Inspiration";
 
 const BusinessImages = [
 	{
-		image: "/images/excellence1.jpg",
+		image: "/images/excellence1.avif",
 		type: "image",
 	},
 	{
-		image: "/images/excellence2.jpg",
+		image: "/images/excellence2.avif",
 		id: "videos/Unlock_the_Power_of_Emotion_in_Branding_Key_Insights_from_Marina_Bay_Sands_-_09_12_2024_-_TikTok___Reels_cxocoy",
 		type: "video",
 		// type: "image",
 	},
 	{
-		image: "/images/excellence3.jpg",
+		image: "/images/excellence3.avif",
 		type: "image",
 	},
 	{
-		image: "/images/excellence4.jpg",
+		image: "/images/excellence4.avif",
 		id: 'videos/You_Got_This__Need_a_boost__Here_s_why_you_ve_got_this_-_06112024_-_TikTok__Reels_k4hf1h',
 		type: "video",
 	},
 	{
-		image: "/images/excellence5.jpg",
+		image: "/images/excellence5.avif",
 		type: "image",
 	},
 	{
-		image: "/images/excellence6.jpg",
+		image: "/images/excellence6.avif",
 		// type: "image",
 		type: "video",
 		id: "videos/Your_Choices_Today_Shape_The_Future_-_04032025_-_TikTok___Reels_nkezr4",
 	},
 	{
-		image: "/images/excellence7.jpg",
+		image: "/images/excellence7.avif",
 		type: "image",
 	},
 	{
-		image: "/images/excellence8.jpg",
+		image: "/images/excellence8.avif",
 		type: "image",
 	},
 ];
