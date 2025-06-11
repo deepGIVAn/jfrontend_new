@@ -204,7 +204,7 @@ export default function SignIn() {
                     {/* Sign up link */}
                     <div className="text-center">
                       <span className="text-white/60">Don&apos;t have an account? </span>
-                      <Link to={`/signup${returnPath && `?return_path=${encodeURIComponent(returnPath)}`}`} className="text-[#71A3EE] hover:underline">
+                      <Link to={`/signup${returnPath ? `?return_path=${encodeURIComponent(returnPath)}` : ""}`} className="text-[#71A3EE] hover:underline">
                         Sign up
                       </Link>
                     </div>
