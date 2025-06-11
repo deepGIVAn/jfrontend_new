@@ -8,7 +8,7 @@ WORKDIR /app
 COPY package*.json ./
 
 # Install dependencies
-RUN npm install
+RUN npm install && npm cache clean --force
 
 # Copy app source
 COPY . .
@@ -25,9 +25,7 @@ WORKDIR /app
 COPY --from=builder /app/build ./build
 COPY --from=builder /app/package*.json ./
 COPY --from=builder /app/public ./public
-
-# Install production dependencies only
-RUN npm install --production
+COPY --from=builder /app/node_modules ./node_modules
 
 # Expose port
 EXPOSE 3000
