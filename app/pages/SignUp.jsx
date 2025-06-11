@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate, Form, useSearchParams } from "@remix-run/react";
+import { Link, useNavigate, useSearchParams } from "@remix-run/react";
 import WebLayout from "../layouts/WebLayout";
 import Button from "../components/Button";
 import { IconEye, IconEyeOff, IconAlertCircle } from "@tabler/icons-react";
@@ -162,7 +162,7 @@ export default function SignUp() {
               <h1 className="text-2xl md:text-3xl font-bold mb-8 md:mb-4 pt-8 md:pt-0">
                 Create your account and get started
               </h1>
-              <Form method="post" onSubmit={handleSubmit}>
+              <form onSubmit={handleSubmit}>
                 {/* Full name input */}
                 <div className="relative mb-2">
                   <input
@@ -322,7 +322,7 @@ export default function SignUp() {
                     Log in
                   </Link>
                 </div>
-              </Form>
+              </form>
             </div>
           </div>
         </div>
