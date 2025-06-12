@@ -7,14 +7,47 @@ import Button from "../Button";
 
 const Meetingfaq = () => {
 	const items = [
-		{ title: "How do I book Dr. Jerome Joseph for an event?", content: <p>Visit our <span className="text-[#44A8FF]">Meeting Planners</span> Page for resources like brochures and videos, or fill out the Contact Form to inquire about availability and topics.</p> },
-		{ title: "What are the fee structures and cancellation policies?", content: <p>Visit our Meeting Planners Page for resources like brochures and videos, or fill out the Contact Form to inquire about availability and topics.</p> },
-		{ title: "Can the presentation be customized to my audience?", content: <p>Visit our Meeting Planners Page for resources like brochures and videos, or fill out the Contact Form to inquire about availability and topics.</p> },
-		{ title: "What types of events does Dr. Jerome Joseph speak at?", content: <p>Visit our Meeting Planners Page for resources like brochures and videos, or fill out the Contact Form to inquire about availability and topics.</p> },
-		{ title: "What topics does Dr. Jerome Joseph specialize in?", content: <p>Visit our Meeting Planners Page for resources like brochures and videos, or fill out the Contact Form to inquire about availability and topics.</p> },
-		{ title: "How can I book Dr. Jerome Joseph for my event?", content: <p>Visit our Meeting Planners Page for resources like brochures and videos, or fill out the Contact Form to inquire about availability and topics.</p> },
-		{ title: "Can Dr. Jerome customize his presentation for my audience?", content: <p>Visit our Meeting Planners Page for resources like brochures and videos, or fill out the Contact Form to inquire about availability and topics.</p> },
-	];
+    { 
+        title: "What is the process for booking Dr. Jerome Joseph as a keynote speaker?", 
+        content: <p>You can submit an inquiry through the form on this page or book a direct consultation. Once we understand your event needs, we'll confirm availability, discuss customization, and finalize all details.</p> 
+    },
+    { 
+        title: "What types of events does Dr. Jerome Joseph speak at?", 
+        content: <p>Dr. Jerome delivers keynotes and workshops for conferences, corporate events, leadership retreats, marketing summits, innovation forums, government programs, and team offsites globally.</p> 
+    },
+    { 
+        title: "Can Dr. Jerome Joseph tailor his keynote to our audience or industry?", 
+        content: <p>Yes. Every keynote or masterclass is fully customized to match your audience profile, industry focus, and event objectives. You can share your brief during a pre-event call or through our planner intake form.</p> 
+    },
+    { 
+        title: "Where can I download speaker materials like brochures and images?", 
+        content: <p>All downloadable resources—speaker introduction, brochures, high-res photos, and videos—are available right here on the <span className="text-[#44A8FF]">Meeting Planners</span> page under "Downloadable Resources".</p> 
+    },
+    { 
+        title: "What are the technical requirements for Dr. Jerome's presentations?", 
+        content: <p>We provide detailed AV and stage setup guidelines for both in-person and virtual events. These include microphone preferences, lighting, projection, and internet needs. Check the "Technical Requirements" section on this page.</p> 
+    },
+    { 
+        title: "Does Dr. Jerome Joseph offer hybrid or virtual presentations?", 
+        content: <p>Yes. Dr. Jerome is fully equipped for hybrid and virtual delivery across platforms like Zoom, Teams, and Google Meet. His sessions remain high-energy and interactive regardless of format.</p> 
+    },
+    { 
+        title: "Can we request a pre-event call or welcome video?", 
+        content: <p>Of course. A pre-event strategy call is included with most bookings. Welcome videos can also be arranged to build audience engagement before your event.</p> 
+    },
+    { 
+        title: "How soon should we secure a booking for our event?", 
+        content: <p>We recommend booking 2–3 months in advance, especially for international engagements or peak event seasons.</p> 
+    },
+    { 
+        title: "Is onsite tech support required during the event?", 
+        content: <p>While not mandatory, having a dedicated AV or technical contact is strongly encouraged to ensure a seamless experience. We also provide a tech run-through checklist prior to the event.</p> 
+    },
+    { 
+        title: "Are follow-up sessions or custom post-event packages available?", 
+        content: <p>Yes. We offer tailored follow-up options including coaching, internal workshops, and brand strategy sessions to extend the impact beyond the event.</p> 
+    }
+];
 	
 	const [openIndices, setOpenIndices] = useState([]);
 	
