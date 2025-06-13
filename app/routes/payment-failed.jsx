@@ -1,9 +1,9 @@
-// import React from 'react'
+import Paymentfailedpage from "../pages/Paymentfailedpage";
 
 export default function PaymentFailed() {
   return (
-    <div>
-      Payment Failed
-    </div>
-  )
+    <>
+      <Paymentfailedpage />
+    </>
+  );
 }

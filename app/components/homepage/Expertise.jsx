@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import Button from "../Button";
 import AnimatedTitle from "../AnimatedTitle";
 import SectionTitle from "../SectionTitle";
-import { getCldImageURL } from "../../lib/cloud";
+// import { getCldImageURL } from "../../lib/cloud";
 import useDeviceType from "../../lib/device";
 import { Routespath } from "../../lib/routes";
 import { Link } from "@remix-run/react";
@@ -32,7 +32,7 @@ const Expertise = () => {
 						{isDesktop ? <>
 							<div className="mt-8 md:mt-20 flex flex-col gap-6">
 								<Card
-									imageSrc="/images/home_keynotes_oeqqxg"
+									imageSrc="/images/home_masterclass_vwq9kr.avif"
 									title="KEYNOTES"
 									para="Inspiring sessions that captivate and energize your audience
 												with powerful brand narratives."
@@ -40,7 +40,7 @@ const Expertise = () => {
 									btnLink={Routespath.keynotes}
 								/>
 								<Card
-									imageSrc="/images/home_coaching_zpl5eb"
+									imageSrc="/images/home_coaching_zpl5eb.avif"
 									title="COACHING"
 									para="One-on-one coaching to refine your personal brand and amplify your influence."
 									btnTxt="Stand Out"
@@ -49,14 +49,14 @@ const Expertise = () => {
 							</div>
 							<div className="flex flex-col gap-6">
 								<Card
-									imageSrc="/images/home_masterclass_vwq9kr"
+									imageSrc="/images/home_keynotes_oeqqxg.avif"
 									title="masterclasses"
 									para="Empower your team with hands-on workshops  that build champions from within."
 									btnTxt="Level Up"
 									btnLink={Routespath.masterclasses}
 								/>
 								<Card
-									imageSrc="/images/advisory_g3hpv5"
+									imageSrc="/images/home_strategic_advisory.avif"
 									title="STRATEGIC ADVISORY"
 									para="Delivering strategic insights that drive growth and establish market leadership."
 									btnTxt="Drive Success"
@@ -67,7 +67,7 @@ const Expertise = () => {
 						<>
 							<div className="mt-8 md:mt-20 flex flex-col gap-6">
 								<MobileCard
-									imageSrc="/images/home_keynotes_oeqqxg"
+									imageSrc="/images/home_masterclass_vwq9kr.avif"
 									title="KEYNOTES"
 									para="Inspiring sessions that captivate and energize your audience
 												with powerful brand narratives."
@@ -75,7 +75,7 @@ const Expertise = () => {
 									btnLink={Routespath.keynotes}
 								/>
 								<MobileCard
-									imageSrc="/images/home_coaching_zpl5eb"
+									imageSrc="/images/home_coaching_zpl5eb.avif"
 									title="COACHING"
 									para="One-on-one coaching to refine your personal brand and amplify your influence."
 									btnTxt="Stand Out"
@@ -84,14 +84,14 @@ const Expertise = () => {
 							</div>
 							<div className="flex flex-col gap-6">
 								<MobileCard
-									imageSrc="/images/home_masterclass_vwq9kr"
+									imageSrc="/images/home_keynotes_oeqqxg.avif"
 									title="masterclasses"
 									para="Empower your team with hands-on workshops  that build champions from within."
 									btnTxt="Level Up"
 									btnLink={Routespath.masterclasses}
 								/>
 								<MobileCard
-									imageSrc="/images/advisory_g3hpv5"
+									imageSrc="/images/home_strategic_advisory.avif"
 									title="STRATEGIC ADVISORY"
 									para="Delivering strategic insights that drive growth and establish market leadership."
 									btnTxt="Drive Success"
@@ -108,7 +108,7 @@ const Expertise = () => {
 export default Expertise;
 
 function MobileCard({ imageSrc, title, para, btnTxt, btnLink }) {
-	imageSrc = getCldImageURL(imageSrc, 1000);
+	// imageSrc = getCldImageURL(imageSrc, 1000);
 
 	return (
 		<div
@@ -161,7 +161,7 @@ function Card({ imageSrc, title, para, btnTxt, btnLink }) {
 		itemRef.current.style.backgroundImage = `radial-gradient(circle, rgba(10, 10, 10, 0.6) 0%, rgba(10, 10, 10, 0.8) 70%, rgba(10, 10, 10, 1) 100%), url(${imageSrc})`;
 	};
 	
-	imageSrc = getCldImageURL(imageSrc, 1000);
+	// imageSrc = getCldImageURL(imageSrc, 1000);
 	
 	return (
 		<div

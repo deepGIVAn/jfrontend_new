@@ -1,6 +1,6 @@
 import { useSelector } from "react-redux";
 import httpservice from "../utils/httpservice";
-import { API_URL } from "../env.js";
+// import { API_URL } from "../env.js";
 
 export const useBotService = () => {
 	const user = useSelector((state) => state.user) || null;

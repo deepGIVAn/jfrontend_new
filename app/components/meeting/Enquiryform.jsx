@@ -5,8 +5,11 @@ import { inputFloatingClasses, labelFloatingClasses, isValidEmail, isValidName }
 import SectionTitle from "../SectionTitle"
 import { useState } from "react";
 import { IconPaperclip, IconCheck } from '@tabler/icons-react'
+import { useContactService } from '../../services/contactService'
 
 const Enquiryform = () => {
+	const { createMeetingEnquiry } = useContactService();
+	
 	// Form state
 	const [formData, setFormData] = useState({
 		fullName: '',
@@ -158,37 +161,30 @@ const Enquiryform = () => {
 	};
 
 	// Handle form submission
-	const handleSubmit = (e) => {
+	const handleSubmit = async (e) => {
 		e.preventDefault();
 
 		if (validateForm()) {
 			setIsSubmitting(true);
 			setSubmitError('');
 
-			// Simulate API call
-			setTimeout(() => {
-				// In a real application, you would send the form data to your backend
-				console.log("Form submitted:", formData);
-
-				// Show success message
+			const response = await createMeetingEnquiry(formData);
+			if (response?.status == 200) {
+				setFormData({
+					fullName: '',
+					organisation: '',
+					email: '',
+					phoneNumber: '+65',
+					projectDetails: '',
+					helpType: '',
+					message: '',
+					attachment: null
+				});
 				setIsSubmitting(false);
 				setSubmitSuccess(true);
-
-				// Reset form after 3 seconds
-				setTimeout(() => {
-					setFormData({
-						fullName: '',
-						organisation: '',
-						email: '',
-						phoneNumber: '+65',
-						projectDetails: '',
-						helpType: '',
-						message: '',
-						attachment: null
-					});
-					setSubmitSuccess(false);
-				}, 3000);
-			}, 1500);
+			} else {
+				setIsSubmitting(false);
+			}
 		}
 	};
 
@@ -212,7 +208,7 @@ const Enquiryform = () => {
 						</div>
 
 						{submitSuccess && (
-							<div className="bg-green-500/20 border border-green-500/30 rounded-md p-4 mb-6 flex items-center">
+							<div className="bg-green-500/20 text-sm border border-green-500/30 rounded-md py-3 px-2 mb-6 flex items-center">
 								<IconCheck size={20} className="text-green-500 mr-2" />
 								<span>Thank you! Your inquiry has been submitted successfully.</span>
 							</div>

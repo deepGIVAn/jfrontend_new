@@ -5,8 +5,11 @@ import { useState } from 'react'
 import clsx from 'clsx'
 import { inputFloatingClasses, labelFloatingClasses, isValidEmail, isValidName } from '../../lib/utils'
 import { IconPaperclip, IconCheck } from '@tabler/icons-react'
+import { useContactService } from '../../services/contactService'
 
 const Enquiryform = () => {
+	const { createContact } = useContactService();
+	
 	// Form state
 	const [formData, setFormData] = useState({
 		fullName: '',
@@ -148,36 +151,29 @@ const Enquiryform = () => {
 	};
 
 	// Handle form submission
-	const handleSubmit = (e) => {
+	const handleSubmit = async (e) => {
 		e.preventDefault();
 
 		if (validateForm()) {
 			setIsSubmitting(true);
 			setSubmitError('');
 
-			// Simulate API call
-			setTimeout(() => {
-				// In a real application, you would send the form data to your backend
-				console.log("Form submitted:", formData);
-
-				// Show success message
+			const response = await createContact(formData);
+			if (response?.status == 200) {
+				setFormData({
+					fullName: '',
+					email: '',
+					phoneNumber: '+65',
+					subject: '',
+					helpType: '',
+					message: '',
+					attachment: null
+				});
 				setIsSubmitting(false);
 				setSubmitSuccess(true);
-
-				// Reset form after 3 seconds
-				setTimeout(() => {
-					setFormData({
-						fullName: '',
-						email: '',
-						phoneNumber: '+65',
-						subject: '',
-						helpType: '',
-						message: '',
-						attachment: null
-					});
-					setSubmitSuccess(false);
-				}, 3000);
-			}, 1500);
+			} else {
+				setIsSubmitting(false);
+			}
 		}
 	};
 
@@ -234,23 +230,23 @@ const Enquiryform = () => {
 						</a>
 						<a  target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/jeromebrandguru/">
 						<img
-								src="/svg/linkedin.svg"
-								alt="linkedin"
-								width={18}
-								height={18}
-								className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
-								style={{ width: "18px", height: "18px" }}
-							/>
+							src="/svg/linkedin.svg"
+							alt="linkedin"
+							width={18}
+							height={18}
+							className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
+							style={{ width: "18px", height: "18px" }}
+						/>
 						</a>
 						<a target="_blank" rel="noreferrer" href="https://www.facebook.com/jeromejoseph">
 						<img
-								src="/svg/facebook.svg"
-								alt="facebook"
-								width={18}
-								height={18}
-								className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
-								style={{ width: "18px", height: "18px" }}
-							/>
+							src="/svg/facebook.svg"
+							alt="facebook"
+							width={18}
+							height={18}
+							className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
+							style={{ width: "18px", height: "18px" }}
+						/>
 						</a>
 						</div>
 					</div>
@@ -267,7 +263,7 @@ const Enquiryform = () => {
 						</div>
 
 						{submitSuccess && (
-							<div className="bg-green-500/20 border border-green-500/30 rounded-md p-4 mb-6 flex items-center">
+							<div className="bg-green-500/20 text-sm border border-green-500/30 rounded-md py-3 px-2 mb-6 flex items-center">
 								<IconCheck size={20} className="text-green-500 mr-2" />
 								<span>Thank you! Your inquiry has been submitted successfully.</span>
 							</div>
@@ -411,50 +407,62 @@ const Enquiryform = () => {
 				<div className='block md:hidden mt-8 text-sm'>
 					<div className="mb-5">
 						<div className="opacity-60 mb-3">Email</div>
-						<div className="text-[#8DC8FF]">contact@jeromejoseph.com</div>
+						<a href="mailto:jerome@jeromejoseph.com" target='_blank' rel="noreferrer" className="text-[#8DC8FF]">jerome@jeromejoseph.com</a>
 					</div>
 					<div className="mb-5">
 						<div className="opacity-60 mb-3">Office address</div>
-						<div className="">123 Branding Avenue,<br/>Singapore 123456</div>
+						<div className="">55 Serangoon North Ave 4, #01-03<br/>S9 Serangoon North, Singapore 555859</div>
 					</div>
 					<div className="mb-5">
 						<div className="opacity-60 mb-3">Phone</div>
-						<div className="">+65 XXXX XXXXXX</div>
+						<a href="tel:+6592716973" target='_blank' rel="noreferrer" className="">+65 9271 6973</a>
 					</div>
 					<div className="mb-5">
-						<img src="/images/whatsapp.svg" alt="" className="h-9 w-auto"/>
+						<a href="whatsapp://send?phone=+6592716973&text=Hello!" target='_blank' rel="noreferrer" className='md:hidden'><img src="/images/whatsapp.svg" alt="" className="h-11 w-auto"/></a>
 					</div>
 					<div className="max-w-sm">
 						<div className="mb-4">Stay connected and updated on the latest insights and events:</div>
 						<div className="flex gap-8 opacity-60">
+						<a  target="_blank" rel="noreferrer" href="https://www.instagram.com/jeromebrandguy/">
 						<img
-							src="/svg/insta.svg"
-							alt="instagram"
-							width={18}
-							height={18}
-							style={{ width: "18px", height: "18px" }}
-						/>
+								src="/svg/insta.svg"
+								alt="instagram"
+								width={18}
+								height={18}
+								className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
+								style={{ width: "18px", height: "18px" }}
+							/>
+						</a>
+						<a target="_blank" rel="noreferrer" href="https://www.tiktok.com/@drjeromejoseph">
 						<img
-							src="/svg/tiktok.svg"
-							alt="tiktok"
-							width={18}
-							height={18}
-							style={{ width: "18px", height: "18px" }}
-						/>
+								src="/svg/tiktok.svg"
+								alt="tiktok"
+								width={18}
+								height={18}
+								className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
+								style={{ width: "18px", height: "18px" }}
+							/>
+						</a>
+						<a  target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/jeromebrandguru/">
 						<img
 							src="/svg/linkedin.svg"
 							alt="linkedin"
 							width={18}
 							height={18}
+							className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
 							style={{ width: "18px", height: "18px" }}
 						/>
+						</a>
+						<a target="_blank" rel="noreferrer" href="https://www.facebook.com/jeromejoseph">
 						<img
 							src="/svg/facebook.svg"
 							alt="facebook"
 							width={18}
 							height={18}
+							className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
 							style={{ width: "18px", height: "18px" }}
 						/>
+						</a>
 						</div>
 					</div>
 				</div>

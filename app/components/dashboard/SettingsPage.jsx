@@ -5,17 +5,15 @@ import clsx from 'clsx';
 import 'react-phone-number-input/style.css';
 import PhoneInput from 'react-phone-number-input';
 import { inputFloatingClasses, labelFloatingClasses } from '../../lib/utils';
-import { useAuth } from '../../utils/auth';
 import Button from '../Button';
 
-export default function SettingsPage() {
-  const { user, updateUserProfile, logout } = useAuth();
+export default function SettingsPage({user}) {
   const navigate = useNavigate();
 
   // State for form fields
-  const [fullName, setFullName] = useState(user?.name || '');
-  const [email, setEmail] = useState(user?.email || '');
-  const [phoneNumber, setPhoneNumber] = useState(user?.phone || '+65');
+  const [fullName, setFullName] = useState('');
+  const [email, setEmail] = useState('');
+  const [phoneNumber, setPhoneNumber] = useState('+65');
   const [userType, setUserType] = useState('Student');
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
@@ -47,14 +45,18 @@ export default function SettingsPage() {
     surveys: true
   });
 
-  // Update form fields when user data changes
   useEffect(() => {
-    if (user) {
-      setFullName(user.name || '');
-      setEmail(user.email || '');
-      setPhoneNumber(user.phone || '+65');
-    }
-  }, [user]);
+    
+  }, [])
+
+  // Update form fields when user data changes
+  // useEffect(() => {
+  //   if (user) {
+  //     // setFullName(user.name || '');
+  //     // setEmail(user.email || '');
+  //     // setPhoneNumber(user.phone || '+65');
+  //   }
+  // }, [user]);
 
   // File input ref for profile picture
   const fileInputRef = useRef(null);
@@ -113,11 +115,11 @@ export default function SettingsPage() {
 
     if (isValid) {
       // Update profile in Redux and localStorage
-      updateUserProfile({
-        name: fullName,
-        email: email,
-        phone: phoneNumber
-      });
+      // updateUserProfile({
+      //   name: fullName,
+      //   email: email,
+      //   phone: phoneNumber
+      // });
 
       // Show success message
       setProfileSuccess('Personal details updated successfully');
@@ -185,7 +187,7 @@ export default function SettingsPage() {
   const handleDeleteAccount = () => {
     if (window.confirm('Are you sure you want to delete your account? This action cannot be undone.')) {
       // In a real app, you would call an API to delete the account
-      logout();
+      // logout();
       navigate('/');
     }
   };
@@ -267,15 +269,19 @@ export default function SettingsPage() {
 
               <div className="relative">
                 <select
-                  id="user-type"
+                  id="business-type"
                   className={clsx(inputFloatingClasses, "bg-white !border-gray-200")}
                   value={userType}
                   onChange={(e) => setUserType(e.target.value)}
                 >
-                  <option value="Student">Student</option>
-                  <option value="Professional">Professional</option>
-                  <option value="Teacher">Teacher</option>
+                  <option value="" disabled>Select</option>
+                  {["Business", "Individual", "Agency", "Enterprise"].map((item, index) => (
+                    <option key={`option1_${index}`} className="text-black" value={item}>{item}</option>
+                  ))}
                 </select>
+                <label htmlFor="business-type" className={clsx(labelFloatingClasses)}>
+                  Business
+                </label>
               </div>
             </div>
             <div className="mt-8">

@@ -34,7 +34,7 @@ const ExploreSolutions = () => {
           </Link>
         </div>
         <div className="flex justify-center flex-col items-center mt-7 md:mt-14">
-          <Link to={`${Routespath.contact}`} prefetch="intent"><Button text="Other Brand Solutions" size="large"/></Link>
+          <Link to={`${Routespath.contact}`} prefetch="intent"><Button text="Reach out now!" size="large"/></Link>
         </div>
       </div>
     </div>
