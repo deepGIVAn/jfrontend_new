@@ -10,6 +10,7 @@ import React, { useEffect, useRef, useState } from "react";
 import useDeviceType from "../../lib/device";
 import { Link } from "@remix-run/react";
 import { Routespath } from "../../lib/routes";
+// import { formatTimeDifference } from "../vlogs/AllVideos";
 
 const cld = new Cloudinary({
 	cloud: {
@@ -21,76 +22,122 @@ const Reels = [
 	{
 		description: "February 26, 2024",
 		format: "mp4",
-		id: "videos/You_Got_This__Need_a_boost__Here_s_why_you_ve_got_this_-_06112024_-_TikTok__Reels_k4hf1h",
+		id: "videos/You_Got_This_uandfr",
 		link: "http://google.com",
 		title: "Vlog 01",
 	},
 	{
 		description: "February 27, 2024",
 		format: "mp4",
-		id: "videos/Unique_Brand_Experiences__Lux_Maldives_Toilet_Tour_-_11_21_2024_-_TikTok___Reels_lcdpxv",
+		id: "videos/Leave_Your_Legacy_afpvhn",
 		link: "http://google.com",
 		title: "Vlog 02",
 	},
 	{
 		description: "February 27, 2024",
 		format: "mp4",
-		id: "videos/Unlock_the_Power_of_Emotion_in_Branding_Key_Insights_from_Marina_Bay_Sands_-_09_12_2024_-_TikTok___Reels_cxocoy",
-		link: "http://google.com",
-		title: "Vlog 02",
-	},
-	{
-		description: "February 28, 2024",
-		format: "mp4",
-		id: "videos/Wrapping_Up_2024_and_Ready_to_Rock_2025_-_11_21_2024_-_TikTok___Reels_mctimo",
+		id: "videos/Selling_to_High_Net_Worth_Individuals_qtkmef",
 		link: "http://google.com",
 		title: "Vlog 03",
 	},
 	{
-		description: "February 29, 2024",
+		description: "February 28, 2024",
 		format: "mp4",
-		id: "videos/Your_Choices_Today_Shape_The_Future_-_04032025_-_TikTok___Reels_nkezr4",
+		id: "videos/Why_Empathy_Makes_You_a_Better_Leader_yblesx",
 		link: "http://google.com",
 		title: "Vlog 04",
+	},
+	{
+		description: "February 29, 2024",
+		format: "mp4",
+		id: "videos/Unlock_Sales_Success_uqvqwn",
+		link: "http://google.com",
+		title: "Vlog 05",
+	},
+	{
+		description: "February 29, 2024",
+		format: "mp4",
+		id: "videos/Add_Value_to_Your_Clients_ydnhj5",
+		link: "http://google.com",
+		title: "Vlog 06",
+	},
+	{
+		description: "February 29, 2024",
+		format: "mp4",
+		id: "videos/Wow_Your_Customers_xag9cm",
+		link: "http://google.com",
+		title: "Vlog 07",
+	},
+	{
+		description: "February 29, 2024",
+		format: "mp4",
+		id: "videos/Beyond_2-2-_Why_AI_Can_t_Teach_pr5wf7",
+		link: "http://google.com",
+		title: "Vlog 08",
 	},
 ];
 
 const SpeakerVideos = [
 	{
-		description: "February 26, 2024",
-		format: "mp4",
-		id: "videos/You_Got_This__Need_a_boost__Here_s_why_you_ve_got_this_-_06112024_-_TikTok__Reels_k4hf1h",
-		link: "http://google.com",
-		title: "Vlog 01",
+		title: "Brand minute: Creating Brand Leaders-Live in Bali",
+		created_at: "2025-05-07T12:28:00.000Z",
+		youtube: "https://www.youtube.com/embed/d1xj_YOF2mg?si=-kzEu3nS3yKUbxSz"
 	},
 	{
-		description: "February 27, 2024",
-		format: "mp4",
-		id: "videos/Unique_Brand_Experiences__Lux_Maldives_Toilet_Tour_-_11_21_2024_-_TikTok___Reels_lcdpxv",
-		link: "http://google.com",
-		title: "Vlog 02",
+		title: "Brand minute: Creating Brand Leaders-Live in Bali",
+		created_at: "2025-05-07T12:28:00.000Z",
+		youtube: "https://www.youtube.com/embed/W1ZZ_k6C30s?si=Xk-E4s00ADUHiYd4"
 	},
 	{
-		description: "February 27, 2024",
-		format: "mp4",
-		id: "videos/Unlock_the_Power_of_Emotion_in_Branding_Key_Insights_from_Marina_Bay_Sands_-_09_12_2024_-_TikTok___Reels_cxocoy",
-		link: "http://google.com",
-		title: "Vlog 02",
+		title: "Brand minute: Creating Brand Leaders-Live in Bali",
+		created_at: "2025-05-07T12:28:00.000Z",
+		youtube: "https://www.youtube.com/embed/K_o3xRwWOIQ?si=n27CAkqcA8JmKXiC"
 	},
 	{
-		description: "February 28, 2024",
-		format: "mp4",
-		id: "videos/Wrapping_Up_2024_and_Ready_to_Rock_2025_-_11_21_2024_-_TikTok___Reels_mctimo",
-		link: "http://google.com",
-		title: "Vlog 03",
+		title: "Brand minute: Creating Brand Leaders-Live in Bali",
+		created_at: "2025-05-07T12:28:00.000Z",
+		youtube: "https://www.youtube.com/embed/-nM7DLnKrBM?si=4GPpRFP22UxCIe-P"
 	},
 	{
-		description: "February 29, 2024",
-		format: "mp4",
-		id: "videos/Your_Choices_Today_Shape_The_Future_-_04032025_-_TikTok___Reels_nkezr4",
-		link: "http://google.com",
-		title: "Vlog 04",
+		title: "Brand minute: Creating Brand Leaders-Live in Bali",
+		created_at: "2025-05-07T12:28:00.000Z",
+		youtube: "https://www.youtube.com/embed/WpF5jyIruAQ?si=HuIqtqA3Ic0XoJ7M"
 	},
+	{
+		title: "Brand minute: Creating Brand Leaders-Live in Bali",
+		created_at: "2025-05-07T12:28:00.000Z",
+		youtube: "https://www.youtube.com/embed/ijOoiVKAq8U?si=OmheE94od9s99CvS"
+	},
+	{
+		title: "Brand minute: Creating Brand Leaders-Live in Bali",
+		created_at: "2025-05-07T12:28:00.000Z",
+		youtube: "https://www.youtube.com/embed/j4wW9-XxUZ0?si=NuzASGSn73QhwpTM"
+	},
+	{
+		title: "Brand minute: Creating Brand Leaders-Live in Bali",
+		created_at: "2025-05-07T12:28:00.000Z",
+		youtube: "https://www.youtube.com/embed/x1iRjKWS_2w?si=II-s4PCrFNkl-8cg"
+	},
+	// {
+	// 	title: "Brand minute: Creating Brand Leaders-Live in Bali",
+	// 	created_at: "2025-05-07T12:28:00.000Z",
+	// 	youtube: "https://www.youtube.com/embed/X1eina5hkxk?si=If9jL4H_TOXxMkMP"
+	// },
+	// {
+	// 	title: "Brand minute: Creating Brand Leaders-Live in Bali",
+	// 	created_at: "2025-05-07T12:28:00.000Z",
+	// 	youtube: "https://www.youtube.com/embed/2xRo1bQoO88?si=k_3RGww_undr2vWK"
+	// },
+	// {
+	// 	title: "Brand minute: Creating Brand Leaders-Live in Bali",
+	// 	created_at: "2025-05-07T12:28:00.000Z",
+	// 	youtube: "https://www.youtube.com/embed/LnoL0wcBbuw?si=C1dv8q9lLfo_4n3M"
+	// },
+	// {
+	// 	title: "Brand minute: Creating Brand Leaders-Live in Bali",
+	// 	created_at: "2025-05-07T12:28:00.000Z",
+	// 	youtube: "https://www.youtube.com/embed/NLD8uNYOYGk?si=mckG2sR7BUKprcY_"
+	// },
 ];
 
 const Blogs = [
@@ -338,42 +385,81 @@ const Inspiration = () => {
 						</div>
 					</div>
 					<div className='my-[2rem]'>
-						<Swiper
-							modules={[Autoplay, EffectFade]}
-							spaceBetween={28}
-							slidesPerView={4.2}
-							breakpoints={{
-								320: {
-									slidesPerView: 1,
-									spaceBetween: 16
-								},
-								640: {
-									slidesPerView: 2.4,
-									spaceBetween: 20
-								},
-								768: {
-									slidesPerView: 3.4,
-									spaceBetween: 24
-								},
-								1024: {
-									slidesPerView: 4.2,
-									spaceBetween: 28
-								}
-							}}
-							// onSlideChange={() => console.log('slide change')}
-							// onSwiper={(swiper) => console.log(swiper)}
-							onSwiper={(swiper) => (swiperRef.current = swiper)}
-							style={{overflow:"visible"}}
-							// autoplay={{delay:3000}}
-						>
-							{listdata.map((item, index) => {
-								return (
-									<SwiperSlide key={`reelone_${index}`}>
-										<SwiperCard it={item} index={index} activeButton={activeButton} />
-									</SwiperSlide>
-								);
-							})}
-						</Swiper>
+						{activeButton == "speaker-videos" ?
+							<>
+								<Swiper
+									modules={[Autoplay, EffectFade]}
+									spaceBetween={28}
+									slidesPerView={3.2}
+									breakpoints={{
+										320: {
+											slidesPerView: 1,
+											spaceBetween: 16
+										},
+										640: {
+											slidesPerView: 1.8,
+											spaceBetween: 20
+										},
+										768: {
+											slidesPerView: 2.4,
+											spaceBetween: 24
+										},
+										1024: {
+											slidesPerView: 3.2,
+											spaceBetween: 28
+										}
+									}}
+									onSwiper={(swiper) => (swiperRef.current = swiper)}
+									style={{overflow:"visible"}}
+								>
+									{listdata.map((item, index) => {
+										return (
+											<SwiperSlide key={`reelone_${index}`}>
+												<SwiperCardYouTube it={item} index={index} />
+											</SwiperSlide>
+										);
+									})}
+								</Swiper>
+							</>:
+							<>
+								<Swiper
+									modules={[Autoplay, EffectFade]}
+									spaceBetween={28}
+									slidesPerView={4.2}
+									breakpoints={{
+										320: {
+											slidesPerView: 1,
+											spaceBetween: 16
+										},
+										640: {
+											slidesPerView: 2.4,
+											spaceBetween: 20
+										},
+										768: {
+											slidesPerView: 3.4,
+											spaceBetween: 24
+										},
+										1024: {
+											slidesPerView: 4.2,
+											spaceBetween: 28
+										}
+									}}
+									// onSlideChange={() => console.log('slide change')}
+									// onSwiper={(swiper) => console.log(swiper)}
+									onSwiper={(swiper) => (swiperRef.current = swiper)}
+									style={{overflow:"visible"}}
+									// autoplay={{delay:3000}}
+								>
+									{listdata.map((item, index) => {
+										return (
+											<SwiperSlide key={`reelone_${index}`}>
+												<SwiperCard it={item} index={index} activeButton={activeButton} />
+											</SwiperSlide>
+										);
+									})}
+								</Swiper>
+							</>
+						}
 					</div>
 				</div>
 				<div className="flex justify-center">
@@ -388,89 +474,120 @@ const Inspiration = () => {
 
 export default Inspiration;
 
+export const SwiperCardYouTube = ({it, index}) => {
+	return (
+		<div
+			className={`card-item-inpiration h-full object-cover group relative rounded-2xl border border-white/10 
+				bg-gradient-to-br from-[#A6B2EB03] to-[#A6B2EB08] overflow-hidden 
+				transition-all duration-500 hover:border-white/20 
+				hover:shadow-[0_0_30px_-15px_rgba(255,255,255,0.15)]
+				transform translate-x-[100px] opacity-0`}
+			style={{
+				transitionDelay: `${index * 100}ms`,
+				transform: 'translateX(0)',
+				opacity: 1
+			}}
+		>
+		<div className="text-white w-full p-[1.5px] pb-0 rounded-2xl bg-gradient-to-t from-[rgba(55,58,77,0.12)] to-[#86B6FF]/30">
+			<div className="rounded-2xl p-3 md:p-4 bg-dark-100 bg-gradient-to-t from-[rgba(55,58,77,0.6)] to-dark-100 w-full">
+				<div className="w-full aspect-[336/189] rounded-xl md:rounded-2xl overflow-hidden mb-4 md:mb-6">
+					<iframe width="100%" height="100%" src={it.youtube} frameBorder="0" title={it.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+				</div>
+				<p className="font-medium text-md md:text-xl mb-2">
+					{it.title}
+				</p>
+				{/* <p className="opacity-60 text-[12px]">
+					{formatTimeDifference(new Date(it.created_at))}
+				</p> */}
+			</div>
+		</div>
+		</div>
+	)
+}
+
 export const SwiperCard = ({it, index, activeButton}) => {
-		const playerRef = React.useRef(null);
+	const playerRef = React.useRef(null);
+
+	const onMouseOver = () => {
+		playerRef?.current?.videoRef.current?.play();
+	};
+
+	const onMouseOut = () => {
+		playerRef?.current?.videoRef.current?.pause();
+	};
 	
-		const onMouseOver = () => {
-			playerRef?.current?.videoRef.current?.play();
-		};
-	
-		const onMouseOut = () => {
-			playerRef?.current?.videoRef.current?.pause();
-		};
-		
-		return (
-			<>
-				{activeButton != "blogs" && activeButton != "speaker-videos" ?
-					<button
-						className={`card-item-inpiration h-full object-cover aspect-[268/378] group relative rounded-2xl border border-white/10 
-							bg-gradient-to-br from-[#A6B2EB03] to-[#A6B2EB08] overflow-hidden 
-							transition-all duration-500 hover:border-white/20 
-							hover:shadow-[0_0_30px_-15px_rgba(255,255,255,0.15)]
-							transform translate-x-[100px] opacity-0`}
-						style={{
-							transitionDelay: `${index * 100}ms`,
-							transform: 'translateX(0)',
-							opacity: 1
-						}}
-						onFocus={onMouseOver}
-						onBlur={onMouseOut}
-						onMouseOver={onMouseOver}
-						onMouseOut={onMouseOut}
-						>
-						<AdvancedImage
-							className="w-full h-full z-20 relative group-hover:opacity-0 transition-none duration-300 rounded-xl object-cover"
-							width={1080}
-							height={1920}
-							cldImg={cld
-								.image(it.id)
-								.setAssetType("video")
-								.quality("auto")
-								.format("auto:image")}
-						/>
-						<AdvancedVideo
-							className="absolute inset-0 z-10 opacity-0 group-hover:opacity-100 w-full h-full rounded-xl object-cover"
-							ref={playerRef}
-							width={1080}
-							height={1920}
-							cldVid={cld
-								.video(it.id)
-								// .videoEdit(preview().duration(12))
-								.quality("auto")
-								.format("auto")}
-							// muted
-							plugins={[lazyload()]}
-						/>
-					</button>
-					:
-					<button
-						className={`card-item-inpiration h-full object-cover aspect-[268/378] group relative rounded-2xl border border-white/10 
-							bg-gradient-to-br from-[#A6B2EB03] to-[#A6B2EB08] overflow-hidden 
-							transition-all duration-500 hover:border-white/20 
-							hover:shadow-[0_0_30px_-15px_rgba(255,255,255,0.15)]
-							transform translate-x-[100px] opacity-0`}
-						style={{
-							transitionDelay: `${index * 100}ms`,
-							transform: 'translateX(0)',
-							opacity: 1
-						}}
+	return (
+		<>
+			{activeButton != "blogs" ?
+				<button
+					className={`card-item-inpiration h-full object-cover aspect-[268/378] group relative rounded-2xl border border-white/10 
+						bg-gradient-to-br from-[#A6B2EB03] to-[#A6B2EB08] overflow-hidden 
+						transition-all duration-500 hover:border-white/20 
+						hover:shadow-[0_0_30px_-15px_rgba(255,255,255,0.15)]
+						transform translate-x-[100px] opacity-0`}
+					style={{
+						transitionDelay: `${index * 100}ms`,
+						transform: 'translateX(0)',
+						opacity: 1
+					}}
+					onFocus={onMouseOver}
+					onBlur={onMouseOut}
+					onMouseOver={onMouseOver}
+					onMouseOut={onMouseOut}
 					>
-						<div className="w-full h-full">
-							<div className='h-full w-full flex justify-center items-center'>
-								<div className='!uppercase !text-white !sf-inter-heading !text-center !font-bold !text-2xl !mb-4 p-6 md:p-8'
-									style={{
-										textShadow: `
-										  0px -3.8px 33px rgba(255, 255, 255, 0.2),
-										  0px -0.8px 18px rgba(255, 90, 0, 0.05),
-										  0px 0.8px 18px rgba(0, 87, 255, 0.05)
-										`,
-									}}
-								>Coming Soon!</div>
-							</div>
+					<AdvancedImage
+						className="w-full h-full z-20 relative group-hover:opacity-0 transition-none duration-300 rounded-xl object-cover"
+						width={1080}
+						height={1920}
+						cldImg={cld
+							.image(it.id)
+							.setAssetType("video")
+							.quality("auto")
+							.format("auto:image")}
+					/>
+					<AdvancedVideo
+						className="absolute inset-0 z-10 opacity-0 group-hover:opacity-100 w-full h-full rounded-xl object-cover"
+						ref={playerRef}
+						width={1080}
+						height={1920}
+						cldVid={cld
+							.video(it.id)
+							// .videoEdit(preview().duration(12))
+							.quality("auto")
+							.format("auto")}
+						// muted
+						plugins={[lazyload()]}
+					/>
+				</button>
+				:
+				<button
+					className={`card-item-inpiration h-full object-cover aspect-[268/378] group relative rounded-2xl border border-white/10 
+						bg-gradient-to-br from-[#A6B2EB03] to-[#A6B2EB08] overflow-hidden 
+						transition-all duration-500 hover:border-white/20 
+						hover:shadow-[0_0_30px_-15px_rgba(255,255,255,0.15)]
+						transform translate-x-[100px] opacity-0`}
+					style={{
+						transitionDelay: `${index * 100}ms`,
+						transform: 'translateX(0)',
+						opacity: 1
+					}}
+				>
+					<div className="w-full h-full">
+						<div className='h-full w-full flex justify-center items-center'>
+							<div className='!uppercase !text-white !sf-inter-heading !text-center !font-bold !text-2xl !mb-4 p-6 md:p-8'
+								style={{
+									textShadow: `
+									  0px -3.8px 33px rgba(255, 255, 255, 0.2),
+									  0px -0.8px 18px rgba(255, 90, 0, 0.05),
+									  0px 0.8px 18px rgba(0, 87, 255, 0.05)
+									`,
+								}}
+							>Coming Soon!</div>
 						</div>
-					</button>
-				}
-			</>
-		
-		);
+					</div>
+				</button>
+			}
+		</>
+	
+	);
 }

@@ -21,9 +21,26 @@ export default function PaymentSuccesspage() {
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-3 sm:mb-4">
               Payment Successful!
             </h1>
-            <p className="text-white/60 text-base sm:text-lg mb-6 sm:mb-8 px-2 sm:px-4">
+            <p className="text-white/60 text-base sm:text-md mb-6 sm:mb-8 px-2 sm:px-4">
               Thank you for your purchase. You will receive a confirmation email shortly.
             </p>
+
+            {/* Transaction Details */}
+            <div className="bg-white/5 rounded-2xl p-4 mb-8 mx-auto max-w-md">
+              <div className="grid grid-cols-2 gap-3 text-sm">
+                <div className="text-white/60 text-left">Order ID:</div>
+                <div className="text-white text-right font-mono">#ORD-2025-06-13-001</div>
+                
+                <div className="text-white/60 text-left">Transaction Date:</div>
+                <div className="text-white text-right">June 13, 2025, 15:30 GMT</div>
+                
+                <div className="text-white/60 text-left">Amount Paid:</div>
+                <div className="text-white text-right font-medium">$299.00 USD</div>
+                
+                <div className="text-white/60 text-left">Payment Method:</div>
+                <div className="text-white text-right">Visa card ending in ****4242</div>
+              </div>
+            </div>
 
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center px-2 sm:px-0">

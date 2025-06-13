@@ -133,17 +133,20 @@ const ThoughtLeadership = () => {
 								disabled={isAnimating}
 							/>
 						</div>
-						<div className="grid grid-cols-2 gap-4 my-10 mb-0">
-							{data.map((item, index) => {
+						<div className="grid grid-cols-1 gap-4 my-10 mb-0">
+							{listdata.map((item, index) => {
 								return (
 									<div key={`inpiration11_${index}`}>
-										<CardItem item={item} index={index} />
+										<CardItem item={item} index={index} activeButton={activeButton} openPopup={openPopup} />
 									</div>
 								);
 							})}
 						</div>
 					</div>
 				</div>
+			<PopupOverlay isOpen={isPopupOpen} onClose={() => closePopup()}>
+				<BookDescriptionPopup book={popupData} />
+			</PopupOverlay>
 			</div>
 		);
 	}

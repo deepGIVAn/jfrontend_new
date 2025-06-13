@@ -4,7 +4,7 @@ import SectionTitle from "../SectionTitle";
 export default function TakeNextSteps() {
   return (
     <div className="w-full bg-dark-100 text-white relative">
-      <div className="max-w-6xl 2xl:max-w-[1440px] m-auto md:pt-[60px] pb-6 md:pb-0 px-4 xl:px-0">
+      <div className="max-w-6xl 2xl:max-w-[1440px] m-auto md:pt-[60px] pt-[40px] pb-10 md:pb-0 px-4 xl:px-0">
         <div className="max-w-5xl 2xl:max-w-6xl m-auto">
           <div className="max-w-4xl mx-auto">
             <SectionTitle

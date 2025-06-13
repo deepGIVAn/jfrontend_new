@@ -80,7 +80,7 @@ const ShortsCard = ({item}) => {
 	)
 }
 
-function formatTimeDifference(targetDate) {
+export function formatTimeDifference(targetDate) {
     const now = new Date();
     const diff = targetDate - now; // Difference in milliseconds
     const absoluteDiff = Math.abs(diff);
