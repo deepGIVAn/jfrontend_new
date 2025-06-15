@@ -3,7 +3,8 @@ import {
   Meta,
   Outlet,
   Scripts,
-  ScrollRestoration,
+  // Remove ScrollRestoration as we're handling it with Lenis
+  // ScrollRestoration,
 } from "@remix-run/react";
 import LenisProvider from "./components/LenisProvider";
 import ReduxProvider from "./components/ReduxProvider";
@@ -41,7 +42,8 @@ export function Layout({ children }) {
         <ToastProvider>
           <ReduxProvider>
             <LenisProvider>{children}</LenisProvider>
-            <ScrollRestoration />
+            {/* Remove ScrollRestoration as we're handling it with Lenis */}
+            {/* <ScrollRestoration /> */}
             <Scripts />
           </ReduxProvider>
         </ToastProvider>

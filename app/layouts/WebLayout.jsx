@@ -10,13 +10,20 @@ export default function WebLayout({children, footer = true, user = null, animate
 	const location = useLocation();
 	const lenis = useLenis();
 
-	// Ensure proper scrolling after page transitions
+	// Reset scroll position immediately on page change
 	useEffect(() => {
-		// Wait for animations to complete
+		// Reset scroll position immediately
+		if (lenis?.current) {
+			lenis.current.scrollTo(0, { immediate: true });
+		}
+		
+		// Then ensure proper scrolling after animations complete
 		const timer = setTimeout(() => {
 			if (lenis?.current) {
 				// Force recalculation of scroll dimensions
 				restartLenis(lenis);
+				// Double-check that we're still at the top
+				lenis.current.scrollTo(0, { immediate: true });
 			}
 		}, 1300); // Slightly longer than animation duration
 

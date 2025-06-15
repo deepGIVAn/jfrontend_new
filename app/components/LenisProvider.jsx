@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import Lenis from '@studio-freight/lenis'
+import { useLocation } from "@remix-run/react";
 
 const LenisContext = createContext(null);
 
@@ -24,6 +25,7 @@ export default function LenisProvider({ children }) {
   const lenisRef = useRef(null);
   const rafRef = useRef(null);
   const [isReady, setIsReady] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -92,6 +94,14 @@ export default function LenisProvider({ children }) {
       window.removeEventListener('resize', handleResize);
     };
   }, []);
+
+  // Reset scroll position when route changes
+  useEffect(() => {
+    if (lenisRef.current) {
+      // Scroll to top immediately when location changes
+      lenisRef.current.scrollTo(0, { immediate: true });
+    }
+  }, [location.pathname]);
 
   useEffect(() => {
     if (!isReady || !lenisRef.current) return;
