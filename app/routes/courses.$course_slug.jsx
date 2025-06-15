@@ -1,3 +1,4 @@
+import { useLoaderData } from "@remix-run/react";
 import { Routespath } from "../lib/routes";
 import CourseDetailPage from "../pages/CourseDetailPage";
 import { redirect } from "@remix-run/node";
@@ -19,9 +20,11 @@ export async function loader({ params }) {
 }
 
 export default function CoursesPage() {
+	const { course_slug } = useLoaderData();
+
 	return (
 		<>
-			<CourseDetailPage />
+			<CourseDetailPage course_slug={course_slug} />
 		</>
 	)
 }

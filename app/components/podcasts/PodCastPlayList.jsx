@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import SectionTitle from "../SectionTitle";
 import { IconPlayerPlay, IconPlayerPause, IconPlayerSkipBack, IconPlayerSkipForward, IconVolume, IconX, IconPlayerTrackNext, IconPlayerTrackPrev, IconPlayerPlayFilled, IconPlayerPauseFilled, IconVolumeOff } from "@tabler/icons-react";
 
-export default function PodCastPlayList() {
+export default function PodCastPlayList({ playFirstPodcast, setPlayFirstPodcast }) {
 	return (
 		<div className="bg-dark-100">
 			<div className="max-w-7xl 2xl:max-w-[1600px] m-auto px-4 xl:px-0">
@@ -11,7 +11,7 @@ export default function PodCastPlayList() {
 					className="text-white sf-inter-heading !text-start text-xl md:text-3xl font-bold pb-2"
 				/>
 				<div className="grid grid-cols-1 gap-x-6 gap-y-8 mt-4 relative z-[20]">
-					<PodcastPage />
+					<PodcastPage playFirstPodcast={playFirstPodcast} setPlayFirstPodcast={setPlayFirstPodcast} />
 				</div>
 			</div>
 		</div>
@@ -69,7 +69,7 @@ function formatTime(time) {
 	return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
 }
 
-function PodcastPage() {
+function PodcastPage({ playFirstPodcast, setPlayFirstPodcast }) {
 	const [nowPlaying, setNowPlaying] = useState(null);
 	const [isPlaying, setIsPlaying] = useState(false);
 	const [currentTime, setCurrentTime] = useState(0);
@@ -149,6 +149,16 @@ function PodcastPage() {
 		}
 	}, [nowPlaying, isPlaying, pendingPlayId]);
 
+	// Effect to play the first podcast when the playFirstPodcast prop becomes true
+	useEffect(() => {
+		if (playFirstPodcast && episodes.length > 0) {
+			// Play the first podcast
+			playEpisodeByIndex(0);
+			// Reset the flag
+			setPlayFirstPodcast(false);
+		}
+	}, [playFirstPodcast, setPlayFirstPodcast]);
+	
 	useEffect(() => {
 		if (audioRef.current) {
 			audioRef.current.muted = isMuted;
@@ -250,10 +260,20 @@ function PodcastPage() {
 				{/* Audio Player */}
 				{nowPlaying && (
 					<footer className="fixed !z-[150] bottom-0 left-0 right-0 bg-[#18181B] text-white shadow-lg border-t border-white/10">
-						{/* Progress Bar */}
-						<div 
+						{/* Progress Bar */}						<div 
 							className="h-1 bg-gray-600 cursor-pointer" 
 							onClick={handleProgressClick}
+							onKeyDown={(e) => {
+								if (e.key === 'Enter' || e.key === ' ') {
+									handleProgressClick(e);
+								}
+							}}
+							role="slider"
+							aria-label="Audio progress"
+							aria-valuemin={0}
+							aria-valuemax={100}
+							aria-valuenow={(currentTime / duration) * 100 || 0}
+							tabIndex={0}
 						>
 							<div 
 								className="h-full bg-white"
@@ -316,14 +336,14 @@ function PodcastPage() {
 									setIsPlaying(false);
 								}} />
 							</div>
-						</div>
-
-						<audio
+						</div>						<audio
 							ref={audioRef}
 							src={currentEpisode.src}
 							className="hidden"
 							controls
-						/>
+						>
+							<track kind="captions" src="" label="English captions" />
+						</audio>
 					</footer>
 				)}
 			</div>
@@ -332,12 +352,10 @@ function PodcastPage() {
 }
 
 function EpisodeCard({ 
-	id,
-	title,
+	id,	title,
 	duration,
 	date,
 	series = "BRAND PLAY",
-	episodeNumber = "0",
 	thumbnailPath = "/images/brand_playbook.jpg",
 	isPlaying = false,
 	isLoading = false,
@@ -422,4 +440,4 @@ function EpisodeCard({
 			</div>
 		</div>
 	);
-} 
+}

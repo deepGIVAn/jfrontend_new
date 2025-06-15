@@ -3,9 +3,9 @@ import { useRef, useState, useEffect } from "react";
 import Button from "../Button";
 import { IconPlayerPlayFilled } from "@tabler/icons-react";
 import { motion } from "framer-motion";
-import { AdvancedImage } from "@cloudinary/react";
+// import { AdvancedImage } from "@cloudinary/react";
 import PopupOverlay from "../common/PopupOverlay";
-import { getCldImage } from "../../lib/cloud";
+// import { getCldImage } from "../../lib/cloud";
 import { useLenis } from "../LenisProvider";
 
 
@@ -32,7 +32,8 @@ export default function Herosection() {
 		}, [headings.length]);
 
 		const getVideoSrc = (index) => `videos/reel_${index}.webm`;
-		const hero_img = getCldImage('images/1a_obl8fe', 3000);  
+		// const hero_img = getCldImage('images/1a_obl8fe', 3000);
+		const hero_img = "/images/1a_obl8fe.avif";
 
 		// Add useEffect to handle video transitions
 		useEffect(() => {
@@ -120,11 +121,16 @@ export default function Herosection() {
 							animate={{ opacity: 1 }}
 							transition={{ duration: 1.2, ease: "easeOut" }}
 						>
-							<AdvancedImage
+							<img 
+								src={hero_img} 
+								alt="Hero Image" 
+								className="absolute inset-0 w-full min-h-screen object-cover z-0"
+							/>
+							{/* <AdvancedImage
 								cldImg={hero_img}
 								loading="lazy"
 								className="absolute inset-0 w-full min-h-screen object-cover z-0"
-							/>
+							/> */}
 						</motion.div>
 						
 						<div className="max-w-6xl 2xl:max-w-[1440px] m-auto text-white min-h-screen relative z-[15]">

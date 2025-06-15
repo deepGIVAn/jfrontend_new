@@ -9,10 +9,10 @@ import KeyPillars from '../components/about/KeyPillars';
 import Recognition from '../components/about/Recognition';
 import WhyChoose from '../components/about/WhyChoose';
 import WebLayout from '../layouts/WebLayout';
-import useDeviceType from '../lib/device';
+// import useDeviceType from '../lib/device';
 
 const Aboutpage = () => {
-	const { isDesktop } =  useDeviceType();
+	// const { isDesktop } =  useDeviceType();
 
 	return (
 		<WebLayout>
@@ -23,9 +23,7 @@ const Aboutpage = () => {
 				<KeyPillars />
 				<WhyChoose />
 				<BrandDrivenGrowth />
-				{isDesktop && 
-					<Challenges />
-				}
+				<Challenges />
 				<ExploreSolutions />
 				<Recognition />
 				<JeromeInAction />

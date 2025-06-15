@@ -1,13 +1,27 @@
 // import React from 'react'
 
+import { useState } from "react";
 import SectionTitle from "../SectionTitle";
+import PopupOverlay from "../common/PopupOverlay";
+import { IconPlayerPlayFilled } from "@tabler/icons-react";
 
 export default function AllVideos() {
+	const [isVideoPopupOpen, setIsVideoPopupOpen] = useState(false);
+
+	const closeVideoPopup = () => {
+		setIsVideoPopupOpen(false);
+	}
+	
+	const openPopup = (link) => {
+		console.log(link);
+		setIsVideoPopupOpen(link);
+	}
+	
 	return (
 	<div className="bg-dark-100">
 		<div className="max-w-7xl 2xl:max-w-[1600px] m-auto px-4 xl:px-0 mb-10">
 			<SectionTitle
-				text="All Videos"
+				text="Videos"
 				className="text-white sf-inter-heading !text-start text-xl md:text-3xl font-bold pb-2"
 			/>
 			<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-8 mt-4">
@@ -18,12 +32,12 @@ export default function AllVideos() {
 				))}
 			</div>
 		</div>
-		<div className="max-w-7xl 2xl:max-w-[1600px] m-auto px-4 xl:px-0">
+		<div className="max-w-7xl 2xl:max-w-[1600px] m-auto px-4 xl:px-0 mb-10">
 			<SectionTitle
 				text="Shorts"
 				className="text-white sf-inter-heading !text-start text-xl md:text-3xl font-bold pb-2"
 			/>
-			<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8 mt-4">
+			<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-8 mt-4">
 				{Shorts.map((item, index)=>(
 					<div key={`short_${index}`}>
 						<ShortsCard item={item} />
@@ -31,7 +45,50 @@ export default function AllVideos() {
 				))}
 			</div>
 		</div>
+		<div className="max-w-7xl 2xl:max-w-[1600px] m-auto px-4 xl:px-0 pb-10">
+			<SectionTitle
+				text="Reels"
+				className="text-white sf-inter-heading !text-start text-xl md:text-3xl font-bold pb-2"
+			/>
+			<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-8 mt-4">
+				{Reels.map((item, index)=>(
+					<div key={`reel_${index}`}>
+						<ReelsCard item={item} openPopup={openPopup} />
+					</div>
+				))}
+			</div>
+		</div>
+		<PopupOverlay isOpen={isVideoPopupOpen} onClose={() => closeVideoPopup()} >
+			<div className="w-full h-[100vh] flex items-center justify-center text-white">
+					<div className="max-w-4xl aspect-video">
+						<video
+							src={isVideoPopupOpen}
+							controls
+							autoPlay
+							className="h-full w-full object-contain"
+							// preload="metadata"
+							// crossOrigin="anonymous"
+						/>
+					</div>
+				</div>
+		</PopupOverlay>
 	</div>
+	)
+}
+
+const ReelsCard = ({item, openPopup}) => {
+	return (
+		<div className="text-white w-full p-[1.5px] pb-0 rounded-2xl bg-gradient-to-t from-[rgba(55,58,77,0.12)] to-[#86B6FF]/30">
+			<div className="rounded-2xl p-0 md:p-0 2xl:p-0 bg-dark-100 bg-gradient-to-t from-[rgba(55,58,77,0.6)] to-dark-100 w-full relative">
+				<img src={`/images/reels_thumbnail/${item.source}.avif`} alt={item.source} className="w-full h-auto rounded-2xl" />
+				<div className="absolute top-[50%] left-[50%] transform translate-x-[-50%] translate-y-[-50%]">
+					<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-4" onClick={()=>openPopup(`https://jeromebucketforasset.s3.ap-south-1.amazonaws.com/reels/${item.source.replace(/\s+/g, '+')}.mp4`)} >
+						<IconPlayerPlayFilled className="text-black hidden md:block" size={22} />
+						<IconPlayerPlayFilled className="text-black block md:hidden" size={20}/>
+					</button>
+				</div>
+			</div>
+		</div>
 	)
 }
 
@@ -45,9 +102,9 @@ const VideoCard = ({item}) => {
 				<p className="font-medium text-md md:text-xl mb-2">
 					{item.title}
 				</p>
-				<p className="opacity-60 text-[12px]">
+				{/* <p className="opacity-60 text-[12px]">
 					{formatTimeDifference(new Date(item.created_at))}
-				</p>
+				</p> */}
 			</div>
 		</div>
 	)
@@ -56,8 +113,8 @@ const VideoCard = ({item}) => {
 const ShortsCard = ({item}) => {
 	return (
 		<div className="text-white w-full p-[1.5px] pb-0 rounded-2xl bg-gradient-to-t from-[rgba(55,58,77,0.12)] to-[#86B6FF]/30">
-			<div className="rounded-2xl p-4 md:p-4 2xl:p-6 bg-dark-100 bg-gradient-to-t from-[rgba(55,58,77,0.6)] to-dark-100 w-full">
-				<div className="w-full aspect-[9/16] rounded-xl md:rounded-2xl overflow-hidden mb-4 md:mb-6 flex items-center justify-center">
+			<div className="rounded-2xl p-0 md:p-0 2xl:p-0 bg-dark-100 bg-gradient-to-t from-[rgba(55,58,77,0.6)] to-dark-100 w-full">
+				<div className="w-full aspect-[9/16] rounded-xl md:rounded-2xl overflow-hidden flex items-center justify-center">
 					<iframe
 						width="100%"
 						height="100%"
@@ -69,12 +126,12 @@ const ShortsCard = ({item}) => {
 						allowFullScreen
 					></iframe>
 				</div>
-				<p className="font-medium text-md md:text-xl mb-2">
+				{/* <p className="font-medium text-md md:text-xl mb-2 mt-4 md:mt-6">
 					{item.title}
-				</p>
-				<p className="opacity-60 text-[12px]">
+				</p> */}
+				{/* <p className="opacity-60 text-[12px]">
 					{formatTimeDifference(new Date(item.created_at))}
-				</p>
+				</p> */}
 			</div>
 		</div>
 	)
@@ -150,6 +207,12 @@ const Shorts = [
 		created_at: "2025-05-07T12:28:00.000Z",
 		youtube: "https://youtube.com/shorts/5fBtoGEdNQQ?si=CHGBl6edc4Ii6aOv"
 	},
+	{
+		title: "Brand minute: Creating Brand Leaders-Live in Bali",
+		created_at: "2025-05-07T12:28:00.000Z",
+		youtube: "https://youtube.com/shorts/nQIidatrN2g?si=WcW7ztn0UACDDSF3"
+		
+	},
 ]
 
 const Videos = [
@@ -213,4 +276,106 @@ const Videos = [
 	// 	created_at: "2025-05-07T12:28:00.000Z",
 	// 	youtube: "https://www.youtube.com/embed/NLD8uNYOYGk?si=mckG2sR7BUKprcY_"
 	// },
+]
+
+const Reels = [
+	{
+		source: "You Got This",
+	},
+	{
+		source: "Wow Your Customers",
+	},
+	{
+		source: "Why You Need the Right Mindset to Grow",
+	},
+	{
+		source: "Why Purpose Matters for You",
+	},
+	{
+		source: "Why Personal Branding Matters",
+	},
+	{
+		source: "Why Empathy Makes You a Better Leader",
+	},
+	{
+		source: "Want Your Brand to Grow",
+	},
+	{
+		source: "Unlock Sales Success",
+	},
+	{
+		source: "Turning 'No' into 'Not Yet'",
+	},
+	{
+		source: "Transform Employees into Brand Champions",
+	},
+	{
+		source: "The Surprising Truth About AI & Human Connection",
+	},
+	{
+		source: "The Secret to Powerful Brand",
+	},
+	{
+		source: "The One Platform You MUST Have in 2025",
+	},
+	{
+		source: "The Number 1 Sales Strategy",
+	},
+	{
+		source: "Selling to High Net Worth Individuals",
+	},
+	{
+		source: "Sales Strategy Unleashed",
+	},
+	{
+		source: "Revolutionize Your Personal Brand with AI",
+	},
+	{
+		source: "Real-Time Marketing Optimization with AI",
+	},
+	{
+		source: "Personal Branding_ Be Real, Not Perfect",
+	},
+	{
+		source: "Personal Branding",
+	},
+	{
+		source: "MY AI DIGITAL BRAND",
+	},
+	{
+		source: "Mindset Matters",
+	},
+	{
+		source: "Leave Your Legacy",
+	},
+	{
+		source: "From Noise To Influence",
+	},
+	{
+		source: "EQ is Important for Leaders",
+	},
+	{
+		source: "Digital Marketing is Key for Your Brand",
+	},
+	{
+		source: "Digital ",
+	},
+	{
+		source: "Copy of The Future of Leadership",
+	},
+	{
+		source: "Brand Legacy Over Currency",
+	},
+	{
+		source: "Beyond 2-2- Why AI Can't Teach!",
+	},
+	{
+		source: "AI-Powered Personal Branding- 5 Game-Changing Tools to Elevate Your Brand",
+	},
+	{
+		source: "AI & BRAND - 03192024 - TikTok - Reels",
+	},
+	{
+		source: "Add Value to Your Clients",
+	},
 ]

@@ -3,11 +3,11 @@ import { BooksData } from "../data/books";
 import { CourseListData } from "../data/courses";
 import CheckoutPage from "../pages/CheckoutPage";
 import { useLoaderData, useNavigate } from "@remix-run/react";
-import { useToast } from "../components/common/Toast";
 import { API_URL } from "../env";
 import { getSession } from "../sessions.server";
 import { Routespath } from "../lib/routes";
 import { redirect } from "@remix-run/node";
+import { toast } from "sonner";
 
 export async function loader({params, request}) {
 	// first check if user is logined or not
@@ -61,16 +61,11 @@ export async function loader({params, request}) {
 
 export default function Checkout() {
 	const { order_id, order, user } = useLoaderData();
-	const { showToast } = useToast();
 	const navigate = useNavigate();
 
 	useEffect(() => {
 		if (!order_id) {
-			showToast({ 
-				message: "Invalid order ID. Redirecting back...", 
-				type: "error",
-				duration: 3000 
-			});
+			toast.error("Invalid order ID. Redirecting back...");
 			
 			const timer = setTimeout(() => {
 				navigate(-1);

@@ -1,12 +1,12 @@
 import Button from "../Button";
-import { getCldImageURL } from "../../lib/cloud";
+// import { getCldImageURL } from "../../lib/cloud";
 import SectionTitle from "../SectionTitle";
 import AnimatedTitle from "../AnimatedTitle";
 import { Link } from "@remix-run/react";
 import { Routespath } from "../../lib/routes";
 
 const Globalranked = () => {
-  const global_img = getCldImageURL('images/global_background_t3bmkk', 3000);
+  // const global_img = getCldImageURL('images/global_background_t3bmkk', 3000);
 
   // console.log(global_img);
 
@@ -19,7 +19,7 @@ const Globalranked = () => {
       //   backgroundPosition: "center",
       // }}
     >
-      <img src={`${global_img}`} alt="" className="w-full h-full object-cover absolute bottom-0 md:left-[-0.94rem]" />
+      <img src="/images/global_background_t3bmkk.avif" alt="" className="w-full h-full object-cover absolute bottom-0 md:left-[-0.94rem]" />
       <div className="max-w-6xl 2xl:max-w-[1440px] m-auto py-[150px] relative z-20 px-4 xl:px-0">
         <div className="max-w-2xl m-auto">
           <SectionTitle

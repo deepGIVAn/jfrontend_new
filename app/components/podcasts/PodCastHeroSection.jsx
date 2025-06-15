@@ -3,7 +3,7 @@
 import { headingShadowSecondStyle } from "../../lib/utils";
 import Button from "../Button";
 
-export default function PodCastHeroSection() {
+export default function PodCastHeroSection({ onStartListening }) {
   return (
     <div className='bg-dark-100 h-screen relative z-[10]'>
       <img src="/svg/vlog_top.svg" loading="lazy" className="absolute top-0 !w-full" alt="" />
@@ -25,7 +25,7 @@ export default function PodCastHeroSection() {
                 <img src="/svg/apple.svg" alt="" />
             </div>
             <div className="flex-row gap-4 hidden md:flex">
-                <Button text="Start listening" size="large" customclassName="md:w-[220px]" />
+                <Button text="Start listening" size="large" customclassName="md:w-[220px]" onClick={onStartListening} />
                 <Button text="Share" size="largein" customclassName="md:w-[220px]" />
             </div>
           </div>

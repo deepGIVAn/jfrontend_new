@@ -6,7 +6,7 @@ import { API_URL, PAYPAL_CLIENT_ID } from "../env";
 import { useEffect, useState, useRef } from "react";
 
 export default function CheckoutPage({order_id, order, user}) {
-	console.log(order_id);
+	console.log(order_id, user);
 	const navigate = useNavigate();
 	
 	const [showCoupon, setShowCoupon] = useState(false);

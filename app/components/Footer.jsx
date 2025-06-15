@@ -17,7 +17,7 @@ export default function Footer() {
       
       <div className="py-[0px] md:py-[100px] bg-cover bg-center"
         style={{
-          backgroundImage: "url('images/footer_bg_star.png')",
+          backgroundImage: "url('/images/footer_bg_star.png')",
         }}
       >
         <div className="max-w-6xl 2xl:max-w-[1440px] m-auto relative !z-10 px-4 xl:px-0">

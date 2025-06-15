@@ -12,31 +12,31 @@ const Challenges = () => {
     {
       title: "Challenge of Brand Growth",
       description: "Solution: Dr. Jerome provides strategic insights and actionable frameworks that drive scalable growth and market impact.",
-      image: "/images/ai_intro.png",
+      image: "/images/about/Challenge of Brand Growth.avif",
       number: "01"
     },
     {
       title: "Challenge of Culture Transformation",
       description: "Solution: Through internal branding and leadership programs, he fosters a culture where employees embody brand values, enhancing both loyalty and performance.",
-      image: "/images/ai_intro.png",
+      image: "/images/about/Challenge of Culture Transformation.avif",
       number: "02"
     },
     {
       title: "Challenge of Sales & Market Positioning",
       description: "Solution:  Dr. Jerome's sales and personal branding programs equip teams to differentiate and build credibility, enhancing brand influence and trust.",
-      image: "/images/ai_intro.png",
+      image: "/images/about/Challenge of Sales & Market Positioning.avif",
       number: "03"
     },
     {
       title: "Challenge of Brand Visibility",
       description: "Solution: He crafts customized strategies to boost digital and offline presence, creating a cohesive brand image that stands out.",
-      image: "/images/ai_intro.png",
+      image: "/images/about/hallenge of Brand Visibility.avif",
       number: "04"
     },
     {
       title: "Challenge of Embracing the Future with AI",
       description: "Solution: Dr. Jerome's AI-driven sessions guide brands in adopting AI for personalized marketing, sales optimization, and forward-thinking brand management.",
-      image: "/images/ai_intro.png",
+      image: "/images/about/Challenge of Embracing the Future with AI.avif",
       number: "05"
     },
   ];
@@ -125,19 +125,19 @@ const Challenges = () => {
   return (
     <div className="w-full bg-dark-100 text-white relative">
       <div className="max-w-6xl 2xl:max-w-[1440px] m-auto py-[60px]">
-        <div className="max-w-5xl 2xl:max-w-6xl m-auto mb-32">
+        <div className="max-w-5xl 2xl:max-w-6xl m-auto mb-0 md:mb-32 px-4 xl:px-0">
           <SectionTitle
             text="Challenges Dr. jerome joseph solves"
-            className="uppercase text-white sf-inter-heading text-center text-5xl font-bold mb-6"
+            className="uppercase text-white sf-inter-heading text-center text-3xl md:text-5xl font-bold mb-6"
           />
-          <div className="text-lg text-white/70 font-medium text-center">
+          <div className="text-sm md:text-lg text-white/70 font-medium text-center">
             Dr. Jerome Joseph delivers transformative solutions for brand growth, culture, sales, visibility, and AI integration—empowering brands to lead with impact, trust, and future-ready strategies.          
           </div>
         </div>
 
-        <div className="relative flex">
+        <div className="relative flex px-4 md:px-4 xl:px-0">
           {/* Left Column - Sticky Image */}
-          <div className="sticky top-[20vh] w-[40%] h-[520px] max-h-[78vh] object-cover pr-16">
+          <div className="sticky top-[20vh] w-[60%] h-[420px] 2xl:h-[520px] max-h-[78vh] aspect-video object-cover pr-16 hidden md:block">
             <div className="relative w-full h-full rounded-3xl overflow-hidden">
               {challenges.map((challenge, index) => (
                 <img
@@ -156,30 +156,30 @@ const Challenges = () => {
           </div>
 
           {/* Right Column - Table Structure */}
-          <div className="w-[60%] ">
+          <div className="md:w-[40%] w-[100%]">
             {challenges.map((challenge, index) => (
               <div 
                 key={index}
                 className="challenge-section group border-b border-white/10 last:border-b-0"
               >
-                <div className="flex flex-col justify-center align-center py-16 pl-16">
+                <div className="flex flex-col justify-center align-center py-8 md:py-16 pl-0 md:pl-6">
                   {/* Number Column */}
                   <div className="">
-                    <span className="text-lg font-medium text-white/30">
+                    <span className="text-md md:text-lg font-medium text-white/30">
                       {challenge.number}
                     </span>
                   </div>
 
                   {/* Title Column */}
                   <div className="">
-                    <h3 className="text-3xl font-bold leading-tight group-hover:text-primary-500 transition-colors">
+                    <h3 className="text-2xl md:text-3xl font-bold leading-tight group-hover:text-primary-500 transition-colors">
                       {challenge.title}
                     </h3>
                   </div>
 
                   {/* Description Column */}
                   <div className="">
-                    <p className="text-lg text-white/70 leading-relaxed">
+                    <p className="text-md md:text-lg text-white/70 leading-relaxed">
                       {challenge.description}
                     </p>
                   </div>

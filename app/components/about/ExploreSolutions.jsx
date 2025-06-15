@@ -8,7 +8,7 @@ import Button from "../Button"
 const ExploreSolutions = () => {
   return (
     <div className="w-full bg-dark-100 text-white relative">
-      <div className="max-w-6xl 2xl:max-w-[1440px] m-auto py-[30px] md:py-[70px]">
+      <div className="max-w-6xl 2xl:max-w-[1440px] m-auto !pt-[0px] py-[30px] md:!pt-[70px] md:py-[70px]">
         <div className="max-w-5xl 2xl:max-w-6xl m-auto px-4 xl:px-0">
           <SectionTitle
             text="Explore Solutions"

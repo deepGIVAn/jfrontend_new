@@ -144,35 +144,35 @@ const Blogs = [
 	{
 		description: "February 26, 2024",
 		format: "mp4",
-		id: "videos/You_Got_This__Need_a_boost__Here_s_why_you_ve_got_this_-_06112024_-_TikTok__Reels_k4hf1h",
+		id: "videos/",
 		link: "http://google.com",
 		title: "Vlog 01",
 	},
 	{
 		description: "February 27, 2024",
 		format: "mp4",
-		id: "videos/Unique_Brand_Experiences__Lux_Maldives_Toilet_Tour_-_11_21_2024_-_TikTok___Reels_lcdpxv",
+		id: "videos/",
 		link: "http://google.com",
 		title: "Vlog 02",
 	},
 	{
 		description: "February 27, 2024",
 		format: "mp4",
-		id: "videos/Unlock_the_Power_of_Emotion_in_Branding_Key_Insights_from_Marina_Bay_Sands_-_09_12_2024_-_TikTok___Reels_cxocoy",
+		id: "videos/",
 		link: "http://google.com",
 		title: "Vlog 02",
 	},
 	{
 		description: "February 28, 2024",
 		format: "mp4",
-		id: "videos/Wrapping_Up_2024_and_Ready_to_Rock_2025_-_11_21_2024_-_TikTok___Reels_mctimo",
+		id: "videos/",
 		link: "http://google.com",
 		title: "Vlog 03",
 	},
 	{
 		description: "February 29, 2024",
 		format: "mp4",
-		id: "videos/Your_Choices_Today_Shape_The_Future_-_04032025_-_TikTok___Reels_nkezr4",
+		id: "videos/",
 		link: "http://google.com",
 		title: "Vlog 04",
 	},
@@ -505,7 +505,7 @@ export const SwiperCardYouTube = ({it, index}) => {
 	)
 }
 
-export const SwiperCard = ({it, index, activeButton}) => {
+export const SwiperCard = ({it, index, activeButton, muted=false}) => {
 	const playerRef = React.useRef(null);
 
 	const onMouseOver = () => {
@@ -545,19 +545,35 @@ export const SwiperCard = ({it, index, activeButton}) => {
 							.quality("auto")
 							.format("auto:image")}
 					/>
-					<AdvancedVideo
-						className="absolute inset-0 z-10 opacity-0 group-hover:opacity-100 w-full h-full rounded-xl object-cover"
-						ref={playerRef}
-						width={1080}
-						height={1920}
-						cldVid={cld
-							.video(it.id)
-							// .videoEdit(preview().duration(12))
-							.quality("auto")
-							.format("auto")}
-						// muted
-						plugins={[lazyload()]}
-					/>
+					{muted ? <>
+						<AdvancedVideo
+							className="absolute inset-0 z-10 opacity-0 group-hover:opacity-100 w-full h-full rounded-xl object-cover"
+							ref={playerRef}
+							width={1080}
+							height={1920}
+							cldVid={cld
+								.video(it.id)
+								// .videoEdit(preview().duration(12))
+								.quality("auto")
+								.format("auto")}
+							muted
+							plugins={[lazyload()]}
+						/>
+					</>:<>
+						<AdvancedVideo
+							className="absolute inset-0 z-10 opacity-0 group-hover:opacity-100 w-full h-full rounded-xl object-cover"
+							ref={playerRef}
+							width={1080}
+							height={1920}
+							cldVid={cld
+								.video(it.id)
+								// .videoEdit(preview().duration(12))
+								.quality("auto")
+								.format("auto")}
+							// muted
+							plugins={[lazyload()]}
+						/>
+					</>}
 				</button>
 				:
 				<button

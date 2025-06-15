@@ -3,7 +3,7 @@ import { useState } from "react";
 import AnimatedTitle from "../AnimatedTitle"
 import SectionTitle from "../SectionTitle"
 import { IconChevronDown } from "@tabler/icons-react";
-import Button from "../Button";
+// import Button from "../Button";
 
 const Meetingfaq = () => {
 	const items = [
@@ -97,9 +97,9 @@ const Meetingfaq = () => {
 					</div>
 				))}
 				</div>
-				<div className="flex flex-col justify-center items-center">
+				{/* <div className="flex flex-col justify-center items-center">
 					<Button text="View All FAQs" size="large"/>
-				</div>
+				</div> */}
 			</div>
 		</div>
 	)

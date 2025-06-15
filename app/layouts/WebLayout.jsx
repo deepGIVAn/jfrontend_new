@@ -22,8 +22,8 @@ export default function WebLayout({children, footer = true, user = null, animate
 			if (lenis?.current) {
 				// Force recalculation of scroll dimensions
 				restartLenis(lenis);
-				// Double-check that we're still at the top
-				lenis.current.scrollTo(0, { immediate: true });
+				// // Double-check that we're still at the top
+				// lenis.current.scrollTo(0, { immediate: true });
 			}
 		}, 1300); // Slightly longer than animation duration
 

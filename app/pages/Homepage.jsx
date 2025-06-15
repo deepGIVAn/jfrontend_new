@@ -10,12 +10,20 @@ import ThoughtLeadership from "../components/homepage/ThoughtLeadership";
 import Whychoose from "../components/homepage/Whychoose";
 import WebLayout from "../layouts/WebLayout";
 import useDeviceType from "../lib/device";
+import WavingBot from "../components/WavingBot";
 
 export default function Homepage() {
   const { isDesktop } =  useDeviceType();
 
+  // Navigation handler for the bot button
+  const handleBotNavigate = () => {
+    window.location.href = "https://www.avatar.deepgivan.com";
+  };
+
   return (
     <WebLayout>
+      {/* Animated Waving Bot in top-left */}
+      <WavingBot onNavigate={handleBotNavigate} />
       <div className="bg-dark-100 overflow-hidden">
         <Herosection />
         <BusinessExcellence />
