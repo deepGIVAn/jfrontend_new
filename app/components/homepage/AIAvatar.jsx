@@ -99,8 +99,6 @@ const AIAvatar = () => {
         y: 50,
         opacity: 0,
       });
-  
-
     })
 
   }, { scope: containerRef });
@@ -119,7 +117,7 @@ const AIAvatar = () => {
               perspective: 1000,
             }}
           >
-            <div className="relative w-full h-full overflow-hidden">
+            {/* <div className="relative w-full h-full overflow-hidden">
               <video
                 src="/videos/ahi.mp4"
                 autoPlay
@@ -150,7 +148,7 @@ const AIAvatar = () => {
                   </div>
                 </div>
               </div>
-            </div>
+            </div> */}
           </div>
 
           <div 
@@ -165,10 +163,10 @@ const AIAvatar = () => {
             }}
           >
             <img 
-              src="/images/phone_mockup.png"
+              src="/images/phone_mockupa.png"
               alt="Phone frame" 
               className="w-full h-full object-contain"
-              loading="lazy"
+              // loading="lazy"
             />
           </div>
         </div>

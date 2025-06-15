@@ -12,7 +12,7 @@ const BusinessImages = [
 	},
 	{
 		image: "/images/excellence2.avif",
-		id: "videos/Unlock_the_Power_of_Emotion_in_Branding_Key_Insights_from_Marina_Bay_Sands_-_09_12_2024_-_TikTok___Reels_cxocoy",
+		id: "videos/PERSONAL_BRAND_COACHING_ffgbxd",
 		type: "video",
 		// type: "image",
 	},
@@ -22,7 +22,12 @@ const BusinessImages = [
 	},
 	{
 		image: "/images/excellence4.avif",
-		id: 'videos/You_Got_This__Need_a_boost__Here_s_why_you_ve_got_this_-_06112024_-_TikTok__Reels_k4hf1h',
+		id: 'videos/BUSINESS_ONLINE_ACADEMY_yy1skd',
+		type: "video",
+	},
+	{
+		image: "/images/excellence5.avif",
+		id: "videos/Untitled_design_2_gotfr3",
 		type: "video",
 	},
 	{
@@ -33,7 +38,7 @@ const BusinessImages = [
 		image: "/images/excellence6.avif",
 		// type: "image",
 		type: "video",
-		id: "videos/Your_Choices_Today_Shape_The_Future_-_04032025_-_TikTok___Reels_nkezr4",
+		id: "videos/BRAND_TRANSFORMATION_POWER_aemdxd",
 	},
 	{
 		image: "/images/excellence7.avif",
@@ -226,12 +231,12 @@ export default function BusinessExcellence() {
 								spaceBetween: 30
 							},
 							768: {
-								slidesPerView: 2,
-								spaceBetween: 40
+								slidesPerView: 3.2,
+								spaceBetween: 30
 							},
 							1024: {
-								slidesPerView: 3,
-								spaceBetween: 50
+								slidesPerView: 3.2,
+								spaceBetween: 30
 							}
 						}}
 					>
@@ -273,7 +278,7 @@ export default function BusinessExcellence() {
 											}}
 										/>
 									:
-										<SwiperCard it={data} />
+										<SwiperCard it={data} muted={true} />
 									}
 								</div>
 							</SwiperSlide>
