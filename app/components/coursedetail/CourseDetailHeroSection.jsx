@@ -5,7 +5,6 @@ import { Link, useLocation } from "@remix-run/react"
 import { useState } from "react"
 import { CourseListData } from "../../data/courses"
 import { restartLenis, useLenis } from "../LenisProvider"
-import { toast } from "sonner"
 
 export default function CourseDetailHeroSection({course_slug}) {
 	return (
@@ -39,7 +38,7 @@ const CourseCard = ({course_slug}) => {
 	const copyToClipboard = () => {
 		if (navigator.clipboard && window.isSecureContext) {
 			navigator.clipboard.writeText(currentUrl).then(() => {
-				toast.success('URL copied to clipboard!');
+				// toast.success('URL copied to clipboard!');
 			});
 		} else {
 			// Fallback for older browsers
@@ -51,7 +50,7 @@ const CourseCard = ({course_slug}) => {
 			textArea.select();
 			try {
 				document.execCommand('copy');
-				toast.success('URL copied to clipboard!');
+				// toast.success('URL copied to clipboard!');
 			} catch (err) {
 				console.error('Failed to copy: ', err);
 			}

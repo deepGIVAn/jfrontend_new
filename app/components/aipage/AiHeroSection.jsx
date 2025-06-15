@@ -3,6 +3,7 @@
 import { AdvancedImage } from "@cloudinary/react";
 import { getCldImage } from "../../lib/cloud";
 import { headingShadowSecondStyle } from "../../lib/utils"
+import Button from "../Button";
 
 const AiHeroSection = () => {
   const ai_hero = getCldImage('images/ai_hero_image_mobile_igkknr', 2500);
@@ -29,6 +30,11 @@ const AiHeroSection = () => {
               <div className="text-sm md:text-xl text-white/60 font-normal max-w-[60rem]">
               Explore Proven Frameworks and Insights with My Digital Avatar.
               </div>
+						<div>
+							<a href="https://www.avatar.deepgivan.com">
+								<Button text="Talk to Dr. Jerome Joseph AI TWIN" size="large" />
+							</a>
+						</div>
             </div>
           </div>
       </div>

@@ -22,7 +22,7 @@ const InteractSteps = [
   {
     title: "Go deeper",
     color: "#83BF4F",
-    description: "Explore curated resources, including articles, videos, and recommended readings for deeper learning.",
+    description: "Let the avatar guide you further—dive deeper into your topics through follow-up questions, expert tips, and insightful explanations tailored to your needs.",
   },
 ]
 

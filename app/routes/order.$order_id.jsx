@@ -7,7 +7,6 @@ import { API_URL } from "../env";
 import { getSession } from "../sessions.server";
 import { Routespath } from "../lib/routes";
 import { redirect } from "@remix-run/node";
-import { toast } from "sonner";
 
 export async function loader({params, request}) {
 	// first check if user is logined or not
@@ -65,7 +64,6 @@ export default function Checkout() {
 
 	useEffect(() => {
 		if (!order_id) {
-			toast.error("Invalid order ID. Redirecting back...");
 			
 			const timer = setTimeout(() => {
 				navigate(-1);

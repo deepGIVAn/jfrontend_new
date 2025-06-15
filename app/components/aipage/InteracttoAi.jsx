@@ -3,8 +3,14 @@
 import { IconPlayerPlayFilled } from "@tabler/icons-react"
 import AnimatedTitle from "../AnimatedTitle"
 import SectionTitle from "../SectionTitle"
+import Button from "../Button"
 
 const InteracttoAi = () => {
+  
+  const handleBotNavigate = () => {
+    window.location.href = "https://www.avatar.deepgivan.com";
+  };
+  
   return (
     <div className="w-full bg-dark-100 text-white relative">
       <div className="max-w-6xl 2xl:max-w-[1440px] m-auto py-[40px] md:py-[70px] px-4 xl:px-0">
@@ -21,13 +27,14 @@ const InteracttoAi = () => {
             Dr. Jerome&apos;s strategic advisory process is designed for precision and impact:
           </div>
         </div>
-        <div className="overflow-hidden rounded-xl md:rounded-3xl bg-white/20 p-1.5 md:p-2.5 relative max-w-5xl 2xl:max-w-6xl m-auto">
-          <img src="/images/in_action1.png" alt="" className="w-full h-full object-cover m-auto rounded-lg md:rounded-2xl opacity-80" />
+        <div className="overflow-hidden rounded-xl md:rounded-3xl p-1.5 md:p-2.5 relative max-w-5xl 2xl:max-w-6xl m-auto">
+          <img src="/images/in_action1_aipage.avif" alt="" className="w-full h-full object-cover m-auto rounded-lg md:rounded-2xl opacity-80" />
           <div className="absolute top-[50%] left-[50%] transform translate-x-[-50%] translate-y-[-50%]">
-           <div className="rounded-full bg-white p-4 md:p-6">
+            <Button text="Ask Me Anything" size="large" onClick={()=>handleBotNavigate()} />
+           {/* <div className="rounded-full bg-white p-4 md:p-6">
              <IconPlayerPlayFilled className="text-black hidden md:block" size={32}/>
              <IconPlayerPlayFilled className="text-black block md:hidden" size={20}/>
-           </div>
+           </div> */}
           </div>
        </div>
       </div>
