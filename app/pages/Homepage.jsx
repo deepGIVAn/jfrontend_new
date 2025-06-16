@@ -11,7 +11,7 @@ import Whychoose from "../components/homepage/Whychoose";
 import WebLayout from "../layouts/WebLayout";
 import useDeviceType from "../lib/device";
 import WavingBot from "../components/WavingBot";
-import AIAvatarSecond from "../components/homepage/AIAvatarSecond";
+// import AIAvatarSecond from "../components/homepage/AIAvatarSecond";
 
 export default function Homepage() {
   const { isDesktop } =  useDeviceType();
@@ -34,10 +34,10 @@ export default function Homepage() {
           <Globalpresence />
         }
         <Expertise />
-        <AIAvatarSecond />
-        {/* {isDesktop && 
+        {/* <AIAvatarSecond /> */}
+        {isDesktop && 
           <AIAvatar />
-        } */}
+        }
         <ThoughtLeadership />
         <Inspiration />
         <Testimonials />
