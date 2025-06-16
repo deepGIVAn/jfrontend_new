@@ -249,7 +249,7 @@ export default function SignUp() {
                   </label>
                   <button
                     type="button"
-                    className="absolute right-2 top-1/2 transform -translate-y-1/2 text-white/60"
+                    className="absolute right-2 top-1/2 transform -translate-y-3/4 text-white/60"
                     onClick={() => setShowPassword(!showPassword)}
                   >
                     {showPassword ? <IconEyeOff size={20} /> : <IconEye size={20} />}
@@ -291,10 +291,10 @@ export default function SignUp() {
                 )}
 
                 {/* Sign up button */}
-                <div className="mb-4">
+                <div className="mb-4 relative">
                   <Button
                     text={isLoading ? "Creating account..." : "Sign up"}
-                    size="largein"
+                    size="large"
                     // nohover="true"
                     customclassName={`w-full bg-white !text-black hover:!text-white hover:bg-dark-100/30 hover:backdrop-blur-md hover:border-white/15 hover:opacity-90 ${isLoading ? 'opacity-70 cursor-not-allowed' : ''}`}
                     onClick={handleSubmit}

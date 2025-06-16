@@ -1,18 +1,17 @@
 // import React from 'react'
-
-import { AdvancedImage } from "@cloudinary/react";
-import { getCldImage } from "../../lib/cloud";
+// import { AdvancedImage } from "@cloudinary/react";
+// import { getCldImage } from "../../lib/cloud";
 import { headingShadowSecondStyle } from "../../lib/utils"
 import Button from "../Button";
 
 const AiHeroSection = () => {
-  const ai_hero = getCldImage('images/ai_hero_image_mobile_igkknr', 2500);
+  // const ai_hero = getCldImage('images/ai_hero_image_mobile_igkknr', 2500);
 
   return (
     <div className="bg-dark-100 h-screen relative">
         <div className="absolute !z-0 !top-0 !right-0 min-h-[80vh] w-auto">
           <div className="!relative">
-            <AdvancedImage cldImg={ai_hero} loading="lazy" className="min-h-[60vh] object-cover md:min-h-[80vh] md:hidden" />
+            <img src="/images/ai_hero_image_mobile_igkknr.avif" alt="" className="min-h-[60vh] object-cover md:min-h-[80vh] md:hidden" />
             <img src="/images/ai_hero_image.png" alt="" className="min-h-[60vh] object-cover md:min-h-[80vh] hidden md:block" />
             <div className="absolute inset-0 bg-gradient-to-r z-10 from-dark-100 to-transparent hidden md:block"></div>
             <div className="absolute top-[40vh] inset-0 bg-gradient-to-t z-10 from-dark-100 to-transparent block md:hidden h-[20vh]"></div>

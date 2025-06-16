@@ -522,12 +522,12 @@ export default function Header({user}) {
                       </Link>
                     </div>
                     <div className="opacity-80 text-[14px] leading-[28px] py-[12px] border-b-2 border-b-white/10">
-                      <Link to="/profile" className="flex items-center gap-2">
+                      <a href="/dashboard?page=settings" className="flex items-center gap-2">
                         <IconSettings size={18} />
                         Profile Settings
-                      </Link>
+                      </a>
                     </div>
-                    <div className="opacity-80 text-[14px] leading-[28px] py-[12px] border-b-2 border-b-white/10">
+                    {/* <div className="opacity-80 text-[14px] leading-[28px] py-[12px] border-b-2 border-b-white/10">
                       <button
                         className="flex items-center gap-2 w-full text-left"
                         onClick={toggleNotification}
@@ -538,18 +538,18 @@ export default function Header({user}) {
                           <span className="ml-2 w-2 h-2 bg-red-500 rounded-full"></span>
                         )}
                       </button>
-                    </div>
+                    </div> */}
                   </div>
 
                   {/* Logout button */}
-                  <div className="pt-6 pb-2">
+                  <Form method="post" action="/logout" className="pt-6 pb-2">
                     <button
                       className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-red-500/20 text-red-400 hover:bg-red-500/30 transition-colors"
                     >
                       <IconLogout size={18} />
                       Logout
                     </button>
-                  </div>
+                  </Form>
                 </>
               )}
             </div>

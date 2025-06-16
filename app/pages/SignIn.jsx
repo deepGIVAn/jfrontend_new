@@ -180,10 +180,10 @@ export default function SignIn() {
                     )}
 
                     {/* Login button */}
-                    <div className="mb-4">
+                    <div className="mb-4 relative">
                       <Button
                         text={isLoading ? "Logging in..." : "Login"}
-                        size="largein"
+                        size="large"
                         customclassName={`w-full bg-white !text-black hover:!text-white hover:bg-dark-100/30 hover:backdrop-blur-md hover:border-white/15 hover:opacity-90 ${isLoading ? 'opacity-70 cursor-not-allowed' : ''}`}
                         onClick={handleSubmit}
                         disabled={isLoading}

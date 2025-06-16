@@ -1,10 +1,11 @@
 // import React from 'react'
 import { Link } from "@remix-run/react";
-import {  getCldImageURL } from "../lib/cloud";
+// import {  getCldImageURL } from "../lib/cloud";
 import { Routespath } from "../lib/routes";
 
 export default function Footer() {
-  const footer_bg = getCldImageURL('images/footer_bg_tawlne');
+  // const footer_bg = getCldImageURL('images/footer_bg_tawlne');
+  const footer_bg = '/images/footer_bg_tawlne.avif';
 
   return (
     <footer

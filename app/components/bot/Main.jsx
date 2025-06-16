@@ -9,15 +9,25 @@ import { setUser } from "../../store/slices/userSlice";
 import ReactMarkdown from "react-markdown";
 import { API_URL } from "../../env.js";
 import SpeechVoice from "./SpeechVoice";
-import { Link } from "@remix-run/react";
+import { Link, useSearchParams } from "@remix-run/react";
 import { Routespath } from "../../lib/routes.js";
 import Button from "../Button.jsx";
 import usePlayWav from "../common/Playwav.jsx";
 
 const Main = () => {
+	const [searchParams] = useSearchParams();
+
+	useEffect(()=>{
+		if (searchParams.get("chat") == "open") {
+			chatWindowAction(true)
+		}
+		// if (!setChatWindowVisible) {
+		// }
+	},[])
+
 	const dispatch = useDispatch();
 	const play0511 = usePlayWav();
-	const { initializeChat, addUser, getChats, getUser } = useBotService();
+	const { initializeChat, addUser, getChats } = useBotService();
 	const user = useSelector((state) => state.user) || null;
 	const inputRef = useRef(null);
 
@@ -139,14 +149,14 @@ const Main = () => {
 		}
 	}
 
-	const showNotification = () => {
-		console.log(chatWindowVisible);
-		if (!chatWindowVisible) {
-			setNotifyHidden(false);
-			setNotifyClosed(false);
-			console.log("notification showed");
-		}
-	}
+	// const showNotification = () => {
+	// 	console.log(chatWindowVisible);
+	// 	if (!chatWindowVisible) {
+	// 		setNotifyHidden(false);
+	// 		setNotifyClosed(false);
+	// 		console.log("notification showed");
+	// 	}
+	// }
 
 	const closeNotification = () => {
 		setNotifyClosed(true);
@@ -330,7 +340,7 @@ const Main = () => {
 												<div className="flex justify-between flex-row items-center mb-4">
 													<div className="flex items-center gap-3"><img src="/svg/chat.svg" alt="" className='w-8' /><span className="chat-gradient-text font-semibold">{" "}CARA</span></div>
 													<div className="flex gap-3 md:gap-0">
-														<Button onClick={()=>initializeNewChat()} text="New Chat" size="small" customclassName="py-2 px-4" />
+														<Button onClick={()=>initializeNewChat()} text="New Chat" size="small" customclassName="!py-2 !px-4" />
 														{/* <button  onClick={()=>initializeNewChat()} className="rounded-full text-xs text-black font-semibold bg-white py-2 px-4">
 															New Chat
 														</button> */}
@@ -585,44 +595,44 @@ Hi {name.split(" ")[0]}👋 I&apos;m <span className="chat-gradient-text font-se
 
 export default Main;
 
-const Languages = [
-	{
-		name: "English (EN)",
-		flag: "/images/us.png",
-		status : true,
-		lang: "english",
-	},
-	{
-		name: "Indonesia (ID)",
-		flag: "/images/id.png",
-		status : true,
-		lang: "indonesia",
-	},
-	{
-		name: "Chinese",
-		flag: "/images/china.png",
-		status : true,
-		lang: "chinese",
-	},
-	{
-		name: "Japanese",
-		flag: "/images/japan.png",
-		status : true,
-		lang: "japanese",
-	},
-	{
-		name: "Français (FR)",
-		flag: "/images/france.png",
-		status : true,
-		lang: "france",
-	},
-	{
-		name: "Español (ES)",
-		flag: "/images/espain.png",
-		status : true,
-		lang: "espain",
-	},
-]
+// const Languages = [
+// 	{
+// 		name: "English (EN)",
+// 		flag: "/images/us.png",
+// 		status : true,
+// 		lang: "english",
+// 	},
+// 	{
+// 		name: "Indonesia (ID)",
+// 		flag: "/images/id.png",
+// 		status : true,
+// 		lang: "indonesia",
+// 	},
+// 	{
+// 		name: "Chinese",
+// 		flag: "/images/china.png",
+// 		status : true,
+// 		lang: "chinese",
+// 	},
+// 	{
+// 		name: "Japanese",
+// 		flag: "/images/japan.png",
+// 		status : true,
+// 		lang: "japanese",
+// 	},
+// 	{
+// 		name: "Français (FR)",
+// 		flag: "/images/france.png",
+// 		status : true,
+// 		lang: "france",
+// 	},
+// 	{
+// 		name: "Español (ES)",
+// 		flag: "/images/espain.png",
+// 		status : true,
+// 		lang: "espain",
+// 	},
+// ]
 
 const Qtemplates = [
 	{
@@ -728,48 +738,48 @@ const Qtemplates = [
 const BotResponse = ({ content, play0511 }) => {
   const buttonTypes = {
     mainButtons: [
-      { key: '{about_jerome}', text: 'About Jerome', path: Routespath.about },
-      { key: '{contact_us}', text: 'Contact Us', path: Routespath.contact },
-      { key: '{keynotes_list}', text: 'Keynotes', path: Routespath.keynotes },
-      { key: '{masterclass_list}', text: 'Masterclasses', path: Routespath.masterclasses },
-      { key: '{meeting_planners}', text: 'Meeting Planners', path: Routespath.meeting },
-      { key: '{strategic_advisory}', text: 'Strategic Advisory', path: Routespath.strategicadvisory },
-      { key: '{personal_brand_coaching}', text: 'Personal Branding Coaching', path: Routespath.personalbrandcoaching },
-      { key: '{faq}', text: 'faqs', path: `${Routespath.meeting}?target=faqs`},
-      { key: '{resources}', text: 'Downloadable Resources', path: `${Routespath.meeting}?target=downloadable_resources`},
+      { key: '{about_jerome}', text: 'About Jerome', path: `${Routespath.about}?chat=open` },
+      { key: '{contact_us}', text: 'Contact Us', path: `${Routespath.contact}?chat=open` },
+      { key: '{keynotes_list}', text: 'Keynotes', path: `${Routespath.keynotes}?chat=open` },
+      { key: '{masterclass_list}', text: 'Masterclasses', path: `${Routespath.masterclasses}?chat=open` },
+      { key: '{meeting_planners}', text: 'Meeting Planners', path: `${Routespath.meeting}?chat=open` },
+      { key: '{strategic_advisory}', text: 'Strategic Advisory', path: `${Routespath.strategicadvisory}?chat=open` },
+      { key: '{personal_brand_coaching}', text: 'Personal Branding Coaching', path: `${Routespath.personalbrandcoaching}?chat=open` },
+      { key: '{faq}', text: 'faqs', path: `${Routespath.meeting}?target=faqs&chat=open` },
+      { key: '{resources}', text: 'Downloadable Resources', path: `${Routespath.meeting}?target=downloadable_resources&chat=open`},
     ],
     keynoteButtons: [
-      { key: '{keynote_brand_transformation}', text: 'Brand Transformation - Keynote', path: `${Routespath.keynotes}?keynote=keynote_brand_transformation` },
-      { key: '{keynote_personal_branding}', text: 'Personal Branding - Keynote', path: `${Routespath.keynotes}?keynote=keynote_personal_branding` },
-      { key: '{keynote_culture_leadership}', text: 'Culture Leadership - Keynote', path: `${Routespath.keynotes}?keynote=keynote_culture_leadership` },
-      { key: '{keynote_customer_exp}', text: 'Customer Experience - Keynote', path: `${Routespath.keynotes}?keynote=keynote_customer_exp` },
-      { key: '{keynote_sales_growth}', text: 'Sales Growth - Keynote', path: `${Routespath.keynotes}?keynote=keynote_sales_growth` },
-      { key: '{keynote_ai_digital}', text: 'AI & Digital - Keynote', path: `${Routespath.keynotes}?keynote=keynote_ai_digital` },
-      { key: '{keynote_motivation_series}', text: 'Motivation Series - Keynote', path: `${Routespath.keynotes}?keynote=keynote_motivation_series`},
-      { key: '{keynote_storytelling}', text: 'Keynote Storytelling', path: `${Routespath.keynotes}?keynote=keynote_brand_transformation`},
-      { key: '{keynote_brand_loyalty}', text: 'Keynote Brand Loyalty', path: `${Routespath.keynotes}?keynote=keynote_customer_exp`},
-      { key: '{keynote_future_of_selling}', text: 'Keynote Future of Selling', path: `${Routespath.keynotes}?keynote=keynote_sales_growth`},
-      { key: '{keynote_emotional_intelligence}', text: 'Keynote Emotional Intelligence', path: `${Routespath.keynotes}?keynote=keynote_brand_transformation`},
-      { key: '{keynote_design_thinking}', text: 'Keynote Design Thinking', path: `${Routespath.keynotes}?keynote=keynote_ai_digital`},
+      { key: '{keynote_brand_transformation}', text: 'Brand Transformation - Keynote', path: `${Routespath.keynotes}?keynote=keynote_brand_transformation&chat=open` },
+      { key: '{keynote_personal_branding}', text: 'Personal Branding - Keynote', path: `${Routespath.keynotes}?keynote=keynote_personal_branding&chat=open` },
+      { key: '{keynote_culture_leadership}', text: 'Culture Leadership - Keynote', path: `${Routespath.keynotes}?keynote=keynote_culture_leadership&chat=open` },
+      { key: '{keynote_customer_exp}', text: 'Customer Experience - Keynote', path: `${Routespath.keynotes}?keynote=keynote_customer_exp&chat=open` },
+      { key: '{keynote_sales_growth}', text: 'Sales Growth - Keynote', path: `${Routespath.keynotes}?keynote=keynote_sales_growth&chat=open` },
+      { key: '{keynote_ai_digital}', text: 'AI & Digital - Keynote', path: `${Routespath.keynotes}?keynote=keynote_ai_digital&chat=open` },
+      { key: '{keynote_motivation_series}', text: 'Motivation Series - Keynote', path: `${Routespath.keynotes}?keynote=keynote_motivation_series&chat=open`},
+      { key: '{keynote_storytelling}', text: 'Keynote Storytelling', path: `${Routespath.keynotes}?keynote=keynote_brand_transformation&chat=open`},
+      { key: '{keynote_brand_loyalty}', text: 'Keynote Brand Loyalty', path: `${Routespath.keynotes}?keynote=keynote_customer_exp&chat=open`},
+      { key: '{keynote_future_of_selling}', text: 'Keynote Future of Selling', path: `${Routespath.keynotes}?keynote=keynote_sales_growth&chat=open`},
+      { key: '{keynote_emotional_intelligence}', text: 'Keynote Emotional Intelligence', path: `${Routespath.keynotes}?keynote=keynote_brand_transformation&chat=open`},
+      { key: '{keynote_design_thinking}', text: 'Keynote Design Thinking', path: `${Routespath.keynotes}?keynote=keynote_ai_digital&chat=open`},
     ],
     masterclassButtons: [
-      { key: '{masterclass_brand_transformation}', text: 'Brand Transformation - Masterclass', path: `${Routespath.masterclasses}?masterclass=masterclass_brand_transformation` },
-      { key: '{masterclass_motivation}', text: 'Motivation - Masterclass', path: `${Routespath.masterclasses}?masterclass=masterclass_motivation` },
-      { key: '{masterclass_ai_digital}', text: 'AI & Digital - Masterclass', path: `${Routespath.masterclasses}?masterclass=masterclass_ai_digital` },
-      { key: '{masterclass_culture_transfer}', text: 'Culture Transfer - Masterclass', path: `${Routespath.masterclasses}?masterclass=masterclass_culture_transfer` },
-      { key: '{masterclass_leadership}', text: 'Leadership - Masterclass', path: `${Routespath.masterclasses}?masterclass=masterclass_leadership` },
-      { key: '{masterclass_personal_branding}', text: 'Personal Branding - Masterclass', path: `${Routespath.masterclasses}?masterclass=masterclass_personal_branding` },
-      { key: '{masterclass_sales}', text: 'Sales - Masterclass', path: `${Routespath.masterclasses}?masterclass=masterclass_sales` },
-      { key: '{masterclass_customer_experience}', text: 'Customer Experience - Masterclass', path: `${Routespath.masterclasses}?masterclass=masterclass_customer_experience` },
-      { key: '{masterclass_storytelling}', text: 'Masterclass Storytelling', path: `${Routespath.masterclasses}?masterclass=masterclass_brand_transformation` },
-      { key: '{masterclass_design_thinking}', text: 'Masterclass Design Thinking', path: `${Routespath.masterclasses}?masterclass=masterclass_brand_transformation` },
-      { key: '{masterclass_digital_branding}', text: 'Masterclass Digital Branding', path: `${Routespath.masterclasses}?masterclass=masterclass_brand_transformation` },
-      { key: '{masterclass_negotiation}', text: 'Masterclass Negotiation', path: `${Routespath.masterclasses}?masterclass=masterclass_sales` },
-      { key: '{masterclass_linkedin}', text: 'Masterclass LinkedIn', path: `${Routespath.masterclasses}?masterclass=masterclass_sales` },
-      { key: '{masterclass_executive_presence}', text: 'Masterclass Executive Presence', path: `${Routespath.masterclasses}?masterclass=masterclass_personal_branding` },
-      { key: '{masterclass_service_culture}', text: 'Masterclass Service Culture', path: `${Routespath.masterclasses}?masterclass=masterclass_customer_experience` },
-      { key: '{masterclass_manage_on_brand}', text: 'Masterclass Manage on Brand', path: `${Routespath.masterclasses}?masterclass=masterclass_customer_experience` },
-      { key: '{masterclass_ai_future_work}', text: 'Masterclass AI Future Work', path: `${Routespath.masterclasses}?masterclass=masterclass_ai_digital` },
+      { key: '{masterclass_brand_transformation}', text: 'Brand Transformation - Masterclass', path: `${Routespath.masterclasses}?masterclass=masterclass_brand_transformation&chat=open` },
+      { key: '{masterclass_motivation}', text: 'Motivation - Masterclass', path: `${Routespath.masterclasses}?masterclass=masterclass_motivation&chat=open` },
+      { key: '{masterclass_ai_digital}', text: 'AI & Digital - Masterclass', path: `${Routespath.masterclasses}?masterclass=masterclass_ai_digital&chat=open` },
+      { key: '{masterclass_culture_transfer}', text: 'Culture Transfer - Masterclass', path: `${Routespath.masterclasses}?masterclass=masterclass_culture_transfer&chat=open` },
+      { key: '{masterclass_leadership}', text: 'Leadership - Masterclass', path: `${Routespath.masterclasses}?masterclass=masterclass_leadership&chat=open` },
+      { key: '{masterclass_personal_branding}', text: 'Personal Branding - Masterclass', path: `${Routespath.masterclasses}?masterclass=masterclass_personal_branding&chat=open` },
+      { key: '{masterclass_sales}', text: 'Sales - Masterclass', path: `${Routespath.masterclasses}?masterclass=masterclass_sales&chat=open` },
+      { key: '{masterclass_customer_experience}', text: 'Customer Experience - Masterclass', path: `${Routespath.masterclasses}?masterclass=masterclass_customer_experience&chat=open` },
+      { key: '{masterclass_storytelling}', text: 'Masterclass Storytelling', path: `${Routespath.masterclasses}?masterclass=masterclass_brand_transformation&chat=open` },
+      { key: '{masterclass_design_thinking}', text: 'Masterclass Design Thinking', path: `${Routespath.masterclasses}?masterclass=masterclass_brand_transformation&chat=open` },
+      { key: '{masterclass_digital_branding}', text: 'Masterclass Digital Branding', path: `${Routespath.masterclasses}?masterclass=masterclass_brand_transformation&chat=open` },
+      { key: '{masterclass_negotiation}', text: 'Masterclass Negotiation', path: `${Routespath.masterclasses}?masterclass=masterclass_sales&chat=open` },
+      { key: '{masterclass_linkedin}', text: 'Masterclass LinkedIn', path: `${Routespath.masterclasses}?masterclass=masterclass_sales&chat=open` },
+      { key: '{masterclass_executive_presence}', text: 'Masterclass Executive Presence', path: `${Routespath.masterclasses}?masterclass=masterclass_personal_branding&chat=open` },
+      { key: '{masterclass_service_culture}', text: 'Masterclass Service Culture', path: `${Routespath.masterclasses}?masterclass=masterclass_customer_experience&chat=open` },
+      { key: '{masterclass_manage_on_brand}', text: 'Masterclass Manage on Brand', path: `${Routespath.masterclasses}?masterclass=masterclass_customer_experience&chat=open` },
+      { key: '{masterclass_ai_future_work}', text: 'Masterclass AI Future Work', path: `${Routespath.masterclasses}?masterclass=masterclass_ai_digital&chat=open` },
     ],
     downloadResources: [
       { key: '{pdf_speaker_introduction}', text: 'Speaker introduction - PDF', path: `/assets/Speaker-Intro-2021.pptx` },

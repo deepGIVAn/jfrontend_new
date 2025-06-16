@@ -1,17 +1,19 @@
 // import React from 'react'
-import { getCldImage } from '../../lib/cloud'
-import { AdvancedImage } from '@cloudinary/react';
+// import { getCldImage } from '../../lib/cloud'
+// import { AdvancedImage } from '@cloudinary/react';
 import { headingShadowSecondStyle } from '../../lib/utils';
 
 const ContactHeroSection = () => {
-    const key_hero = getCldImage('images/keyhero_psssob', 2500);
-    const mobile_hero = getCldImage('images/contact_hero_mobile_buwxwr', 2500);
+    // const key_hero = getCldImage('images/keyhero_psssob', 2500);
+    // const mobile_hero = getCldImage('images/contact_hero_mobile_buwxwr', 2500);
     // const keyheroleft = getCldImage('images/keyheroleft_jzvcxr', 6000);
 
     return (
         <div className='bg-dark-100 h-screen relative'>
-        <AdvancedImage cldImg={mobile_hero} loading="lazy" className="absolute !z-0 !top-0 !right-0 h-[90vh] object-cover md:hidden" />
-        <AdvancedImage cldImg={key_hero} loading="lazy" className="absolute !z-0 !top-0 !right-0 h-[90vh] object-cover opacity-80 hidden md:block" />
+        {/* <AdvancedImage cldImg={mobile_hero} loading="lazy" className="absolute !z-0 !top-0 !right-0 h-[90vh] object-cover md:hidden" />
+        <AdvancedImage cldImg={key_hero} loading="lazy" className="absolute !z-0 !top-0 !right-0 h-[90vh] object-cover opacity-80 hidden md:block" /> */}
+        <img src={"/images/contact_hero_mobile_buwxwr.avif"} alt="lazy" className="absolute !z-0 !top-0 !right-0 h-[90vh] object-cover md:hidden" />
+        <img src={"/images/keyhero_psssob.avif"} alt="lazy" className="absolute !z-0 !top-0 !right-0 h-[90vh] object-cover opacity-80 hidden md:block" />
         <img src="/images/contact_hero_left.svg" className='absolute right-0 bottom-0 z-10 md:translate-y-[44%]' alt="" />
         {/* <AdvancedImage cldImg={keyheroleft} className='absolute right-0 bottom-0 z-10 translate-y-[44%]' /> */}
         <div className="relative !z-30 max-w-6xl 2xl:max-w-[1440px] m-auto text-white h-screen">

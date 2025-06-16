@@ -6,20 +6,20 @@ import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
 import { SwiperCard } from "./Inspiration";
 
 const BusinessImages = [
-	{
-		image: "/images/excellence1.avif",
-		type: "image",
-	},
+	// {
+	// 	image: "/images/excellence1.avif",
+	// 	type: "image",
+	// },
 	{
 		image: "/images/excellence2.avif",
 		id: "videos/PERSONAL_BRAND_COACHING_ffgbxd",
 		type: "video",
 		// type: "image",
 	},
-	{
-		image: "/images/excellence3.avif",
-		type: "image",
-	},
+	// {
+	// 	image: "/images/excellence3.avif",
+	// 	type: "image",
+	// },
 	{
 		image: "/images/excellence4.avif",
 		id: 'videos/BUSINESS_ONLINE_ACADEMY_yy1skd',
@@ -44,10 +44,10 @@ const BusinessImages = [
 		image: "/images/excellence7.avif",
 		type: "image",
 	},
-	{
-		image: "/images/excellence8.avif",
-		type: "image",
-	},
+	// {
+	// 	image: "/images/excellence8.avif",
+	// 	type: "image",
+	// },
 ];
 
 const swiperCustomStyles = {
