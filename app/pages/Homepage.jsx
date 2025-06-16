@@ -34,7 +34,9 @@ export default function Homepage() {
           <Globalpresence />
         }
         <Expertise />
-        <AIAvatarSecond />
+        {isDesktop && 
+          <AIAvatarSecond />
+        }
         {/* {isDesktop && 
           <AIAvatar />
         } */}
