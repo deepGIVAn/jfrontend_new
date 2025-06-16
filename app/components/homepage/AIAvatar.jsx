@@ -1,6 +1,6 @@
 import Button from "../Button";
-import SectionTitle from "../SectionTitle";
-import AnimatedTitle from "../AnimatedTitle";
+// import SectionTitle from "../SectionTitle";
+// import AnimatedTitle from "../AnimatedTitle";
 // import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 // import { ScrollTrigger } from "gsap/ScrollTrigger"

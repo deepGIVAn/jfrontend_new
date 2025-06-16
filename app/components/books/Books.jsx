@@ -6,7 +6,7 @@ import Button from "../Button";
 import SectionTitle from "../SectionTitle";
 import { BooksData } from "../../data/books";
 
-const BookItem = BooksData[1];
+const BookItem = BooksData[0];
 
 export default function Books({openPopup}) {
 	return (

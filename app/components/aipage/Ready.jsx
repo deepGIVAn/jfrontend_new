@@ -4,6 +4,11 @@ import Button from "../Button"
 import SectionTitle from "../SectionTitle"
 
 const Ready = () => {
+  
+  const handleBotNavigate = () => {
+    window.location.href = "https://www.avatar.deepgivan.com";
+  };
+  
   return (
     <div className="w-full bg-dark-100 text-white relative">
       <div className="max-w-6xl 2xl:max-w-[1440px] m-auto md:pt-[40px] pb-6 md:pb-0 px-4 xl:px-0">
@@ -19,7 +24,7 @@ const Ready = () => {
           </div>
         </div>
         <div className="flex justify-center">
-          <Button text="Ask me anything" size="large"/>
+          <Button text="Ask me anything" size="large" onClick={()=>handleBotNavigate()} />
         </div>
       </div>
     </div>

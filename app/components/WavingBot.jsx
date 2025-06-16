@@ -55,7 +55,7 @@ const WavingBot = ({ onNavigate }) => {
       }}
     >
       <div className="flex items-center justify-between w-full mb-2">
-        <div className="font-semibold text-white">Hi, I am Dr. Jerome Joseph AI Twin</div>
+        <div className="font-semibold text-white">Talk to Dr. Jerome Joseph AI Twin</div>
         <button 
           onClick={hideNotification}
           className="bg-white rounded-full p-1 hover:bg-gray-200 transition-colors absolute top-0 right-0 translate-x-1/3 -translate-y-1/3"
@@ -66,7 +66,10 @@ const WavingBot = ({ onNavigate }) => {
           </svg>
         </button>
       </div>
-      <Button text="Chat" size="small" onClick={onNavigate} />
+      <div className="flex items-center gap-2 justify-center">
+        <Button text="Chat" size="small" onClick={onNavigate} customclassName="!py-3 !px-5" />
+        <img src="/images/dp.avif" alt="" className="w-10 h-10 rounded-full border border-white" />
+      </div>
       <style>{`
         @keyframes wave {
           0% { transform: rotate(0deg); }

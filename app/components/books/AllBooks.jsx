@@ -40,16 +40,27 @@ const BookCard = ({item, openPopup}) => {
 				</div>
 				<div className="flex justify-between items-center">
 					<div className="flex gap-4 items-center">
-						<Link to={`/order/${item.id}`} prefetch="intent">
-							<Button text="Buy now" size="small" />
-						</Link>
-						<div>
-							<p className="font-semibold text-md md:text-lg">
-								${item.price}
-							</p>
-						</div>
+						{item?.soldOut ? <>
+							<Button text="Buy now" size="small" customclassName="opacity-50 cursor-not-allowed disabled no-pointer-events" />
+						</>:<>
+							<Link to={`/order/${item.id}`} prefetch="intent">
+								<Button text="Buy now" size="small" />
+							</Link>
+						</>}
+						{item?.soldOut ? <>
+						</>:<>
+							<div>
+								<p className="font-semibold text-md md:text-lg">
+									${item.price}
+								</p>
+							</div>
+						</>}
 					</div>
-					<Button text="View detail" size="smallin" onClick={() => openPopup(item)} />
+					{item?.soldOut ? <>
+						<div className="text-yellow-300 text-sm">New editions in progress</div>
+					</>:<>
+						<Button text="View detail" size="smallin" onClick={() => openPopup(item)} />
+					</>}
 				</div>
 			</div>
 		</div>

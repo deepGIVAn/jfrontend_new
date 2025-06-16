@@ -283,7 +283,7 @@ const Main = () => {
 										>
 											<div className="relative h-[90vh] md:h-full z-0">
 												<div className="flex justify-between flex-row items-center mb-4">
-													<img src="/svg/chat.svg" alt="" className='w-8' />
+													<div className="flex items-center gap-3"><img src="/svg/chat.svg" alt="" className='w-8' /><span className="chat-gradient-text font-semibold">{" "}CARA</span></div>
 													<button className="rounded-full bg-white text-black p-2 block md:hidden" onClick={() => chatWindowAction(false)} >
 														<IconX className="leading-none text-sm h-5 w-5" />
 													</button>
@@ -306,6 +306,9 @@ const Main = () => {
 															<div className="mb-1.5 text-xs"><label htmlFor="name" className="">Email</label></div>
 															<input type="text" placeholder="Input your email" id="email" value={email} onChange={(e) => setEmail(() => e.target.value)} className="w-full text-xs outline-none bg-[#1C1C1F] border border-[#27272B] px-2 py-2.5 rounded-lg" />
 														</div>
+														<div>
+															Your name helps CARA guide you better. Your email? Just in case branding brilliance needs a follow-up. 😄
+														</div>
 													</div>
 												</div>
 												<button className="w-full absolute bottom-0 text-sm text-black font-semibold bg-white rounded-full py-3 px-4 disabled:bg-[#595959] disabled:text-black/60 z-10 disabled:cursor-not-allowed" disabled={stepThree} onClick={()=>handleThirdScreen()}>Continue</button>
@@ -325,11 +328,12 @@ const Main = () => {
 										>
 											<div className="relative h-[90vh] md:h-full z-[1]">
 												<div className="flex justify-between flex-row items-center mb-4">
-													<img src="/svg/chat.svg" alt="" className='w-8' />
+													<div className="flex items-center gap-3"><img src="/svg/chat.svg" alt="" className='w-8' /><span className="chat-gradient-text font-semibold">{" "}CARA</span></div>
 													<div className="flex gap-3 md:gap-0">
-														<button  onClick={()=>initializeNewChat()} className="rounded-full text-xs text-black font-semibold bg-white py-2 px-4">
+														<Button onClick={()=>initializeNewChat()} text="New Chat" size="small" customclassName="py-2 px-4" />
+														{/* <button  onClick={()=>initializeNewChat()} className="rounded-full text-xs text-black font-semibold bg-white py-2 px-4">
 															New Chat
-														</button>
+														</button> */}
 														<button className="rounded-full bg-white text-black p-2 block md:hidden" onClick={() => chatWindowAction(false)} >
 															<IconX className="leading-none text-sm h-5 w-5" />
 														</button>
@@ -551,11 +555,11 @@ Hi {name.split(" ")[0]}👋 I&apos;m <span className="chat-gradient-text font-se
 					}}
 					onClick={()=>chatWindowAction(true)}
 				>
-						<div className="w-[97px] h-[47px] 2xl:w-[121.25px] 2xl:h-[58.75px] flex-shrink-0 blur-[10px] absolute z-1"
+						<div className="w-[128px] h-[47px] 2xl:w-[121.25px] 2xl:h-[58.75px] flex-shrink-0 blur-[10px] absolute z-1"
 								style={{background: 'linear-gradient(225deg, #EBF8FC 8.33%, #7FB8EF 28.88%, #5142F1 48.46%, #1D1D29 77.96%)'}}
 						>
 						</div>
-						<div className="w-[97px] h-[47px] 2xl:w-[121.25px] 2xl:h-[58.75px] flex-shrink-0 flex justify-center items-center
+						<div className="w-[128px] h-[47px] 2xl:w-[121.25px] 2xl:h-[58.75px] flex-shrink-0 flex justify-center items-center
 							rounded-lg border border-white/50 overflow-hidden
 							shadow-md backdrop-blur-[39px]"
 								style={{
@@ -563,13 +567,13 @@ Hi {name.split(" ")[0]}👋 I&apos;m <span className="chat-gradient-text font-se
 										filter: 'drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25))'
 								}}
 							>
-							<div className="flex w-[89px] h-[39px] 2xl:w-[111.25px] 2xl:h-[48.75px] px-[10px] py-[7px] justify-center items-center gap-[6px]
+							<div className="flex w-[120px] h-[39px] 2xl:w-[111.25px] 2xl:h-[48.75px] px-[10px] py-[7px] justify-center items-center gap-[6px]
 							flex-shrink-0 rounded-[5px] custom-gradient"
 								style={{background: 'linear-gradient(215deg, #3B4F75 12.73%, #1B253E 40.36%, #101012 64.91%)'}}
 							>
 								<img src="/svg/chat.svg" alt="" className='w-6 2xl:w-7' />
 							<div className='bg-gradient-to-b from-[#ECF9FD] from-[12.87%] to-[#516DB1] to-[86.63%] bg-clip-text text-transparent text-md 2xl:!text-xl font-bold'>
-								Chat
+								CARA AI
 							</div>
 						</div>
 						</div>

@@ -300,22 +300,28 @@ const CardItem = ({item, index, activeButton, openPopup}) => {
 					</div>
 					<div className="flex justify-between items-center relative z-10">
 						<div className="flex gap-4 items-center">
-							<Link to={`/order/${item.id}`} prefetch="intent">
-								<Button text="Buy now" size="small" />
-							</Link>
-							<div>
-								<p className="font-semibold text-md md:text-lg">
-									${item.price}
-								</p>
-								{/* {item?.lessons && (
-									<p className="opacity-80 text-sm md:text-md">
-									{item.lessons} Lessons
+							{item?.soldOut ? <>
+								<Button text="Buy now" size="small" customclassName="opacity-50 cursor-not-allowed disabled no-pointer-events" />
+							</>:<>
+								<Link to={`/order/${item.id}`} prefetch="intent">
+									<Button text="Buy now" size="small" />
+								</Link>
+							</>}
+							{item?.soldOut ? <>
+							</>:<>
+								<div>
+									<p className="font-semibold text-md md:text-lg">
+										${item.price}
 									</p>
-								)} */}
-							</div>
+								</div>
+							</>}
 						</div>
 						{activeButton == 'book' ? <>
-							<Button text="View detail" size="smallin" onClick={() => openPopup(item)} />
+							{item?.soldOut ? <>
+								<div className="text-yellow-300 text-sm">New editions in progress</div>
+							</>:<>
+								<Button text="View detail" size="smallin" onClick={() => openPopup(item)} />
+							</>}
 						</> : <>
 							<Link to={`/courses/${item?.slug}`} prefetch="intent">
 								<Button text="View detail" size="smallin" />

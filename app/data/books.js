@@ -1,64 +1,9 @@
 export const BooksData = [
 	{
-		id: "684441e0498fae650236abba",
-		title: "Get Aligned: 10 Principles to Grow Your Internal Brand (e-book)",
-		price: 5.00,
-		imgSrc: "/images/Cover Get Aligned_page-0001.jpg",
-		description: [
-			{
-				type: "para",
-				data: "All about Internal Branding packed up in a comprehensive easy-to-read format, broken down to 10 fundamental principles that work. These principles provide the basics to build a successful Brand by aligning employee commitment to delivering the Brand promise of the organisation."
-			},
-			{
-				type: "para",
-				data: "Brands that want to be successful must tap into the full potential of their employees where they can activate their employees as powerful agents of change. For internal Branding to be successful, companies and organisations must begin with a strong Brand strategy that drives the Brand through operating principles in every area of the organisation. This book will provide you with key ideas that you can use to building your internal Brand and make it a permanent fixture in your organisation.",
-			}
-		]
-	},
-	{
-		id: "684441e0498fae650236abbb",
-		title: "Internal Branding: Building your Brand from Within (e-book)",
-		price: 20.00,
-		imgSrc: "/images/Cover Internal Branding_page-0001.jpg",
-		description: [
-			{
-				type: "para",
-				data: "Packed with powerful information and case studies, Internal Branding: Building your Brand from Within shows you how an effective internal Branding Programme can help your enterprise grow and move forward in today’s competitive economy.In this book, we reveal our proprietary Six-Step Internal Brand Strategy Action Plan.",
-			},
-			{
-				type: "list",
-				data: [
-					"Part One will help you to understand why internal Branding is so important. It will teach you the importance of your employees’ willingness to provide an excellent customer experience and the impact they have on your company’s overall performance.",
-					"Part Two focuses on what internal Branding is about. After carefully studying the five Cs of internal Branding you’ll be prepared to take the step towards an aligned internal Brand.",
-					"Part Three introduces the Six-Step Internal Brand Strategy Action plan (IBSA) and shows you step by step how you will get your employees aligned and a strong internal Brand implemented."
-				]
-			},
-			{
-				type: "para",
-				data: "You’ll find fascinating case studies of world-class Brands including Southwest Airlines, Google, Starbucks, Apple, Disney, and many more. At the end of each chapter we present key insights to remember and quick exercises to help you apply the information to your own company."
-			}
-		]
-	},
-	{
-		id: "684441e0498fae650236abbc",
-		title: "Stand Out! 30 Principles to Grow your Personal Brand",
-		price: 5.00,
-		imgSrc: "/images/Cover Stand Out_page-0001.jpg",
-		description: [
-			{
-				type: "para",
-				data: "Personal Branding is creating an asset out of who a person is and what they can do. A personal Brand is a strong personal identity based on a clear perception about what that person stands for and what sets them apart from others.",
-			},
-			{
-				type: "para",
-				data: "The 30 Principles you’ll find in this book will show you the best way to revolutionise your personal Brand, through basic points that are practical and comprehensive."
-			}
-		]
-	},
-	{
 		id: "684441e0498fae650236abbd",
 		title: "The Brand Playbook: 88 Game-Changing Strategies and Ideas To Win in the Marketplace (E-book)",
 		price: 25.00,
+		soldOut: false,
 		imgSrc: "/images/Cover Brand Playbook_page-0001.jpg",
 		description: [
 			{
@@ -101,9 +46,69 @@ export const BooksData = [
 		],
 	},
 	{
+		id: "684441e0498fae650236abbb",
+		title: "Internal Branding: Building your Brand from Within (e-book)",
+		price: 20.00,
+		soldOut: false,
+		imgSrc: "/images/Cover Internal Branding_page-0001.jpg",
+		description: [
+			{
+				type: "para",
+				data: "Packed with powerful information and case studies, Internal Branding: Building your Brand from Within shows you how an effective internal Branding Programme can help your enterprise grow and move forward in today’s competitive economy.In this book, we reveal our proprietary Six-Step Internal Brand Strategy Action Plan.",
+			},
+			{
+				type: "list",
+				data: [
+					"Part One will help you to understand why internal Branding is so important. It will teach you the importance of your employees’ willingness to provide an excellent customer experience and the impact they have on your company’s overall performance.",
+					"Part Two focuses on what internal Branding is about. After carefully studying the five Cs of internal Branding you’ll be prepared to take the step towards an aligned internal Brand.",
+					"Part Three introduces the Six-Step Internal Brand Strategy Action plan (IBSA) and shows you step by step how you will get your employees aligned and a strong internal Brand implemented."
+				]
+			},
+			{
+				type: "para",
+				data: "You’ll find fascinating case studies of world-class Brands including Southwest Airlines, Google, Starbucks, Apple, Disney, and many more. At the end of each chapter we present key insights to remember and quick exercises to help you apply the information to your own company."
+			}
+		]
+	},
+	{
+		id: "684441e0498fae650236abbc",
+		title: "Stand Out! 30 Principles to Grow your Personal Brand",
+		price: 5.00,
+		soldOut: false,
+		imgSrc: "/images/Cover Stand Out_page-0001.jpg",
+		description: [
+			{
+				type: "para",
+				data: "Personal Branding is creating an asset out of who a person is and what they can do. A personal Brand is a strong personal identity based on a clear perception about what that person stands for and what sets them apart from others.",
+			},
+			{
+				type: "para",
+				data: "The 30 Principles you’ll find in this book will show you the best way to revolutionise your personal Brand, through basic points that are practical and comprehensive."
+			}
+		]
+	},
+	{
+		id: "684441e0498fae650236abba",
+		title: "Get Aligned: 10 Principles to Grow Your Internal Brand (e-book)",
+		price: 5.00,
+		soldOut: false,
+		imgSrc: "/images/Cover Get Aligned_page-0001.jpg",
+		description: [
+			{
+				type: "para",
+				data: "All about Internal Branding packed up in a comprehensive easy-to-read format, broken down to 10 fundamental principles that work. These principles provide the basics to build a successful Brand by aligning employee commitment to delivering the Brand promise of the organisation."
+			},
+			{
+				type: "para",
+				data: "Brands that want to be successful must tap into the full potential of their employees where they can activate their employees as powerful agents of change. For internal Branding to be successful, companies and organisations must begin with a strong Brand strategy that drives the Brand through operating principles in every area of the organisation. This book will provide you with key ideas that you can use to building your internal Brand and make it a permanent fixture in your organisation.",
+			}
+		]
+	},
+	{
 		id: "684441e0498fae650236abbe",
 		title: "The Brand Theatre: Workbook (e-book)",
 		price: 20.00,
+		soldOut: false,
 		imgSrc: "/images/Cover TBT 2_page-0001.jpg",
 		description: [
 			{
@@ -128,6 +133,7 @@ export const BooksData = [
 		id: "684441e0498fae650236abbf",
 		title: "Stand Out! 30 Principles to Grow your Personal Brand (e-book)",
 		price: 5.00,
+		soldOut: false,
 		imgSrc: "/images/Cover Stand Out_page-0001.jpg",
 		description: [
 			{
@@ -144,6 +150,7 @@ export const BooksData = [
 		id: "684441e0498fae650236abc0",
 		title: "Turn Me On: A Guide to Personal Branding (e-book)",
 		price: 20.00,
+		soldOut: true,
 		imgSrc: "/images/TurnMeOn.jpg",
 		description: [
 			{
@@ -170,6 +177,7 @@ export const BooksData = [
 		id: "684441e0498fae650236abc1",
 		title: "Turn Me On: Workbook & Resource Kit (e-book)",
 		price: 20.00,
+		soldOut: true,
 		imgSrc: "/images/TurnMeOnWorkbook.jpg",
 		description: [
 			{
@@ -200,6 +208,7 @@ export const BooksData = [
 		id: "684441e0498fae650236abc2",
 		title: "The Brand Theatre: Staging Extraordinary Branded Customer Experiences (e-book)",
 		price: 20.00,
+		soldOut: false,
 		imgSrc: "/images/Cover TBT_page-0001.jpg",
 		description: [
 			{
@@ -232,6 +241,7 @@ export const BooksData = [
 		id: "684441e0498fae650236abc3",
 		title: "Get Aligned: 10 Principles to Grow Your Internal Brand",
 		price: 5.00,
+		soldOut: false,
 		imgSrc: "/images/Cover Get Aligned_page-0001.jpg",
 		description: [
 			{
