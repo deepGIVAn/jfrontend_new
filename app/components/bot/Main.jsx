@@ -555,11 +555,11 @@ Hi {name.split(" ")[0]}👋 I&apos;m <span className="chat-gradient-text font-se
 					}}
 					onClick={()=>chatWindowAction(true)}
 				>
-						<div className="w-[128px] h-[47px] 2xl:w-[121.25px] 2xl:h-[58.75px] flex-shrink-0 blur-[10px] absolute z-1"
+						<div className="w-[128px] h-[47px] 2xl:w-[146.25px] 2xl:h-[58.75px] flex-shrink-0 blur-[10px] absolute z-1"
 								style={{background: 'linear-gradient(225deg, #EBF8FC 8.33%, #7FB8EF 28.88%, #5142F1 48.46%, #1D1D29 77.96%)'}}
 						>
 						</div>
-						<div className="w-[128px] h-[47px] 2xl:w-[121.25px] 2xl:h-[58.75px] flex-shrink-0 flex justify-center items-center
+						<div className="w-[128px] h-[47px] 2xl:w-[146.25px] 2xl:h-[58.75px] flex-shrink-0 flex justify-center items-center
 							rounded-lg border border-white/50 overflow-hidden
 							shadow-md backdrop-blur-[39px]"
 								style={{
@@ -567,7 +567,7 @@ Hi {name.split(" ")[0]}👋 I&apos;m <span className="chat-gradient-text font-se
 										filter: 'drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25))'
 								}}
 							>
-							<div className="flex w-[120px] h-[39px] 2xl:w-[111.25px] 2xl:h-[48.75px] px-[10px] py-[7px] justify-center items-center gap-[6px]
+							<div className="flex w-[120px] h-[39px] 2xl:w-[136.25px] 2xl:h-[48.75px] px-[10px] py-[7px] justify-center items-center gap-[6px]
 							flex-shrink-0 rounded-[5px] custom-gradient"
 								style={{background: 'linear-gradient(215deg, #3B4F75 12.73%, #1B253E 40.36%, #101012 64.91%)'}}
 							>

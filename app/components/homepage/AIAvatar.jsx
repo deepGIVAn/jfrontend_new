@@ -103,6 +103,10 @@ const AIAvatar = () => {
 
   }, { scope: containerRef });
 
+  const handleBotNavigate = () => {
+    window.location.href = "https://www.avatar.deepgivan.com";
+  };
+
   return (
     <div className="bg-dark-100 text-white relative pb-[20px]" ref={containerRef}>
       <div>
@@ -172,7 +176,7 @@ const AIAvatar = () => {
         </div>
       </div>
       <div className="flex justify-center explore-button">
-        <Button text="Explore More" size="large" />
+        <Button text="Talk to Dr. Jerome Joseph AI TWIN" size="large" onClick={handleBotNavigate} />
       </div>
     </div>
   );
