@@ -19,8 +19,8 @@ const AboutHeroSection = () => {
 
 			<div className="absolute !z-0 !top-0 !right-0 max-h-[90vh] w-auto">
 				<div className="relative">
-					<img src="/images/about_herobackground_vetcso.avif" alt="min-h-[90vh] max-h-[100vh] relative w-full object-cover hidden md:block" />
-					<img src="/images/about_hero_mobile_uyd3hz.avif" alt="min-h-[90vh] max-h-[100vh] relative w-full object-cover md:hidden" />
+					<img src="/images/about_herobackground_vetcso.avif" alt=""  className="min-h-[90vh] max-h-[100vh] relative w-full object-cover hidden md:block" />
+					<img src="/images/about_hero_mobile_uyd3hz.avif" alt="" className="min-h-[90vh] max-h-[100vh] relative w-full object-cover md:hidden" />
 					{/* <AdvancedImage cldImg={about_hero} loading="lazy" className="min-h-[90vh] max-h-[100vh] relative w-full object-cover hidden md:block" /> */}
 					{/* <AdvancedImage cldImg={about_hero_mobile} loading="lazy" className="min-h-[90vh] max-h-[100vh] relative w-full object-cover md:hidden" /> */}
 					<div className="absolute inset-0 bg-gradient-to-t z-10 from-dark-100 via-transparent to-transparent block md:hidden"></div>

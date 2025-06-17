@@ -14,8 +14,9 @@ export async function loader({params, request}) {
 	const session = await getSession(request.headers.get("Cookie"));
 
 	if (!session.has("user")) {
-		const returnTo = encodeURIComponent(request.url);
-		return redirect(`${Routespath.signin}?return_path=${returnTo}`);
+		// const returnTo = encodeURIComponent(request.url);
+		// return redirect(`${Routespath.signin}?return_path=${returnTo}`);
+		return redirect(`${Routespath.signin}`);
 	}
 
 	const { order_id } = params;

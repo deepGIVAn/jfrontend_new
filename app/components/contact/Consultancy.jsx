@@ -4,7 +4,7 @@
 import Button from "../Button"
 import SectionTitle from "../SectionTitle"
 
-const Consultancy = () => {
+const Consultancy = ({gotoContactForm}) => {
   return (
     <div className="bg-dark-100 relative text-white">
         <img src="/images/contact_schedule.avif" alt="" className="h-[34rem] w-full object-cover" />
@@ -16,7 +16,7 @@ const Consultancy = () => {
                     <SectionTitle text="Schedule a consultation" className="uppercase text-white sf-inter-heading text-3xl md:text-5xl font-bold md:leading-[56px] mb-3" />
                     {/* <div className="" style={headingShadowStyle}></div> */}
                     <div className="text-md opacity-60 mb-9">Want to discuss your needs directly? Use the scheduling tool below to book a one-on-one consultation with Dr. Jerome Joseph</div>
-                    <Button text="Book Your Consultation Now" size="large" />
+                    <Button text="Book Your Consultation Now" size="large" onClick={()=>gotoContactForm()} />
                 </div>
             </div>
         </div>

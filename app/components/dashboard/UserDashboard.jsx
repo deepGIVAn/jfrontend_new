@@ -231,7 +231,7 @@ export default function UserDashboard({user}) {
       You haven&apos;t enrolled in any courses yet.
     </h2>
     <Link
-      to="/courses"
+      to="/dashboard?page=courses"
       className="inline-flex items-center px-4 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
     >
       Browse Courses
@@ -271,7 +271,7 @@ export default function UserDashboard({user}) {
 						<div className="col-span-1 md:col-span-7 grid grid-cols-2 gap-4">
 							{stats.map((stat, index) => (
 								<div key={index} className="bg-gradient-to-br from-[#A6B2EB08] to-[#A6B2EB03] p-[1.5px] rounded-xl">
-									<div className="bg-white/10 backdrop-blur-[44px] rounded-xl p-6 py-4 h-full flex items-center">
+									<div className="bg-white/10 backdrop-blur-[44px] rounded-xl p-6 py-4 h-full flex md:items-center flex-col gap-3 md:flex-row">
 										<div className="mr-4">
 											<div
 												className={`w-12 h-12 rounded-lg flex items-center justify-center`}
@@ -292,7 +292,7 @@ export default function UserDashboard({user}) {
 				</div>
 
 				{/* Dashboard Tabs */}
-				<div className='bg-dark-100 pt-28 sticky top-0 z-[10]'>
+				<div className='bg-dark-100 pt-12 md:pt-28 sticky top-0 z-[10]'>
 					<div className="max-w-7xl mx-auto px-4 md:px-8">
 						<div className="flex overflow-x-auto hide-scrollbar">
 							{['Overview', 'Courses', 'Books', 'Purchase History', 'Settings'].map((tab) => (
@@ -313,7 +313,7 @@ export default function UserDashboard({user}) {
 					</div>
 				</div>
 
-				<div className="mb-12 bg-white text-black pb-24">
+				<div className="mb-12 bg-white text-black pb-24 px-4 md:px-8">
 					{/* Overview Tab */}
 					{activeTab === 'overview' && (
 						<>

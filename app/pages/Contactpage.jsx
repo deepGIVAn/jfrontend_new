@@ -5,15 +5,28 @@ import ContactHeroSection from "../components/contact/ContactHeroSection"
 import Enquiryform from "../components/contact/Enquiryform"
 import Faq from "../components/contact/Faq"
 import Whywork from "../components/contact/Whywork"
+import { useLenis } from "../components/LenisProvider"
 import WebLayout from "../layouts/WebLayout"
 
 const Contactpage = () => {
+	const lenis = useLenis();
+	
+	const gotoContactForm = () => {
+		// Scroll to the element after state update
+		setTimeout(() => {
+			const element = document.getElementById(`contact-form`);
+			if (element && lenis.current) {
+				lenis.current.scrollTo(element, { offset: -110, duration: 1.5 });
+			}
+		}, 100);
+	}
+	
 	return (
 		<WebLayout>
 			<div className="bg-dark-100">
 				<ContactHeroSection />
 				<Enquiryform />
-				<Consultancy />
+				<Consultancy gotoContactForm={gotoContactForm} />
 				<Faq />
 				<Whywork />
 			</div>

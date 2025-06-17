@@ -1,6 +1,6 @@
 // import React from 'react'
 
-import { IconPlayerPlayFilled } from "@tabler/icons-react"
+// import { IconPlayerPlayFilled } from "@tabler/icons-react"
 import AnimatedTitle from "../AnimatedTitle"
 import SectionTitle from "../SectionTitle"
 import Button from "../Button"
@@ -16,11 +16,11 @@ const InteracttoAi = () => {
       <div className="max-w-6xl 2xl:max-w-[1440px] m-auto py-[40px] md:py-[70px] px-4 xl:px-0">
         <div className="max-w-5xl 2xl:max-w-6xl m-auto">
           <SectionTitle
-            text="How to Interact with Dr. Jerome&apos;s AI"
+            text="MEET DR. JEROME'S AI TWIN"
             className="uppercase text-white sf-inter-heading text-center text-3xl md:text-5xl font-bold mb-3 md:mb-4"
           />
           <AnimatedTitle
-            title="A Collaborative Journey to Sustainable Success"
+            title="Ask questions. Get insights. Explore branding like never before."
             containerClass="!uppercase !text-white !sf-inter-heading !text-center !font-bold text-md md:!text-2xl !mb-4 leading-none"
           />
           <div className="text-sm md:text-lg text-white/60 font-medium text-center mb-6 md:mb-10">
