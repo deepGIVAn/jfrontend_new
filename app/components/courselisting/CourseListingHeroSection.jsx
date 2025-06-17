@@ -1,16 +1,16 @@
-import { AdvancedImage } from "@cloudinary/react";
+// import { AdvancedImage } from "@cloudinary/react";
 import { headingShadowSecondStyle } from "../../lib/utils";
-import { getCldImage } from "../../lib/cloud";
+// import { getCldImage } from "../../lib/cloud";
 
 export default function CourseListingHeroSection() {
-	const ai_hero = getCldImage('images/1a_1_1_smpnkz', 2500);
+	// const ai_hero = getCldImage('images/1a_1_1_smpnkz', 2500);
 
 	return (
 		<div className="bg-dark-100 h-screen relative">
 			<div className="absolute !z-0 !top-0 !right-0 min-h-[80vh] w-auto">
 				<div className="!relative">
-					<AdvancedImage cldImg={ai_hero} loading="lazy" className="min-h-[60vh] object-cover md:min-h-[80vh] md:hidden" />
-					<AdvancedImage cldImg={ai_hero} loading="lazy" className="min-h-[60vh] object-cover md:min-h-[80vh] hidden md:block" />
+					<img src="/images/1a_1_1_smpnkz.avif" alt="lazy" className="min-h-[60vh] object-cover md:min-h-[80vh] md:hidden" />
+					<img src="/images/1a_1_1_smpnkz.avif" alt="lazy" className="min-h-[60vh] object-cover md:min-h-[80vh] hidden md:block" />
 					<div className="absolute inset-0 bg-gradient-to-r z-10 from-dark-100 to-transparent hidden md:block"></div>
 					<div className="absolute top-[40vh] inset-0 bg-gradient-to-t z-10 from-dark-100 to-transparent block md:hidden h-[20vh]"></div>
 				</div>

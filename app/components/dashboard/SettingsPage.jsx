@@ -1,14 +1,32 @@
 import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from '@remix-run/react';
-import { IconCamera, IconEye, IconEyeOff } from '@tabler/icons-react';
+import { IconCamera, IconEye, IconEyeOff, IconX } from '@tabler/icons-react';
 import clsx from 'clsx';
 import 'react-phone-number-input/style.css';
 import PhoneInput from 'react-phone-number-input';
 import { inputFloatingClasses, labelFloatingClasses } from '../../lib/utils';
 import Button from '../Button';
+import { useAuthService } from '../../services/authService';
 
 export default function SettingsPage({user}) {
+  console.log(user);
   const navigate = useNavigate();
+  const { getProfile } = useAuthService();
+  
+  const profile = async() => {
+    if (!profileData) {
+      const res = await getProfile({user});
+      if (res?.status == 200) {
+        setProfileData(res?.data?.data);
+      }
+    }
+  } 
+
+  const [profileData, setProfileData] = useState(null);
+
+  useEffect(() => {
+    profile();
+  }, [])
 
   // State for form fields
   const [fullName, setFullName] = useState('');
@@ -18,6 +36,7 @@ export default function SettingsPage({user}) {
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [selectedImage, setSelectedImage] = useState(null);
 
   // Error states
   const [fullNameError, setFullNameError] = useState('');
@@ -69,8 +88,21 @@ export default function SettingsPage({user}) {
   const handleFileChange = (e) => {
     const file = e.target.files[0];
     if (file) {
-      // Handle file upload logic here
+      // Create URL for image preview
+      const imageUrl = URL.createObjectURL(file);
+      setSelectedImage({ file, url: imageUrl });
       console.log('File selected:', file.name);
+    }
+  };
+
+  const handleRemoveImage = () => {
+    if (selectedImage) {
+      URL.revokeObjectURL(selectedImage.url);
+      setSelectedImage(null);
+      // Reset the file input
+      if (fileInputRef.current) {
+        fileInputRef.current.value = '';
+      }
     }
   };
 
@@ -208,13 +240,34 @@ export default function SettingsPage({user}) {
           <form onSubmit={handlePersonalDetailsSave}>
             <div className="mb-6">
               <p className="text-sm text-gray-500 mb-2">Upload profile picture</p>
-              <button
-                type="button"
-                className="w-16 h-16 rounded-full bg-gray-200 flex items-center justify-center cursor-pointer relative border-0"
-                onClick={handleProfilePictureClick}
-                aria-label="Upload profile picture"
-              >
-                <IconCamera size={24} className="text-gray-500 absolute" />
+              <div className="flex items-center space-x-4">
+                {selectedImage ? (
+                  <div className="relative">
+                    <img 
+                      src={selectedImage.url} 
+                      alt="Profile Preview" 
+                      className="w-16 h-16 rounded-full object-cover"
+                    />
+                    <button
+                      type="button"
+                      onClick={handleRemoveImage}
+                      className="absolute -top-2 -right-2 bg-red-500 rounded-full p-1 text-white border-2 border-white"
+                      aria-label="Remove image"
+                    >
+                      <IconX size={14} />
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    className="w-16 h-16 rounded-full bg-gray-200 flex items-center justify-center cursor-pointer relative border-0"
+                    onClick={handleProfilePictureClick}
+                    aria-label="Upload profile picture"
+                  >
+                    <IconCamera size={24} className="text-gray-500 absolute" />
+                  </button>
+                )}
+                
                 <input
                   type="file"
                   ref={fileInputRef}
@@ -222,7 +275,7 @@ export default function SettingsPage({user}) {
                   accept="image/*"
                   onChange={handleFileChange}
                 />
-              </button>
+              </div>
             </div>
             <div className="space-y-4">
               <div className="relative">
@@ -262,7 +315,7 @@ export default function SettingsPage({user}) {
                   placeholder="Phone number"
                   value={phoneNumber}
                   onChange={setPhoneNumber}
-                  className={phoneNumberError ? "!border-red-500" : "!border-gray-200"}
+                  className={phoneNumberError ? "!border-red-500" : "!border-gray-200 border-b"}
                 />
                 {phoneNumberError && <p className="text-red-500 text-xs mt-1">{phoneNumberError}</p>}
               </div>

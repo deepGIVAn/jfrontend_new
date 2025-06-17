@@ -1,14 +1,13 @@
 // import React from 'react'
-import { AdvancedImage } from '@cloudinary/react';
-import { getCldImage } from '../../lib/cloud';
+// import { AdvancedImage } from '@cloudinary/react';
+// import { getCldImage } from '../../lib/cloud';
 import { headingShadowSecondStyle } from '../../lib/utils'
 // import Button from '../Button'
 // import SectionTitle from '../SectionTitle'
 
 const StrategicHeroSection = () => {
-  const about_hero = getCldImage(`images/2_1_qq7jft`, 3000);
-  const personal_hero_mobile = getCldImage(`images/strategic_hero_mobile_yfetcj`, 1000);
-  
+  // const about_hero = getCldImage(`images/2_1_qq7jft`, 3000);
+  // const personal_hero_mobile = getCldImage(`images/strategic_hero_mobile_yfetcj`, 1000);
   
   return (
   <div className="h-[100vh] w-full bg-dark-100 relative">
@@ -18,8 +17,8 @@ const StrategicHeroSection = () => {
     <img src="/svg/about_vector1.svg" alt="" className="absolute !z-20 w-[30%] hidden xl:block" />
     <img src="/svg/about_vector2.svg" alt="" className="absolute !z-20 top-[9vh] w-[40%] hidden xl:block" />
   
-    <AdvancedImage cldImg={about_hero} loading="lazy" className="absolute !z-0 !top-0 object-cover xl:object-contain !right-0 min-h-[90vh] max-h-[100vh] hidden md:block" />
-    <AdvancedImage cldImg={personal_hero_mobile} loading="lazy" className="absolute !z-0 !top-0 object-cover xl:object-contain !right-0 min-h-[90vh] max-h-[100vh] md:hidden" />
+    <img src="/images/2_1_qq7jft.avif" alt="" className="absolute !z-0 !top-0 object-cover xl:object-contain !right-0 min-h-[90vh] max-h-[100vh] hidden md:block" />
+    <img src="/images/strategic_hero_mobile_yfetcj.avif" alt="" className="absolute !z-0 !top-0 object-cover xl:object-contain !right-0 min-h-[90vh] max-h-[100vh] md:hidden" />
   
     <img src="/svg/about_left_down.svg" alt="left" className="absolute !z-20 left-0 bottom-0 w-[90%] translate-y-[40%]" />
     <img src="/svg/about_right_down.svg" alt="right" className="absolute !z-20 xl:right-[-40rem] bottom-0 w-[92%] h-auto translate-y-[50%]" />

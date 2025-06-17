@@ -1,10 +1,10 @@
 // import React from 'react'
-import { AdvancedImage } from "@cloudinary/react"
-import { getCldImage} from "../../lib/cloud"
+// import { AdvancedImage } from "@cloudinary/react"
+// import { getCldImage} from "../../lib/cloud"
 import { headingShadowSecondStyle } from "../../lib/utils";
 
 const MeetingHeroSection = () => {
-	const personal_hero = getCldImage(`images/meeting_hero_section_background_qmixja`, 3000);
+	// const personal_hero = getCldImage(`images/meeting_hero_section_background_qmixja`, 3000);
 
 	return (
 	<div className="bg-dark-100 h-screen relative">
@@ -15,8 +15,8 @@ const MeetingHeroSection = () => {
 		<img src="/svg/about_vector2.svg" alt="" className="absolute !z-20 top-[9vh] w-[40%] hidden xl:block" />
 		<div className="absolute !z-0 !top-0 !right-0 max-h-[90vh] w-auto">
 			<div className="relative">
-				<AdvancedImage cldImg={personal_hero} loading="lazy" className="min-h-[90vh] max-h-[100vh] relative w-full object-cover hidden md:block md:right-[-1rem]" />
-				<img src="/images/meeting_hero_section_background_qmixja.jpg" alt="" loading="lazy" className="min-h-[90vh] max-h-[100vh] relative w-full object-cover md:right-[-1rem] md:hidden" />
+				<img src="/images/meeting_hero_section_background_qmixja.avif" alt="" className="min-h-[90vh] max-h-[100vh] relative w-full object-cover hidden md:block md:right-[-1rem]" />
+				<img src="/images/meeting_hero_section_background_qmixja.jpg" alt="" className="min-h-[90vh] max-h-[100vh] relative w-full object-cover md:right-[-1rem] md:hidden" />
 				<div className="absolute inset-0 bg-gradient-to-r z-10 from-dark-100 to-transparent"></div>
 			</div>
 		</div>

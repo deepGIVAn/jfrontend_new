@@ -1,21 +1,21 @@
 // import React from 'react'
-import { getCldImage } from '../../lib/cloud'
-import { AdvancedImage } from '@cloudinary/react';
+// import { getCldImage } from '../../lib/cloud'
+// import { AdvancedImage } from '@cloudinary/react';
 import { headingShadowSecondStyle } from '../../lib/utils';
-import { Link } from '@remix-run/react';
-import Button from '../Button';
-import { Routespath } from '../../lib/routes';
+// import { Link } from '@remix-run/react';
+// import Button from '../Button';
+// import { Routespath } from '../../lib/routes';
 
 const KeyHeroSection = () => {
-  const key_hero = getCldImage('images/keynotes_hero_section_11zon_bd57kk', 2500);
-  const key_hero_mobile = getCldImage('images/keynotes_hero_mobile_hmghus', 1000);
+  // const key_hero = getCldImage('images/keynotes_hero_section_11zon_bd57kk', 2500);
+  // const key_hero_mobile = getCldImage('images/keynotes_hero_mobile_hmghus', 1000);
 
   return (
     <div className='bg-[#0b0d11] h-screen relative'>
 			<div className="absolute !z-0 !top-0 !right-0 max-h-[90vh] w-auto">
 				<div className="relative">
-          <AdvancedImage cldImg={key_hero} loading="lazy" className="min-h-[90vh] max-h-[100vh] relative w-full object-cover hidden md:block" />
-          <AdvancedImage cldImg={key_hero_mobile} loading="lazy" className="min-h-[90vh] max-h-[100vh] relative w-full object-cover md:hidden" />
+          <img src="/images/keynotes_hero_section_11zon_bd57kk.avif" alt="lazy" className="min-h-[90vh] max-h-[100vh] relative w-full object-cover hidden md:block" />
+          <img src="/images/keynotes_hero_mobile_hmghus.avif" alt="lazy" className="min-h-[90vh] max-h-[100vh] relative w-full object-cover md:hidden" />
 					<div className="absolute inset-0 bg-gradient-to-t z-10 from-dark-100 via-transparent to-transparent block md:hidden"></div>
 				</div>
 			</div>

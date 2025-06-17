@@ -1,19 +1,19 @@
 // import React from 'react'
 
-import { AdvancedImage } from "@cloudinary/react";
-import { getCldImage } from "../../lib/cloud";
+// import { AdvancedImage } from "@cloudinary/react";
+// import { getCldImage } from "../../lib/cloud";
 import { headingShadowSecondStyle } from "../../lib/utils"
 
 const MasterHeroSection = () => {
-	const personal_hero = getCldImage(`images/meeting_hero_section_gceqtu`, 3000);
-	const master_hero_mobile = getCldImage(`images/masterclass_hero_mobile_oxyxfw`, 1000);
+	// const personal_hero = getCldImage(`images/meeting_hero_section_gceqtu`, 3000);
+	// const master_hero_mobile = getCldImage(`images/masterclass_hero_mobile_oxyxfw`, 1000);
 	
 	return (
 	<div className="bg-dark-100 h-screen relative">
 		<div className="absolute !z-0 !top-0 !right-0 max-h-[90vh] w-auto">
 			<div className="relative">
-				<AdvancedImage cldImg={personal_hero} loading="lazy" className="min-h-[90vh] max-h-[97vh] relative object-cover xl:right-[-10rem] hidden md:block" />
-				<AdvancedImage cldImg={master_hero_mobile} loading="lazy" className="min-h-[90vh] max-h-[97vh] relative object-cover xl:right-[-10rem] md:hidden" />
+				<img src="/images/meeting_hero_section_gceqtu.avif" alt="lazy" className="min-h-[90vh] max-h-[97vh] relative object-cover xl:right-[-10rem] hidden md:block" />
+				<img src="/images/masterclass_hero_mobile_oxyxfw.avif" alt="lazy" className="min-h-[90vh] max-h-[97vh] relative object-cover xl:right-[-10rem] md:hidden" />
 				<div className="absolute inset-0 bg-gradient-to-t z-10 from-dark-100 to-transparent md:hidden"></div>
 				<div className="absolute inset-0 bg-gradient-to-r z-10 from-dark-100 to-transparent hidden md:block"></div>
 			</div>

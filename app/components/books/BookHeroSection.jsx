@@ -1,10 +1,10 @@
 // import React from 'react'
-import { getCldImage } from "../../lib/cloud";
+// import { getCldImage } from "../../lib/cloud";
 import { headingShadowSecondStyle } from "../../lib/utils";
-import { AdvancedImage } from '@cloudinary/react';
+// import { AdvancedImage } from '@cloudinary/react';
 
 export default function BookHeroSection() {
-	const book_hero = getCldImage('images/books_listing_image_fmkkfd', 2000);
+	// const book_hero = getCldImage('images/books_listing_image_fmkkfd', 2000);
 
 	return (
 		<div className='bg-dark-100 h-screen relative'>
@@ -25,7 +25,7 @@ export default function BookHeroSection() {
 					</div>
 					<div className="mt-36 lg:mt-0 w-full lg:w-auto lg:max-w-[30%] flex justify-center lg:justify-end">
 						<div className="relative overflow-hidden rounded-xl">
-							<AdvancedImage cldImg={book_hero} loading="lazy" className="max-w-[70%] m-auto lg:max-w-[100%]" />
+							<img src="/images/books_listing_image_fmkkfd.avif" alt="lazy" className="max-w-[70%] m-auto lg:max-w-[100%]" />
 						</div>
 					</div>
 				</div>

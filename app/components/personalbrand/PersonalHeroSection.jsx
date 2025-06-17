@@ -1,11 +1,11 @@
 // import React from 'react'
-import { AdvancedImage } from "@cloudinary/react"
-import { getCldImage} from "../../lib/cloud"
+// import { AdvancedImage } from "@cloudinary/react"
+// import { getCldImage} from "../../lib/cloud"
 import { headingShadowStyle } from "../../lib/utils";
 
 const PersonalHeroSection = () => {
-  const personal_hero = getCldImage(`images/3_zazyam`, 2500);
-  const personal_hero_mobile = getCldImage(`images/personal_branding_mobile_y2nbjz`, 2500);
+  // const personal_hero = getCldImage(`images/3_zazyam`, 2500);
+  // const personal_hero_mobile = getCldImage(`images/personal_branding_mobile_y2nbjz`, 2500);
 
   return (
   <div className="bg-dark-100 h-screen relative">
@@ -17,8 +17,8 @@ const PersonalHeroSection = () => {
 
     <div className="absolute !z-0 !top-0 !right-0 max-h-[90vh] w-auto">
       <div className="relative">
-        <AdvancedImage cldImg={personal_hero} loading="lazy" className="min-h-[90vh] xl:min-h-[40vh] max-h-[97vh] relative w-full object-cover xl:right-[-10rem] hidden md:block" />
-        <AdvancedImage cldImg={personal_hero_mobile} loading="lazy" className="min-h-[90vh] xl:min-h-[40vh] max-h-[97vh] relative w-full object-cover xl:right-[-10rem] md:hidden" />
+        <img src="/images/3_zazyam.avif" alt="lazy" className="min-h-[90vh] xl:min-h-[40vh] max-h-[97vh] relative w-full object-cover xl:right-[-10rem] hidden md:block" />
+        <img src="/images/personal_branding_mobile_y2nbjz.avif" alt="lazy" className="min-h-[90vh] xl:min-h-[40vh] max-h-[97vh] relative w-full object-cover xl:right-[-10rem] md:hidden" />
         <div className="absolute inset-0 bg-gradient-to-r z-10 from-dark-100 to-transparent hidden md:block"></div>
       </div>
     </div>
