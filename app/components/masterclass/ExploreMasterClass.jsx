@@ -206,51 +206,51 @@ const ExploreMasterClass = () => {
 									<div className="grid grid-cols-1 lg:grid-cols-2 gap-6 p-4 xl:p-8 relative overflow-hidden">
 											{index == 0 && (
 												<>
-													<img src="https://res.cloudinary.com/jeromedev/image/upload/v1745754146/images/masterclasses/masterclass_d_1_rm6yeq.png" alt="" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
-													<img src="https://res.cloudinary.com/jeromedev/image/upload/v1745754142/images/masterclasses/masterclass_m_1_nkwiqk.png" alt="" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_d_1_rm6yeq.png" alt="" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_m_1_nkwiqk.png" alt="" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 												</>
 											)}
 											{index == 1 && (
 												<>
-													<img src="https://res.cloudinary.com/jeromedev/image/upload/v1745754146/images/masterclasses/masterclass_d_2_r6qxio.png" alt="" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
-													<img src="https://res.cloudinary.com/jeromedev/image/upload/v1745754142/images/masterclasses/masterclass_m_2_cjtdzy.png" alt="" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_d_2_r6qxio.png" alt="" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_m_2_cjtdzy.png" alt="" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 												</>
 												// <img src="/images/masterclass2back.png" alt="" className="absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 											)}
 											{index == 2 && (
 												<>
-													<img src="https://res.cloudinary.com/jeromedev/image/upload/v1745754146/images/masterclasses/masterclass_d_3_sntbbf.png" alt="" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
-													<img src="https://res.cloudinary.com/jeromedev/image/upload/v1745754142/images/masterclasses/masterclass_m_3_xcft3z.png" alt="" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_d_3_sntbbf.png" alt="" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_m_3_xcft3z.png" alt="" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 												</>
 											)}
 											{index == 3 && (
 												<>
-													<img src="https://res.cloudinary.com/jeromedev/image/upload/v1745754146/images/masterclasses/masterclass_d_4_zptazf.png" alt="" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
-													<img src="https://res.cloudinary.com/jeromedev/image/upload/v1745754142/images/masterclasses/masterclass_m_4_mxdjuy.png" alt="" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_d_4_zptazf.png" alt="" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_m_4_mxdjuy.png" alt="" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 												</>
 											)}
 											{index == 4 && (
 												<>
-													<img src="https://res.cloudinary.com/jeromedev/image/upload/v1745754146/images/masterclasses/masterclass_d_5_vjsvne.png" alt="" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
-													<img src="https://res.cloudinary.com/jeromedev/image/upload/v1745754142/images/masterclasses/masterclass_m_5_dxuxrc.png" alt="" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_d_5_vjsvne.png" alt="" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_m_5_dxuxrc.png" alt="" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 												</>
 											)}
 											{index == 5 && (
 												<>
-													<img src="https://res.cloudinary.com/jeromedev/image/upload/v1745754146/images/masterclasses/masterclass_d_6_s37qvx.png" alt="" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
-													<img src="https://res.cloudinary.com/jeromedev/image/upload/v1745754142/images/masterclasses/masterclass_m_6_hs8onl.png" alt="" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_d_6_s37qvx.png" alt="" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_m_6_hs8onl.png" alt="" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 												</>
 											)}
 											{index == 6 && (
 												<>
-													<img src="https://res.cloudinary.com/jeromedev/image/upload/v1745754146/images/masterclasses/masterclass_d_7_cdojpn.png" alt="" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
-													<img src="https://res.cloudinary.com/jeromedev/image/upload/v1745754142/images/masterclasses/masterclass_m_7_ls6gay.png" alt="" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_d_7_cdojpn.png" alt="" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_m_7_ls6gay.png" alt="" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 												</>
 											)}
 											{index == 7 && (
 												<>
-													<img src="https://res.cloudinary.com/jeromedev/image/upload/v1745754146/images/masterclasses/masterclass_d_8_udfirl.png" alt="" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
-													<img src="https://res.cloudinary.com/jeromedev/image/upload/v1745754142/images/masterclasses/masterclass_m_8_lgmazk.png" alt="" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_d_8_udfirl.png" alt="" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_m_8_lgmazk.png" alt="" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 												</>
 											)}
 											<div className="relative z-10">
