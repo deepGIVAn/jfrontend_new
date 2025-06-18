@@ -40,10 +40,10 @@ const BusinessImages = [
 		id: "videos/Untitled_design_2_gotfr3",
 		type: "video",
 	},
-	// {
-	// 	image: "/images/excellence5.avif",
-	// 	type: "image",
-	// },
+	{
+		image: "/images/excellence9.avif",
+		type: "image",
+	},
 	{
 		image: "/images/excellence6.avif",
 		// type: "image",
