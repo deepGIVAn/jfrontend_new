@@ -10,19 +10,29 @@ const BusinessImages = [
 	// 	image: "/images/excellence1.avif",
 	// 	type: "image",
 	// },
-	{
-		image: "/images/excellence2.avif",
-		id: "videos/PERSONAL_BRAND_COACHING_ffgbxd",
-		type: "video",
-		// type: "image",
-	},
+	// {
+	// 	image: "/images/excellence2.avif",
+	// 	id: "videos/PERSONAL_BRAND_COACHING_ffgbxd",
+	// 	type: "video",
+	// 	// type: "image",
+	// },
 	// {
 	// 	image: "/images/excellence3.avif",
 	// 	type: "image",
 	// },
 	{
 		image: "/images/excellence4.avif",
-		id: 'videos/BUSINESS_ONLINE_ACADEMY_yy1skd',
+		id: 'Business_Online_Academy2_mikrbm',
+		type: "video",
+	},
+	{
+		image: "/images/excellence4.avif",
+		id: 'Prasonal_Brand_Coaching_ljuxcb',
+		type: "video",
+	},
+	{
+		image: "/images/excellence4.avif",
+		id: 'Brand_Purpose_and_Leadership_lohwfk',
 		type: "video",
 	},
 	{
@@ -30,20 +40,20 @@ const BusinessImages = [
 		id: "videos/Untitled_design_2_gotfr3",
 		type: "video",
 	},
-	{
-		image: "/images/excellence5.avif",
-		type: "image",
-	},
+	// {
+	// 	image: "/images/excellence5.avif",
+	// 	type: "image",
+	// },
 	{
 		image: "/images/excellence6.avif",
 		// type: "image",
 		type: "video",
-		id: "videos/BRAND_TRANSFORMATION_POWER_aemdxd",
+		id: "Brand_Transformation_Power_tdto5c",
 	},
-	{
-		image: "/images/excellence7.avif",
-		type: "image",
-	},
+	// {
+	// 	image: "/images/excellence7.avif",
+	// 	type: "image",
+	// },
 	// {
 	// 	image: "/images/excellence8.avif",
 	// 	type: "image",

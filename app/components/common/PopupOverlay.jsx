@@ -16,7 +16,14 @@ const PopupOverlay = ({ isOpen, onClose, children }) => {
 			document.body.style.overflow = "";
 			if (lenis?.current) lenis.current.start();
 		}
+		const handleKeyDown = (e) => {
+			if (e.key === "Escape") {
+				onClose && onClose();
+			}
+		};
+		document.addEventListener("keydown", handleKeyDown);
 		return () => {
+			document.removeEventListener("keydown", handleKeyDown);
 			document.body.style.overflow = "";
 			if (lenis?.current) lenis.current.start();
 		};
