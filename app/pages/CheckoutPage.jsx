@@ -1,18 +1,22 @@
-import { IconExclamationCircle, IconLockFilled, IconX } from "@tabler/icons-react";
+import { IconAlertCircle, IconExclamationCircle, IconLockFilled, IconX } from "@tabler/icons-react";
 import { useNavigate } from "@remix-run/react";
 import WebLayout from "../layouts/WebLayout";
 import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
 import { API_URL, PAYPAL_CLIENT_ID } from "../env";
 import { useEffect, useState, useRef } from "react";
+import { toast } from "sonner";
+import { usePaymentServicing } from "../services/paymentService";
 
 export default function CheckoutPage({order_id, order, user}) {
-	console.log(order_id, user);
+	// console.log(order_id, user);
 	const navigate = useNavigate();
+	const { applyCoupon } = usePaymentServicing();
 	
 	const [showCoupon, setShowCoupon] = useState(false);
-	const [discountCode, setDiscountCode] = useState('');
+	const [discountCode, setDiscountCode] = useState(null);
 	const [isChecked, setIsChecked] = useState(false);
 	const [totalAmount, setTotalAmount] = useState(order?.price);
+	const [couponApplied, setCouponApplied] = useState(false);
 
 	const initialOptions = {
 		clientId: PAYPAL_CLIENT_ID,
@@ -29,7 +33,7 @@ export default function CheckoutPage({order_id, order, user}) {
 	useEffect(() => {
 		intervalRef.current = setInterval(() => {
 			console.log("Interval running...");
-			if (showCoupon && discountCode == '') {
+			if (showCoupon && discountCode == null) {
 				setShowCoupon(false);
 				clearInterval(intervalRef.current);
 			} else {
@@ -49,10 +53,11 @@ export default function CheckoutPage({order_id, order, user}) {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json",
+					"Authorization" : user?.token ? `Bearer ${user.token}` : ''
 				},
 				body: JSON.stringify({
-					// order_id: order_id,
-					// user_id: user.id,
+					product_id: order_id,
+					coupon_code: discountCode || null,
 				}),
 			});
 			const data = await response.json();
@@ -99,6 +104,31 @@ export default function CheckoutPage({order_id, order, user}) {
 		}
 	};
 
+	const ApplyCoupon = async () => {
+		try {
+			const response = await applyCoupon({ data: { coupon_code: discountCode, product_id: order_id }, user });
+			if (response?.status == 200) {
+				toast.success("Coupon applied successfully!");
+				console.log(response?.data?.discount);
+				setTotalAmount(order?.price - response?.data?.discount);
+				setCouponApplied(response?.data?.discount.toString() || true);
+			} else {
+				toast.error(response?.response?.data?.error || "Invalid coupon code. Please try again.");
+				setDiscountCode(null);
+				setShowCoupon(false);
+			}
+			console.log(response);
+		} catch (error) {
+			toast.error("An error occurred while applying the coupon.");
+			console.log(error);
+		}
+	}
+	
+	const getItNow = (e) => {
+		e.preventDefault();
+		navigate("/payment-success");
+	}
+
 	return (
 		<WebLayout animate={false} footer={false} bot={false} header={false} >
 			<div className="min-h-screen bg-white w-full">
@@ -128,10 +158,21 @@ export default function CheckoutPage({order_id, order, user}) {
 			
 									{showCoupon &&
 									<div className="p-4 flex items-center gap-5 bg-blue-50 rounded-xl mt-3">
-										<input type="text" placeholder="Discount code" className="rounded-md border border-blue-200 px-3 py-2 text-md mr-2 w-full focus:outline-1 outline-blue-600" value={discountCode} onChange={(e) => setDiscountCode(e.target.value)} />
-										<button className="!px-4 !py-2 bg-white rounded-full font-semibold text-sm hover:bg-gray-100 hover:border hover:border-blue-500 hover:text-blue-500">Apply</button>
+										<input type="text" placeholder="Discount code" className="rounded-md border border-blue-200 px-3 py-2 text-md mr-2 w-full focus:outline-1 outline-blue-600" value={discountCode} disabled={couponApplied} onChange={(e) => setDiscountCode(e.target.value)} />
+										{couponApplied ? <span className="text-green-500">Applied</span> : (
+											<button onClick={() => ApplyCoupon()} className="!px-4 !py-2 bg-white rounded-full font-semibold text-sm hover:bg-gray-100 hover:border hover:border-blue-500 hover:text-blue-500">Apply</button>
+										)}
 									</div>}
 			
+									{couponApplied && (
+										<div className="flex items-center bg-gray-50 p-4 border-b">
+											<div className="flex-1">
+												<div className="font-light text-gray-900">Discounted</div>
+											</div>
+											<div className="font-light text-gray-600 flex items-center"><span>USD</span> <span className="font-semibold text-md ms-2">-${couponApplied}</span></div>
+										</div>
+									)}
+									
 									<div className="flex items-center bg-gray-50 p-4 border-b">
 										<div className="flex-1">
 											<div className="font-light text-gray-900">Total</div>
@@ -175,16 +216,31 @@ export default function CheckoutPage({order_id, order, user}) {
 									<span>Please accept the Terms of Use and Privacy Policy.</span>
 								</div>
 							)}
-							<PayPalScriptProvider options={initialOptions}>
-								<PayPalButtons
-									style={styles}
-									createOrder={onCreateOrder}
-									onApprove={onApprove}
-									onError={onError}
-									disabled={!isChecked}
-									// fundingSource="paypal"
-								/>
-							</PayPalScriptProvider>
+							{totalAmount >= 0.01 && (
+								<PayPalScriptProvider options={initialOptions}>
+									<PayPalButtons
+										style={styles}
+										createOrder={onCreateOrder}
+										onApprove={onApprove}
+										onError={onError}
+										disabled={!isChecked}
+										fundingSource="paypal"
+									/>
+								</PayPalScriptProvider>
+							)}
+							{totalAmount < 0.01 && (
+								<>
+									<p className="text-sm text-gray-700">Congratulations! You&apos;ve unlocked this <span className="font-medium text-blue-700">{order.title}</span> for FREE.</p>
+									<button
+										onClick={(e) => getItNow(e)}
+										disabled={!isChecked}
+										type="button"
+										className="w-full text-white bg-green-600 disabled:opacity-50 hover:bg-green-700 font-medium rounded-lg text-sm px-5 py-2.5 text-center disabled:cursor-not-allowed transition-colors duration-200"
+									>
+										Get it Now
+									</button>
+								</>
+							)}
 							<div className="flex items-center justify-center mt-4 text-gray-500 text-sm gap-2">
 								<IconLockFilled size={16} />
 								All transactions are secure and encrypted

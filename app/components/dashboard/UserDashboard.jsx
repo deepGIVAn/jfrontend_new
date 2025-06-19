@@ -11,7 +11,7 @@ import { BooksData } from '../../data/books';
 import PopupOverlay from '../common/PopupOverlay';
 import BookDescriptionPopup from '../common/BookDescriptionPopup';
 
-export default function UserDashboard({user}) {
+export default function UserDashboard({user, profile, setProfile}) {
 	const [searchParams] = useSearchParams();
 	const pageParam = searchParams.get('page');
 	const lenis = useLenis();
@@ -745,7 +745,7 @@ export default function UserDashboard({user}) {
 					{/* Settings Tab */}
 					{activeTab === 'settings' && (
 						<div className="bg-white">
-							<SettingsPage user={user} />
+							<SettingsPage user={user} profile={profile} setProfile={setProfile} />
 						</div>
 					)}
 				</div>

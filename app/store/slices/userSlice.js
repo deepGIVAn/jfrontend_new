@@ -6,6 +6,7 @@ const initialState = {
 	name:null,
 	email:null,
 	language:null,
+	formsubmitted: false,
 }
 
 const userSlice = createSlice({
@@ -23,6 +24,7 @@ const userSlice = createSlice({
 				state.name = action.payload.name ?? state.name;
 				state.email = action.payload.email ?? state.email;
 				state.language = action.payload.language ?? state.language;
+				state.formsubmitted = action.payload.formsubmitted ?? state.formsubmitted;
 			}
 		},
 		clearUser: (state) => {
@@ -31,6 +33,7 @@ const userSlice = createSlice({
 			state.name = null;
 			state.email = null;
 			state.language = null;
+			state.formsubmitted = false;
 		},
 	}
 });

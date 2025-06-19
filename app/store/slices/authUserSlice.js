@@ -6,7 +6,8 @@ const initialState = {
   email: null,
   phone: null,
   role: null,
-  token: null,
+  profilePhoto: null,
+  business: null,
   isAuthenticated: false,
 };
 
@@ -15,14 +16,16 @@ const authUserSlice = createSlice({
   initialState,
   reducers: {
     login: (state, action) => {
-      const { userId, name, email, phone, role, token } = action.payload;
+      const { userId, name, email, phone, role, token, profilePhoto, business } = action.payload;
       
-      state.userId = userId;
-      state.name = name;
-      state.email = email;
-      state.phone = phone;
-      state.role = role;
-      state.token = token;
+      if (userId) state.userId = userId;
+      if (name) state.name = name;
+      if (email) state.email = email;
+      if (phone) state.phone = phone;
+      if (role) state.role = role;
+      if (token) state.token = token;
+      if (profilePhoto) state.profilePhoto = profilePhoto;
+      if (business) state.business = business;
       state.isAuthenticated = true;
     },
     
@@ -31,31 +34,24 @@ const authUserSlice = createSlice({
       Object.assign(state, initialState);
     },
     
-    updateProfile: (state, action) => {
-      const { name, email, phone } = action.payload;
+    updateProfileRed: (state, action) => {
+      const { name, email, phone, profilePhoto, business } = action.payload;
       
       if (name) state.name = name;
       if (email) state.email = email;
       if (phone) state.phone = phone;
+      if (profilePhoto) state.profilePhoto = profilePhoto;
+      if (business) state.business = business;
     },
-    
-    updateToken: (state, action) => {
-      state.token = action.payload;
-    },
-    
-    updateRole: (state, action) => {
-      state.role = action.payload;
-    }
+
   }
 });
 
 // Export actions
-export const { login, logout, updateProfile, updateToken, updateRole } = authUserSlice.actions;
+export const { login, logout, updateProfileRed } = authUserSlice.actions;
 
 // Export selectors
 export const selectAuthUser = (state) => state.authUser;
 export const selectIsAuthenticated = (state) => state.authUser.isAuthenticated;
-export const selectUserRole = (state) => state.authUser.role;
-export const selectUserToken = (state) => state.authUser.token;
 
 export default authUserSlice.reducer;

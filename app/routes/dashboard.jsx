@@ -3,6 +3,7 @@ import Dashboard from "../pages/Dashboard";
 import { getSession } from "../sessions.server";
 import { Routespath } from "../lib/routes";
 import { useLoaderData } from "@remix-run/react";
+import { useState } from "react";
 
 export async function loader({ request }) {
     const session = await getSession(request.headers.get("Cookie"));
@@ -17,5 +18,7 @@ export async function loader({ request }) {
 export default function DashboardPage() {
   const { user } = useLoaderData();
 
-  return <Dashboard user={user} />;
+  const [profile, setProfile] = useState(false);
+
+  return <Dashboard user={user} profile={profile} setProfile={setProfile} />;
 }

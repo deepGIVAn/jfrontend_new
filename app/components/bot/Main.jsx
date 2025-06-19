@@ -1,6 +1,6 @@
 // import React from 'react'
 import { motion } from "framer-motion";
-import { IconX } from "@tabler/icons-react";
+import { IconCheck, IconX } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
 import { useBotService } from "../../services/botService";
 import { isValidEmail, isValidName } from "../../lib/utils";
@@ -13,9 +13,26 @@ import { Link, useSearchParams } from "@remix-run/react";
 import { Routespath } from "../../lib/routes.js";
 import Button from "../Button.jsx";
 import usePlayWav from "../common/Playwav.jsx";
+import PopupOverlay from "../common/PopupOverlay.jsx";
+import { useContactService } from "../../services/contactService.js";
+import { toast } from "sonner";
 
 const Main = () => {
 	const [searchParams] = useSearchParams();
+
+	const [popupData, setPopupData] = useState(false);
+	const [isPopupOpen, setIsPopupOpen] = useState(false);
+
+	const openPopup = (data) => {
+		if (!data) return;
+		setPopupData(data);
+		setIsPopupOpen(true);
+	}
+	
+	const closePopup = () => {
+		setPopupData(false)
+		setIsPopupOpen(false);
+	}
 
 	useEffect(()=>{
 		if (searchParams.get("chat") == "open") {
@@ -196,7 +213,8 @@ const Main = () => {
 				name: response?.data?.data?.name,
 				email: response?.data?.data?.email,
 				language: response?.data?.data?.language,
-				userId: response?.data?.data?.id
+				userId: response?.data?.data?.id,
+				formsubmitted: false,
 			}))
 			// initilizing chat
 			const resppnse2 = await initializeChat({
@@ -204,7 +222,8 @@ const Main = () => {
 			});
 			if (resppnse2?.status == 200) {
 				dispatch(setUser({
-					sessionId: resppnse2?.data?.data?.id
+					sessionId: resppnse2?.data?.data?.id,
+					formsubmitted: false,
 				}))
 				setShowthirdScreen(true)
 			}
@@ -216,7 +235,8 @@ const Main = () => {
 		if (user?.userId) {
 			let userId = user?.userId;
 			dispatch(setUser({
-				sessionId: ""
+				sessionId: "",
+				formsubmitted: false,
 			}))
 			const resppnse2 = await initializeChat({
 				userId: userId
@@ -232,7 +252,8 @@ const Main = () => {
 			// }
 			if (resppnse2?.status == 200) {
 				dispatch(setUser({
-					sessionId: resppnse2?.data?.data?.id
+					sessionId: resppnse2?.data?.data?.id,
+					formsubmitted: false,
 				}))
 				setHistory([]);
 				setShowthirdScreen(true);
@@ -241,284 +262,262 @@ const Main = () => {
 	}
 
 	return (
-		<div className={`fixed ${chatWindowVisible ? 'bottom-0 md:bottom-6 xl:bottom-14 top-0 md:top-auto right-0 md:right-4 xl:right-16': 'right-4 md:right-4 xl:right-16 bottom-6 md:bottom-6 xl:bottom-14'}  z-[90]`}>
-			<div className="text-white flex items-end flex-col">
-
-				{/* chat window */}
-				<motion.div
-					className={`${!chatWindowVisible ? "hidden": "block"} w-screen h-screen md:h-fit md:w-fit`}
-				>
-					{/* close btn */}
+		<>
+			<div className={`fixed ${chatWindowVisible ? 'bottom-0 md:bottom-6 xl:bottom-14 top-0 md:top-auto right-0 md:right-4 xl:right-16': 'right-4 md:right-4 xl:right-16 bottom-6 md:bottom-6 xl:bottom-14'}  z-[90]`}>
+				<div className="text-white flex items-end flex-col">
+					{/* chat window */}
 					<motion.div
-						className="leading-none mb-1 ms-auto cursor-pointer w-fit hidden md:block"
-						initial={{ opacity: 1, scale: 1 }}
-						animate={!chatWindowVisible ? { rotate:  180, opacity: 0, scale: 0} : {rotate: 0, opacity: 1, scale: 1 }}
-						transition={{ duration: 0.4, ease: "easeInOut" }}
-						onClick={() => chatWindowAction(false)}
+						className={`${!chatWindowVisible ? "hidden": "block"} w-screen h-screen md:h-fit md:w-fit`}
 					>
-						<IconX />
-					</motion.div>
-					<motion.div
-						className="relative w-screen h-full"
-						initial={{ opacity: 1, scale: 1, width: "100%", height: "100%" }}
-						animate={!chatWindowVisible ? { opacity: 0, scale: 0, width: 0, height: 0 } : { opacity: 1, scale: 1, width: "100%", height: "100%" }}
-						transition={{ duration: 0.4, ease: "easeInOut" }}
-					>
-						<div className='absolute top-0 right-0 w-full h-full z-[1] hidden md:block'
-							style={{
-								background: 'linear-gradient(225deg, #EBF8FC 8.33%, #7FB8EF 28.88%, #5142F1 48.46%, #1D1D29 77.96%)',
-								filter: 'blur(22.5px)'
-							}}
-						>
-						</div>
+						{/* close btn */}
 						<motion.div
-							initial={{ opacity: 1, scale: 1, width: "100%", height: "100%" }}
-							animate={!chatWindowVisible ? { opacity: 0, scale: 0, width: "100%", height: 0 } : { opacity: 1, scale: 1, width: "100%", height: "100%" }}
+							className="leading-none mb-1 ms-auto cursor-pointer w-fit hidden md:block"
+							initial={{ opacity: 1, scale: 1 }}
+							animate={!chatWindowVisible ? { rotate:  180, opacity: 0, scale: 0} : {rotate: 0, opacity: 1, scale: 1 }}
 							transition={{ duration: 0.4, ease: "easeInOut" }}
-							className="md:overflow-hidden bg-dark-100 relative z-[2] md:rounded-3xl h-[90vh] max-w-screen min-w-screen md:!aspect-[424/615] md:h-[460px] md:min-h-[460px] xl:h-[560px] xl:min-h-[560px] 2xl:!h-[650px] 2xl:!min-h-[650px]"
+							onClick={() => chatWindowAction(false)}
 						>
-							<div className="h-full w-full relative">
-								{/* first screen */}
-								<div className="p-4 absolute top-0 left-0 h-full w-screen md:w-full md:h-full flex justify-center items-center">
-									<img src="/svg/chat_splash_screen.svg" alt="" className="animate-fade" />
-								</div>
-								{/* Second Screen - Slides Left */}
-									{showSecondScreen && (
-										<motion.div
-											initial={{ x: "100%", opacity:0 }}
-											animate={{ x: 0, opacity:1 }}
-											exit={{ x: "100%", opacity:0 }}
-											transition={{ type: "easeInOut", duration: 0.5 }}
-											className="p-4 absolute top-0 left-0 w-screen md:w-full h-full md:h-full inset-0 bg-dark-100"
-										>
-											<div className="relative h-[90vh] md:h-full z-0">
-												<div className="flex justify-between flex-row items-center mb-4">
-													<div className="flex items-center gap-3"><img src="/svg/chat.svg" alt="" className='w-8' /><span className="chat-gradient-text font-semibold">{" "}CARA</span></div>
-													<button className="rounded-full bg-white text-black p-2 block md:hidden" onClick={() => chatWindowAction(false)} >
-														<IconX className="leading-none text-sm h-5 w-5" />
-													</button>
-												</div>
-												<div className="h-full pb-28 md:pb-14 relative z-0">
-													<div className="h-full relative z-0 overflow-scroll no-scrollbar" data-lenis-prevent>
-														<div className="text-2xl font-medium mt-0 2xl:mt-[10%]">
-															Please enter your name
-															and email
-															{/* <span className="chat-gradient-text">
-																Ask whatever{" "}
-																<span className="!white-text-clip">you</span>
-															</span> */}
-																{/* {" "}
-																want to help with. */}
-														</div>
-														<div className="py-4 pb-12 2xl:py-8 2xl:pb-12 text-sm">
-															<div className="mb-1.5 text-xs"><label htmlFor="name" className="">Name</label></div>
-															<input type="text" placeholder="Input your name" id="name" value={name} onChange={(e) => setName(() => e.target.value)} className="mb-4 w-full text-xs outline-none bg-[#1C1C1F] border border-[#27272B] px-2 py-2.5 rounded-lg" />
-															<div className="mb-1.5 text-xs"><label htmlFor="name" className="">Email</label></div>
-															<input type="text" placeholder="Input your email" id="email" value={email} onChange={(e) => setEmail(() => e.target.value)} className="w-full text-xs outline-none bg-[#1C1C1F] border border-[#27272B] px-2 py-2.5 rounded-lg" />
-														</div>
-														<div>
-															Your name helps CARA guide you better. Your email? Just in case branding brilliance needs a follow-up. 😄
-														</div>
-													</div>
-												</div>
-												<button className="w-full absolute bottom-0 text-sm text-black font-semibold bg-white rounded-full py-3 px-4 disabled:bg-[#595959] disabled:text-black/60 z-10 disabled:cursor-not-allowed" disabled={stepThree} onClick={()=>handleThirdScreen()}>Continue</button>
-											</div>
-											<div className="md:hidden min-h-[10vh]">
-											</div>
-										</motion.div>
-									)}
-									{/* Third Screen - Slides Left */}
-									{showthirdScreen && (
-										<motion.div
-											initial={{ x: "100%", opacity:0 }}
-											animate={{ x: 0, opacity:1 }}
-											exit={{ x: "100%", opacity:0 }}
-											transition={{ type: "easeInOut", duration: 0.5 }}
-											className="p-4 absolute top-0 left-0 w-screen h-full md:w-full md:h-full inset-0 bg-dark-100"
-										>
-											<div className="relative h-[90vh] md:h-full z-[1]">
-												<div className="flex justify-between flex-row items-center mb-4">
-													<div className="flex items-center gap-3"><img src="/svg/chat.svg" alt="" className='w-8' /><span className="chat-gradient-text font-semibold">{" "}CARA</span></div>
-													<div className="flex gap-3 md:gap-0">
-														<Button onClick={()=>initializeNewChat()} text="New Chat" size="small" customclassName="!py-2 !px-4" />
-														{/* <button  onClick={()=>initializeNewChat()} className="rounded-full text-xs text-black font-semibold bg-white py-2 px-4">
-															New Chat
-														</button> */}
+							<IconX />
+						</motion.div>
+						<motion.div
+							className="relative w-screen h-full"
+							initial={{ opacity: 1, scale: 1, width: "100%", height: "100%" }}
+							animate={!chatWindowVisible ? { opacity: 0, scale: 0, width: 0, height: 0 } : { opacity: 1, scale: 1, width: "100%", height: "100%" }}
+							transition={{ duration: 0.4, ease: "easeInOut" }}
+						>
+							<div className='absolute top-0 right-0 w-full h-full z-[1] hidden md:block'
+								style={{
+									background: 'linear-gradient(225deg, #EBF8FC 8.33%, #7FB8EF 28.88%, #5142F1 48.46%, #1D1D29 77.96%)',
+									filter: 'blur(22.5px)'
+								}}
+							>
+							</div>
+							<motion.div
+								initial={{ opacity: 1, scale: 1, width: "100%", height: "100%" }}
+								animate={!chatWindowVisible ? { opacity: 0, scale: 0, width: "100%", height: 0 } : { opacity: 1, scale: 1, width: "100%", height: "100%" }}
+								transition={{ duration: 0.4, ease: "easeInOut" }}
+								className="md:overflow-hidden bg-dark-100 relative z-[2] md:rounded-3xl h-[90vh] max-w-screen min-w-screen md:!aspect-[424/615] md:h-[460px] md:min-h-[460px] xl:h-[560px] xl:min-h-[560px] 2xl:!h-[650px] 2xl:!min-h-[650px]"
+							>
+								<div className="h-full w-full relative">
+									{/* first screen */}
+									<div className="p-4 absolute top-0 left-0 h-full w-screen md:w-full md:h-full flex justify-center items-center">
+										<img src="/svg/chat_splash_screen.svg" alt="" className="animate-fade" />
+									</div>
+									{/* Second Screen - Slides Left */}
+										{showSecondScreen && (
+											<motion.div
+												initial={{ x: "100%", opacity:0 }}
+												animate={{ x: 0, opacity:1 }}
+												exit={{ x: "100%", opacity:0 }}
+												transition={{ type: "easeInOut", duration: 0.5 }}
+												className="p-4 absolute top-0 left-0 w-screen md:w-full h-full md:h-full inset-0 bg-dark-100"
+											>
+												<div className="relative h-[90vh] md:h-full z-0">
+													<div className="flex justify-between flex-row items-center mb-4">
+														<div className="flex items-center gap-3"><img src="/svg/chat.svg" alt="" className='w-8' /><span className="chat-gradient-text font-semibold">{" "}CARA</span></div>
 														<button className="rounded-full bg-white text-black p-2 block md:hidden" onClick={() => chatWindowAction(false)} >
 															<IconX className="leading-none text-sm h-5 w-5" />
 														</button>
 													</div>
+													<div className="h-full pb-28 md:pb-14 relative z-0">
+														<div className="h-full relative z-0 overflow-scroll no-scrollbar" data-lenis-prevent>
+															<div className="text-2xl font-medium mt-0 2xl:mt-[10%]">
+																Please enter your name
+																and email
+																{/* <span className="chat-gradient-text">
+																	Ask whatever{" "}
+																	<span className="!white-text-clip">you</span>
+																</span> */}
+																	{/* {" "}
+																	want to help with. */}
+															</div>
+															<div className="py-4 pb-12 2xl:py-8 2xl:pb-12 text-sm">
+																<div className="mb-1.5 text-xs"><label htmlFor="name" className="">Name</label></div>
+																<input type="text" placeholder="Input your name" id="name" value={name} onChange={(e) => setName(() => e.target.value)} className="mb-4 w-full text-xs outline-none bg-[#1C1C1F] border border-[#27272B] px-2 py-2.5 rounded-lg" />
+																<div className="mb-1.5 text-xs"><label htmlFor="name" className="">Email</label></div>
+																<input type="text" placeholder="Input your email" id="email" value={email} onChange={(e) => setEmail(() => e.target.value)} className="w-full text-xs outline-none bg-[#1C1C1F] border border-[#27272B] px-2 py-2.5 rounded-lg" />
+															</div>
+															<div>
+																Your name helps CARA guide you better. Your email? Just in case branding brilliance needs a follow-up. 😄
+															</div>
+														</div>
+													</div>
+													<button className="w-full absolute bottom-0 text-sm text-black font-semibold bg-white rounded-full py-3 px-4 disabled:bg-[#595959] disabled:text-black/60 z-10 disabled:cursor-not-allowed" disabled={stepThree} onClick={()=>handleThirdScreen()}>Continue</button>
 												</div>
+												<div className="md:hidden min-h-[10vh]">
+												</div>
+											</motion.div>
+										)}
+										{/* Third Screen - Slides Left */}
+										{showthirdScreen && (
+											<motion.div
+												initial={{ x: "100%", opacity:0 }}
+												animate={{ x: 0, opacity:1 }}
+												exit={{ x: "100%", opacity:0 }}
+												transition={{ type: "easeInOut", duration: 0.5 }}
+												className="p-4 absolute top-0 left-0 w-screen h-full md:w-full md:h-full inset-0 bg-dark-100"
+											>
+												<div className="relative h-[90vh] md:h-full z-[1]">
+													<div className="flex justify-between flex-row items-center mb-4">
+														<div className="flex items-center gap-3"><img src="/svg/chat.svg" alt="" className='w-8' /><span className="chat-gradient-text font-semibold">{" "}CARA</span></div>
+														<div className="flex gap-3 md:gap-0">
+															<Button onClick={()=>initializeNewChat()} text="New Chat" size="small" customclassName="!py-2 !px-4" />
+															{/* <button  onClick={()=>initializeNewChat()} className="rounded-full text-xs text-black font-semibold bg-white py-2 px-4">
+																New Chat
+															</button> */}
+															<button className="rounded-full bg-white text-black p-2 block md:hidden" onClick={() => chatWindowAction(false)} >
+																<IconX className="leading-none text-sm h-5 w-5" />
+															</button>
+														</div>
+													</div>
 			
-												<div className="h-full">
-													<div className="h-full pb-32 md:pb-24 relative z-0">
-														<div ref={scrollableRef} className="overflow-scroll h-full relative z-0 no-scrollbar" data-lenis-prevent>
-
-															{history.length == 0  &&
-																<>
-																{/* chat scrolling area her */}
-																<div className="text-xs font-medium my-8 md:my-0">
-Hi {name.split(" ")[0]}👋 I&apos;m <span className="chat-gradient-text font-semibold">{" "}CARA</span>, your Growth Partner at Dr. Jerome Joseph’s brand services—here to help with keynotes, masterclasses, coaching, or strategy to boost your impact.
-																	{/* <span className="chat-gradient-text">
-																		Ask whatever{" "}
-																		<span className="!white-text-clip">you</span>
-																	</span>
-																		{" "}
-																		want to help with. */}
-																</div>
-																<div className="py-3 2xl:py-4 text-sm">
-																	<div className="grid grid-cols-1 gap-3">
-																		{Qtemplates.map((item, index)=>(
-																			<button key={`qtemplates_${index}`} onClick={()=>sendMessage(item.question)} className="relative group p-[0.5px]">
-																				<div className="absolute left-0 top-0 w-full h-full z-1 rounded-xl opacity-90 !bg-white hidden group-hover:block"
-																					style={{background: 'linear-gradient(225deg, #EBF8FC 8.33%, #7FB8EF 28.88%, #5142F1 68.46%)'}}
-																				>
-																				</div>
-																				<div className="!bg-white text-black border border-[#27272B] rounded-xl py-3 2xl:py-3 px-3 2xl:px-3 text-start flex flex-row items-center gap-2  relative z-10">
-																					<img src={`${item.icon}`} alt="" className="w-6 group-hover:scale-105" />
-																					<span className="text-[0.7rem] group-hover:scale-[1.008]">{item.question}</span>
-																				</div>
-																			</button>
-																		))}
+													<div className="h-full">
+														<div className="h-full pb-32 md:pb-24 relative z-0">
+															<div ref={scrollableRef} className="overflow-scroll h-full relative z-0 no-scrollbar" data-lenis-prevent>
+																{history.length == 0  &&
+																	<>
+																	{/* chat scrolling area her */}
+																	<div className="text-xs font-medium my-8 md:my-0">
+			Hi {name.split(" ")[0]}👋 I&apos;m <span className="chat-gradient-text font-semibold">{" "}CARA</span>, your Growth Partner at Dr. Jerome Joseph’s brand services—here to help with keynotes, masterclasses, coaching, or strategy to boost your impact.
+																		{/* <span className="chat-gradient-text">
+																			Ask whatever{" "}
+																			<span className="!white-text-clip">you</span>
+																		</span>
+																			{" "}
+																			want to help with. */}
 																	</div>
-																</div>
-																</>
-															}
-															
-															{history.length > 0 &&
-																<div className="flex flex-col gap-3 text-[13px] pb-2">
-																	{history.map((item, index) => {
-																		if (item.role == "user") {
-																			return (
-																				<div key={`chat_${index}`} className={`bg-[#1C1C1F] border border-[#27272B] py-2 px-3 rounded-2xl rounded-tr-md self-end max-w-[80%]`}>
-																					{item.content}
+																	<div className="py-3 2xl:py-4 text-sm">
+																		<div className="grid grid-cols-1 gap-3">
+																			{Qtemplates.map((item, index)=>(
+																				<button key={`qtemplates_${index}`} onClick={()=>sendMessage(item.question)} className="relative group p-[0.5px]">
+																					<div className="absolute left-0 top-0 w-full h-full z-1 rounded-xl opacity-90 !bg-white hidden group-hover:block"
+																						style={{background: 'linear-gradient(225deg, #EBF8FC 8.33%, #7FB8EF 28.88%, #5142F1 68.46%)'}}
+																					>
+																					</div>
+																					<div className="!bg-white text-black border border-[#27272B] rounded-xl py-3 2xl:py-3 px-3 2xl:px-3 text-start flex flex-row items-center gap-2  relative z-10">
+																						<img src={`${item.icon}`} alt="" className="w-6 group-hover:scale-105" />
+																						<span className="text-[0.7rem] group-hover:scale-[1.008]">{item.question}</span>
+																					</div>
+																				</button>
+																			))}
+																		</div>
+																	</div>
+																	</>
+																}
+			
+																{history.length > 0 &&
+																	<div className="flex flex-col gap-3 text-[13px] pb-2">
+																		{history.map((item, index) => {
+																			if (item.role == "user") {
+																				return (
+																					<div key={`chat_${index}`} className={`bg-[#1C1C1F] border border-[#27272B] py-2 px-3 rounded-2xl rounded-tr-md self-end max-w-[80%]`}>
+																						{item.content}
+																					</div>
+																				)
+																			} else {
+																				return (
+																					<div key={`chat_${index}`} className="flex gap-1 flex-row items-start chat-response-container" >
+																						<img src="/svg/chat.svg" alt="" className="w-6" />
+																						<div className="p-[1px] rounded-[15.5px] rounded-tl-[5.5px]  max-w-[86%]" style={{
+																							background:'linear-gradient(225deg, #EBF8FC 0%, #7FB8EF 30%, #5142F1 58%, #1D1D29 100%)'
+																						}}>
+																							<div className={`bg-[#1C1C1F] border border-[#27272B] py-2 px-3 rounded-2xl rounded-tl-md  self-start w-full h-full tracking-wide`} >
+																								<BotResponse content={item.content} play0511={play0511} openPopup={openPopup} name={name} email={email} />
+																							</div>
+																						</div>
+																					</div>
+																				)
+																			}
+																		})}
+																		{assistResponse && response.length == 0 &&
+																			<>
+																				<div className="flex gap-1 flex-row items-start">
+																					<img src="/svg/chat.svg" alt="" className="w-6 me-1" />
+																					<div className="flex items-center justify-center h-6 space-x-1.5">
+																						<div className="dot dot-1 w-1.5 h-3 rounded-full"
+																							style={{
+																								background:'linear-gradient(225deg, #EBF8FC 0%, #7FB8EF 30%, #5142F1 58%, #1D1D29 100%)'
+																							}}
+																						></div>
+																						<div className="dot dot-2 w-1.5 h-3 bg-blue-500 rounded-full"
+																							style={{
+																								background:'linear-gradient(225deg, #EBF8FC 0%, #7FB8EF 30%, #5142F1 58%, #1D1D29 100%)'
+																							}}
+																						></div>
+																						<div className="dot w-1.5 h-3 bg-blue-500 rounded-full"
+																							style={{
+																								background:'linear-gradient(225deg, #EBF8FC 0%, #7FB8EF 30%, #5142F1 58%, #1D1D29 100%)'
+																							}}
+																						></div>
+																					</div>
 																				</div>
-																			)
-																		} else {
-																			return (
-																				<div key={`chat_${index}`} className="flex gap-1 flex-row items-start chat-response-container" >
+																			</>
+																		}
+																		{assistResponse && response.length != 0 &&
+																			<>
+																				<div className="flex gap-1 flex-row items-start chat-response-container" >
 																					<img src="/svg/chat.svg" alt="" className="w-6" />
 																					<div className="p-[1px] rounded-[15.5px] rounded-tl-[5.5px]  max-w-[86%]" style={{
 																						background:'linear-gradient(225deg, #EBF8FC 0%, #7FB8EF 30%, #5142F1 58%, #1D1D29 100%)'
 																					}}>
 																						<div className={`bg-[#1C1C1F] border border-[#27272B] py-2 px-3 rounded-2xl rounded-tl-md  self-start w-full h-full tracking-wide`} >
-																							<BotResponse content={item.content} play0511={play0511} />
+																							<ReactMarkdown>
+																								{response}
+																							</ReactMarkdown>
 																						</div>
 																					</div>
 																				</div>
-																			)
+																			</>
 																		}
-																	})}
-																	{assistResponse && response.length == 0 &&
-																		<>
-																			<div className="flex gap-1 flex-row items-start">
-																				<img src="/svg/chat.svg" alt="" className="w-6 me-1" />
-																				<div className="flex items-center justify-center h-6 space-x-1.5">
-																					<div className="dot dot-1 w-1.5 h-3 rounded-full"
-																						style={{
-																							background:'linear-gradient(225deg, #EBF8FC 0%, #7FB8EF 30%, #5142F1 58%, #1D1D29 100%)'
-																						}}
-																					></div>
-																					<div className="dot dot-2 w-1.5 h-3 bg-blue-500 rounded-full"
-																						style={{
-																							background:'linear-gradient(225deg, #EBF8FC 0%, #7FB8EF 30%, #5142F1 58%, #1D1D29 100%)'
-																						}}
-																					></div>
-																					<div className="dot w-1.5 h-3 bg-blue-500 rounded-full"
-																						style={{
-																							background:'linear-gradient(225deg, #EBF8FC 0%, #7FB8EF 30%, #5142F1 58%, #1D1D29 100%)'
-																						}}
-																					></div>
-																				</div>
-																			</div>
-																		</>
-																	}
-																	{assistResponse && response.length != 0 &&
-																		<>
-																			<div className="flex gap-1 flex-row items-start chat-response-container" >
-																				<img src="/svg/chat.svg" alt="" className="w-6" />
-																				<div className="p-[1px] rounded-[15.5px] rounded-tl-[5.5px]  max-w-[86%]" style={{
-																					background:'linear-gradient(225deg, #EBF8FC 0%, #7FB8EF 30%, #5142F1 58%, #1D1D29 100%)'
-																				}}>
-																					<div className={`bg-[#1C1C1F] border border-[#27272B] py-2 px-3 rounded-2xl rounded-tl-md  self-start w-full h-full tracking-wide`} >
-																						<ReactMarkdown>
-																							{response}
-																						</ReactMarkdown>
-																					</div>
-																				</div>
-																			</div>
-																		</>
-																	}
-																</div>
-															}
-															
+																	</div>
+																}
+			
+															</div>
+														</div>
+														<div className="w-full absolute bottom-0 text-sm flex gap-2">
+																<input type="text" className="w-full p-3 px-3.5 rounded-full outline-none !bg-white !text-black border border-[#27272B] disabled:opacity-60 disabled:cursor-not-allowed" placeholder="Type your message here" value={message} onChange={(e) => setMessage(() => e.target.value)}
+																	ref={inputRef}
+																	onKeyDown={(e) => {
+																		if (e.key === 'Enter') {
+																			sendMessage();
+																		}
+																	}}
+																	disabled={assistResponse}
+																/>
+																<button className={`rounded-full !bg-white border border-white h-[45.1px] w-[45.1px] min-h-[45.1px] min-w-[45.1px] disabled:opacity-60 disabled:cursor-not-allowed ${message == '' ? 'flex' :'hidden'} justify-center items-center`} onClick={()=>setAudioBoard((prev)=>!prev)} disabled={assistResponse} >
+																	<img src="/svg/microphone-black.svg" alt="" className="" />
+																</button>
+																<button onClick={()=>sendMessage()} className={`rounded-full bg-[#ffffff] border border-[#ffffff] h-[45.1px] w-[45.1px] disabled:opacity-60 disabled:cursor-not-allowed min-h-[45.1px] min-w-[45.1px] ${message != '' ? 'flex' :'hidden'} flex justify-center items-center`} disabled={assistResponse}>
+																	<img src="/svg/send-3.svg" alt="" className="" />
+																</button>
 														</div>
 													</div>
-													<div className="w-full absolute bottom-0 text-sm flex gap-2">
-															<input type="text" className="w-full p-3 px-3.5 rounded-full outline-none !bg-white !text-black border border-[#27272B] disabled:opacity-60 disabled:cursor-not-allowed" placeholder="Type your message here" value={message} onChange={(e) => setMessage(() => e.target.value)} 
-																ref={inputRef}
-																onKeyDown={(e) => {
-																	if (e.key === 'Enter') {
-																		sendMessage();
-																	}
-																}} 
-																disabled={assistResponse}
-															/>
-															<button className={`rounded-full !bg-white border border-white h-[45.1px] w-[45.1px] min-h-[45.1px] min-w-[45.1px] disabled:opacity-60 disabled:cursor-not-allowed ${message == '' ? 'flex' :'hidden'} justify-center items-center`} onClick={()=>setAudioBoard((prev)=>!prev)} disabled={assistResponse} >
-																<img src="/svg/microphone-black.svg" alt="" className="" />
-															</button>
-															<button onClick={()=>sendMessage()} className={`rounded-full bg-[#ffffff] border border-[#ffffff] h-[45.1px] w-[45.1px] disabled:opacity-60 disabled:cursor-not-allowed min-h-[45.1px] min-w-[45.1px] ${message != '' ? 'flex' :'hidden'} flex justify-center items-center`} disabled={assistResponse}>
-																<img src="/svg/send-3.svg" alt="" className="" />
-															</button>
-													</div>
+													<motion.div
+														className="absolute bottom-0 w-full h-full bg-black/50"
+														initial={{ opacity: 0, zIndex:0, width: "100%", height: 0 }}
+														animate={audioBoard ? { opacity: 1, zIndex:2, width: "100%", height: "100%" } : { opacity: 0, zIndex:0, width: "100%", height: 0 }}
+														transition={{ duration: 0.4, type: "spring", damping: 25, stiffness: 300}}
+														onClick={()=>setAudioBoard((prev)=>!prev)}
+													></motion.div>
+													<motion.div
+														className="absolute bottom-0 w-full z-[5]"
+														initial={{ y: "100%", opacity:0 }}
+														transition={{ duration: 0.4, type: "spring", damping: 25, stiffness: 300}}
+														animate={{ y: audioBoard ? "0%" : "100%", opacity: audioBoard ? 1 : 0 }}
+													>
+														<SpeechVoice SetingChats={SetingChats} audioBoard={audioBoard} />
+													</motion.div>
 												</div>
-												<motion.div
-													className="absolute bottom-0 w-full h-full bg-black/50"
-													initial={{ opacity: 0, zIndex:0, width: "100%", height: 0 }}
-													animate={audioBoard ? { opacity: 1, zIndex:2, width: "100%", height: "100%" } : { opacity: 0, zIndex:0, width: "100%", height: 0 }}
-													transition={{ duration: 0.4, type: "spring", damping: 25, stiffness: 300}}
-													onClick={()=>setAudioBoard((prev)=>!prev)}
-												></motion.div>
-												<motion.div 
-													className="absolute bottom-0 w-full z-[5]"
-													initial={{ y: "100%", opacity:0 }}
-													transition={{ duration: 0.4, type: "spring", damping: 25, stiffness: 300}}
-													animate={{ y: audioBoard ? "0%" : "100%", opacity: audioBoard ? 1 : 0 }}
-												>
-													<SpeechVoice SetingChats={SetingChats} audioBoard={audioBoard} />
-												</motion.div>
-											</div>
-											<div className="md:hidden min-h-[10vh]">
-											</div>
-										</motion.div>
-									)}
-							</div>
+												<div className="md:hidden min-h-[10vh]">
+												</div>
+											</motion.div>
+										)}
+								</div>
+							</motion.div>
 						</motion.div>
 					</motion.div>
-				</motion.div>
-
-				{/* info notification */}
-				<motion.div className={`${notifyHidden ? "hidden": "block"} mb-2`}
-					initial={{ opacity: 1, scale: 1, width: "auto", height: "auto" }}
-					animate={notifyClosed ? { opacity: 0, scale: 1, width: 0, height: 0 } : { opacity: 1, scale: 1, width: "auto", height: "auto" }}
-					transition={{
-						duration: 0.4,
-						ease: "easeInOut", // Elastic-like effect
-					}}
-				>
-					{/* close btn */}
-					<motion.div
-						className="leading-none mb-1 ms-auto cursor-pointer w-fit"
-						initial={{ opacity: 1, scale: 1 }}
-						animate={notifyClosed ? { rotate:  180, opacity: 0, scale: 0} : {rotate: 0, opacity: 1, scale: 1 }}
-						transition={{ duration: 0.4, ease: "easeInOut" }}
-						// onClick={() => setNotifyClosed(!notifyClosed)}
-						onClick={() => closeNotification()}
-					>
-						<IconX />
-					</motion.div>
-					<motion.div
-						className="relative ms-4"
+					{/* info notification */}
+					<motion.div className={`${notifyHidden ? "hidden": "block"} mb-2`}
 						initial={{ opacity: 1, scale: 1, width: "auto", height: "auto" }}
 						animate={notifyClosed ? { opacity: 0, scale: 1, width: 0, height: 0 } : { opacity: 1, scale: 1, width: "auto", height: "auto" }}
 						transition={{
@@ -526,70 +525,94 @@ Hi {name.split(" ")[0]}👋 I&apos;m <span className="chat-gradient-text font-se
 							ease: "easeInOut", // Elastic-like effect
 						}}
 					>
-						<div className='absolute top-0 right-0 w-full h-full z-[1]'
-							style={{
-								background: 'linear-gradient(225deg, #EBF8FC 8.33%, #7FB8EF 28.88%, #5142F1 48.46%, #1D1D29 77.96%)',
-								filter: 'blur(22.5px)'
-							}}
+						{/* close btn */}
+						<motion.div
+							className="leading-none mb-1 ms-auto cursor-pointer w-fit"
+							initial={{ opacity: 1, scale: 1 }}
+							animate={notifyClosed ? { rotate:  180, opacity: 0, scale: 0} : {rotate: 0, opacity: 1, scale: 1 }}
+							transition={{ duration: 0.4, ease: "easeInOut" }}
+							// onClick={() => setNotifyClosed(!notifyClosed)}
+							onClick={() => closeNotification()}
 						>
-						</div>
-						<motion.div className="relative z-[2] p-[1px] rounded-2xl rounded-br-none overflow-hidden"
-							style={{
-								background: 'linear-gradient(225deg, #EBF8FC, #7FB8EF, #5142F1, #1D1D29)'
-							}}
+							<IconX />
+						</motion.div>
+						<motion.div
+							className="relative ms-4"
 							initial={{ opacity: 1, scale: 1, width: "auto", height: "auto" }}
 							animate={notifyClosed ? { opacity: 0, scale: 1, width: 0, height: 0 } : { opacity: 1, scale: 1, width: "auto", height: "auto" }}
 							transition={{
 								duration: 0.4,
 								ease: "easeInOut", // Elastic-like effect
 							}}
-							>
-							<div className="max-w-md text-sm bg-dark-100 rounded-[15px] rounded-br-none p-4 flex gap-3 items-start">
-								<img src="/svg/chat.svg" alt="" className='w-6' />
-								<div>
-									Hello Marcus, good evening! If you want to know anything about Dr. Jerome Joseph&apos;s expertise, ask me.
-								</div>
-							</div>
-						</motion.div>
-					</motion.div>
-				</motion.div>
-			
-			
-				{/* bot button */}
-				<motion.div className='relative cursor-pointer z-[5]'
-					initial={{ opacity: 1, scale: 1, width: "auto", height: "auto" }}
-					animate={chatWindowVisible ? { opacity: 0, scale: 0, width: 0, height: 0 } : { opacity: 1, scale: 1, width: "auto", height: "auto" }}
-					transition={{
-						duration: 0.4,
-						ease: "easeInOut",
-					}}
-					onClick={()=>chatWindowAction(true)}
-				>
-						<div className="w-[128px] h-[47px] 2xl:w-[146.25px] 2xl:h-[58.75px] flex-shrink-0 blur-[10px] absolute z-1"
-								style={{background: 'linear-gradient(225deg, #EBF8FC 8.33%, #7FB8EF 28.88%, #5142F1 48.46%, #1D1D29 77.96%)'}}
 						>
-						</div>
-						<div className="w-[128px] h-[47px] 2xl:w-[146.25px] 2xl:h-[58.75px] flex-shrink-0 flex justify-center items-center
-							rounded-lg border border-white/50 overflow-hidden
-							shadow-md backdrop-blur-[39px]"
+							<div className='absolute top-0 right-0 w-full h-full z-[1]'
 								style={{
-										background: 'linear-gradient(229deg, rgba(121, 174, 231, 0.70) 7.02%, rgba(73, 96, 167, 0.70) 25%, rgba(16, 16, 18, 0.70) 61.26%)',
-										filter: 'drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25))'
+									background: 'linear-gradient(225deg, #EBF8FC 8.33%, #7FB8EF 28.88%, #5142F1 48.46%, #1D1D29 77.96%)',
+									filter: 'blur(22.5px)'
 								}}
 							>
-							<div className="flex w-[120px] h-[39px] 2xl:w-[136.25px] 2xl:h-[48.75px] px-[10px] py-[7px] justify-center items-center gap-[6px]
-							flex-shrink-0 rounded-[5px] custom-gradient"
-								style={{background: 'linear-gradient(215deg, #3B4F75 12.73%, #1B253E 40.36%, #101012 64.91%)'}}
-							>
-								<img src="/svg/chat.svg" alt="" className='w-6 2xl:w-7' />
-							<div className='bg-gradient-to-b from-[#ECF9FD] from-[12.87%] to-[#516DB1] to-[86.63%] bg-clip-text text-transparent text-md 2xl:!text-xl font-bold'>
-								CARA AI
 							</div>
-						</div>
-						</div>
-				</motion.div>
+							<motion.div className="relative z-[2] p-[1px] rounded-2xl rounded-br-none overflow-hidden"
+								style={{
+									background: 'linear-gradient(225deg, #EBF8FC, #7FB8EF, #5142F1, #1D1D29)'
+								}}
+								initial={{ opacity: 1, scale: 1, width: "auto", height: "auto" }}
+								animate={notifyClosed ? { opacity: 0, scale: 1, width: 0, height: 0 } : { opacity: 1, scale: 1, width: "auto", height: "auto" }}
+								transition={{
+									duration: 0.4,
+									ease: "easeInOut", // Elastic-like effect
+								}}
+								>
+								<div className="max-w-md text-sm bg-dark-100 rounded-[15px] rounded-br-none p-4 flex gap-3 items-start">
+									<img src="/svg/chat.svg" alt="" className='w-6' />
+									<div>
+										Hello Marcus, good evening! If you want to know anything about Dr. Jerome Joseph&apos;s expertise, ask me.
+									</div>
+								</div>
+							</motion.div>
+						</motion.div>
+					</motion.div>
+			
+			
+					{/* bot button */}
+					<motion.div className='relative cursor-pointer z-[5]'
+						initial={{ opacity: 1, scale: 1, width: "auto", height: "auto" }}
+						animate={chatWindowVisible ? { opacity: 0, scale: 0, width: 0, height: 0 } : { opacity: 1, scale: 1, width: "auto", height: "auto" }}
+						transition={{
+							duration: 0.4,
+							ease: "easeInOut",
+						}}
+						onClick={()=>chatWindowAction(true)}
+					>
+							<div className="w-[128px] h-[47px] 2xl:w-[146.25px] 2xl:h-[58.75px] flex-shrink-0 blur-[10px] absolute z-1"
+									style={{background: 'linear-gradient(225deg, #EBF8FC 8.33%, #7FB8EF 28.88%, #5142F1 48.46%, #1D1D29 77.96%)'}}
+							>
+							</div>
+							<div className="w-[128px] h-[47px] 2xl:w-[146.25px] 2xl:h-[58.75px] flex-shrink-0 flex justify-center items-center
+								rounded-lg border border-white/50 overflow-hidden
+								shadow-md backdrop-blur-[39px]"
+									style={{
+											background: 'linear-gradient(229deg, rgba(121, 174, 231, 0.70) 7.02%, rgba(73, 96, 167, 0.70) 25%, rgba(16, 16, 18, 0.70) 61.26%)',
+											filter: 'drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25))'
+									}}
+								>
+								<div className="flex w-[120px] h-[39px] 2xl:w-[136.25px] 2xl:h-[48.75px] px-[10px] py-[7px] justify-center items-center gap-[6px]
+								flex-shrink-0 rounded-[5px] custom-gradient"
+									style={{background: 'linear-gradient(215deg, #3B4F75 12.73%, #1B253E 40.36%, #101012 64.91%)'}}
+								>
+									<img src="/svg/chat.svg" alt="" className='w-6 2xl:w-7' />
+								<div className='bg-gradient-to-b from-[#ECF9FD] from-[12.87%] to-[#516DB1] to-[86.63%] bg-clip-text text-transparent text-md 2xl:!text-xl font-bold'>
+									CARA AI
+								</div>
+							</div>
+							</div>
+					</motion.div>
+				</div>
 			</div>
-		</div>
+			<PopupOverlay isOpen={isPopupOpen} onClose={() => closePopup()}>
+				<img src={popupData.path} alt="" className='max-w-7xl h-auto' />
+			</PopupOverlay>
+		</>
 	)
 }
 
@@ -735,127 +758,343 @@ const Qtemplates = [
 // 	)
 // }
 
-const BotResponse = ({ content, play0511 }) => {
-  const buttonTypes = {
-    mainButtons: [
-      { key: '{about_jerome}', text: 'About Jerome', path: `${Routespath.about}?chat=open` },
-      { key: '{contact_us}', text: 'Contact Us', path: `${Routespath.contact}?chat=open` },
-      { key: '{keynotes_list}', text: 'Keynotes', path: `${Routespath.keynotes}?chat=open` },
-      { key: '{masterclass_list}', text: 'Masterclasses', path: `${Routespath.masterclasses}?chat=open` },
-      { key: '{meeting_planners}', text: 'Meeting Planners', path: `${Routespath.meeting}?chat=open` },
-      { key: '{strategic_advisory}', text: 'Strategic Advisory', path: `${Routespath.strategicadvisory}?chat=open` },
-      { key: '{personal_brand_coaching}', text: 'Personal Branding Coaching', path: `${Routespath.personalbrandcoaching}?chat=open` },
-      { key: '{faq}', text: 'faqs', path: `${Routespath.meeting}?target=faqs&chat=open` },
-      { key: '{resources}', text: 'Downloadable Resources', path: `${Routespath.meeting}?target=downloadable_resources&chat=open`},
-    ],
-    keynoteButtons: [
-      { key: '{keynote_brand_transformation}', text: 'Brand Transformation - Keynote', path: `${Routespath.keynotes}?keynote=keynote_brand_transformation&chat=open` },
-      { key: '{keynote_personal_branding}', text: 'Personal Branding - Keynote', path: `${Routespath.keynotes}?keynote=keynote_personal_branding&chat=open` },
-      { key: '{keynote_culture_leadership}', text: 'Culture Leadership - Keynote', path: `${Routespath.keynotes}?keynote=keynote_culture_leadership&chat=open` },
-      { key: '{keynote_customer_exp}', text: 'Customer Experience - Keynote', path: `${Routespath.keynotes}?keynote=keynote_customer_exp&chat=open` },
-      { key: '{keynote_sales_growth}', text: 'Sales Growth - Keynote', path: `${Routespath.keynotes}?keynote=keynote_sales_growth&chat=open` },
-      { key: '{keynote_ai_digital}', text: 'AI & Digital - Keynote', path: `${Routespath.keynotes}?keynote=keynote_ai_digital&chat=open` },
-      { key: '{keynote_motivation_series}', text: 'Motivation Series - Keynote', path: `${Routespath.keynotes}?keynote=keynote_motivation_series&chat=open`},
-      { key: '{keynote_storytelling}', text: 'Keynote Storytelling', path: `${Routespath.keynotes}?keynote=keynote_brand_transformation&chat=open`},
-      { key: '{keynote_brand_loyalty}', text: 'Keynote Brand Loyalty', path: `${Routespath.keynotes}?keynote=keynote_customer_exp&chat=open`},
-      { key: '{keynote_future_of_selling}', text: 'Keynote Future of Selling', path: `${Routespath.keynotes}?keynote=keynote_sales_growth&chat=open`},
-      { key: '{keynote_emotional_intelligence}', text: 'Keynote Emotional Intelligence', path: `${Routespath.keynotes}?keynote=keynote_brand_transformation&chat=open`},
-      { key: '{keynote_design_thinking}', text: 'Keynote Design Thinking', path: `${Routespath.keynotes}?keynote=keynote_ai_digital&chat=open`},
-    ],
-    masterclassButtons: [
-      { key: '{masterclass_brand_transformation}', text: 'Brand Transformation - Masterclass', path: `${Routespath.masterclasses}?masterclass=masterclass_brand_transformation&chat=open` },
-      { key: '{masterclass_motivation}', text: 'Motivation - Masterclass', path: `${Routespath.masterclasses}?masterclass=masterclass_motivation&chat=open` },
-      { key: '{masterclass_ai_digital}', text: 'AI & Digital - Masterclass', path: `${Routespath.masterclasses}?masterclass=masterclass_ai_digital&chat=open` },
-      { key: '{masterclass_culture_transfer}', text: 'Culture Transfer - Masterclass', path: `${Routespath.masterclasses}?masterclass=masterclass_culture_transfer&chat=open` },
-      { key: '{masterclass_leadership}', text: 'Leadership - Masterclass', path: `${Routespath.masterclasses}?masterclass=masterclass_leadership&chat=open` },
-      { key: '{masterclass_personal_branding}', text: 'Personal Branding - Masterclass', path: `${Routespath.masterclasses}?masterclass=masterclass_personal_branding&chat=open` },
-      { key: '{masterclass_sales}', text: 'Sales - Masterclass', path: `${Routespath.masterclasses}?masterclass=masterclass_sales&chat=open` },
-      { key: '{masterclass_customer_experience}', text: 'Customer Experience - Masterclass', path: `${Routespath.masterclasses}?masterclass=masterclass_customer_experience&chat=open` },
-      { key: '{masterclass_storytelling}', text: 'Masterclass Storytelling', path: `${Routespath.masterclasses}?masterclass=masterclass_brand_transformation&chat=open` },
-      { key: '{masterclass_design_thinking}', text: 'Masterclass Design Thinking', path: `${Routespath.masterclasses}?masterclass=masterclass_brand_transformation&chat=open` },
-      { key: '{masterclass_digital_branding}', text: 'Masterclass Digital Branding', path: `${Routespath.masterclasses}?masterclass=masterclass_brand_transformation&chat=open` },
-      { key: '{masterclass_negotiation}', text: 'Masterclass Negotiation', path: `${Routespath.masterclasses}?masterclass=masterclass_sales&chat=open` },
-      { key: '{masterclass_linkedin}', text: 'Masterclass LinkedIn', path: `${Routespath.masterclasses}?masterclass=masterclass_sales&chat=open` },
-      { key: '{masterclass_executive_presence}', text: 'Masterclass Executive Presence', path: `${Routespath.masterclasses}?masterclass=masterclass_personal_branding&chat=open` },
-      { key: '{masterclass_service_culture}', text: 'Masterclass Service Culture', path: `${Routespath.masterclasses}?masterclass=masterclass_customer_experience&chat=open` },
-      { key: '{masterclass_manage_on_brand}', text: 'Masterclass Manage on Brand', path: `${Routespath.masterclasses}?masterclass=masterclass_customer_experience&chat=open` },
-      { key: '{masterclass_ai_future_work}', text: 'Masterclass AI Future Work', path: `${Routespath.masterclasses}?masterclass=masterclass_ai_digital&chat=open` },
-    ],
-    downloadResources: [
-      { key: '{pdf_speaker_introduction}', text: 'Speaker introduction - PDF', path: `/assets/Speaker-Intro-2021.pptx` },
-      { key: '{pdf_strategic_advisory_brochure}', text: 'Strategic Advisory Brochure - pdf', path: `` },
-      { key: '{pdf_keynote_brochure}', text: 'Keynote Brochure - pdf', path: `/assets/JJ-KEYNOTES.pdf` },
-      { key: '{pdf_personal_brand_coaching_brochure}', text: 'Personal Brand Coaching Brochure - pdf', path: `/assets/Personal Brand Coaching-1.pdf` },
-    ],
-  };
+const BotResponse = ({ content, play0511, openPopup, name, email }) => {
+	const buttonTypes = {
+	mainButtons: [
+		{ key: '{about_jerome}', text: 'About Jerome', path: `${Routespath.about}?chat=open` },
+		{ key: '{contact_us}', text: 'Contact Us', path: `${Routespath.contact}?chat=open` },
+		{ key: '{keynotes_list}', text: 'Keynotes', path: `${Routespath.keynotes}?chat=open` },
+		{ key: '{masterclass_list}', text: 'Masterclasses', path: `${Routespath.masterclasses}?chat=open` },
+		{ key: '{meeting_planners}', text: 'Meeting Planners', path: `${Routespath.meeting}?chat=open` },
+		{ key: '{strategic_advisory}', text: 'Strategic Advisory', path: `${Routespath.strategicadvisory}?chat=open` },
+		{ key: '{personal_brand_coaching}', text: 'Personal Branding Coaching', path: `${Routespath.personalbrandcoaching}?chat=open` },
+		{ key: '{faq}', text: 'faqs', path: `${Routespath.meeting}?target=faqs&chat=open` },
+		{ key: '{resources}', text: 'Downloadable Resources', path: `${Routespath.meeting}?target=downloadable_resources&chat=open`},
+	],
+	keynoteButtons: [
+		{ key: '{keynote_brand_transformation}', text: 'Brand Transformation - Keynote', path: `${Routespath.keynotes}?keynote=keynote_brand_transformation&chat=open` },
+		{ key: '{keynote_personal_branding}', text: 'Personal Branding - Keynote', path: `${Routespath.keynotes}?keynote=keynote_personal_branding&chat=open` },
+		{ key: '{keynote_culture_leadership}', text: 'Culture Leadership - Keynote', path: `${Routespath.keynotes}?keynote=keynote_culture_leadership&chat=open` },
+		{ key: '{keynote_customer_exp}', text: 'Customer Experience - Keynote', path: `${Routespath.keynotes}?keynote=keynote_customer_exp&chat=open` },
+		{ key: '{keynote_sales_growth}', text: 'Sales Growth - Keynote', path: `${Routespath.keynotes}?keynote=keynote_sales_growth&chat=open` },
+		{ key: '{keynote_ai_digital}', text: 'AI & Digital - Keynote', path: `${Routespath.keynotes}?keynote=keynote_ai_digital&chat=open` },
+		{ key: '{keynote_motivation_series}', text: 'Motivation Series - Keynote', path: `${Routespath.keynotes}?keynote=keynote_motivation_series&chat=open`},
+		{ key: '{keynote_storytelling}', text: 'Keynote Storytelling', path: `${Routespath.keynotes}?keynote=keynote_brand_transformation&chat=open`},
+		{ key: '{keynote_brand_loyalty}', text: 'Keynote Brand Loyalty', path: `${Routespath.keynotes}?keynote=keynote_customer_exp&chat=open`},
+		{ key: '{keynote_future_of_selling}', text: 'Keynote Future of Selling', path: `${Routespath.keynotes}?keynote=keynote_sales_growth&chat=open`},
+		{ key: '{keynote_emotional_intelligence}', text: 'Keynote Emotional Intelligence', path: `${Routespath.keynotes}?keynote=keynote_brand_transformation&chat=open`},
+		{ key: '{keynote_design_thinking}', text: 'Keynote Design Thinking', path: `${Routespath.keynotes}?keynote=keynote_ai_digital&chat=open`},
+	],
+	masterclassButtons: [
+		{ key: '{masterclass_brand_transformation}', text: 'Brand Transformation - Masterclass', path: `${Routespath.masterclasses}?masterclass=masterclass_brand_transformation&chat=open` },
+		{ key: '{masterclass_motivation}', text: 'Motivation - Masterclass', path: `${Routespath.masterclasses}?masterclass=masterclass_motivation&chat=open` },
+		{ key: '{masterclass_ai_digital}', text: 'AI & Digital - Masterclass', path: `${Routespath.masterclasses}?masterclass=masterclass_ai_digital&chat=open` },
+		{ key: '{masterclass_culture_transfer}', text: 'Culture Transfer - Masterclass', path: `${Routespath.masterclasses}?masterclass=masterclass_culture_transfer&chat=open` },
+		{ key: '{masterclass_leadership}', text: 'Leadership - Masterclass', path: `${Routespath.masterclasses}?masterclass=masterclass_leadership&chat=open` },
+		{ key: '{masterclass_personal_branding}', text: 'Personal Branding - Masterclass', path: `${Routespath.masterclasses}?masterclass=masterclass_personal_branding&chat=open` },
+		{ key: '{masterclass_sales}', text: 'Sales - Masterclass', path: `${Routespath.masterclasses}?masterclass=masterclass_sales&chat=open` },
+		{ key: '{masterclass_customer_experience}', text: 'Customer Experience - Masterclass', path: `${Routespath.masterclasses}?masterclass=masterclass_customer_experience&chat=open` },
+		{ key: '{masterclass_storytelling}', text: 'Masterclass Storytelling', path: `${Routespath.masterclasses}?masterclass=masterclass_brand_transformation&chat=open` },
+		{ key: '{masterclass_design_thinking}', text: 'Masterclass Design Thinking', path: `${Routespath.masterclasses}?masterclass=masterclass_brand_transformation&chat=open` },
+		{ key: '{masterclass_digital_branding}', text: 'Masterclass Digital Branding', path: `${Routespath.masterclasses}?masterclass=masterclass_brand_transformation&chat=open` },
+		{ key: '{masterclass_negotiation}', text: 'Masterclass Negotiation', path: `${Routespath.masterclasses}?masterclass=masterclass_sales&chat=open` },
+		{ key: '{masterclass_linkedin}', text: 'Masterclass LinkedIn', path: `${Routespath.masterclasses}?masterclass=masterclass_sales&chat=open` },
+		{ key: '{masterclass_executive_presence}', text: 'Masterclass Executive Presence', path: `${Routespath.masterclasses}?masterclass=masterclass_personal_branding&chat=open` },
+		{ key: '{masterclass_service_culture}', text: 'Masterclass Service Culture', path: `${Routespath.masterclasses}?masterclass=masterclass_customer_experience&chat=open` },
+		{ key: '{masterclass_manage_on_brand}', text: 'Masterclass Manage on Brand', path: `${Routespath.masterclasses}?masterclass=masterclass_customer_experience&chat=open` },
+		{ key: '{masterclass_ai_future_work}', text: 'Masterclass AI Future Work', path: `${Routespath.masterclasses}?masterclass=masterclass_ai_digital&chat=open` },
+	],
+	downloadResources: [
+		{ key: '{pdf_speaker_introduction}', text: 'Speaker introduction - PDF', path: `/assets/Speaker-Intro-2021.pptx` },
+		{ key: '{pdf_strategic_advisory_brochure}', text: 'Strategic Advisory Brochure - pdf', path: `` },
+		{ key: '{pdf_keynote_brochure}', text: 'Keynote Brochure - pdf', path: `/assets/JJ-KEYNOTES.pdf` },
+		{ key: '{pdf_personal_brand_coaching_brochure}', text: 'Personal Brand Coaching Brochure - pdf', path: `/assets/Personal Brand Coaching-1.pdf` },
+		{ key: '{pricing_packages}', text: 'See Fee Structure', path: `/assets/Corporate_Trainer_Fee.png` , type: 'image' },
+	],
+	forms:[
+		{ key: '{custom_quote_form}' },
+	]
+	};
 
-  const cleanContent = () => {
-    let cleaned = content;
-    
-    Object.values(buttonTypes).flat().forEach(({ key }) => {
-      cleaned = cleaned.replace(key, '');
-    });
-    
-    // Remove empty patterns
-    const emptyPatterns = ['Use key:', '""', "''", "()", "( )", "(  )", "{}", "{ }", "{  }"];
-    emptyPatterns.forEach(pattern => {
-      cleaned = cleaned.replace(pattern, '');
-    });
-    
-    return cleaned;
-  };
+	const cleanContent = () => {
+	let cleaned = content;
+	
+	Object.values(buttonTypes).flat().forEach(({ key }) => {
+		cleaned = cleaned.replace(key, '');
+	});
+	
+	// Remove empty patterns
+	const emptyPatterns = ['Use key:', '""', "''", "()", "( )", "(  )", "{}", "{ }", "{  }"];
+	emptyPatterns.forEach(pattern => {
+		cleaned = cleaned.replace(pattern, '');
+	});
+	
+	return cleaned;
+	};
 
-  const activeButtons = {};
-  Object.entries(buttonTypes).forEach(([type, buttons]) => {
-    activeButtons[type] = buttons.filter(({ key }) => content.includes(key));
+	const activeButtons = {};
+	Object.entries(buttonTypes).forEach(([type, buttons]) => {
+	activeButtons[type] = buttons.filter(({ key }) => content.includes(key));
+	});
+
+  const [formData, setFormData] = useState({
+    name: name,
+    email: email,
+    message: ''
+  });
+  
+  const [errors, setErrors] = useState({
+    name: '',
+    email: '',
+    message: ''
   });
 
-  return (
-    <>
-      <ReactMarkdown>
-        {cleanContent()}
-      </ReactMarkdown>
-      <div className="flex gap-2 flex-wrap">
-        {activeButtons.mainButtons.map((button) => (
-          <Link key={button.key} to={button.path} prefetch="intent" onClick={() => play0511()}>
-            <Button 
-              text={button.text} 
-              size="small" 
-              customclassName="!py-1 !px-3 !text-xs !font-medium !uppercase" 
+	const dispatch = useDispatch();
+	const user = useSelector((state) => state.user) || null;
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(user?.formsubmitted || false);
+
+  const handleChange = (e) => {
+    const { id, value } = e.target;
+    setFormData({
+      ...formData,
+      [id]: value
+    });
+    
+    // Clear error when user types
+    if (errors[id]) {
+      setErrors({
+        ...errors,
+        [id]: ''
+      });
+    }
+  };
+  
+  const validateEmail = (email) => {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  };
+  
+	const { createContact } = useContactService();
+  
+  const validateForm = () => {
+    let isValid = true;
+    const newErrors = { ...errors };
+    
+    // Validate name
+    if (!formData.name.trim()) {
+      newErrors.name = "Name is required";
+      isValid = false;
+    } else {
+      newErrors.name = "";
+    }
+    
+    // Validate email
+    if (!formData.email.trim()) {
+      newErrors.email = "Email is required";
+      isValid = false;
+    } else if (!validateEmail(formData.email)) {
+      newErrors.email = "Please enter a valid email address";
+      isValid = false;
+    } else {
+      newErrors.email = "";
+    }
+    
+    // Validate message
+    if (!formData.message.trim()) {
+      newErrors.message = "Message is required";
+      isValid = false;
+    } else {
+      newErrors.message = "";
+    }
+    
+    setErrors(newErrors);
+    return isValid;
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    
+    if (validateForm()) {
+      setIsSubmitting(true);
+      
+      let formData2 = {
+        fullName: formData.name,
+        email: formData.email,
+        message: formData.message,
+        type: 'custom',
+      }
+      
+      const response = await createContact(formData2);
+      if (response?.status == 200) {
+        setShowSuccess(true);
+				dispatch(setUser({
+					formsubmitted: true,
+				}))
+        // Reset form after submission
+        setFormData({
+          name: '',
+          email: '',
+          message: '',
+        });
+      } else {
+        toast.error('Error submitting form');
+      }
+      setIsSubmitting(false);
+      
+      
+      // // Simulate API call
+      // setTimeout(() => {
+      //   setIsSubmitting(false);
+        
+        
+      //   setShowSuccess(true);
+        
+        
+        
+			// 	dispatch(setUser({
+			// 		formsubmitted: true,
+			// 	}))
+        
+      //   // Reset form after submission
+      //   setFormData({
+      //     name: '',
+      //     email: '',
+      //     message: ''
+      //   });
+      // }, 1000);
+    }
+  };
+
+
+
+	return (
+	<>
+		<ReactMarkdown>
+		{cleanContent()}
+		</ReactMarkdown>
+		<div className="flex gap-2 flex-wrap">
+		{activeButtons.forms.map((button) => (
+			<div key={button.key} className="bg-[#1C1C1F] border border-[#3434cd] rounded-2xl p-4 text-white relative overflow-hidden w-full space-y-3">
+        {showSuccess && (
+          <div className="inset-0 bg-[#1C1C1F] flex flex-col items-center justify-center py-4 px-4 z-10">
+            <div className="bg-green-500/20 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+              <IconCheck size={32} className="text-green-500" />
+            </div>
+            <h3 className="text-xl font-semibold mb-2">Thank You!</h3>
+            <p className="text-white/70 text-center mb-6">Your message has been sent successfully.</p>
+            {/* <button 
+              onClick={() => setShowSuccess(false)}
+              className="bg-[#3E414F] hover:bg-[#4a4d5d] py-2.5 px-6 rounded-full font-semibold text-sm transition-colors duration-200"
+            >
+              Send Another Message
+            </button> */}
+          </div>
+        )}
+				
+				{!showSuccess && (
+					<>
+					<div className="space-y-1">
+						<label htmlFor="name" className="text-sm text-white/70 block mb-1">Name</label>
+						<input 
+							type="text" 
+							id="name" 
+							value={formData.name}
+							onChange={handleChange}
+							placeholder="Your name" 
+							className="w-full text-sm outline-none bg-[#1C1C1F] border-[#27272B] border px-3 py-2.5 rounded-lg hover:border-[#71A3EE] transition-colors" 
+						/>
+						{errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
+					</div>
+          <div className="space-y-1">
+            <label htmlFor="email" className="text-sm text-white/70 block mb-1">Email</label>
+            <input 
+              type="email" 
+              id="email" 
+              value={formData.email}
+              onChange={handleChange}
+              placeholder="Your email address" 
+              className="w-full text-sm outline-none bg-[#1C1C1F] border border-[#27272B] px-3 py-2.5 rounded-lg focus:border-[#71A3EE] transition-colors" 
             />
-          </Link>
-        ))}
-        {activeButtons.keynoteButtons.map((button) => (
-          <Link key={button.key} to={button.path} prefetch="intent" onClick={() => play0511()}>
-            <Button 
-              text={button.text} 
-              size="small" 
-              customclassName="!py-1 !px-3 !text-xs !font-medium !uppercase" 
-            />
-          </Link>
-        ))}
-        {activeButtons.masterclassButtons.map((button) => (
-          <Link key={button.key} to={button.path} prefetch="intent" onClick={() => play0511()}>
-            <Button 
-              text={button.text} 
-              size="small" 
-              customclassName="!py-1 !px-3 !text-xs !font-medium !uppercase" 
-            />
-          </Link>
-        ))}
-        {activeButtons.downloadResources.map((button) => {
-            if (button.path === '') return null;
-            return (
-            <a key={button.key} href={button.path}download target="_blank" rel="noreferrer" onClick={() => play0511()}>
-                <Button 
-                    text={button.text} 
-                    size="small" 
-                    customclassName="!py-1 !px-3 !text-xs !font-medium !uppercase" 
-                />
-            </a>
-            )
-        })}
-      </div>
-    </>
-  );
+            {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="message" className="text-sm text-white/70 block mb-1">Message</label>
+            <textarea 
+              id="message" 
+              value={formData.message}
+              onChange={handleChange}
+              placeholder="Your message (required)" 
+              rows="3" 
+              className="w-full text-sm outline-none bg-[#1C1C1F] border border-[#27272B] px-3 py-2.5 rounded-lg resize-none focus:border-[#71A3EE] transition-colors" 
+            ></textarea>
+            {errors.message && <p className="text-red-500 text-xs mt-1">{errors.message}</p>}
+          </div>
+          <Button 
+            size="small" 
+            onClick={handleSubmit}
+            customclassName="!py-2 !px-4 !w-full"
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? (
+              <div className="flex items-center gap-2 justify-center">
+                <svg className="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Submitting...
+              </div>
+            ) : "Submit"}
+          </Button>
+					</>
+				)}
+			</div>
+		))}
+		{activeButtons.mainButtons.map((button) => (
+			<Link key={button.key} to={button.path} prefetch="intent" onClick={() => play0511()}>
+			<Button 
+				text={button.text} 
+				size="small" 
+				customclassName="!py-1 !px-3 !text-xs !font-medium !uppercase" 
+			/>
+			</Link>
+		))}
+		{activeButtons.keynoteButtons.map((button) => (
+			<Link key={button.key} to={button.path} prefetch="intent" onClick={() => play0511()}>
+			<Button 
+				text={button.text} 
+				size="small" 
+				customclassName="!py-1 !px-3 !text-xs !font-medium !uppercase" 
+			/>
+			</Link>
+		))}
+		{activeButtons.masterclassButtons.map((button) => (
+			<Link key={button.key} to={button.path} prefetch="intent" onClick={() => play0511()}>
+			<Button 
+				text={button.text} 
+				size="small" 
+				customclassName="!py-1 !px-3 !text-xs !font-medium !uppercase" 
+			/>
+			</Link>
+		))}
+		{activeButtons.downloadResources.map((button) => {
+			if (button.path === '') return null;
+			
+			if (button.type === 'image') {
+				return <Button key={button.key} text={button.text} onClick={() => openPopup(button)} size="small" customclassName="!py-1 !px-3 !text-xs !font-medium !uppercase"  />;
+			}
+			
+			return (
+			<a key={button.key} href={button.path} download target="_blank" rel="noreferrer" onClick={() => play0511()}>
+				<Button 
+					text={button.text} 
+					size="small" 
+					customclassName="!py-1 !px-3 !text-xs !font-medium !uppercase" 
+				/>
+			</a>
+			)
+		})}
+		</div>
+	</>
+	);
 };

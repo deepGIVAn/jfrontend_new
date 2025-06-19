@@ -8,6 +8,7 @@ import clsx from "clsx";
 import 'react-phone-number-input/style.css';
 import PhoneInput from 'react-phone-number-input';
 import { API_URL } from "../env";
+import { toast } from "sonner";
 
 export default function SignUp() {
   const [searchParams] = useSearchParams();
@@ -128,9 +129,12 @@ export default function SignUp() {
         });
 
         if (!response.ok) {
+          toast.error("Signup failed. Please try again.");
           const errorData = await response.json();
           throw new Error(errorData.message || 'Signup failed');
         }
+
+        toast.success("Signup successful!");
 
         navigate("/signin");
       } catch (error) {

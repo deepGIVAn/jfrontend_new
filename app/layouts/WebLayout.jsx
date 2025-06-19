@@ -6,7 +6,7 @@ import Footer from "../components/Footer";
 import Main from "../components/bot/Main";
 import { useLenis, restartLenis } from "../components/LenisProvider";
 
-export default function WebLayout({children, footer = true, user = null, animate = true, bot = true, header=true}) {
+export default function WebLayout({children, footer = true, user = null, animate = true, bot = true, header=true, profile, setProfile}) {
 	const location = useLocation();
 	const lenis = useLenis();
 
@@ -32,7 +32,7 @@ export default function WebLayout({children, footer = true, user = null, animate
 
 	return (
 		<div className="bg-dark-100 h-screen w-screen">
-			{header && <Header user={user} />}
+			{header && <Header user={user} profile={profile} setProfile={setProfile} />}
 			{animate ? (
 				<AnimatePresence
 					mode="sync"

@@ -2,7 +2,7 @@ import { useState, useRef } from "react";
 import clsx from "clsx";
 import useDeviceType from "../lib/device";
 
-const Button = ({ text, size, onClick, customclassName, nohover=false }) => {
+const Button = ({ text, size, onClick, customclassName, nohover=false, children, ...props }) => {
   const { isMobile } =  useDeviceType();
   const [cursorPosition, setCursorPosition] = useState({ x: 0, y: 0 });
   const [hoverOpacity, setHoverOpacity] = useState(0);
@@ -26,8 +26,10 @@ const Button = ({ text, size, onClick, customclassName, nohover=false }) => {
 
   if (size === "Unknown-small") {
     return (
-      <button className="text-white bg-transparent rounded-full font-semibold text-sm border-none">
-        {text}
+      <button 
+        // {...props} 
+        className="text-white bg-transparent rounded-full font-semibold text-sm border-none">
+        {text || children}
       </button>
     );
   }
@@ -37,8 +39,9 @@ const Button = ({ text, size, onClick, customclassName, nohover=false }) => {
       <button
         className={clsx(mobilebuttonStyles[size], customclassName)}
         onClick={onClick}
+        // {...props}
       >
-        {text}
+        {text || children}
       </button>
     );
   }
@@ -68,8 +71,9 @@ const Button = ({ text, size, onClick, customclassName, nohover=false }) => {
       <button
         className={clsx(mobilebuttonStyles[size], 'block md:hidden', customclassName)}
         onClick={onClick}
+        // {...props}
       >
-        {text}
+        {text || children}
       </button>
     );
   }
@@ -86,6 +90,7 @@ const Button = ({ text, size, onClick, customclassName, nohover=false }) => {
         className={clsx(buttonStyles[size], 'hidden md:block', customclassName)}
         style={{ transform: transformStyle }}
         onClick={onClick}
+        // {...props}
       >
         {/* Radial gradient hover effect */}
         <div
@@ -95,7 +100,7 @@ const Button = ({ text, size, onClick, customclassName, nohover=false }) => {
             background: `radial-gradient(50px circle at ${cursorPosition.x}px ${cursorPosition.y}px, #656fe288, #00000026)`,
           }}
         />
-        {text}
+        {text || children}
       </button>
   );
 };

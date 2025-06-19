@@ -6,8 +6,9 @@ import { useLenis } from "./LenisProvider";
 import { Form, Link, useLocation } from "@remix-run/react";
 import Button from "./Button";
 import NotificationBox from "./NotificationBox";
+import { useAuthService } from "../services/authService";
 
-export default function Header({user}) {
+export default function Header({user, profile, setProfile}) {
   const location = useLocation();
   const lenis = useLenis();
   const [hoverIndex, setHoverIndex] = useState(null);
@@ -19,6 +20,24 @@ export default function Header({user}) {
   let timeoutId = null;
 
   const isAuthenticated = user;
+
+  const { getProfile } = useAuthService();
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      fetchProfile()
+    }
+  },[profile]);
+
+  const fetchProfile = async() => {
+    const res = await getProfile({user});
+    if (res?.status == 200) {
+      const user = res?.data?.data;
+      setProfileData(user);
+    }
+  };
+  
+  const [profileData, setProfileData] = useState(null);
   
   // Function to check if current route is a protected route
   const isProtectedRoute = () => {
@@ -277,24 +296,24 @@ export default function Header({user}) {
                       className="profile-button flex items-center gap-2 py-2 px-2 rounded-full bg-white/10 hover:bg-white/15 transition-colors"
                       onClick={() => setIsProfileMenuOpen(!isProfileMenuOpen)}
                     >
-                      {user?.picture ? (
+                      {profileData?.profilePhoto ? (
                         <img
-                          src={`${user?.picture}`}
+                          src={`${profileData?.profilePhoto}`}
                           alt="Profile"
                           referrerPolicy="no-referrer"
                           className="rounded-full h-8 w-8 object-cover border border-gray-200"
                         />
                       ) : (
                         <div className="w-8 h-8 rounded-full bg-[#71A3EE] flex items-center justify-center text-white font-medium text-xl">
-                          {user?.name?.charAt(0) || 'U'}
+                          {profileData?.name?.charAt(0) || user?.name?.charAt(0) || 'U'}
                         </div>
                       )}
                       {/* <div className="w-8 h-8 rounded-full bg-[#71A3EE] flex items-center justify-center text-white font-medium">
-                        {user?.name?.charAt(0) || 'U'}
+                        {profileData?.name?.charAt(0) || 'U'}
                       </div> */}
                       <div className="text-left">
                         <div className="text-sm font-medium text-white truncate max-w-[100px]">
-                          {user?.name || 'User'}
+                          {profileData?.name || user?.name ||'User'}
                         </div>
                         {/* <div className="text-xs text-white/60 capitalize">
                           {user?.role || 'user'}
@@ -496,21 +515,21 @@ export default function Header({user}) {
                   <div>
                     {/* User profile info */}
                     <div className="flex items-center gap-3 mb-6 p-4 bg-white/5 rounded-lg">
-                      {user?.picture ? (
+                      {profileData?.profilePhoto ? (
                         <img
-                          src={`${user?.picture}`}
+                          src={`${profileData?.profilePhoto}`}
                           alt="Profile"
                           referrerPolicy="no-referrer"
                           className="rounded-full h-12 w-12 object-cover border border-gray-200"
                         />
                       ) : (
                         <div className="w-12 h-12 rounded-full bg-[#71A3EE] flex items-center justify-center text-white font-medium text-xl">
-                          {user?.name?.charAt(0) || 'U'}
+                          {profileData?.name?.charAt(0) || user?.name?.charAt(0) || 'U'}
                         </div>
                       )}
                       <div>
-                        <div className="text-white font-medium">{user?.name || 'User'}</div>
-                        <div className="text-white/60 text-sm">{user?.email || 'user@example.com'}</div>
+                        <div className="text-white font-medium">{profileData?.name || user?.name || 'User'}</div>
+                        <div className="text-white/60 text-sm">{profileData?.email || user?.email || 'user@example.com'}</div>
                       </div>
                     </div>
 
