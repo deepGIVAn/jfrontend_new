@@ -1,5 +1,6 @@
 // import React from 'react'
 
+import BrandBluePrint from "../components/contact/BrandBluePrint"
 import Consultancy from "../components/contact/Consultancy"
 import ContactHeroSection from "../components/contact/ContactHeroSection"
 import Enquiryform from "../components/contact/Enquiryform"
@@ -27,6 +28,7 @@ const Contactpage = () => {
 				<ContactHeroSection />
 				<Enquiryform />
 				<Consultancy gotoContactForm={gotoContactForm} />
+				<BrandBluePrint />
 				<Faq />
 				<Whywork />
 			</div>

@@ -1,5 +1,6 @@
 // import Testimonials from '../components/homepage/Testimonials';
 // import ExploreCoaching from '../components/personalbrand/ExploreCoaching';
+import DownloadUltimatePersonalBrand from '../components/personalbrand/DownloadUltimatePersonalBrand';
 import KeyAreas from '../components/personalbrand/KeyAreas';
 import LearnAboutProgram from '../components/personalbrand/LearnAboutProgram';
 import LImitedSlots from '../components/personalbrand/LImitedSlots';
@@ -22,6 +23,7 @@ const Personalbrandcoaching = () => {
         <PersonalBranding /> 
         <Unleash />
         <Packages />
+        <DownloadUltimatePersonalBrand />
         <PersonalTestimonials />
         {/* <Testimonials /> */}
         {/* <ExploreCoaching /> */}
