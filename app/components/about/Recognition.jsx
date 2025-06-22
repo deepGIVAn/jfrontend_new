@@ -8,7 +8,7 @@ import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
 
 const RecognitionData = [
 	{ 
-		icon : <img src="/svg/apss.avif" alt="" className="h-14 md:h-16" />,
+		icon : <img src="/svg/apss.svg" alt="" className="h-14 md:h-16" />,
 		title:"Speaker Hall of Fame",
 		description : "Honored with the Speaker Hall of Fame 2022 - Asia's highest lifetime achievement award for exceptional speaking excellence, thought leadership, integrity, and community impact."
 	},

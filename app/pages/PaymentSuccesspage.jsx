@@ -51,7 +51,7 @@ export default function PaymentSuccesspage() {
               
               <Link to={Routespath.dashboard} className="w-auto">
                 <Button 
-                  text="Go to My Courses" 
+                  text="Go to Dashboard" 
                   size="large"
                   className="w-full"
                 />

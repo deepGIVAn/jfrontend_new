@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { IconArrowBarToDown, IconChevronLeft, IconChevronRight, IconCirclePlus, IconSearch, IconCircleChevronDownFilled, IconBook2, IconUserSquare, IconCircleCaretRight } from '@tabler/icons-react';
 import { useSearchParams, Link } from '@remix-run/react';
-import SettingsPage from './SettingsPage';
+// import SettingsPage from './SettingsPage';
 import clsx from 'clsx';
 import { inputFloatingClasses, labelFloatingClasses } from '../../lib/utils';
 import { useLenis, restartLenis } from '../LenisProvider';

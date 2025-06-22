@@ -167,9 +167,9 @@ export default function SignIn() {
                           Remember me
                         </label>
                       </div>
-                      {/* <Link to="/forgot-password" className="text-sm text-[#71A3EE] hover:underline">
+                      <Link to="/forgot-password" className="text-sm text-[#71A3EE] hover:underline">
                         Forgot password?
-                      </Link> */}
+                      </Link>
                     </div>
                     {/* Display login error if any */}
                     {(loginError || signInError) && (

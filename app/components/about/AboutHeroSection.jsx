@@ -10,7 +10,7 @@ const AboutHeroSection = () => {
 	// const about_hero_mobile = getCldImage(`images/about_hero_mobile_uyd3hz`, 1000);
 
 	return (
-		<div className="h-[100vh] w-full bg-dark-100 relative">
+		<div className="h-[100vh] w-full bg-dark-100 relative !overflow-hidden">
 			<img src="/svg/about_svg.svg" alt="about hero svg" className="absolute !z-10 w-[120vh] hidden md:block" />
 			<img src="/svg/about1.svg" alt="" className="absolute !z-20 top-[9vh] w-[20%] hidden md:block"  />
 			<img src="/svg/about2.svg" alt="" className="absolute !z-20 w-[15%] hidden md:block" />
@@ -30,7 +30,7 @@ const AboutHeroSection = () => {
 			{/* <AdvancedImage cldImg={about_hero} loading="lazy" className="absolute !z-0 !top-0 !right-0 max-h-[100vh]" /> */}
 
 			<img src="/svg/about_left_down.svg" alt="left" className="absolute !z-20 left-0 bottom-0 w-[90%] translate-y-[40%]" />
-			<img src="/svg/about_right_down.svg" alt="right" className="absolute !z-20 right-0 xl:right-[-20rem] bottom-0 w-[92%] h-auto translate-y-[30%]" />
+			<img src="/svg/about_right_down.svg" alt="right" className="absolute !z-20 right-0 xl:right-[-20rem] 2xl:right-[0rem] bottom-0 w-[92%] h-auto translate-y-[30%]" />
 			<div className="relative !z-30 max-w-6xl 2xl:max-w-[1440px] m-auto text-white h-screen">
 				<div className="flex justify-between items-end md:items-center h-screen px-4 xl:px-0">
 					<div className="flex flex-col gap-[16px] md:gap-8 mb-12 md:mb-0">

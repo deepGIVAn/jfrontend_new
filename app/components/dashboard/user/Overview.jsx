@@ -1,0 +1,124 @@
+import { Link } from "@remix-run/react";
+import { IconChevronRight } from "@tabler/icons-react";
+import { useProductService } from "../../../services/productService";
+import { restartLenis, useLenis } from "../../LenisProvider";
+import { useEffect, useState } from "react";
+// import { addDays, addYears, format, parseISO, isAfter } from "date-fns";
+
+export default function Overview({user}) {
+	const { getActiveProducts } = useProductService();
+	const [recentPrograms, setRecentPrograms] = useState([]);
+	const lenis = useLenis();
+	
+	const fetchActiveCourses = async () => {
+		const response = await getActiveProducts({data: { type: 'course' }, user});
+		console.log(response);
+		if (response.status == 200) {
+			setRecentPrograms(response?.data?.data || []);
+			restartLenis(lenis);
+		}
+	}
+	
+	useEffect(() => {
+		if (!user) return;
+		if (recentPrograms.length > 0) return;
+		fetchActiveCourses();
+	},[])
+	
+	// const recentPrograms = [
+		// {
+		// 	title: "Foundations of User Experience (UX) Design",
+		// 	progress: 67,
+		// 	startDate: "1st October 2023",
+		// 	image: "/images/program_image.png"
+		// },
+		// {
+		// 	title: "Foundations of User Experience (UX) Design",
+		// 	progress: 23,
+		// 	startDate: "1st October 2023",
+		// 	image: "/images/program_image.png"
+		// },
+		// {
+		// 	title: "Foundations of User Experience (UX) Design",
+		// 	progress: 0,
+		// 	startDate: "1st October 2023",
+		// 	image: "/images/program_image.png"
+		// }
+	// ];
+	
+	return (
+		<>
+				{/* Recently Viewed Programs */}
+				<div className="max-w-7xl mx-auto py-20">
+						{recentPrograms.length === 0 ? (
+							<>
+								<div className="bg-gradient-to-br from-[#A6B2EB08] to-[#A6B2EB03] p-[1.5px] rounded-2xl">
+									<div className="bg-[#F5F9FB] rounded-2xl p-8 text-center">
+										<h3 className="font-medium text-lg mb-2">Start Your Learning Journey Today!</h3>
+										<p className="text-gray-600 mb-4">
+											Ready to expand your skills and elevate your brand? Explore our programs and take the first step in your professional growth journey with Dr. Jerome Joseph.													</p>
+										<Link 
+											to="/dashboard?page=courses" 
+											className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-700 font-medium"
+										>
+											Browse Courses
+											<IconChevronRight size={18} />
+										</Link>
+									</div>
+								</div>
+							</>
+						):
+						(
+							<>
+								<div className="flex justify-between items-center mb-6">
+									<h2 className="text-xl font-bold">Recently viewed programs</h2>
+									<Link to="/dashboard?page=programs" prefetch="intent" className="text-sm">View all programs</Link>
+								</div>
+								<div className="space-y-6">
+									{recentPrograms.map((program, index) => (
+										<div key={index} className="bg-gradient-to-br from-[#A6B2EB08] to-[#A6B2EB03] p-[1.5px] rounded-2xl">
+											<div className="bg-[#F5F9FB] rounded-2xl p-6">
+												<div className="flex items-center gap-4">
+													<div className="w-28 h-28 rounded-lg overflow-hidden flex-shrink-0">
+														<img src={program?.product?.imgSrc} alt={program?.product?.title} className="w-full h-full object-cover" />
+													</div>
+													<div className="flex-1">
+														<div className='flex items-start justify-between'>
+															<div>
+																<p className="text-xs mb-1">Started: {program?.product?.createdAt}</p>
+																<h3 className="font-medium text-base mb-2">{program?.product?.title}</h3>
+															</div>
+															<div>
+																<button className="w-8 h-8 rounded-full bg-black flex items-center justify-center">
+																	<IconChevronRight size={18} className="text-white" />
+																</button>
+															</div>
+														</div>
+														<p className="text-xs mb-1">Course progress</p>
+														<div className='flex gap-4 items-center'>
+															<div className="h-1.5 bg-[#0066CC1A] rounded-full overflow-hidden flex-1">
+																<div
+																	className="h-full bg-blue-500"
+																	style={{ width: `${program.progress}%` }}
+																></div>
+															</div>
+															<div className="text-right flex-shrink-0 w-[90px]">
+																{program.progress > 0 ? (
+																	<p className="text-xs">{program.progress}% completed</p>
+																) : (
+																	<p className="text-xs">Not started</p>
+																)}
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									))}
+								</div>
+							</>
+						)}
+				</div>
+		</>
+	)
+}

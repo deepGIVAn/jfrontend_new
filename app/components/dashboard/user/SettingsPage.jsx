@@ -4,11 +4,11 @@ import { IconCamera, IconEye, IconEyeOff, IconX } from '@tabler/icons-react';
 import clsx from 'clsx';
 import 'react-phone-number-input/style.css';
 import PhoneInput from 'react-phone-number-input';
-import { inputFloatingClasses, labelFloatingClasses } from '../../lib/utils';
-import Button from '../Button';
-import { useAuthService } from '../../services/authService';
+import { inputFloatingClasses, labelFloatingClasses } from '../../../lib/utils';
+import Button from '../../Button';
+import { useAuthService } from '../../../services/authService';
 import { toast } from 'sonner';
-import PopupOverlay from '../common/PopupOverlay';
+import PopupOverlay from '../../common/PopupOverlay';
 import { Form } from '@remix-run/react'; // if using Remix
 
 export default function SettingsPage({user, profile, setProfile}) {
@@ -281,6 +281,7 @@ export default function SettingsPage({user, profile, setProfile}) {
 		if (response?.status == 200) {
 			toast.success('Google account unlinked successfully');
 			setProfileData((prev) => ({ ...prev, isgoogle_attacted: false }));
+			closePopup();
 		} else {
 				if (response?.response?.data?.message) {
 					toast.error(response?.response?.data?.message);
@@ -699,12 +700,12 @@ export default function SettingsPage({user, profile, setProfile}) {
 				)}
 			</PopupOverlay>
 			<Form ref={logoutFormRef} method="post" action="/logout" className='opacity-0 pointer-events-none'>
-			  <button
-			    type="submit"
-			    className="flex items-center gap-2 px-4 py-2 text-sm text-red-500 hover:bg-gray-50 w-full text-left"
-			  >
-			    Logout
-			  </button>
+				<button
+					type="submit"
+					className="flex items-center gap-2 px-4 py-2 text-sm text-red-500 hover:bg-gray-50 w-full text-left"
+				>
+					Logout
+				</button>
 			</Form>
 </div>
 		</div>

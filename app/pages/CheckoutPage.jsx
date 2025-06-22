@@ -1,8 +1,8 @@
-import { IconAlertCircle, IconExclamationCircle, IconLockFilled, IconX } from "@tabler/icons-react";
+import { IconExclamationCircle, IconLockFilled, IconX } from "@tabler/icons-react";
 import { useNavigate } from "@remix-run/react";
 import WebLayout from "../layouts/WebLayout";
 import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
-import { API_URL, PAYPAL_CLIENT_ID } from "../env";
+import { PAYPAL_CLIENT_ID } from "../env";
 import { useEffect, useState, useRef } from "react";
 import { toast } from "sonner";
 import { usePaymentServicing } from "../services/paymentService";
@@ -10,8 +10,8 @@ import { usePaymentServicing } from "../services/paymentService";
 export default function CheckoutPage({order_id, order, user}) {
 	// console.log(order_id, user);
 	const navigate = useNavigate();
-	const { applyCoupon } = usePaymentServicing();
-	
+	const { applyCoupon, getItemNow, createOrder, capturePayment } = usePaymentServicing();
+
 	const [showCoupon, setShowCoupon] = useState(false);
 	const [discountCode, setDiscountCode] = useState(null);
 	const [isChecked, setIsChecked] = useState(false);
@@ -39,7 +39,7 @@ export default function CheckoutPage({order_id, order, user}) {
 			} else {
 				clearInterval(intervalRef.current);
 			}
-		}, 5000);
+		}, 15000);
 		
 		return () => {
 			// Always clean up on unmount or dependency change
@@ -49,58 +49,48 @@ export default function CheckoutPage({order_id, order, user}) {
 
 	const onCreateOrder = async () => {
 		try {
-			const response = await fetch(`${API_URL}/payments/create-order`, {
-				method: "POST",
-				headers: {
-					"Content-Type": "application/json",
-					"Authorization" : user?.token ? `Bearer ${user.token}` : ''
-				},
-				body: JSON.stringify({
-					product_id: order_id,
-					coupon_code: discountCode || null,
-				}),
-			});
-			const data = await response.json();
-			console.log(data, "create_order");
-			return data?.order_id;
+			const response = await createOrder({ data: { product_id: order_id, coupon_code: discountCode || null }, user });
+			if (response?.status == 200) {
+				return response?.data?.order_id;
+			} else {
+				return null;
+			}
 		} catch (error) {
 			console.log(error);
+			return null;
 		}
 	};
-	
+
 	const onApprove = async (req_body) => {
 		try {
-			if (!req_body?.orderID) throw new Error("Invalid Order ID");
-			const response = await fetch(`${API_URL}/payments/capture-payment/${req_body.orderID}`, {
-				method: "GET",
-				headers: {
-					"Content-Type": "application/json",
-				},
-			});
-			const data = await response.json();
-			console.log(data, "capture_payment");
+			if (!req_body?.orderID) { 
+				toast.error("Something went wrong. Please try again.");
+				throw new Error("Invalid Order ID"); 
+			}
+			const response = await capturePayment({ data: { orderID: req_body.orderID }});
+			console.log(response, "capture_payment");
+			if (response?.status == 200) {
+				toast.success("Purchased successfully!");
+				navigate(`/payment-success/${response?.data?.order_id}`);
+			} else {
+				toast.error("Something went wrong. Please try again.");
+			}
 		} catch (error) {
 			console.log(error);
-		} finally {
-			navigate("/payment-success");
 		}
 	};
 	
 	const onError = async (req_body) => {
 		try {
-			if (!req_body?.orderID) throw new Error("Invalid Order ID");
-			const response = await fetch(`${API_URL}/payments/capture-payment/${req_body.orderID}`, {
-				method: "GET",
-				headers: {
-					"Content-Type": "application/json",
-				},
-			});
-			const data = await response.json();
-			console.log(data, "capture_payment");
+			if (!req_body?.orderID) { 
+				toast.error("Something went wrong. Please try again.");
+				throw new Error("Invalid Order ID"); 
+			}
+			const response = await capturePayment({ data: { orderID: req_body.orderID }});
+			console.log(response, "capture_payment");
+			navigate(`/payment-failed/${response?.data?.order_id}`);
 		} catch (error) {
 			console.log(error);
-		} finally {
-			navigate("/payment-failed");
 		}
 	};
 
@@ -113,20 +103,35 @@ export default function CheckoutPage({order_id, order, user}) {
 				setTotalAmount(order?.price - response?.data?.discount);
 				setCouponApplied(response?.data?.discount.toString() || true);
 			} else {
-				toast.error(response?.response?.data?.error || "Invalid coupon code. Please try again.");
+				toast.error("Invalid coupon code. Please try again.");
 				setDiscountCode(null);
 				setShowCoupon(false);
 			}
-			console.log(response);
 		} catch (error) {
 			toast.error("An error occurred while applying the coupon.");
 			console.log(error);
 		}
 	}
 	
-	const getItNow = (e) => {
+	const getItNow = async (e) => {
 		e.preventDefault();
-		navigate("/payment-success");
+		try {
+			const response = await getItemNow({data: { product_id: order_id,coupon_code: discountCode || null, }, user });
+			if (response?.status == 200) {
+				toast.success("Purchased successfully!");
+				navigate(`/payment-success/${response?.data?.order_id}`);
+			} else {
+				toast.error("Something went wrong. Please try again.");
+				setDiscountCode(null);
+				setShowCoupon(false);
+				setCouponApplied(false);
+				setTotalAmount(order?.price);
+			}
+			console.log(response);
+		} catch (error) {
+			toast.error("An error occurred while applying the coupon.");
+			console.log(error);
+		}
 	}
 
 	return (
@@ -145,15 +150,15 @@ export default function CheckoutPage({order_id, order, user}) {
 						<div className="mx-auto w-full max-w-md">
 							<h2 className="text-2xl font-bold text-gray-900 mb-6">Order Summary</h2>
 							<div className="space-y-4">
-								<div className="flex justify-center"><img src={order.imgSrc} alt={order.title} className="rounded-lg max-h-72" /></div>
-								<h1 className="font-semibold text-xl">{order.title}</h1>
+								<div className="flex justify-center"><img src={order?.imgSrc} alt={order?.title} className="rounded-lg max-h-72" /></div>
+								<h1 className="font-semibold text-xl">{order?.title}</h1>
 			
 								<div>
 									<div className="flex items-center bg-gray-50 p-4 border-b">
 										<div className="flex-1">
 											<div className="font-light text-gray-900">One-time payment</div>
 										</div>
-										<div className="font-semibold text-gray-900 ml-4">${order.price}</div>
+										<div className="font-semibold text-gray-900 ml-4">${order?.price}</div>
 									</div>
 			
 									{showCoupon &&
@@ -230,7 +235,7 @@ export default function CheckoutPage({order_id, order, user}) {
 							)}
 							{totalAmount < 0.01 && (
 								<>
-									<p className="text-sm text-gray-700">Congratulations! You&apos;ve unlocked this <span className="font-medium text-blue-700">{order.title}</span> for FREE.</p>
+									<p className="text-sm text-gray-700">Congratulations! You&apos;ve unlocked this <span className="font-medium text-blue-700">{order?.title}</span> for FREE.</p>
 									<button
 										onClick={(e) => getItNow(e)}
 										disabled={!isChecked}
