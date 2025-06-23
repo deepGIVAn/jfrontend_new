@@ -214,7 +214,10 @@ const Main = () => {
 				email: response?.data?.data?.email,
 				language: response?.data?.data?.language,
 				userId: response?.data?.data?.id,
-				formsubmitted: false,
+				keynoteFormsubmitted: false,
+				masterclassFormsubmitted: false,
+				advisoryFormsubmitted: false,
+				coachingFormsubmitted: false,
 			}))
 			// initilizing chat
 			const resppnse2 = await initializeChat({
@@ -223,7 +226,10 @@ const Main = () => {
 			if (resppnse2?.status == 200) {
 				dispatch(setUser({
 					sessionId: resppnse2?.data?.data?.id,
-					formsubmitted: false,
+					keynoteFormsubmitted: false,
+					masterclassFormsubmitted: false,
+					advisoryFormsubmitted: false,
+					coachingFormsubmitted: false,
 				}))
 				setShowthirdScreen(true)
 			}
@@ -236,7 +242,10 @@ const Main = () => {
 			let userId = user?.userId;
 			dispatch(setUser({
 				sessionId: "",
-				formsubmitted: false,
+				keynoteFormsubmitted: false,
+				masterclassFormsubmitted: false,
+				advisoryFormsubmitted: false,
+				coachingFormsubmitted: false,
 			}))
 			const resppnse2 = await initializeChat({
 				userId: userId
@@ -253,7 +262,10 @@ const Main = () => {
 			if (resppnse2?.status == 200) {
 				dispatch(setUser({
 					sessionId: resppnse2?.data?.data?.id,
-					formsubmitted: false,
+					keynoteFormsubmitted: false,
+					masterclassFormsubmitted: false,
+					advisoryFormsubmitted: false,
+					coachingFormsubmitted: false,
 				}))
 				setHistory([]);
 				setShowthirdScreen(true);
@@ -618,45 +630,6 @@ const Main = () => {
 
 export default Main;
 
-// const Languages = [
-// 	{
-// 		name: "English (EN)",
-// 		flag: "/images/us.png",
-// 		status : true,
-// 		lang: "english",
-// 	},
-// 	{
-// 		name: "Indonesia (ID)",
-// 		flag: "/images/id.png",
-// 		status : true,
-// 		lang: "indonesia",
-// 	},
-// 	{
-// 		name: "Chinese",
-// 		flag: "/images/china.png",
-// 		status : true,
-// 		lang: "chinese",
-// 	},
-// 	{
-// 		name: "Japanese",
-// 		flag: "/images/japan.png",
-// 		status : true,
-// 		lang: "japanese",
-// 	},
-// 	{
-// 		name: "Français (FR)",
-// 		flag: "/images/france.png",
-// 		status : true,
-// 		lang: "france",
-// 	},
-// 	{
-// 		name: "Español (ES)",
-// 		flag: "/images/espain.png",
-// 		status : true,
-// 		lang: "espain",
-// 	},
-// ]
-
 const Qtemplates = [
 	{
 		icon: "/svg/isicon_microphone.svg",
@@ -679,84 +652,6 @@ const Qtemplates = [
 		question: "Not sure — guide me.",
 	},
 ]
-
-// const BotResponse = ({content}) => {
-// 	const aboutJeromeButton = content.includes('about_jerome');
-// 	const contactButton = content.includes('contact_us');
-// 	const keynotesButton = content.includes('keynotes_list');
-// 	const masterclassButton = content.includes('masterclass_list');
-// 	const meetingButton = content.includes('meeting_planners');
-
-// 	const keynoteBrandButton = content.includes('keynote_brand_transformation');
-// 	const keynotePersonalButton = content.includes('keynote_personal_branding');
-// 	const keynoteCultureButton = content.includes('keynote_culture_leadership');
-// 	const keynoteCustomerButton = content.includes('keynote_customer_exp');
-// 	const keynoteSalesButton = content.includes('keynote_sales_growth');
-// 	const keynoteAIButton = content.includes('keynote_ai_digital');
-// 	const keynoteMotivationButton = content.includes('keynote_motivation_series');
-
-// 	const masterclassBrandButton = content.includes('masterclass_brand_transformation');
-// 	const masterclassMotivationButton = content.includes('masterclass_motivation');
-// 	const masterclassAiButton = content.includes('masterclass_ai_digital');
-// 	const masterclassLeadershipButton = content.includes('masterclass_leadership');
-// 	const masterclassCultureButton = content.includes('masterclass_culture_transfer');
-// 	const masterclassPersonalButton = content.includes('masterclass_personal_branding');
-// 	const masterclassSalesButton = content.includes('masterclass_sales');
-// 	const masterclassCustomerButton = content.includes('masterclass_customer_experience');
-
-// 	content = content.replace('{about_jerome}', '');
-// 	content = content.replace('contact_us', '');
-// 	content = content.replace('keynotes_list', '');
-// 	content = content.replace('masterclass_list', '');
-// 	content = content.replace('meeting_planners', '');
-	
-// 	content = content.replace('keynote_brand_transformation', '');
-// 	content = content.replace('keynote_personal_branding', '');
-// 	content = content.replace('keynote_culture_leadership', '');
-// 	content = content.replace('keynote_customer_exp', '');
-// 	content = content.replace('keynote_sales_growth', '');
-// 	content = content.replace('keynote_ai_digital', '');
-// 	content = content.replace('keynote_motivation_series', '');
-	
-// 	content = content.replace('masterclass_brand_transformation', '');
-// 	content = content.replace('masterclass_motivation', '');
-// 	content = content.replace('masterclass_ai_digital', '');
-// 	content = content.replace('masterclass_leadership', '');
-// 	content = content.replace('masterclass_culture_transfer', '');
-// 	content = content.replace('masterclass_personal_branding', '');
-// 	content = content.replace('masterclass_sales', '');
-// 	content = content.replace('masterclass_customer_experience', '');
-
-// 	content = content.replace('Use key:', '');
-// 	content = content.replace('""', '');
-// 	content = content.replace("''", '');
-// 	content = content.replace("()", '');
-// 	content = content.replace("( )", '');
-// 	content = content.replace("(  )", '');
-// 	content = content.replace("{}", '');
-// 	content = content.replace("{ }", '');
-// 	content = content.replace("{  }", '');
-
-// 	return (
-// 		<>
-// 			<ReactMarkdown>
-// 				{content}
-// 			</ReactMarkdown>
-// 			<div className="flex gap-2 flex-wrap">
-// 				{keynotesButton && (
-// 					<Link to={Routespath.keynotes} prefetch="intent">
-// 						<Button text="Keynotes" size="small" customclassName="!py-2 !px-4" />
-// 					</Link>
-// 				)}
-// 				{aboutJeromeButton && (
-// 					<Link to={Routespath.about} prefetch="intent">
-// 						<Button text="About Jerome" size="small" customclassName="!py-2 !px-4" />
-// 					</Link>
-// 				)}
-// 			</div>
-// 		</>
-// 	)
-// }
 
 const BotResponse = ({ content, play0511, openPopup, name, email }) => {
 	const buttonTypes = {
@@ -812,7 +707,10 @@ const BotResponse = ({ content, play0511, openPopup, name, email }) => {
 		{ key: '{pricing_packages}', text: 'See Fee Structure', path: `/assets/Corporate_Trainer_Fee.png` , type: 'image' },
 	],
 	forms:[
-		{ key: '{custom_quote_form}' },
+		{ key: '{keynotes_form}' },
+		{ key: '{masterclass_form}' },
+		{ key: '{coaching_form}' },
+		{ key: '{advisory_form}' },
 	]
 	};
 
@@ -840,33 +738,58 @@ const BotResponse = ({ content, play0511, openPopup, name, email }) => {
 	const [formData, setFormData] = useState({
 		name: name,
 		email: email,
-		message: ''
+		audience_size: '',
+		profile: '',
+		event_type: '',
+		location: '',
+		event_date: '',
+		duration: '',
+		message: '',
+		complexity: '',
+		touchpoints: '',
+		engagement_type: '',
+		coaching_goal: '',
+		preferred_format: '',
 	});
 	
 	const [errors, setErrors] = useState({
 		name: '',
 		email: '',
-		message: ''
+		audience_size: '',
+		profile: '',
+		event_type: '',
+		location: '',
+		event_date: '',
+		duration: '',
+		message: '',
+		complexity: '',
+		touchpoints: '',
+		engagement_type: '',
+		coaching_goal: '',
+		preferred_format: '',
 	});
 
 	const dispatch = useDispatch();
 	const user = useSelector((state) => state.user) || null;
 
 	const [isSubmitting, setIsSubmitting] = useState(false);
-	const [showSuccess, setShowSuccess] = useState(user?.formsubmitted || false);
+	const [showKeynoteSuccess, setShowKeynoteSuccess] = useState(user?.keynoteFormsubmitted || false);
+	const [showMasterclassSuccess, setShowMasterclassSuccess] = useState(user?.masterclassFormsubmitted || false);
+	const [showAdvisorySuccess, setShowAdvisorySuccess] = useState(user?.advisoryFormsubmitted || false);
+	const [showCoachingSuccess, setShowCoachingSuccess] = useState(user?.coachingFormsubmitted || false);
 
 	const handleChange = (e) => {
-		const { id, value } = e.target;
+		const { name, value } = e.target;
 		setFormData({
 			...formData,
-			[id]: value
+			[name]: value
 		});
 		
 		// Clear error when user types
-		if (errors[id]) {
+		if (errors[name]) {
 			setErrors({
 				...errors,
-				[id]: ''
+				[name]: ''
 			});
 		}
 	};
@@ -877,7 +800,121 @@ const BotResponse = ({ content, play0511, openPopup, name, email }) => {
 	
 	const { createContact } = useContactService();
 	
-	const validateForm = () => {
+	// const validateForm = () => {
+	// 	let isValid = true;
+	// 	const newErrors = { ...errors };
+		
+	// 	// Validate name
+	// 	if (!formData.name.trim()) {
+	// 		newErrors.name = "Name is required";
+	// 		isValid = false;
+	// 	} else {
+	// 		newErrors.name = "";
+	// 	}
+		
+	// 	// Validate email
+	// 	if (!formData.email.trim()) {
+	// 		newErrors.email = "Email is required";
+	// 		isValid = false;
+	// 	} else if (!validateEmail(formData.email)) {
+	// 		newErrors.email = "Please enter a valid email address";
+	// 		isValid = false;
+	// 	} else {
+	// 		newErrors.email = "";
+	// 	}
+		
+	// 	// Validate message
+	// 	if (!formData.message.trim()) {
+	// 		newErrors.message = "Message is required";
+	// 		isValid = false;
+	// 	} else {
+	// 		newErrors.message = "";
+	// 	}
+		
+	// 	setErrors(newErrors);
+	// 	return isValid;
+	// };
+	
+	const validateKeynoteForm = () => {
+		let isValid = true;
+		const newErrors = { ...errors };
+		
+		if (!formData.audience_size.trim()) {
+			newErrors.audience_size = "Audience size is required";
+			isValid = false;
+		} else {
+			newErrors.audience_size = "";
+		}
+
+		if (!formData.profile.trim()) {
+			newErrors.profile = "Profile is required";
+			isValid = false;
+		} else {
+			newErrors.profile = "";
+		}
+
+		if (!formData.event_type.trim()) {
+			newErrors.event_type = "Event type is required";
+			isValid = false;
+		} else {
+			newErrors.event_type = "";
+		}
+
+		if (!formData.location.trim()) {
+			newErrors.location = "Location is required";
+			isValid = false;
+		} else {
+			newErrors.location = "";
+		}
+
+		if (!formData.event_date.trim()) {
+			newErrors.event_date = "Event date is required";
+			isValid = false;
+		} else {
+			newErrors.event_date = "";
+		}
+
+		if (!formData.duration.trim()) {
+			newErrors.duration = "Duration is required";
+			isValid = false;
+		} else {
+			newErrors.duration = "";
+		}
+
+		setErrors(newErrors);
+		return isValid;
+	};
+	
+	const validateAdvisoryForm = () => {
+		let isValid = true;
+		const newErrors = { ...errors };
+		
+		if (!formData.complexity.trim()) {
+			newErrors.complexity = "Complexity is required";
+			isValid = false;
+		} else {
+			newErrors.complexity = "";
+		}
+		
+		if (!formData.touchpoints.trim()) {
+			newErrors.touchpoints = "Touchpoints is required";
+			isValid = false;
+		} else {
+			newErrors.touchpoints = "";
+		}
+		
+		if (!formData.engagement_type.trim()) {
+			newErrors.engagement_type = "Engagement type is required";
+			isValid = false;
+		} else {
+			newErrors.engagement_type = "";
+		}
+		
+		setErrors(newErrors);
+		return isValid;
+	}
+
+	const validateCoachingForm = () => {
 		let isValid = true;
 		const newErrors = { ...errors };
 		
@@ -900,51 +937,116 @@ const BotResponse = ({ content, play0511, openPopup, name, email }) => {
 			newErrors.email = "";
 		}
 		
-		// Validate message
-		if (!formData.message.trim()) {
-			newErrors.message = "Message is required";
+		// Validate coaching goal
+		if (!formData.coaching_goal.trim()) {
+			newErrors.coaching_goal = "Coaching goal is required";
 			isValid = false;
 		} else {
-			newErrors.message = "";
+			newErrors.coaching_goal = "";
+		}
+		
+		if (!formData.preferred_format.trim()) {
+			newErrors.preferred_format = "Preferred format is required";
+			isValid = false;
+		} else {
+			newErrors.preferred_format = "";
 		}
 		
 		setErrors(newErrors);
 		return isValid;
-	};
+	}
 
-	const handleSubmit = async (e) => {
+	// const handleSubmit = async (e) => {
+	// 	e.preventDefault();
+		
+	// 	if (validateForm()) {
+	// 		setIsSubmitting(true);
+			
+	// 		let formData2 = {
+	// 			fullName: formData.name,
+	// 			email: formData.email,
+	// 			message: formData.message,
+	// 			type: 'custom',
+	// 		}
+			
+	// 		const response = await createContact(formData2);
+	// 		if (response?.status == 200) {
+	// 			setShowSuccess(true);
+	// 			dispatch(setUser({
+	// 				formsubmitted: true,
+	// 			}))
+	// 			// Reset form after submission
+	// 			setFormData({
+	// 				name: '',
+	// 				email: '',
+	// 				message: '',
+	// 			});
+	// 		} else {
+	// 			toast.error('Error submitting form');
+	// 		}
+	// 		setIsSubmitting(false);
+	// 	}
+	// };
+
+	const handleSubmitKeynote = async (e) => {
 		e.preventDefault();
 		
-		if (validateForm()) {
+		if (validateKeynoteForm()) {
 			setIsSubmitting(true);
-			
-			let formData2 = {
-				fullName: formData.name,
-				email: formData.email,
-				message: formData.message,
-				type: 'custom',
-			}
-			
-			const response = await createContact(formData2);
-			if (response?.status == 200) {
-				setShowSuccess(true);
+			setTimeout(() => {
+				setIsSubmitting(false);
+				setShowKeynoteSuccess(true);
 				dispatch(setUser({
-					formsubmitted: true,
+					keynoteFormsubmitted: true,
 				}))
-				// Reset form after submission
-				setFormData({
-					name: '',
-					email: '',
-					message: '',
-				});
-			} else {
-				toast.error('Error submitting form');
-			}
-			setIsSubmitting(false);
+			},1000);
 		}
-	};
+	}
 
+	const handleSubmitMasterclass = async (e) => {
+		e.preventDefault();
 
+		if (validateKeynoteForm()) {
+			setIsSubmitting(true);
+			setTimeout(() => {
+				setIsSubmitting(false);
+				setShowMasterclassSuccess(true);
+				dispatch(setUser({
+					masterclassFormsubmitted: true,
+				}))
+			},1000);
+		}
+	}
+
+	const handleSubmitAdvisory = async (e) => {
+		e.preventDefault();
+
+		if (validateAdvisoryForm()) {
+			setIsSubmitting(true);
+			setTimeout(() => {
+				setIsSubmitting(false);
+				setShowAdvisorySuccess(true);
+				dispatch(setUser({
+					advisoryFormsubmitted: true,
+				}))
+			},1000);
+		}
+	}
+
+	const handleSubmitCoaching = async (e) => {
+		e.preventDefault();
+
+		if (validateCoachingForm()) {
+			setIsSubmitting(true);
+			setTimeout(() => {
+				setIsSubmitting(false);
+				setShowCoachingSuccess(true);
+				dispatch(setUser({
+					coachingFormsubmitted: true,
+				}))
+			},1000);
+		}
+	}
 
 	return (
 	<>
@@ -952,8 +1054,449 @@ const BotResponse = ({ content, play0511, openPopup, name, email }) => {
 		{cleanContent()}
 		</ReactMarkdown>
 		<div className="flex gap-2 flex-wrap">
-		{activeButtons.forms.map((button) => (
-			<div key={button.key} className="bg-[#1C1C1F] border border-[#3434cd] rounded-2xl p-4 text-white relative overflow-hidden w-full space-y-3">
+		{activeButtons.forms.map((button) => {
+			if (button.key.includes('keynotes_form')) {
+				return (
+					<div key={button.key} className="bg-[#1C1C1F] border border-[#3434cd] rounded-2xl p-4 text-white relative overflow-hidden w-full space-y-3">
+						{showKeynoteSuccess && (
+							<div className="inset-0 bg-[#1C1C1F] flex flex-col items-center justify-center py-4 px-4 z-10">
+								<div className="bg-green-500/20 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+									<IconCheck size={32} className="text-green-500" />
+								</div>
+								<h3 className="text-xl font-semibold mb-2">Thank You!</h3>
+								<p className="text-white/70 text-center mb-6">Your message has been sent successfully.</p>
+							</div>
+						)}
+						{!showKeynoteSuccess && (
+							<>
+							<div className="space-y-1">
+								<label htmlFor="audience_size" className="text-sm text-white/70 block mb-1">Audience Size</label>
+								<input 
+									type="text" 
+									id="audience_size" 
+									name="audience_size"
+									value={formData.audience_size}
+									onChange={handleChange}
+									placeholder="Audience size" 
+									className="w-full text-sm outline-none bg-[#1C1C1F] border-[#27272B] border px-3 py-2.5 rounded-lg hover:border-[#71A3EE] transition-colors" 
+								/>
+								{errors.audience_size && <p className="text-red-500 text-xs mt-1">{errors.audience_size}</p>}
+							</div>
+							<div className="space-y-1">
+								<label htmlFor="profile" className="text-sm text-white/70 block mb-1">Profile</label>
+								<input 
+									type="text" 
+									id="profile" 
+									name="profile"
+									value={formData.profile}
+									onChange={handleChange}
+									placeholder="Profile" 
+									className="w-full text-sm outline-none bg-[#1C1C1F] border-[#27272B] border px-3 py-2.5 rounded-lg hover:border-[#71A3EE] transition-colors" 
+								/>
+								{errors.profile && <p className="text-red-500 text-xs mt-1">{errors.profile}</p>}
+							</div>
+							<div className="space-y-1">
+								<label htmlFor="event_type" className="text-sm text-white/70 block mb-1">Event Type</label>
+								<div className="flex items-center gap-4">
+									{['Virtual', 'Hybrid', 'Live'].map((option) => (
+										<label key={option} className="flex items-center space-x-2 cursor-pointer">
+											<input
+												type="radio"
+												name="event_type"
+												id={`event_type_${option.toLowerCase()}`}
+												value={option.toLowerCase()}
+												checked={formData.event_type === option.toLowerCase()}
+												onChange={handleChange}
+												className="form-radio h-4 w-4 text-[#71A3EE] bg-[#1C1C1F] border-[#27272B] focus:ring-[#71A3EE]"
+											/>
+											<span className="text-sm text-white/80">{option}</span>
+										</label>
+									))}
+								</div>
+								{errors.event_type && <p className="text-red-500 text-xs mt-1">{errors.event_type}</p>}
+							</div>
+							<div className="space-y-1">
+								<label htmlFor="location" className="text-sm text-white/70 block mb-1">Location</label>
+								<input 
+									type="text" 
+									id="location" 
+									name="location"
+									value={formData.location}
+									onChange={handleChange}
+									placeholder="Location" 
+									className="w-full text-sm outline-none bg-[#1C1C1F] border-[#27272B] border px-3 py-2.5 rounded-lg hover:border-[#71A3EE] transition-colors" 
+								/>
+								{errors.location && <p className="text-red-500 text-xs mt-1">{errors.location}</p>}
+							</div>
+							<div className="space-y-1">
+								<label htmlFor="event_date" className="text-sm text-white/70 block mb-1">Date</label>
+								<input
+									type="date"
+									id="event_date"
+									name="event_date"
+									value={formData.event_date}
+									onChange={handleChange}
+									className="w-full text-sm outline-none bg-[#1C1C1F] border-[#27272B] border px-3 py-2.5 rounded-lg hover:border-[#71A3EE] text-white transition-colors !appearance-none"
+								/>
+								{errors.event_date && <p className="text-red-500 text-xs mt-1">{errors.event_date}</p>}
+							</div>
+							<div className="space-y-1">
+								<label htmlFor="duration" className="text-sm text-white/70 block mb-1">Duration</label>
+								<input
+									type="text"
+									id="duration"
+									name="duration"
+									value={formData.duration}
+									onChange={handleChange}
+									placeholder="e.g., 1 hour, Half-day"
+									className="w-full text-sm outline-none bg-[#1C1C1F] border-[#27272B] border px-3 py-2.5 rounded-lg hover:border-[#71A3EE] text-white transition-colors"
+								/>
+								{errors.duration && <p className="text-red-500 text-xs mt-1">{errors.duration}</p>}
+							</div>
+							<Button 
+								size="small" 
+								onClick={handleSubmitKeynote}
+								customclassName="!py-2 !px-4 !w-full"
+								disabled={isSubmitting}
+							>
+								{isSubmitting ? (
+									<div className="flex items-center gap-2 justify-center">
+										<svg className="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+											<circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+											<path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+										</svg>
+										Submitting...
+									</div>
+								) : "Submit"}
+							</Button>
+							</>
+						)}
+					</div>
+				)
+			}
+			
+			if (button.key.includes('masterclass_form') ) {
+				return (
+					<div key={button.key} className="bg-[#1C1C1F] border border-[#3434cd] rounded-2xl p-4 text-white relative overflow-hidden w-full space-y-3">
+						{showMasterclassSuccess && (
+							<div className="inset-0 bg-[#1C1C1F] flex flex-col items-center justify-center py-4 px-4 z-10">
+								<div className="bg-green-500/20 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+									<IconCheck size={32} className="text-green-500" />
+								</div>
+								<h3 className="text-xl font-semibold mb-2">Thank You!</h3>
+								<p className="text-white/70 text-center mb-6">Your message has been sent successfully.</p>
+							</div>
+						)}
+						{!showMasterclassSuccess && (
+							<>
+							<div className="space-y-1">
+								<label htmlFor="audience_size" className="text-sm text-white/70 block mb-1">Audience Size</label>
+								<input 
+									type="text" 
+									id="audience_size" 
+									name="audience_size"
+									value={formData.audience_size}
+									onChange={handleChange}
+									placeholder="Audience size" 
+									className="w-full text-sm outline-none bg-[#1C1C1F] border-[#27272B] border px-3 py-2.5 rounded-lg hover:border-[#71A3EE] transition-colors" 
+								/>
+								{errors.audience_size && <p className="text-red-500 text-xs mt-1">{errors.audience_size}</p>}
+							</div>
+							<div className="space-y-1">
+								<label htmlFor="profile" className="text-sm text-white/70 block mb-1">Profile</label>
+								<input 
+									type="text" 
+									id="profile" 
+									name="profile"
+									value={formData.profile}
+									onChange={handleChange}
+									placeholder="Profile" 
+									className="w-full text-sm outline-none bg-[#1C1C1F] border-[#27272B] border px-3 py-2.5 rounded-lg hover:border-[#71A3EE] transition-colors" 
+								/>
+								{errors.profile && <p className="text-red-500 text-xs mt-1">{errors.profile}</p>}
+							</div>
+							<div className="space-y-1">
+								<label htmlFor="event_type" className="text-sm text-white/70 block mb-1">Event Type</label>
+								<div className="flex items-center gap-4">
+									{['Virtual', 'Hybrid', 'Live'].map((option) => (
+										<label key={option} className="flex items-center space-x-2 cursor-pointer">
+											<input
+												type="radio"
+												name="event_type"
+												id={`event_type_${option.toLowerCase()}`}
+												value={option.toLowerCase()}
+												checked={formData.event_type === option.toLowerCase()}
+												onChange={handleChange}
+												className="form-radio h-4 w-4 text-[#71A3EE] bg-[#1C1C1F] border-[#27272B] focus:ring-[#71A3EE]"
+											/>
+											<span className="text-sm text-white/80">{option}</span>
+										</label>
+									))}
+								</div>
+								{errors.event_type && <p className="text-red-500 text-xs mt-1">{errors.event_type}</p>}
+							</div>
+							<div className="space-y-1">
+								<label htmlFor="location" className="text-sm text-white/70 block mb-1">Location</label>
+								<input 
+									type="text" 
+									id="location" 
+									name="location"
+									value={formData.location}
+									onChange={handleChange}
+									placeholder="Location" 
+									className="w-full text-sm outline-none bg-[#1C1C1F] border-[#27272B] border px-3 py-2.5 rounded-lg hover:border-[#71A3EE] transition-colors" 
+								/>
+								{errors.location && <p className="text-red-500 text-xs mt-1">{errors.location}</p>}
+							</div>
+							<div className="space-y-1">
+								<label htmlFor="event_date" className="text-sm text-white/70 block mb-1">Date</label>
+								<input
+									type="date"
+									id="event_date"
+									name="event_date"
+									value={formData.event_date}
+									onChange={handleChange}
+									className="w-full text-sm outline-none bg-[#1C1C1F] border-[#27272B] border px-3 py-2.5 rounded-lg hover:border-[#71A3EE] text-white transition-colors !appearance-none"
+								/>
+								{errors.event_date && <p className="text-red-500 text-xs mt-1">{errors.event_date}</p>}
+							</div>
+							<div className="space-y-1">
+								<label htmlFor="duration" className="text-sm text-white/70 block mb-1">Duration</label>
+								<input
+									type="text"
+									id="duration"
+									name="duration"
+									value={formData.duration}
+									onChange={handleChange}
+									placeholder="e.g., 1 hour, Half-day"
+									className="w-full text-sm outline-none bg-[#1C1C1F] border-[#27272B] border px-3 py-2.5 rounded-lg hover:border-[#71A3EE] text-white transition-colors"
+								/>
+								{errors.duration && <p className="text-red-500 text-xs mt-1">{errors.duration}</p>}
+							</div>
+							<Button 
+								size="small" 
+								onClick={handleSubmitMasterclass}
+								customclassName="!py-2 !px-4 !w-full"
+								disabled={isSubmitting}
+							>
+								{isSubmitting ? (
+									<div className="flex items-center gap-2 justify-center">
+										<svg className="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+											<circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+											<path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+										</svg>
+										Submitting...
+									</div>
+								) : "Submit"}
+							</Button>
+							</>
+						)}
+					</div>
+				)
+			}
+			
+			if (button.key.includes('coaching_form')) {
+				return (
+					<div key={button.key} className="bg-[#1C1C1F] border border-[#3434cd] rounded-2xl p-4 text-white relative overflow-hidden w-full space-y-3">
+						{showCoachingSuccess && (
+							<div className="inset-0 bg-[#1C1C1F] flex flex-col items-center justify-center py-4 px-4 z-10">
+								<div className="bg-green-500/20 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+									<IconCheck size={32} className="text-green-500" />
+								</div>
+								<h3 className="text-xl font-semibold mb-2">Thank You!</h3>
+								<p className="text-white/70 text-center mb-6">Your message has been sent successfully.</p>
+							</div>
+						)}
+						{!showCoachingSuccess && (
+							<>
+								{/* Coaching Goal */}
+								<div className="space-y-1">
+									<label htmlFor="coaching_goal" className="text-sm text-white/70 block mb-1">
+										What you’d like to achieve from the coaching
+									</label>
+									<textarea
+										id="coaching_goal"
+										name="coaching_goal"
+										rows="3"
+										value={formData.coaching_goal}
+										onChange={handleChange}
+										placeholder="Your coaching goals or areas of focus..."
+										className="w-full text-sm text-white outline-none bg-[#1C1C1F] border-[#27272B] border px-3 py-2.5 rounded-lg hover:border-[#71A3EE] transition-colors"
+									></textarea>
+									{errors.coaching_goal && <p className="text-red-500 text-xs mt-1">{errors.coaching_goal}</p>}
+								</div>
+							
+								{/* Preferred Format (Radio Buttons) */}
+								<div className="space-y-1">
+									<label htmlFor="preferred_format" className="text-sm text-white/70 block mb-1">
+										Preferred Format
+									</label>
+									<div className="flex items-center gap-4">
+										{['Virtual', 'In-Person'].map((option) => (
+											<label key={option} className="flex items-center space-x-2 cursor-pointer">
+												<input
+													type="radio"
+													name="preferred_format"
+													value={option.toLowerCase()}
+													checked={formData.preferred_format === option.toLowerCase()}
+													onChange={handleChange}
+													className="form-radio h-4 w-4 text-[#71A3EE] bg-[#1C1C1F] border-[#27272B] focus:ring-[#71A3EE]"
+												/>
+												<span className="text-sm text-white/80">{option}</span>
+											</label>
+										))}
+									</div>
+									{errors.preferred_format && <p className="text-red-500 text-xs mt-1">{errors.preferred_format}</p>}
+								</div>
+							
+								{/* Name */}
+								<div className="space-y-1">
+									<label htmlFor="name" className="text-sm text-white/70 block mb-1">Your Name</label>
+									<input
+										type="text"
+										id="name"
+										name="name"
+										value={formData.name}
+										onChange={handleChange}
+										placeholder="Full Name"
+										className="w-full text-sm text-white outline-none bg-[#1C1C1F] border-[#27272B] border px-3 py-2.5 rounded-lg hover:border-[#71A3EE] transition-colors"
+									/>
+									{errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
+								</div>
+							
+								{/* Email */}
+								<div className="space-y-1">
+									<label htmlFor="email" className="text-sm text-white/70 block mb-1">Your Email</label>
+									<input
+										type="email"
+										id="email"
+										name="email"
+										value={formData.email}
+										onChange={handleChange}
+										placeholder="you@example.com"
+										className="w-full text-sm text-white outline-none bg-[#1C1C1F] border-[#27272B] border px-3 py-2.5 rounded-lg hover:border-[#71A3EE] transition-colors"
+									/>
+									{errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
+								</div>
+								<Button 
+									size="small" 
+									onClick={handleSubmitCoaching}
+									customclassName="!py-2 !px-4 !w-full"
+									disabled={isSubmitting}
+								>
+									{isSubmitting ? (
+										<div className="flex items-center gap-2 justify-center">
+											<svg className="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+												<circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+												<path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+											</svg>
+											Submitting...
+										</div>
+									) : "Submit"}
+								</Button>
+							</>
+						)}
+					</div>
+				)
+			}
+			
+			if (button.key.includes('advisory_form')) {
+				return (
+					<div key={button.key} className="bg-[#1C1C1F] border border-[#3434cd] rounded-2xl p-4 text-white relative overflow-hidden w-full space-y-3">
+						{showAdvisorySuccess && (
+							<div className="inset-0 bg-[#1C1C1F] flex flex-col items-center justify-center py-4 px-4 z-10">
+								<div className="bg-green-500/20 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+									<IconCheck size={32} className="text-green-500" />
+								</div>
+								<h3 className="text-xl font-semibold mb-2">Thank You!</h3>
+								<p className="text-white/70 text-center mb-6">Your message has been sent successfully.</p>
+							</div>
+						)}
+						{!showAdvisorySuccess && (
+							<>
+								<div className="space-y-1">
+									<label htmlFor="complexity" className="text-sm text-white/70 block mb-1">
+										Complexity and Depth of Engagement
+									</label>
+									<textarea
+										id="complexity"
+										name="complexity"
+										rows="3"
+										value={formData.complexity}
+										onChange={handleChange}
+										placeholder="Describe the level of engagement required..."
+										className="w-full text-sm text-white outline-none bg-[#1C1C1F] border-[#27272B] border px-3 py-2.5 rounded-lg hover:border-[#71A3EE] transition-colors"
+									></textarea>
+									{errors.complexity && <p className="text-red-500 text-xs mt-1">{errors.complexity}</p>}
+								</div>
+							
+								{/* Duration and Frequency of Touchpoints */}
+								<div className="space-y-1">
+									<label htmlFor="touchpoints" className="text-sm text-white/70 block mb-1">
+										Duration and Frequency of Touchpoints
+									</label>
+									<input
+										type="text"
+										id="touchpoints"
+										name="touchpoints"
+										value={formData.touchpoints}
+										onChange={handleChange}
+										placeholder="e.g. Weekly 1-hour sessions for 6 months"
+										className="w-full text-sm text-white outline-none bg-[#1C1C1F] border-[#27272B] border px-3 py-2.5 rounded-lg hover:border-[#71A3EE] transition-colors"
+									/>
+									{errors.touchpoints && <p className="text-red-500 text-xs mt-1">{errors.touchpoints}</p>}
+								</div>
+							
+								{/* Type of Advisory Engagement */}
+								<div className="space-y-1">
+									<label htmlFor="engagement_type" className="text-sm text-white/70 block mb-1">
+										Type of Engagement
+									</label>
+									<div className="flex gap-2 flex-col">
+										{['Strategic Consulting', 'Facilitation', 'Long-Term Planning'].map((option) => (
+											<label key={option} className="flex items-center space-x-2 cursor-pointer">
+												<input
+													type="radio"
+													name="engagement_type"
+													value={option.toLowerCase().replace(/ /g, '_')}
+													checked={formData.engagement_type === option.toLowerCase().replace(/ /g, '_')}
+													onChange={handleChange}
+													className="form-radio h-4 w-4 text-[#71A3EE] bg-[#1C1C1F] border-[#27272B] focus:ring-[#71A3EE]"
+												/>
+												<span className="text-sm text-white/80">{option}</span>
+											</label>
+										))}
+									</div>
+									{errors.engagement_type && <p className="text-red-500 text-xs mt-1">{errors.engagement_type}</p>}
+								</div>
+								<Button 
+									size="small" 
+									onClick={handleSubmitAdvisory}
+									customclassName="!py-2 !px-4 !w-full"
+									disabled={isSubmitting}
+								>
+									{isSubmitting ? (
+										<div className="flex items-center gap-2 justify-center">
+											<svg className="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+												<circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+												<path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+											</svg>
+											Submitting...
+										</div>
+									) : "Submit"}
+								</Button>
+							</>
+						)}
+					</div>
+				)
+			}
+			
+			console.log(button.key);
+			
+			return <></>
+		})}
+			
+			{/* <div key={button.key} className="bg-[#1C1C1F] border border-[#3434cd] rounded-2xl p-4 text-white relative overflow-hidden w-full space-y-3">
 				{showSuccess && (
 					<div className="inset-0 bg-[#1C1C1F] flex flex-col items-center justify-center py-4 px-4 z-10">
 						<div className="bg-green-500/20 w-16 h-16 rounded-full flex items-center justify-center mb-4">
@@ -961,15 +1504,8 @@ const BotResponse = ({ content, play0511, openPopup, name, email }) => {
 						</div>
 						<h3 className="text-xl font-semibold mb-2">Thank You!</h3>
 						<p className="text-white/70 text-center mb-6">Your message has been sent successfully.</p>
-						{/* <button 
-							onClick={() => setShowSuccess(false)}
-							className="bg-[#3E414F] hover:bg-[#4a4d5d] py-2.5 px-6 rounded-full font-semibold text-sm transition-colors duration-200"
-						>
-							Send Another Message
-						</button> */}
 					</div>
 				)}
-				
 				{!showSuccess && (
 					<>
 					<div className="space-y-1">
@@ -1027,7 +1563,7 @@ const BotResponse = ({ content, play0511, openPopup, name, email }) => {
 					</>
 				)}
 			</div>
-		))}
+		))} */}
 		{activeButtons.mainButtons.map((button) => (
 			<Link key={button.key} to={button.path} prefetch="intent" onClick={() => play0511()}>
 			<Button 

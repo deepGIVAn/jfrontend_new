@@ -6,7 +6,11 @@ const initialState = {
 	name:null,
 	email:null,
 	language:null,
-	formsubmitted: false,
+	keynoteFormsubmitted: false,
+	masterclassFormsubmitted: false,
+	advisoryFormsubmitted: false,
+	coachingFormsubmitted: false,
+	// formsubmitted: false,
 }
 
 const userSlice = createSlice({
@@ -24,7 +28,10 @@ const userSlice = createSlice({
 				state.name = action.payload.name ?? state.name;
 				state.email = action.payload.email ?? state.email;
 				state.language = action.payload.language ?? state.language;
-				state.formsubmitted = action.payload.formsubmitted ?? state.formsubmitted;
+				state.keynoteFormsubmitted = action.payload.keynoteFormsubmitted ?? state.keynoteFormsubmitted;
+				state.masterclassFormsubmitted = action.payload.masterclassFormsubmitted ?? state.masterclassFormsubmitted;
+				state.advisoryFormsubmitted = action.payload.advisoryFormsubmitted ?? state.advisoryFormsubmitted;
+				state.coachingFormsubmitted = action.payload.coachingFormsubmitted ?? state.coachingFormsubmitted;
 			}
 		},
 		clearUser: (state) => {
@@ -33,7 +40,10 @@ const userSlice = createSlice({
 			state.name = null;
 			state.email = null;
 			state.language = null;
-			state.formsubmitted = false;
+			state.keynoteFormsubmitted = false;
+			state.masterclassFormsubmitted = false;
+			state.advisoryFormsubmitted = false;
+			state.coachingFormsubmitted = false;
 		},
 	}
 });
