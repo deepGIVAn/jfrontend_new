@@ -31,12 +31,12 @@ const HelpSteps = [
     ]
   },
   {
-    title:"Branding",
-    icon: <img src="/svg/fluent_people-team-32-filled.svg" className="h-10 md:h-16"  alt="Branding" />,
+    title:"Sales",
+    icon: <img src="/svg/fluent_people-team-32-filled.svg" className="h-10 md:h-16"  alt="Sales" />,
     steps: [
-      "Strategies to craft a differentiated, purpose-driven brand.",
-      "Tools for enhancing brand equity and market positioning.",
-      "Insights into aligning brand strategy with business goals."
+      "Proven strategies to drive client acquisition and business growth.",
+      "Tools to improve conversion, build trust, and shorten the sales cycle.",
+      "Insights into leveraging personal brand and AI to elevate sales performance."
     ]
   },
   {
