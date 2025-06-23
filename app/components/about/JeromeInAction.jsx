@@ -11,7 +11,7 @@ const JeromeInAction = () => {
 	const closeVideoPopup = () => {
 		setIsVideoPopupOpen(false);
 	}
-	
+
 	const openPopup = (link) => {
 		setIsVideoPopupOpen(link);
 	}

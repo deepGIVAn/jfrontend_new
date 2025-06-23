@@ -144,7 +144,7 @@ const Challenges = () => {
                   key={index}
                   src={challenge.image}
                   alt={challenge.title}
-                  className="challenge-image absolute inset-0 w-full h-full object-cover"
+                  className="challenge-image absolute inset-0 w-full h-full object-contain"
                   style={{ 
                     opacity: index === 0 ? 1 : 0,
                     transform: index === 0 ? 'scale(1)' : 'scale(1.1)',

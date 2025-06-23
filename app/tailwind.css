@@ -181,6 +181,10 @@ body {
 	autofill:pb-2;
 }
 
+#phone {
+	@apply outline-0 bg-transparent;
+}
+
 .PhoneInputCountrySelect {
 	@apply text-black;
 }

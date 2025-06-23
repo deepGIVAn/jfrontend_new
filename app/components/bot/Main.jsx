@@ -837,134 +837,112 @@ const BotResponse = ({ content, play0511, openPopup, name, email }) => {
 	activeButtons[type] = buttons.filter(({ key }) => content.includes(key));
 	});
 
-  const [formData, setFormData] = useState({
-    name: name,
-    email: email,
-    message: ''
-  });
-  
-  const [errors, setErrors] = useState({
-    name: '',
-    email: '',
-    message: ''
-  });
+	const [formData, setFormData] = useState({
+		name: name,
+		email: email,
+		message: ''
+	});
+	
+	const [errors, setErrors] = useState({
+		name: '',
+		email: '',
+		message: ''
+	});
 
 	const dispatch = useDispatch();
 	const user = useSelector((state) => state.user) || null;
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [showSuccess, setShowSuccess] = useState(user?.formsubmitted || false);
+	const [isSubmitting, setIsSubmitting] = useState(false);
+	const [showSuccess, setShowSuccess] = useState(user?.formsubmitted || false);
 
-  const handleChange = (e) => {
-    const { id, value } = e.target;
-    setFormData({
-      ...formData,
-      [id]: value
-    });
-    
-    // Clear error when user types
-    if (errors[id]) {
-      setErrors({
-        ...errors,
-        [id]: ''
-      });
-    }
-  };
-  
-  const validateEmail = (email) => {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  };
-  
+	const handleChange = (e) => {
+		const { id, value } = e.target;
+		setFormData({
+			...formData,
+			[id]: value
+		});
+		
+		// Clear error when user types
+		if (errors[id]) {
+			setErrors({
+				...errors,
+				[id]: ''
+			});
+		}
+	};
+	
+	const validateEmail = (email) => {
+		return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+	};
+	
 	const { createContact } = useContactService();
-  
-  const validateForm = () => {
-    let isValid = true;
-    const newErrors = { ...errors };
-    
-    // Validate name
-    if (!formData.name.trim()) {
-      newErrors.name = "Name is required";
-      isValid = false;
-    } else {
-      newErrors.name = "";
-    }
-    
-    // Validate email
-    if (!formData.email.trim()) {
-      newErrors.email = "Email is required";
-      isValid = false;
-    } else if (!validateEmail(formData.email)) {
-      newErrors.email = "Please enter a valid email address";
-      isValid = false;
-    } else {
-      newErrors.email = "";
-    }
-    
-    // Validate message
-    if (!formData.message.trim()) {
-      newErrors.message = "Message is required";
-      isValid = false;
-    } else {
-      newErrors.message = "";
-    }
-    
-    setErrors(newErrors);
-    return isValid;
-  };
+	
+	const validateForm = () => {
+		let isValid = true;
+		const newErrors = { ...errors };
+		
+		// Validate name
+		if (!formData.name.trim()) {
+			newErrors.name = "Name is required";
+			isValid = false;
+		} else {
+			newErrors.name = "";
+		}
+		
+		// Validate email
+		if (!formData.email.trim()) {
+			newErrors.email = "Email is required";
+			isValid = false;
+		} else if (!validateEmail(formData.email)) {
+			newErrors.email = "Please enter a valid email address";
+			isValid = false;
+		} else {
+			newErrors.email = "";
+		}
+		
+		// Validate message
+		if (!formData.message.trim()) {
+			newErrors.message = "Message is required";
+			isValid = false;
+		} else {
+			newErrors.message = "";
+		}
+		
+		setErrors(newErrors);
+		return isValid;
+	};
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    
-    if (validateForm()) {
-      setIsSubmitting(true);
-      
-      let formData2 = {
-        fullName: formData.name,
-        email: formData.email,
-        message: formData.message,
-        type: 'custom',
-      }
-      
-      const response = await createContact(formData2);
-      if (response?.status == 200) {
-        setShowSuccess(true);
+	const handleSubmit = async (e) => {
+		e.preventDefault();
+		
+		if (validateForm()) {
+			setIsSubmitting(true);
+			
+			let formData2 = {
+				fullName: formData.name,
+				email: formData.email,
+				message: formData.message,
+				type: 'custom',
+			}
+			
+			const response = await createContact(formData2);
+			if (response?.status == 200) {
+				setShowSuccess(true);
 				dispatch(setUser({
 					formsubmitted: true,
 				}))
-        // Reset form after submission
-        setFormData({
-          name: '',
-          email: '',
-          message: '',
-        });
-      } else {
-        toast.error('Error submitting form');
-      }
-      setIsSubmitting(false);
-      
-      
-      // // Simulate API call
-      // setTimeout(() => {
-      //   setIsSubmitting(false);
-        
-        
-      //   setShowSuccess(true);
-        
-        
-        
-			// 	dispatch(setUser({
-			// 		formsubmitted: true,
-			// 	}))
-        
-      //   // Reset form after submission
-      //   setFormData({
-      //     name: '',
-      //     email: '',
-      //     message: ''
-      //   });
-      // }, 1000);
-    }
-  };
+				// Reset form after submission
+				setFormData({
+					name: '',
+					email: '',
+					message: '',
+				});
+			} else {
+				toast.error('Error submitting form');
+			}
+			setIsSubmitting(false);
+		}
+	};
 
 
 
@@ -976,21 +954,21 @@ const BotResponse = ({ content, play0511, openPopup, name, email }) => {
 		<div className="flex gap-2 flex-wrap">
 		{activeButtons.forms.map((button) => (
 			<div key={button.key} className="bg-[#1C1C1F] border border-[#3434cd] rounded-2xl p-4 text-white relative overflow-hidden w-full space-y-3">
-        {showSuccess && (
-          <div className="inset-0 bg-[#1C1C1F] flex flex-col items-center justify-center py-4 px-4 z-10">
-            <div className="bg-green-500/20 w-16 h-16 rounded-full flex items-center justify-center mb-4">
-              <IconCheck size={32} className="text-green-500" />
-            </div>
-            <h3 className="text-xl font-semibold mb-2">Thank You!</h3>
-            <p className="text-white/70 text-center mb-6">Your message has been sent successfully.</p>
-            {/* <button 
-              onClick={() => setShowSuccess(false)}
-              className="bg-[#3E414F] hover:bg-[#4a4d5d] py-2.5 px-6 rounded-full font-semibold text-sm transition-colors duration-200"
-            >
-              Send Another Message
-            </button> */}
-          </div>
-        )}
+				{showSuccess && (
+					<div className="inset-0 bg-[#1C1C1F] flex flex-col items-center justify-center py-4 px-4 z-10">
+						<div className="bg-green-500/20 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+							<IconCheck size={32} className="text-green-500" />
+						</div>
+						<h3 className="text-xl font-semibold mb-2">Thank You!</h3>
+						<p className="text-white/70 text-center mb-6">Your message has been sent successfully.</p>
+						{/* <button 
+							onClick={() => setShowSuccess(false)}
+							className="bg-[#3E414F] hover:bg-[#4a4d5d] py-2.5 px-6 rounded-full font-semibold text-sm transition-colors duration-200"
+						>
+							Send Another Message
+						</button> */}
+					</div>
+				)}
 				
 				{!showSuccess && (
 					<>
@@ -1006,46 +984,46 @@ const BotResponse = ({ content, play0511, openPopup, name, email }) => {
 						/>
 						{errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
 					</div>
-          <div className="space-y-1">
-            <label htmlFor="email" className="text-sm text-white/70 block mb-1">Email</label>
-            <input 
-              type="email" 
-              id="email" 
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="Your email address" 
-              className="w-full text-sm outline-none bg-[#1C1C1F] border border-[#27272B] px-3 py-2.5 rounded-lg focus:border-[#71A3EE] transition-colors" 
-            />
-            {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
-          </div>
-          <div className="space-y-1">
-            <label htmlFor="message" className="text-sm text-white/70 block mb-1">Message</label>
-            <textarea 
-              id="message" 
-              value={formData.message}
-              onChange={handleChange}
-              placeholder="Your message (required)" 
-              rows="3" 
-              className="w-full text-sm outline-none bg-[#1C1C1F] border border-[#27272B] px-3 py-2.5 rounded-lg resize-none focus:border-[#71A3EE] transition-colors" 
-            ></textarea>
-            {errors.message && <p className="text-red-500 text-xs mt-1">{errors.message}</p>}
-          </div>
-          <Button 
-            size="small" 
-            onClick={handleSubmit}
-            customclassName="!py-2 !px-4 !w-full"
-            disabled={isSubmitting}
-          >
-            {isSubmitting ? (
-              <div className="flex items-center gap-2 justify-center">
-                <svg className="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                </svg>
-                Submitting...
-              </div>
-            ) : "Submit"}
-          </Button>
+					<div className="space-y-1">
+						<label htmlFor="email" className="text-sm text-white/70 block mb-1">Email</label>
+						<input 
+							type="email" 
+							id="email" 
+							value={formData.email}
+							onChange={handleChange}
+							placeholder="Your email address" 
+							className="w-full text-sm outline-none bg-[#1C1C1F] border border-[#27272B] px-3 py-2.5 rounded-lg focus:border-[#71A3EE] transition-colors" 
+						/>
+						{errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
+					</div>
+					<div className="space-y-1">
+						<label htmlFor="message" className="text-sm text-white/70 block mb-1">Message</label>
+						<textarea 
+							id="message" 
+							value={formData.message}
+							onChange={handleChange}
+							placeholder="Your message (required)" 
+							rows="3" 
+							className="w-full text-sm outline-none bg-[#1C1C1F] border border-[#27272B] px-3 py-2.5 rounded-lg resize-none focus:border-[#71A3EE] transition-colors" 
+						></textarea>
+						{errors.message && <p className="text-red-500 text-xs mt-1">{errors.message}</p>}
+					</div>
+					<Button 
+						size="small" 
+						onClick={handleSubmit}
+						customclassName="!py-2 !px-4 !w-full"
+						disabled={isSubmitting}
+					>
+						{isSubmitting ? (
+							<div className="flex items-center gap-2 justify-center">
+								<svg className="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+									<circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+									<path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+								</svg>
+								Submitting...
+							</div>
+						) : "Submit"}
+					</Button>
 					</>
 				)}
 			</div>
