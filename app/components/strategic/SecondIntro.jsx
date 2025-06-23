@@ -6,7 +6,7 @@ import AnimatedText from '../common/AnimatedText'
 const SecondIntro = () => {
   //  const about_je = getCldImage('images/aboutjerome_ktckyv',2500);
    const lines = [
-    "In today's fast-moving business world, the right partner makes all the difference. Dr. Jerome Joseph brings 28+ years of experience, helping 1,000+ brands across 38 countries grow. As a former CEO, he understands real-world challenges firsthand. From branding to cultural transformation, his insights help businesses find clarity and seize opportunities. A trusted advisor to top leaders, he crafts strategies that align vision, culture, and performance. His guidance isn't theory—it’s real, results-driven, and built on experience. With Dr. Jerome, businesses don’t just get advice—they get a roadmap to success.",
+    "In today's fast-moving business world, the right partner makes all the difference. Dr. Jerome Joseph brings 30 years of experience, helping 1,000+ brands across 40 countries grow. As a former CEO, he understands real-world challenges firsthand. From branding to cultural transformation, his insights help businesses find clarity and seize opportunities. A trusted advisor to top leaders, he crafts strategies that align vision, culture, and performance. His guidance isn't theory—it’s real, results-driven, and built on experience. With Dr. Jerome, businesses don’t just get advice—they get a roadmap to success.",
    ]
   return (
     <div className='w-full relative h-[40rem] bg-dark-100'>

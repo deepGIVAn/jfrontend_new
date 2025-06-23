@@ -141,7 +141,7 @@ export default function DownloadUltimatePersonalBrand() {
 				<div className="opacity-60 mb-4 md:mb-6 text-sm md:text-lg text-center md:text-start">In a world where everyone has a digital footprint, how you show up matters more than ever.</div>
 				<div className="opacity-60 mb-4 md:mb-6 text-sm md:text-lg text-center md:text-start">That’s why Dr. Jerome Joseph — ranked #2 Global Brand Guru and best-selling author of “Turn Me On” — has created a game-changing resource:</div>
 				<h2 className="text-xl font-bold mb-4 md:mb-6 text-center md:text-start">The Ultimate Personal Brand Checklist</h2>
-				<div className="opacity-60 mb-4 md:mb-6 text-sm md:text-lg text-center md:text-start">This isn’t just a checklist. It’s a proven system built over 29+ years of experience with Fortune 500s, global leaders, and entrepreneurs across 39 countries.</div>
+				<div className="opacity-60 mb-4 md:mb-6 text-sm md:text-lg text-center md:text-start">This isn’t just a checklist. It’s a proven system built over 30 years of experience with Fortune 500s, global leaders, and entrepreneurs across 40 countries.</div>
 				<div className="opacity-60 mb-4 md:mb-6 text-sm md:text-lg text-center md:text-start">Inside, you’ll unlock the exact framework Jerome uses to help professionals:</div>
 				<div className=''>
 					<ul>

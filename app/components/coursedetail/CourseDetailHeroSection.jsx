@@ -236,7 +236,7 @@ const DetailSide = ({course_slug}) => {
 										<h2 className="text-xl font-bold">Course Description</h2>
 									</div>
 									<p className="text-white/60">
-										Build your Personal Brand to tap into a wider audience and generate more business for yourself, and your organisation on the LinkedIn platform. Join Dr. Jerome Joseph, World No. 2 (2022) in Branding, as he shares his insights from 28 years of experience, in over 37 countries with more than 1,000 brands.In his 25 years of coaching, he noticed that when it comes to LinkedIn, his clients faced the following challenges
+										Build your Personal Brand to tap into a wider audience and generate more business for yourself, and your organisation on the LinkedIn platform. Join Dr. Jerome Joseph, World No. 2 (2022) in Branding, as he shares his insights from 30 years of experience, in over 40 countries with more than 1,000 brands.In his 25 years of coaching, he noticed that when it comes to LinkedIn, his clients faced the following challenges
 									</p>
 							</div>
 							</>

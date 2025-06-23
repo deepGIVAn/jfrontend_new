@@ -141,7 +141,7 @@ export default function BrandBluePrint() {
 				<h2 className="text-xl font-bold mb-6 text-center md:text-start">Craft Your Brand Like a Pro — With My Personal Brand Blueprint</h2>
 
 				<div className="opacity-60 mb-4 md:mb-6 text-sm md:text-lg text-center md:text-start">Whether you’re building a business, launching a personal brand, or just tired of being “forgettable” — this powerful template is your first step to becoming truly unmissable.</div>
-				<div className="opacity-60 mb-4 md:mb-6 text-sm md:text-lg text-center md:text-start">I’ve worked with 1000+ brands across 39 countries, and this Brand Blueprint distills the exact questions I ask leaders, founders, and entrepreneurs to uncover what makes them stand out.</div>
+				<div className="opacity-60 mb-4 md:mb-6 text-sm md:text-lg text-center md:text-start">I’ve worked with 1000+ brands across 40 countries, and this Brand Blueprint distills the exact questions I ask leaders, founders, and entrepreneurs to uncover what makes them stand out.</div>
 				<div className="opacity-60 mb-4 md:mb-6 text-sm md:text-lg text-center md:text-start">In this interactive template, you’ll:</div>
 				<div className=''>
 					<ul>

@@ -179,7 +179,7 @@ const Globalpresence = () => {
           />
           <div className="text-lg text-white/60 font-medium text-center mb-10">
             Dr. Jerome Joseph has spoken in <br />
-            <RedDot /> 38 countries live in-person <BlueDot /> 60 countries
+            <RedDot /> 40 countries live in-person <BlueDot /> 60 countries
             virtually
           </div>
         </div>

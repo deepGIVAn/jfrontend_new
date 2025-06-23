@@ -7,7 +7,7 @@ import AnimatedText from "../common/AnimatedText"
 
 const MasterIntro = () => {
   const para1 = [
-    "Take your organization to the next level with Dr. Jerome Joseph's immersive masterclasses. These high-impact sessions are designed to go beyond inspiration—equipping you and your team with the tools, strategies, and frameworks to implement real change. Whether it's a half-day boost or a multi-day deep dive, each masterclass is tailored to create lasting transformation.From branding and leadership to AI and customer experience, Dr. Jerome combines his 28 years of expertise with hands-on activities to deliver results that matter. Elevate your team, empower your leaders, and ignite innovation with these dynamic workshops."];
+    "Take your organization to the next level with Dr. Jerome Joseph's immersive masterclasses. These high-impact sessions are designed to go beyond inspiration—equipping you and your team with the tools, strategies, and frameworks to implement real change. Whether it's a half-day boost or a multi-day deep dive, each masterclass is tailored to create lasting transformation.From branding and leadership to AI and customer experience, Dr. Jerome combines his 30 years of expertise with hands-on activities to deliver results that matter. Elevate your team, empower your leaders, and ignite innovation with these dynamic workshops."];
 
   return (
     <div className="w-full relative md:h-[44rem]  bg-dark-100 overflow-hidden">

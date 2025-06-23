@@ -23,7 +23,7 @@ const WhyChoose = () => {
                 <img src="/images/about_why_choose1.avif" alt="" className="w-full max-w-[716px] object-cover h-full aspect-square md:aspect-auto" />
                 <div className="absolute w-full h-full top-0 left-0 p-4 md:p-6 md:pe-24">
                   <div className="text-md md:!text-xl font-semibold mb-2">Global Impact</div>
-                  <div className="opacity-60 text-xs md:text-sm">With a footprint in 38 countries and impacting over 1.2 Million people, Dr. Jerome has influenced diverse markets, adapting branding principles that resonate globally and drive results.</div>
+                  <div className="opacity-60 text-xs md:text-sm">With a footprint in 40 countries and impacting over 1.2 Million people, Dr. Jerome has influenced diverse markets, adapting branding principles that resonate globally and drive results.</div>
                 </div>
               </AnimatedBorderWrapper>
             </div>
