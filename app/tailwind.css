@@ -185,6 +185,13 @@ body {
 	@apply outline-0 bg-transparent;
 }
 
+input[type="date"]::-webkit-calendar-picker-indicator {
+  display: none;
+}
+input[type="date"]::-moz-calendar-picker-indicator {
+  display: none;
+}
+
 .PhoneInputCountrySelect {
 	@apply text-black;
 }
