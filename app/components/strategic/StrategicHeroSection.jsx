@@ -17,8 +17,9 @@ const StrategicHeroSection = () => {
     <img src="/svg/about_vector1.svg" alt="" className="absolute !z-20 w-[30%] hidden xl:block" />
     <img src="/svg/about_vector2.svg" alt="" className="absolute !z-20 top-[9vh] w-[40%] hidden xl:block" />
   
-    <img src="/images/2_1_qq7jft.avif" alt="" className="absolute !z-0 !top-0 object-cover xl:object-cover !right-0  min-h-[90vh] max-h-[100vh] hidden md:block" />
-    <img src="/images/strategic_hero_mobile_yfetcj.avif" alt="" className="absolute !z-0 !top-0 object-cover xl:object-contain !right-0 min-h-[90vh] max-h-[100vh] md:hidden" />
+    {/* <img src="/images/2_1_qq7jft.avif" alt="" className="absolute !z-0 !top-0 object-cover xl:object-cover !right-0  min-h-[90vh] max-h-[100vh] hidden md:block" /> */}
+    <img src="/images/strategic_desktop.jpg" alt="" className="absolute !z-0 !top-0 object-cover xl:object-cover !right-0  min-h-[90vh] max-h-[100vh] hidden md:block" />
+    <img src="/images/strategic_mobile.avif" alt="" className="absolute !z-0 !top-0 object-cover xl:object-contain !right-0 min-h-[90vh] max-h-[100vh] md:hidden" />
   
     <img src="/svg/about_left_down.svg" alt="left" className="absolute !z-20 left-0 bottom-0 w-[90%] translate-y-[40%]" />
     <img src="/svg/about_right_down.svg" alt="right" className="absolute !z-20 xl:right-[-40rem] 2xl:right-[-40rem] bottom-0 w-[92%] h-auto translate-y-[50%]" />

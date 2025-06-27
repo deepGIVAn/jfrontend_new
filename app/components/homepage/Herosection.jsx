@@ -12,6 +12,8 @@ import { useLenis } from "../LenisProvider";
 export default function Herosection() {
 		const [currentIndex, setCurrentIndex] = useState(1);
 		const [isVideoPopupOpen, setIsVideoPopupOpen] = useState(false);
+		const [hasUserInteracted, setHasUserInteracted] = useState(false);
+		const [canUnmute, setCanUnmute] = useState(false);
 		const nextVdRef = useRef(null);
 		const popupVideoRef = useRef(null);
 		const headings = [
@@ -31,7 +33,55 @@ export default function Herosection() {
 			return () => clearInterval(interval);
 		}, [headings.length]);
 
-		const getVideoSrc = (index) => `videos/reel_${index}.webm`;
+		// Add user interaction detection
+		useEffect(() => {
+			const handleUserInteraction = () => {
+				setHasUserInteracted(true);
+				setCanUnmute(true);
+				// Remove listeners after first interaction
+				document.removeEventListener('click', handleUserInteraction);
+				document.removeEventListener('keydown', handleUserInteraction);
+				document.removeEventListener('touchstart', handleUserInteraction);
+			};
+
+			document.addEventListener('click', handleUserInteraction, { once: true });
+			document.addEventListener('keydown', handleUserInteraction, { once: true });
+			document.addEventListener('touchstart', handleUserInteraction, { once: true });
+
+			return () => {
+				document.removeEventListener('click', handleUserInteraction);
+				document.removeEventListener('keydown', handleUserInteraction);
+				document.removeEventListener('touchstart', handleUserInteraction);
+			};
+		}, []);
+
+		// Add video error handling and restart mechanism
+		useEffect(() => {
+			const handleVideoError = () => {
+				if (nextVdRef.current) {
+					// If video fails, try to restart it
+					setTimeout(() => {
+						if (nextVdRef.current) {
+							nextVdRef.current.load();
+							nextVdRef.current.play().catch(console.warn);
+						}
+					}, 1000);
+				}
+			};
+
+			const video = nextVdRef.current;
+			if (video) {
+				video.addEventListener('error', handleVideoError);
+				video.addEventListener('stalled', handleVideoError);
+				
+				return () => {
+					video.removeEventListener('error', handleVideoError);
+					video.removeEventListener('stalled', handleVideoError);
+				};
+			}
+		}, [currentIndex]);
+
+		const getVideoSrc = (index) => `/videos/reel_${index}.webm`;
 		// const hero_img = getCldImage('images/1a_obl8fe', 3000);
 		const hero_img = "/images/1a_obl8fe.avif";
 
@@ -43,6 +93,34 @@ export default function Herosection() {
 	
 			return () => clearTimeout(videoTimer);
 		}, [currentIndex]);
+
+		// Safe unmute function
+		const safeUnmute = async (videoElement, index) => {
+			if (!videoElement || !canUnmute) { 
+				setCurrentIndex(index);
+				safeUnmute(videoElement, index)
+				return false;
+			}
+			
+			try {
+				videoElement.muted = false;
+				// Test if unmuting worked by checking if volume is audible
+				if (!videoElement.muted) {
+					return true;
+				}
+			} catch (error) {
+				console.warn('Could not unmute video:', error);
+			}
+			setCurrentIndex(index);
+			safeUnmute(videoElement, index);
+			return false;
+		};
+
+		// Safe mute function
+		const safeMute = (videoElement) => {
+			if (!videoElement) return;
+			videoElement.muted = true;
+		};
 
 		const handlePlayClick = (index=0) => {
 			setTimeout(()=>{},1000);
@@ -121,16 +199,11 @@ export default function Herosection() {
 							animate={{ opacity: 1 }}
 							transition={{ duration: 1.2, ease: "easeOut" }}
 						>
-							<img 
-								src={hero_img} 
-								alt="Hero Image" 
+							<img
+								src={hero_img}
+								alt="Jerome Joseph"
 								className="absolute inset-0 w-full min-h-screen object-cover z-0"
 							/>
-							{/* <AdvancedImage
-								cldImg={hero_img}
-								loading="lazy"
-								className="absolute inset-0 w-full min-h-screen object-cover z-0"
-							/> */}
 						</motion.div>
 						
 						<div className="max-w-6xl 2xl:max-w-[1440px] m-auto text-white min-h-screen relative z-[15]">
@@ -212,28 +285,7 @@ export default function Herosection() {
 										transition={{ duration: 0.5 }}
 										className="relative xl:w-auto md:mt-20 h-full md:w-[20rem] xl:h-[65vh] w-full md:max-h-[36em] rounded-3xl overflow-hidden z-50 xl:right-[-3.8rem] my-12 md:my-0"
 									>
-										{/* <AdvancedVideo
-											className="w-full h-full object-cover video-gradient !aspect-[384/576]"
-											width={1080}
-											height={1920}
-											cldVid={cld
-												.video(getVideoSrc(currentIndex))
-												.videoEdit(preview().duration(8))
-												.quality("auto")
-												// .format("auto")
-											}
-											autoPlay
-											muted
-											plugins={[lazyload()]}
-										/> */}
-
 										<video
-											// ref={(el) => {
-											// 	nextVdRef.current = el;
-											// 	if (el) {
-											// 		el.muted = true; // Ensure it starts muted
-											// 	}
-											// }}
 											ref={nextVdRef}
 											src={getVideoSrc(currentIndex)}
 											loop={false}
@@ -241,8 +293,25 @@ export default function Herosection() {
 											muted
 											preload="metadata"
 											playsInline
-											onMouseEnter={() => nextVdRef.current && (nextVdRef.current.muted = false)}
-											onMouseLeave={() => nextVdRef.current && (nextVdRef.current.muted = true)}
+											onMouseEnter={async () => {
+												if (nextVdRef.current && canUnmute) {
+													const unmuted = await safeUnmute(nextVdRef.current, currentIndex);
+													if (!unmuted) {
+														console.log('Failed to unmute video:');
+														// If unmuting fails, ensure video continues playing
+														try {
+															await nextVdRef.current.play();
+														} catch (error) {
+															console.warn('Video play failed:', error);
+														}
+													}
+												}
+											}}
+											onMouseLeave={() => {
+												if (nextVdRef.current) {
+													safeMute(nextVdRef.current);
+												}
+											}}
 											onEnded={() => setCurrentIndex((prev) => (prev % 3) + 1)}
 											className="w-full h-full object-cover video-gradient !aspect-[384/576]"
 										/>
@@ -251,14 +320,14 @@ export default function Herosection() {
 										<div className="absolute top-4 w-full z-10">
 											<div className="grid grid-cols-3 mx-4 gap-1 overflow-hidden">
 												{[...Array(3)].map((_, index) => (
-													<div key={index} className="w-full h-1 bg-white/30 rounded-full overflow-hidden">
+													<button key={index} className="w-full h-1 bg-white/30 rounded-full overflow-hidden" type="button" onClick={() => setCurrentIndex(index + 1)}>
 														{index + 1 <= currentIndex - 1 && (
 															<div className="w-full h-full bg-white" />
 														)}
 														{index + 1 === currentIndex && (
 															<div className="w-full h-full bg-white animate-progress-bar" />
 														)}
-													</div>
+													</button>
 												))}
 											</div>
 										</div>
@@ -290,29 +359,6 @@ export default function Herosection() {
 					</div>
 					{/* Any other content goes here */}
 				</div>
-				{/* <div className="absolute top-[20%] w-full h-[65vh] bg-slate-400"></div> */}
-				{/* <motion.div
-					initial={{ opacity: 0, scale: 0.8 }}
-					animate={{ 
-						opacity: [0, 0.8, 0.6],
-						scale: [0.8, 1.1, 1],
-						transition: {
-							duration: 2,
-							times: [0, 0.5, 1],
-							ease: "easeOut"
-						}
-					}}
-					className="absolute top-[325px] left-[57px] w-[954px] h-[435px] z-[-1] bg-[#0A0B11] shadow-[0_0_25px_25px_rgba(0,0,0,0.2)] rotate-12 rounded-full shadow-[#0A0B11] blur-lg"
-				></motion.div> */}
-				{/* <motion.div
-					initial={{ opacity: 0, x: -20 }}
-					animate={{ opacity: 0.3, x: 0 }}
-					transition={{ duration: 1.4, ease: "easeOut", delay: 0.4 }}
-					className="absolute top-[-50px] left-[-9%] w-[647px] h-[42px] z-[-1] bg-gradient-to-r from-[#A6B1EB4D] via-[#A6B1EB4D] to-[#A6B2EB26] rotate-[215deg] rounded-2xl shadow-[0_0_8px_8px_rgba(0,0,0,0.2)] shadow-[#A6B1EB4D] blur-lg"
-				></motion.div> */}
-				{/* <div className="absolute top-[100px] left-[-9%] w-[729.17px] h-[46.78px] z-[-1] bg-gradient-to-r from-[#A6B1EB4D] via-[#A6B1EB4D] to-[#A6B2EB26] rotate-[215deg] rounded-full shadow-[0_0_8px_8px_rgba(0,0,0,0.2)] shadow-[#A6B1EB4D] blur-lg opacity-30"></div> */}
-				{/* <div className="absolute top-[190px] left-[-20%] w-[1038.67px] h-[76.23px] z-[-1] bg-gradient-to-r from-[#A6B1EB4D] via-[#A6B1EB4D] to-[#A6B2EB26] rotate-[215deg] rounded-full shadow-[0_0_8px_8px_rgba(0,0,0,0.2)] shadow-[#A6B1EB4D] blur-lg opacity-40"></div> */}
-				{/* <div className="absolute top-[250px] left-[-35%] w-[1170.56px] h-[85.91px] z-[-1] bg-gradient-to-r from-[#A6B1EB4D] via-[#A6B1EB4D] to-[#A6B2EB26] rotate-[215deg] rounded-full shadow-[0_0_8px_8px_rgba(0,0,0,0.2)] shadow-[#A6B1EB4D] blur-lg opacity-40"></div> */}
 				<motion.img
 					initial={{ opacity: 0, y: 0 }}
 					animate={{ opacity: 1, y: 1 }}
@@ -334,32 +380,12 @@ export default function Herosection() {
 								className="h-full w-full object-contain"
 								preload="metadata"
 								crossOrigin="anonymous"
-							/>
+							>
+								<track kind="captions" srcLang="en" label="English" default />
+							</video>
 						</div>
 					</div>
 				</PopupOverlay>
-	
-				{/* {isVideoPopupOpen && (
-					<div className="fixed inset-0 bg-black/90 z-[100] flex items-center justify-center">
-						<button 
-							onClick={closeVideoPopup}
-							className="absolute top-4 right-4 text-white p-2 text-xl"
-						>
-							<IconX  />
-						</button>
-						<div>
-							<div className="w-full max-w-4xl aspect-video">
-								<video
-									ref={popupVideoRef}
-									src={getVideoSrc(currentIndex)}
-									controls
-									autoPlay
-									className="w-full h-full object-contain"
-								/>
-							</div>
-						</div>
-					</div>
-				)} */}
 			</div>
 		);
 }
