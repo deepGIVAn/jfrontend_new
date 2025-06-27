@@ -27,8 +27,8 @@ const InteracttoAi = () => {
             Dr. Jerome&apos;s strategic advisory process is designed for precision and impact:
           </div>
         </div>
-        <div className="overflow-hidden rounded-xl md:rounded-3xl p-1.5 md:p-2.5 relative max-w-5xl 2xl:max-w-6xl m-auto">
-          <img src="/images/in_action1_aipage.avif" alt="" className="w-full h-full object-cover m-auto rounded-lg md:rounded-2xl opacity-80" />
+        <div className="overflow-hidden rounded-xl md:rounded-3xl p-1.5 md:p-2.5 relative max-w-6xl 2xl:max-w-7xl m-auto">
+          <img src="/images/jerome_animation.png" alt="" className="w-full h-full object-cover m-auto rounded-lg md:rounded-2xl opacity-80" />
           <div className="absolute top-[50%] left-[50%] transform translate-x-[-50%] translate-y-[-50%]">
             <Button text="Ask Me Anything" size="large" onClick={()=>handleBotNavigate()} />
            {/* <div className="rounded-full bg-white p-4 md:p-6">
