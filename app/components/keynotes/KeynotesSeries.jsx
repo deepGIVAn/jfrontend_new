@@ -1372,44 +1372,36 @@ const Keynotes = [
 				}
 			},
 			{
-				title: "AI-Driven Branding: Leveraging AI to Drive Your Brand", 
-				content: "In the ever-evolving landscape of branding, staying ahead of the curve means integrating advanced technologies like artificial intelligence (AI). The <strong class='text-white/80'> AI Driven Branding </strong> program unlocks the potential of AI to revolutionize your branding strategies, ensuring smarter and more",
+				title: "Sales Mastery Playbook – The Ultimate System to Build Your Brand, Win Clients & Close Deals in the Age of AI.", 
+				content: "<strong class='text-white/80'>Sales Mastery Playbook™ – The Ultimate System to Build Your Brand, Win Clients & Close Deals in the Age of AI</strong> is a game-changing program designed for the modern sales professional. In today’s fast-changing, AI-driven world",
 				expandedContent: {
-					title: "AI-Driven Branding: Leveraging AI to Drive Your Brand",
-					synopsis: "In the ever-evolving landscape of branding, staying ahead of the curve means integrating advanced technologies like artificial intelligence (AI). The <strong class='text-white/80'> AI Driven Branding </strong> program unlocks the potential of AI to revolutionize your branding strategies, ensuring smarter and more effective connections with your audience. One standout example is Netflix, which utilizes AI to personalize content recommendations, enhancing user engagement and satisfaction. This keynote delves into how you can leverage similar AI tools to enhance your brand strategies, create personalized experiences, and optimize performance through AI analytics. Dr. Jerome Joseph will guide you through the transformative power of AI, providing practical insights and techniques to implement these advanced tools in your branding efforts. By harnessing the power of AI, your brand can achieve greater efficiency, deeper customer connections, and a competitive edge in the market. Discover the future of branding with AI and learn to drive your brand towards unprecedented growth and success. Elevate your brand’s impact and stay ahead in the digital age with AI-driven branding strategies.",
+					title: "Sales Mastery Playbook – The Ultimate System to Build Your Brand, Win Clients & Close Deals in the Age of AI.",
+					synopsis: "<strong class='text-white/80'>Sales Mastery Playbook™ – The Ultimate System to Build Your Brand, Win Clients & Close Deals in the Age of AI</strong> is a game-changing program designed for the modern sales professional. In today’s fast-changing, AI-driven world, traditional sales methods are no longer enough. Buyers are smarter, more skeptical, and expect more. This program bridges the gap between timeless sales principles and cutting-edge AI-driven strategies.<br/><br/>Built on Dr. Jerome Joseph’s 30 years of global sales and branding expertise, this system empowers participants to create a personal brand that commands attention, builds trust, and accelerates sales outcomes. It’s not just about closing deals—it’s about creating real relationships, mastering value-driven conversations, and leveraging technology to sell smarter, faster, and more effectively.<br/><br/>The program combines practical frameworks with proven strategies in personal branding, lead generation, AI-driven selling, and key account management. You’ll learn how to shift from being a transactional seller to becoming a trusted advisor—someone your clients respect, remember, and return to.<br/><br/>Whether you’re an entrepreneur, a sales professional, or a business leader, this system will give you the tools to build a powerful sales brand, attract high-quality clients, and drive sustainable growth in the digital era.<br/><br/><strong class='text-white/80'>This isn’t theory. This is a proven, actionable playbook for anyone ready to transform their sales game and future-proof their success.</strong>",
 					outcomes_list: [
 						{
-							content: "Implement AI tools to enhance your brand strategies.",
+							content: "Build a personal sales brand that attracts, engages, and converts high-value clients.",
 						},
 						{
-							content: "Personalize brand experiences with AI-driven insights.",
+							content: "Master modern lead generation strategies powered by AI and automation.",
 						},
 						{
-							content: "Optimize brand performance using AI analytics.",
+							content: "Adopt consultative selling techniques that build trust and drive customer loyalty.",
 						},
 						{
-							content: "Utilize AI to predict market trends and consumer behavior.",
+							content: "Close more deals with a proven, repeatable sales system rooted in psychology and technology.",
 						},
 						{
-							content: "Stay competitive by leveraging cutting-edge AI-driven branding techniques.",
+							content: "Develop scalable, future-proof sales strategies that drive long-term revenue growth.",
 						},
 					],
 					ideal_for: [
 						{
-							subject: "Brand Managers:",
-							content: "Looking to integrate AI into their branding efforts.",
-						},
-						{
-							subject: "Marketing Professionals:",
-							content: "Aiming to enhance brand performance with AI.",
-						},
-						{
 							subject: "Business Leaders:",
-							content: "Seeking competitive advantages through innovative branding techniques.",
+							content: "Looking to improve team sales outcomes through modern, client-focused strategies.",
 						},
 						{
 							subject: "Entrepreneurs:",
-							content: "Wanting to leverage AI to personalize and optimize brand experiences.",
+							content: "Eager to build strong, value-driven customer relationships and scale through effective key account management and sales performance.",
 						},
 					]
 				}

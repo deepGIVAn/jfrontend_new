@@ -26,7 +26,7 @@ const AreaExpertise = () => {
             <div className="md:col-span-6 md:!row-span-1">
               <AnimatedBorderWrapper rayColor='#FF7C93'>
                 <div className="relative p-0 overflow-hidden rounded-2xl bg-dark-100">
-                  <img src="/images/strat_brand.avif" alt="" className="w-full object-cover h-full" />
+                  <img src="/images/strat_brand.png" alt="" className="w-full object-cover h-full max-h-[560px]" />
                   <div className="absolute w-full h-full top-0 left-0 p-6 md:pe-24">
                     <div className="text-xl font-semibold mb-4">Brand Strategy</div>
                     <ul className='list-disc ps-4 text-white/80 text-sm'>

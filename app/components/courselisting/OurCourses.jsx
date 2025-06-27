@@ -11,7 +11,7 @@ const Course = CourseListData[0];
 export default function OurCourses() {
 	return (
 		<div className="w-full bg-dark-100 text-white">
-			<div className="max-w-6xl 2xl:max-w-[1440px] m-auto px-4 xl:px-0 pt-[40px]">
+			<div className="max-w-6xl 2xl:max-w-[1440px] m-auto px-4 2xl:px-0 pt-[40px]">
 				<div className="max-w-5xl 2xl:max-w-6xl m-auto">
 					<div className="max-w-4xl mx-auto">
 						<SectionTitle
@@ -28,7 +28,7 @@ export default function OurCourses() {
 					</div>
 				</div>
 			</div>
-			<div className="mt-[20px] md:mt-[60px] max-w-7xl 2xl:max-w-[1600px] m-auto pb-[40px] md:pb-[80px] px-4 xl:px-0">
+			<div className="mt-[20px] md:mt-[60px] max-w-7xl 2xl:max-w-[1600px] m-auto pb-[40px] md:pb-[80px] px-4 2xl:px-0">
 				<div className="mt-15 rounded-2xl border border-[#A6B2EB]/20 bg-gradient-to-r from-dark-100 to-[rgba(55,58,77,0.6)] py-6 md:py-8 px-4 md:px-8">
 					<div className="flex flex-col-reverse md:flex-row">
 						<div className="w-full md:flex-grow flex flex-col justify-between">

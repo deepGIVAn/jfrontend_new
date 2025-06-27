@@ -3,7 +3,7 @@ import { IconChevronRight } from "@tabler/icons-react";
 import { useProductService } from "../../../services/productService";
 import { restartLenis, useLenis } from "../../LenisProvider";
 import { useEffect, useState } from "react";
-// import { addDays, addYears, format, parseISO, isAfter } from "date-fns";
+import { format, parseISO } from "date-fns";
 
 export default function Overview({user}) {
 	const { getActiveProducts } = useProductService();
@@ -85,7 +85,7 @@ export default function Overview({user}) {
 													<div className="flex-1">
 														<div className='flex items-start justify-between'>
 															<div>
-																<p className="text-xs mb-1">Started: {program?.product?.createdAt}</p>
+																<p className="text-xs mb-1">Started: {format(parseISO(program?.createdAt), 'MMMM dd, yyyy')}</p>
 																<h3 className="font-medium text-base mb-2">{program?.product?.title}</h3>
 															</div>
 															<div>

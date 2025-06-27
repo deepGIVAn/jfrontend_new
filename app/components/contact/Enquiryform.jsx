@@ -195,57 +195,62 @@ const Enquiryform = () => {
 					</div>
 					<div className="mb-7">
 						<div className="opacity-60 mb-3">Office address</div>
-						<div className="">55 Serangoon North Ave 4, #01-03<br/>S9 Serangoon North, Singapore 555859</div>
+						<div className="">1 Jln Kilang Timor, #06-01<br/>Pacific Tech Centre, Singapore 159303</div>
 					</div>
 					<div className="mb-7">
-						<div className="opacity-60 mb-3">Phone</div>
+						<div className="opacity-60 mb-3">Mobile</div>
 						<a href="tel:+6592716973" target='_blank' rel="noreferrer" className="">+65 9271 6973</a>
+					</div>
+					<div className="mb-7">
+						<div className="opacity-60 mb-3">Office</div>
+						<a href="tel:+6562887812" target='_blank' rel="noreferrer" className="">+65 6288 7812</a>
 					</div>
 					<div className="mb-7">
 						<a href="https://web.whatsapp.com/send?phone=+6592716973&text=Hello!" target='_blank' rel="noreferrer" className='hidden md:block hover:opacity-100 transition-all duration-300 ease-in-out relative hover:top-[-3px]'><img src="/images/whatsapp.svg" alt="" className="h-11 w-auto"/></a>
 						<a href="whatsapp://send?phone=+6592716973&text=Hello!" target='_blank' rel="noreferrer" className='md:hidden'><img src="/images/whatsapp.svg" alt="" className="h-11 w-auto"/></a>
 					</div>
 					<div className="max-w-sm">
-						<div className="mb-4">Stay connected and updated on the latest insights and events:</div>
+						{/* <div className="mb-4">Stay connected and updated on the latest insights and events:</div> */}
+						<div className="mb-4 text-white font-semibold">Follow Dr. Jerome Joseph on his social channels for powerful insights, strategies, and inspiration.</div>
 						<div className="flex gap-8 opacity-80">
 						<a  target="_blank" rel="noreferrer" href="https://www.instagram.com/jeromebrandguy/">
 						<img
-								src="/svg/insta.svg"
-								alt="instagram"
-								width={18}
-								height={18}
-								className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
-								style={{ width: "18px", height: "18px" }}
-							/>
+							src="/svg/insta.svg"
+							alt="instagram"
+							className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
+							style={{ width: "24px", height: "24px" }}
+						/>
 						</a>
 						<a target="_blank" rel="noreferrer" href="https://www.tiktok.com/@drjeromejoseph">
 						<img
-								src="/svg/tiktok.svg"
-								alt="tiktok"
-								width={18}
-								height={18}
-								className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
-								style={{ width: "18px", height: "18px" }}
-							/>
+							src="/svg/tiktok.svg"
+							alt="tiktok"
+							className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
+							style={{ width: "24px", height: "24px" }}
+						/>
 						</a>
 						<a  target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/jeromebrandguru/">
 						<img
 							src="/svg/linkedin.svg"
 							alt="linkedin"
-							width={18}
-							height={18}
 							className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
-							style={{ width: "18px", height: "18px" }}
+							style={{ width: "24px", height: "24px" }}
 						/>
 						</a>
 						<a target="_blank" rel="noreferrer" href="https://www.facebook.com/jeromejoseph">
 						<img
 							src="/svg/facebook.svg"
 							alt="facebook"
-							width={18}
-							height={18}
 							className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
-							style={{ width: "18px", height: "18px" }}
+							style={{ width: "24px", height: "24px" }}
+						/>
+						</a>
+						<a target="_blank" rel="noreferrer" href="https://www.youtube.com/jeromejoseph">
+						<img
+							src="/svg/youtube.svg"
+							alt="youtube"
+							className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
+							style={{ width: "24px", height: "24px" }}
 						/>
 						</a>
 						</div>
@@ -411,56 +416,61 @@ const Enquiryform = () => {
 					</div>
 					<div className="mb-5">
 						<div className="opacity-60 mb-3">Office address</div>
-						<div className="">55 Serangoon North Ave 4, #01-03<br/>S9 Serangoon North, Singapore 555859</div>
+						<div className="">1 Jln Kilang Timor, #06-01<br/>Pacific Tech Centre, Singapore 159303</div>
 					</div>
 					<div className="mb-5">
-						<div className="opacity-60 mb-3">Phone</div>
+						<div className="opacity-60 mb-3">Mobile</div>
 						<a href="tel:+6592716973" target='_blank' rel="noreferrer" className="">+65 9271 6973</a>
+					</div>
+					<div className="mb-5">
+						<div className="opacity-60 mb-3">Office</div>
+						<a href="tel:+6562887812" target='_blank' rel="noreferrer" className="">+65 6288 7812</a>
 					</div>
 					<div className="mb-5">
 						<a href="whatsapp://send?phone=+6592716973&text=Hello!" target='_blank' rel="noreferrer" className='md:hidden'><img src="/images/whatsapp.svg" alt="" className="h-11 w-auto"/></a>
 					</div>
 					<div className="max-w-sm">
-						<div className="mb-4">Stay connected and updated on the latest insights and events:</div>
-						<div className="flex gap-8 opacity-60">
+						<div className="mb-4 text-white font-semibold">Follow Dr. Jerome Joseph on his social channels for powerful insights, strategies, and inspiration.</div>
+						{/* <div className="mb-4">Stay connected and updated on the latest insights and events:</div> */}
+						<div className="flex gap-6 opacity-80">
 						<a  target="_blank" rel="noreferrer" href="https://www.instagram.com/jeromebrandguy/">
 						<img
 								src="/svg/insta.svg"
 								alt="instagram"
-								width={18}
-								height={18}
 								className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
-								style={{ width: "18px", height: "18px" }}
+								style={{ width: "24px", height: "24px" }}
 							/>
 						</a>
 						<a target="_blank" rel="noreferrer" href="https://www.tiktok.com/@drjeromejoseph">
 						<img
 								src="/svg/tiktok.svg"
 								alt="tiktok"
-								width={18}
-								height={18}
 								className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
-								style={{ width: "18px", height: "18px" }}
+								style={{ width: "24px", height: "24px" }}
 							/>
 						</a>
 						<a  target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/jeromebrandguru/">
 						<img
 							src="/svg/linkedin.svg"
 							alt="linkedin"
-							width={18}
-							height={18}
 							className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
-							style={{ width: "18px", height: "18px" }}
+							style={{ width: "24px", height: "24px" }}
 						/>
 						</a>
 						<a target="_blank" rel="noreferrer" href="https://www.facebook.com/jeromejoseph">
 						<img
 							src="/svg/facebook.svg"
 							alt="facebook"
-							width={18}
-							height={18}
 							className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
-							style={{ width: "18px", height: "18px" }}
+							style={{ width: "24px", height: "24px" }}
+						/>
+						</a>
+						<a target="_blank" rel="noreferrer" href="https://www.youtube.com/jeromejoseph">
+						<img
+							src="/svg/youtube.svg"
+							alt="youtube"
+							className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
+							style={{ width: "24px", height: "24px" }}
 						/>
 						</a>
 						</div>

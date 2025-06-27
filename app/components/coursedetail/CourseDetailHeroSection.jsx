@@ -12,12 +12,12 @@ export default function CourseDetailHeroSection({course_slug}) {
 		<div className="bg-dark-100 relative pt-[25vh]">
 			<div className="absolute top-0 w-full min-h-[80vh] bg-gradient-to-b from-[rgba(55,58,77,0.6)] to-dark-100 z-0">
 			</div>
-			<div className="max-w-7xl 2xl:max-w-[1600px] m-auto relative">
+			<div className="max-w-7xl 2xl:max-w-[1600px] m-auto px-4 2xl:px-0 relative">
 				<div className="grid grid-cols-1 lg:grid-cols-12 min-h-screen text-white pb-[80px]">
-					<div className="col-span-8 pe-24">
+					<div className="col-span-8 md:pe-12 xl:pe-24">
 						<DetailSide course_slug={course_slug} />
 					</div>
-					<div className="col-span-4">
+					<div className="col-span-4 hidden md:block">
 						<div className="sticky top-[20vh] ps-6 flex justify-end">
 							<CourseCard course_slug={course_slug} />
 						</div>
@@ -174,7 +174,7 @@ const DetailSide = ({course_slug}) => {
 	};
 
 	return <div>
-		<div className="flex flex-col gap-[16px] md:gap-8 px-4 xl:px-0 mb-24">
+		<div className="flex flex-col gap-[16px] md:gap-8 mb-24">
 			<div className="uppercase heading-class sf-inter-heading text-3xl md:text-5xl font-bold leading-none md:leading-[56px]"
 				style={headingShadowSecondStyle}
 			>
@@ -209,6 +209,9 @@ const DetailSide = ({course_slug}) => {
 					</div>
 				</>
 			)}
+		</div>
+		<div className="md:hidden mb-8">
+			<CourseCard course_slug={course_slug} />
 		</div>
 		<div>
 			<div className="flex flex-col overflow-x-auto hide-scrollbar mb-0">
@@ -326,7 +329,7 @@ const DetailSide = ({course_slug}) => {
 										<div className="flex justify-between items-center mb-6">
 											<h2 className="text-xl font-bold">Raise your hand if this is what you&apos;ve been looking for!</h2>
 										</div>
-										<ul className="grid grid-cols-2 gap-4">
+										<ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
 											{Lookingfor.map((item, i) => (
 												<li key={`list_tick_${i}`} className={`text-md flex gap-1.5`} >
 													<div>

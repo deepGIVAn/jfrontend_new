@@ -148,7 +148,7 @@ const ExploreMasterClass = () => {
 						</div>
 						<div className="absolute top-[34%] xl:top-[39%] left-[70%] xl:left-[68%]">
 							<AnimatedBorderWrapper rayColor="#F2B200">
-								<button className="text-center bg-[radial-gradient(90.79%_92.39%_at_63.06%_110.8%,_#2C2F3D_0%,_#121319_100%)] py-2 xl:py-4 px-3 xl:px-8 rounded-2xl cursor-pointer" onClick={()=>(buttonClicked(6))}>
+								<button className="text-center bg-[radial-gradient(90.79%_92.39%_at_63.06%_110.8%,_#2C2F3D_0%,_#121319_100%)] py-2 xl:py-4 px-3 xl:px-8 rounded-2xl cursor-pointer" onClick={()=>(buttonClicked(2))}>
 										<div className="font-semibold text-[10px] md:text-lg mb-1 md:mb-3">Sales</div>
 										<div className="text-white/60 text-[8px] md:text-sm">Drive Sales with Brand<br/>Alignment</div>
 								</button>
@@ -156,7 +156,7 @@ const ExploreMasterClass = () => {
 						</div>
 						<div className="absolute top-[68%] left-[61%]">
 							<AnimatedBorderWrapper rayColor="#F75E5E">
-								<button className="text-center bg-[radial-gradient(90.79%_92.39%_at_63.06%_110.8%,_#2C2F3D_0%,_#121319_100%)] py-2 xl:py-4 px-3 xl:px-8 rounded-2xl cursor-pointer" onClick={()=>(buttonClicked(1))}>
+								<button className="text-center bg-[radial-gradient(90.79%_92.39%_at_63.06%_110.8%,_#2C2F3D_0%,_#121319_100%)] py-2 xl:py-4 px-3 xl:px-8 rounded-2xl cursor-pointer" onClick={()=>(buttonClicked(7))}>
 										<div className="font-semibold text-[10px] md:text-lg mb-1 md:mb-3">Motivation</div>
 										<div className="text-white/60 text-[8px] md:text-sm">Building a Brand Legacy that <br/>Lasts</div>
 								</button>
@@ -801,146 +801,6 @@ const MasterClasses = [
 		]
 	},
 	{
-		title: "Motivation & Development Series",
-		subtitle: "Unlock Your True Potential",
-		icon: "/svg/mdi_fire.svg",
-		description: "Elevate your personal and professional growth with strategies to unleash your full potential. From self-awareness to actionable plans, these sessions are designed to help you achieve success and fulfilment in every aspect of your life.",
-		audience: "Individuals seeking personal and professional development to maximize their potential and impact.",
-		color: "#FF7C93",
-		btntxt: "Unlock Your True Potential",
-		faqs: [
-			{
-				title: "Your Brand Legacy: Creating a Brand That You Are Remembered For", 
-				content: "In an era where brands come and go, establishing a legacy that endures is a mark of true success. The <strong class='text-white/80'>Your Brand Legacy</strong> program empowers you to create a lasting brand by defining and communicating your unique value. Inspired by the enduring legacy of brands like Nike, which has",
-				expandedContent: {
-					title: "Your Brand Legacy: Creating a Brand That You Are Remembered For",
-					synopsis: "In an era where brands come and go, establishing a legacy that endures is a mark of true success. The <strong class='text-white/80'>Your Brand Legacy</strong> program empowers you to create a lasting brand by defining and communicating your unique value. Inspired by the enduring legacy of brands like Nike, which has consistently communicated its values and vision to build a global following, this keynote provides you with the tools to ensure your brand is remembered for years to come. Nike's focus on innovation, performance, and inspiration has left an indelible mark on the world, setting a high standard for brand legacy. Dr. Jerome Joseph will guide you through the process of building a brand that truly reflects your values and vision, helping you craft a legacy that stands the test of time. This program covers the essential steps to define your brand’s unique value, communicate it effectively, and build a lasting impact. By the end of this session, you will have the strategies needed to ensure your brand remains influential and cherished.",
-					outcomes_list: [
-						{
-							content: "Define and articulate your brand’s unique value and vision.",
-						},
-						{
-							content: "Communicate your brand values effectively to build trust and loyalty.",
-						},
-						{
-							content: "Create a brand strategy that ensures long-term impact and relevance.",
-						},
-						{
-							content: "Build a lasting emotional connection with your audience.",
-						},
-						{
-							content: "Foster a legacy that reflects your brand’s values and achievements.",
-						},
-					],
-					ideal_for: [
-						{
-							subject: "Business Leaders:",
-							content: "Looking to build a lasting brand legacy.",
-						},
-						{
-							subject: "Brand Managers:",
-							content: "Aiming to ensure their brand remains relevant and impactful.",
-						},
-						{
-							subject: "Entrepreneurs:",
-							content: "Seeking to define and communicate their unique value.",
-						},
-						{
-							subject: "Marketing Professionals:",
-							content: "Wanting to create a lasting impact through effective brand communication.",
-						},
-					]
-				}
-			},
-			{
-				title: "Unbreakable Branding: Harnessing Your Personal Brand Power to Achieve Success",
-				content: "In an increasingly competitive landscape, your personal brand is a key asset that can set you apart and drive your career forward. The Unbreakable Branding program empowers you to leverage the power of your personal brand, using strategies that highlight your unique strengths and qualities.",
-				expandedContent: {
-					title: "Unbreakable Branding: Harnessing Your Personal Brand Power to Achieve Success",
-					synopsis: "In an increasingly competitive landscape, your personal brand is a key asset that can set you apart and drive your career forward. The <strong class='text-white/80'>Unbreakable Branding</strong> program empowers you to leverage the power of your personal brand, using strategies that highlight your unique strengths and qualities. Drawing inspiration from Oprah Winfrey, who has built a formidable personal brand based on authenticity, resilience, and connection, this session guides you in identifying and amplifying your personal brand. Oprah’s ability to stay true to her values while expanding her influence serves as a powerful example of how a strong personal brand can lead to unparalleled success. Dr. Jerome Joseph will provide you with practical tools and techniques to define and enhance your personal brand, positioning you for career growth and long-term success. This program is designed to help you stand out, build credibility, and create a lasting impact in your field.",
-					outcomes_list: [
-						{
-							content: "Identify and articulate your unique strengths and qualities.",
-						},
-						{
-							content: "Develop strategies to amplify your personal brand effectively.",
-						},
-						{
-							content: "Build credibility and trust with your audience.",
-						},
-						{
-							content: "Enhance your visibility and influence in your field.",
-						},
-						{
-							content: "Position yourself for career growth and long-term success.",
-						},
-					],
-					ideal_for: [
-						{
-							subject: "Professionals:",
-							content: "Looking to build and enhance their personal brand.",
-						},
-						{
-							subject: "Entrepreneurs:",
-							content: "Aiming to establish a strong, unique brand identity.",
-						},
-						{
-							subject: "Leaders:",
-							content: "Seeking to leverage their personal brand for greater influence.",
-						},
-						{
-							subject: "Marketing Professionals:",
-							content: "Wanting to apply personal branding strategies for career advancement.",
-						},
-					]
-				}
-			},
-			{
-				title: "Raise Your Game: Unlocking Personal Potential for Success", 
-				content: "Achieving success begins with unlocking your true potential and harnessing your unique strengths. The <strong class='text-white/80'>Raise Your Game</strong> program is designed to help you tap into your personal potential, providing you with the tools and insights to achieve remarkable success in your career and personal life.",
-				expandedContent: {
-					title: "Raise Your Game: Unlocking Personal Potential for Success",
-					synopsis: "Achieving success begins with unlocking your true potential and harnessing your unique strengths. The <strong class='text-white/80'>Raise Your Game</strong> program is designed to help you tap into your personal potential, providing you with the tools and insights to achieve remarkable success in your career and personal life. Inspired by the principles of growth mindset advocated by thought leaders like Tony Robbins, who has transformed countless lives through his strategies for personal development and empowerment, this keynote offers practical techniques to elevate your game. Tony Robbins' approach to unlocking human potential and fostering a winning mindset serves as a powerful example of the impact personal development can have on success. Dr. Jerome Joseph will guide you through the essential steps to identify your strengths, overcome limiting beliefs, and develop a growth-oriented mindset. By the end of this session, you will be equipped to raise your game, achieve your goals, and unlock your full potential for lasting success.",
-					outcomes_list: [
-						{
-							content: "Identify and leverage your unique strengths.",
-						},
-						{
-							content: "Overcome limiting beliefs and develop a growth mindset.",
-						},
-						{
-							content: "Implement practical techniques for personal development.",
-						},
-						{
-							content: "Set and achieve meaningful goals.",
-						},
-						{
-							content: "Foster resilience and adaptability for long-term success.",
-						},
-					],
-					ideal_for: [
-						{
-							subject: "Professionals:",
-							content: "Looking to elevate their career and personal growth.",
-						},
-						{
-							subject: "Entrepreneurs:",
-							content: "Aiming to unlock their potential for business success.",
-						},
-						{
-							subject: "Leaders:",
-							content: "Seeking to inspire and empower their teams.",
-						},
-						{
-							subject: "Individuals:",
-							content: "Wanting to achieve personal fulfillment and success.",
-						},
-					]
-				}
-			},
-		]
-	},
-	{
 		title: "AI & Digital Series",
 		subtitle: "Master AI to Future-Proof Your Success",
 		icon: "/svg/ri_speak-ai-fill.svg",
@@ -1289,6 +1149,228 @@ const MasterClasses = [
 						{
 							subject: "Entrepreneurs:",
 							content: "Wanting to leverage AI for competitive advantage and growth.",
+						},
+					]
+				}
+			},
+		]
+	},
+	{
+		title: "Sales Series",
+		subtitle: "Sell with Impact, Influence, and Trust",
+		icon: "/svg/sales_icon.svg",
+		description: "Combine cutting-edge sales strategies with brand alignment to drive revenue and build lasting customer relationships. These sessions focus on consultative selling, social selling, and AI-driven sales success.",
+		audience: "Sales teams, business development leaders, and entrepreneurs ready to elevate their sales game.",
+		color: "#71A3EE",
+		btntxt: "Drive Sales Like Never Before",
+		faqs: [
+			{
+				title: "Sell the Brand: A Consultative Approach to Sales Success", 
+				content: "In today's competitive market, adopting a consultative sales approach can significantly enhance your ability to sell your brand effectively. The <strong class='text-white/80'> Sell the Brand: A Consultative Approach to Sales Success </strong> program is designed to help you develop a deep understanding of your",
+				expandedContent: {
+					title: "Sell the Brand: A Consultative Approach to Sales Success",
+					synopsis: "In today's competitive market, adopting a consultative sales approach can significantly enhance your ability to sell your brand effectively. The <strong class='text-white/80'> Sell the Brand: A Consultative Approach to Sales Success </strong> program is designed to help you develop a deep understanding of your clients’ needs and position your brand as the solution. Drawing inspiration from companies like IBM, which has successfully used consultative selling to build strong customer relationships and drive sales, this keynote provides practical strategies to master consultative sales techniques. IBM’s focus on understanding customer challenges and providing tailored solutions has set a benchmark for effective consultative selling. Dr. Jerome Joseph will guide you through the essential steps to adopt a consultative approach, enhance client relationships, and achieve sales success. This program covers key elements of consultative selling, from active listening and needs assessment to personalized solutions and value communication. By the end of this session, you will have the tools to sell your brand with confidence and drive meaningful results.",
+					outcomes_list: [
+						{
+							content: "Master the principles of consultative selling.",
+						},
+						{
+							content: "Develop deep understanding of clients’ needs and challenges.",
+						},
+						{
+							content: "Provide personalized solutions that align with client needs.",
+						},
+						{
+							content: "Enhance client relationships through active listening and empathy.",
+						},
+						{
+							content: "Communicate the value of your brand effectively to drive sales success.",
+						},
+					],
+					ideal_for: [
+						{
+							subject: "Sales Professionals:",
+							content: "Looking to adopt a consultative approach to enhance sales effectiveness.",
+						},
+						{
+							subject: "Sales Managers:",
+							content: "Aiming to train their teams in consultative selling techniques.",
+						},
+						{
+							subject: "Business Leaders:",
+							content: "Seeking to build strong customer relationships and drive sales.",
+						},
+						{
+							subject: "Marketing Professionals:",
+							content: "Interested in integrating consultative sales strategies into their efforts.",
+						},
+					]
+				}
+			},
+			{
+				title: "LinkedIn Mastery & Prospecting: Leverage Digital Channels for Growth", 
+				content: "In today's digital age, mastering LinkedIn and effectively prospecting through digital channels can significantly enhance your professional growth and business development. The LinkedIn Mastery & Prospecting: Leverage Digital Channels for Growth program provides",
+				expandedContent: {
+					title: "LinkedIn Mastery & Prospecting: Leverage Digital Channels for Growth",
+					synopsis: "In today's digital age, mastering LinkedIn and effectively prospecting through digital channels can significantly enhance your professional growth and business development. The <strong class='text-white/80'> LinkedIn Mastery & Prospecting: Leverage Digital Channels for Growth </strong> program provides you with the tools and strategies to maximize LinkedIn's potential, expand your network, and drive business success. Inspired by LinkedIn experts like Viveka von Rosen, who has built a powerful presence and uses LinkedIn to generate leads and build relationships, this keynote offers practical insights to harness the power of LinkedIn for growth. Viveka von Rosen’s expertise in LinkedIn marketing and prospecting showcases the platform's potential for professional development and business opportunities. Dr. Jerome Joseph will guide you through the steps to optimize your LinkedIn profile, build a robust network, and develop effective prospecting strategies. By the end of this session, you will have the skills to leverage LinkedIn and digital channels, driving growth and achieving your business goals.",
+					outcomes_list: [
+						{
+							content: "Optimize your LinkedIn profile for maximum impact.",
+						},
+						{
+							content: "Build a robust and relevant professional network.",
+						},
+						{
+							content: "Develop effective LinkedIn prospecting strategies.",
+						},
+						{
+							content: "Leverage LinkedIn to generate leads and build relationships.",
+						},
+						{
+							content: "Use digital channels to enhance your professional growth and business development.",
+						},
+					],
+					ideal_for: [
+						{
+							subject: "Professionals:",
+							content: "Looking to enhance their LinkedIn presence and network.",
+						},
+						{
+							subject: "Sales Professionals:",
+							content: "Aiming to leverage LinkedIn for prospecting and lead generation.",
+						},
+						{
+							subject: "Business Leaders:",
+							content: "Seeking to build strong professional relationships and drive growth.",
+						},
+						{
+							subject: "Marketing Professionals:",
+							content: "Interested in using LinkedIn as a powerful marketing tool.",
+						},
+					]
+				}
+			},
+			{
+				title: "Powerful Negotiations: Driving Win-Win Outcomes", 
+				content: "In the realm of business, effective negotiation is crucial for achieving successful and mutually beneficial outcomes. The <strong class='text-white/80'> Powerful Negotiations: Driving Win-Win Outcomes </strong> program provides you with the skills and strategies to negotiate with confidence, ensuring",
+				expandedContent: {
+					title: "Powerful Negotiations: Driving Win-Win Outcomes",
+					synopsis: "In the realm of business, effective negotiation is crucial for achieving successful and mutually beneficial outcomes. The <strong class='text-white/80'> Powerful Negotiations: Driving Win-Win Outcomes </strong> program provides you with the skills and strategies to negotiate with confidence, ensuring that both parties leave the table feeling satisfied. Inspired by negotiation experts like Chris Voss, who advocates for empathetic and collaborative negotiation techniques, this keynote offers practical insights to enhance your negotiation abilities. Chris Voss's experience as a former FBI hostage negotiator showcases the power of understanding and leveraging human behavior to drive win-win outcomes. Dr. Jerome Joseph will guide you through the essential components of successful negotiations, from preparation and strategy to communication and closing deals. By mastering these techniques, you can achieve favorable agreements and build strong, long-lasting relationships. This program is designed to help you navigate complex negotiations and drive positive results for all parties involved.",
+					outcomes_list: [
+						{
+							content: "Develop effective negotiation strategies for win-win outcomes.",
+						},
+						{
+							content: "Enhance communication skills to build rapport and understanding.",
+						},
+						{
+							content: "Utilize empathy and active listening to understand the other party's perspective.",
+						},
+						{
+							content: "Prepare and plan strategically for successful negotiations.",
+						},
+						{
+							content: "Close deals with confidence and ensure mutual satisfaction.",
+						},
+					],
+					ideal_for: [
+						{
+							subject: "Business Leaders:",
+							content: "Looking to enhance their negotiation skills for better business outcomes.",
+						},
+						{
+							subject: "Sales Professionals:",
+							content: "Aiming to close deals that benefit both parties.",
+						},
+						{
+							subject: "HR Professionals:",
+							content: "Seeking to negotiate effectively within their organization.",
+						},
+						{
+							subject: "Team Leaders:",
+							content: "Wanting to empower their teams and foster brand advocacy.",
+						},
+					]
+				}
+			},
+			{
+				title: "Sales Mastery Playbook – The Ultimate System to Build Your Brand, Win Clients & Close Deals in the Age of AI.", 
+				content: "<strong class='text-white/80'>Sales Mastery Playbook™ – The Ultimate System to Build Your Brand, Win Clients & Close Deals in the Age of AI</strong> is a game-changing program designed for the modern sales professional. In today’s fast-changing, AI-driven world, traditional sales methods are no longer enough.",
+				expandedContent: {
+					title: "Sales Mastery Playbook – The Ultimate System to Build Your Brand, Win Clients & Close Deals in the Age of AI.",
+					synopsis: "<strong class='text-white/80'>Sales Mastery Playbook™ – The Ultimate System to Build Your Brand, Win Clients & Close Deals in the Age of AI</strong> is a game-changing program designed for the modern sales professional. In today’s fast-changing, AI-driven world, traditional sales methods are no longer enough. Buyers are smarter, more skeptical, and expect more. This program bridges the gap between timeless sales principles and cutting-edge AI-driven strategies.<br/><br/>Built on Dr. Jerome Joseph’s 30 years of global sales and branding expertise, this system empowers participants to create a personal brand that commands attention, builds trust, and accelerates sales outcomes. It’s not just about closing deals—it’s about creating real relationships, mastering value-driven conversations, and leveraging technology to sell smarter, faster, and more effectively.<br/><br/>The program combines practical frameworks with proven strategies in personal branding, lead generation, AI-driven selling, and key account management. You’ll learn how to shift from being a transactional seller to becoming a trusted advisor—someone your clients respect, remember, and return to.<br/><br/>Whether you’re an entrepreneur, a sales professional, or a business leader, this system will give you the tools to build a powerful sales brand, attract high-quality clients, and drive sustainable growth in the digital era.<br/><br/><strong class='text-white/80'>This isn’t theory. This is a proven, actionable playbook for anyone ready to transform their sales game and future-proof their success.</strong>",
+					outcomes_list: [
+						{
+							content: "Build a personal sales brand that attracts, engages, and converts high-value clients.",
+						},
+						{
+							content: "Master modern lead generation strategies powered by AI and automation.",
+						},
+						{
+							content: "Adopt consultative selling techniques that build trust and drive customer loyalty.",
+						},
+						{
+							content: "Close more deals with a proven, repeatable sales system rooted in psychology and technology.",
+						},
+						{
+							content: "Develop scalable, future-proof sales strategies that drive long-term revenue growth.",
+						},
+					],
+					ideal_for: [
+						{
+							subject: "Sales Professionals:",
+							content: "Seeking to adopt a consultative, customer-centric selling approach to win more deals.",
+						},
+						{
+							subject: "Business Leaders:",
+							content: "Looking to improve team sales outcomes through modern, client-focused strategies.",
+						},
+						{
+							subject: "Entrepreneurs:",
+							content: "Eager to build strong, value-driven customer relationships and scale through effective key account management and sales performance.",
+						},
+					]
+				}
+			},
+			{
+				title: "Future of Selling: Mastering the New Rules of Sales in a Disruptive World", 
+				content: "In an ever-changing sales landscape, adapting to new rules and trends is crucial for success. The <strong class='text-white/80'>Future of Selling</strong> program equips you with strategies designed to help you excel in today's disruptive market. By drawing insights from innovative companies like Amazon, which has revolutionized online retail and sales",
+				expandedContent: {
+					title: "",
+					synopsis: "In an ever-changing sales landscape, adapting to new rules and trends is crucial for success. The <strong class='text-white/80'>Future of Selling</strong> program equips you with strategies designed to help you excel in today's disruptive market. By drawing insights from innovative companies like Amazon, which has revolutionized online retail and sales strategies, this keynote provides the tools you need to stay ahead. Amazon's approach to personalized customer experiences, data-driven decisions, and leveraging technology offers a blueprint for navigating the complexities of modern sales. Dr. Jerome Joseph will guide you through the latest trends and techniques in sales, ensuring you have the knowledge to thrive in a competitive environment. This program covers everything from leveraging digital tools to understanding consumer behavior and adapting to market shifts. By the end of this session, you'll be equipped to transform your sales approach and achieve remarkable results. Prepare to master the new rules of sales and lead your team to success in a rapidly evolving world.",
+					outcomes_list: [
+						{
+							content: "Understand and implement the latest trends and techniques in sales.",
+						},
+						{
+							content: "Leverage digital tools and technology to enhance sales performance.",
+						},
+						{
+							content: "Analyze and adapt to changing consumer behavior.",
+						},
+						{
+							content: "Develop strategies to stay competitive in a disruptive market.",
+						},
+						{
+							content: "Transform your sales approach to achieve remarkable results.",
+						},
+					],
+					ideal_for: [
+						{
+							subject: "Sales Executives:",
+							content: "Looking to stay ahead with innovative sales strategies.",
+						},
+						{
+							subject: "Business Development Managers:",
+							content: "Aiming to enhance their sales techniques and performance.",
+						},
+						{
+							subject: "Marketing Professionals:",
+							content: "Seeking to understand and adapt to modern sales trends.",
+						},
+						{
+							subject: "Entrepreneurs:",
+							content: "Wanting to leverage new sales techniques to grow their business.",
 						},
 					]
 				}
@@ -1888,189 +1970,6 @@ const MasterClasses = [
 		]
 	},
 	{
-		title: "Sales Series",
-		subtitle: "Sell with Impact, Influence, and Trust",
-		icon: "/svg/sales_icon.svg",
-		description: "Combine cutting-edge sales strategies with brand alignment to drive revenue and build lasting customer relationships. These sessions focus on consultative selling, social selling, and AI-driven sales success.",
-		audience: "Sales teams, business development leaders, and entrepreneurs ready to elevate their sales game.",
-		color: "#71A3EE",
-		btntxt: "Drive Sales Like Never Before",
-		faqs: [
-			{
-				title: "Sell the Brand: A Consultative Approach to Sales Success", 
-				content: "In today's competitive market, adopting a consultative sales approach can significantly enhance your ability to sell your brand effectively. The <strong class='text-white/80'> Sell the Brand: A Consultative Approach to Sales Success </strong> program is designed to help you develop a deep understanding of your",
-				expandedContent: {
-					title: "Sell the Brand: A Consultative Approach to Sales Success",
-					synopsis: "In today's competitive market, adopting a consultative sales approach can significantly enhance your ability to sell your brand effectively. The <strong class='text-white/80'> Sell the Brand: A Consultative Approach to Sales Success </strong> program is designed to help you develop a deep understanding of your clients’ needs and position your brand as the solution. Drawing inspiration from companies like IBM, which has successfully used consultative selling to build strong customer relationships and drive sales, this keynote provides practical strategies to master consultative sales techniques. IBM’s focus on understanding customer challenges and providing tailored solutions has set a benchmark for effective consultative selling. Dr. Jerome Joseph will guide you through the essential steps to adopt a consultative approach, enhance client relationships, and achieve sales success. This program covers key elements of consultative selling, from active listening and needs assessment to personalized solutions and value communication. By the end of this session, you will have the tools to sell your brand with confidence and drive meaningful results.",
-					outcomes_list: [
-						{
-							content: "Master the principles of consultative selling.",
-						},
-						{
-							content: "Develop deep understanding of clients’ needs and challenges.",
-						},
-						{
-							content: "Provide personalized solutions that align with client needs.",
-						},
-						{
-							content: "Enhance client relationships through active listening and empathy.",
-						},
-						{
-							content: "Communicate the value of your brand effectively to drive sales success.",
-						},
-					],
-					ideal_for: [
-						{
-							subject: "Sales Professionals:",
-							content: "Looking to adopt a consultative approach to enhance sales effectiveness.",
-						},
-						{
-							subject: "Sales Managers:",
-							content: "Aiming to train their teams in consultative selling techniques.",
-						},
-						{
-							subject: "Business Leaders:",
-							content: "Seeking to build strong customer relationships and drive sales.",
-						},
-						{
-							subject: "Marketing Professionals:",
-							content: "Interested in integrating consultative sales strategies into their efforts.",
-						},
-					]
-				}
-			},
-			{
-				title: "LinkedIn Mastery & Prospecting: Leverage Digital Channels for Growth", 
-				content: "In today's digital age, mastering LinkedIn and effectively prospecting through digital channels can significantly enhance your professional growth and business development. The LinkedIn Mastery & Prospecting: Leverage Digital Channels for Growth program provides",
-				expandedContent: {
-					title: "LinkedIn Mastery & Prospecting: Leverage Digital Channels for Growth",
-					synopsis: "In today's digital age, mastering LinkedIn and effectively prospecting through digital channels can significantly enhance your professional growth and business development. The <strong class='text-white/80'> LinkedIn Mastery & Prospecting: Leverage Digital Channels for Growth </strong> program provides you with the tools and strategies to maximize LinkedIn's potential, expand your network, and drive business success. Inspired by LinkedIn experts like Viveka von Rosen, who has built a powerful presence and uses LinkedIn to generate leads and build relationships, this keynote offers practical insights to harness the power of LinkedIn for growth. Viveka von Rosen’s expertise in LinkedIn marketing and prospecting showcases the platform's potential for professional development and business opportunities. Dr. Jerome Joseph will guide you through the steps to optimize your LinkedIn profile, build a robust network, and develop effective prospecting strategies. By the end of this session, you will have the skills to leverage LinkedIn and digital channels, driving growth and achieving your business goals.",
-					outcomes_list: [
-						{
-							content: "Optimize your LinkedIn profile for maximum impact.",
-						},
-						{
-							content: "Build a robust and relevant professional network.",
-						},
-						{
-							content: "Develop effective LinkedIn prospecting strategies.",
-						},
-						{
-							content: "Leverage LinkedIn to generate leads and build relationships.",
-						},
-						{
-							content: "Use digital channels to enhance your professional growth and business development.",
-						},
-					],
-					ideal_for: [
-						{
-							subject: "Professionals:",
-							content: "Looking to enhance their LinkedIn presence and network.",
-						},
-						{
-							subject: "Sales Professionals:",
-							content: "Aiming to leverage LinkedIn for prospecting and lead generation.",
-						},
-						{
-							subject: "Business Leaders:",
-							content: "Seeking to build strong professional relationships and drive growth.",
-						},
-						{
-							subject: "Marketing Professionals:",
-							content: "Interested in using LinkedIn as a powerful marketing tool.",
-						},
-					]
-				}
-			},
-			{
-				title: "Powerful Negotiations: Driving Win-Win Outcomes", 
-				content: "In the realm of business, effective negotiation is crucial for achieving successful and mutually beneficial outcomes. The <strong class='text-white/80'> Powerful Negotiations: Driving Win-Win Outcomes </strong> program provides you with the skills and strategies to negotiate with confidence, ensuring",
-				expandedContent: {
-					title: "Powerful Negotiations: Driving Win-Win Outcomes",
-					synopsis: "In the realm of business, effective negotiation is crucial for achieving successful and mutually beneficial outcomes. The <strong class='text-white/80'> Powerful Negotiations: Driving Win-Win Outcomes </strong> program provides you with the skills and strategies to negotiate with confidence, ensuring that both parties leave the table feeling satisfied. Inspired by negotiation experts like Chris Voss, who advocates for empathetic and collaborative negotiation techniques, this keynote offers practical insights to enhance your negotiation abilities. Chris Voss's experience as a former FBI hostage negotiator showcases the power of understanding and leveraging human behavior to drive win-win outcomes. Dr. Jerome Joseph will guide you through the essential components of successful negotiations, from preparation and strategy to communication and closing deals. By mastering these techniques, you can achieve favorable agreements and build strong, long-lasting relationships. This program is designed to help you navigate complex negotiations and drive positive results for all parties involved.",
-					outcomes_list: [
-						{
-							content: "Develop effective negotiation strategies for win-win outcomes.",
-						},
-						{
-							content: "Enhance communication skills to build rapport and understanding.",
-						},
-						{
-							content: "Utilize empathy and active listening to understand the other party's perspective.",
-						},
-						{
-							content: "Prepare and plan strategically for successful negotiations.",
-						},
-						{
-							content: "Close deals with confidence and ensure mutual satisfaction.",
-						},
-					],
-					ideal_for: [
-						{
-							subject: "Business Leaders:",
-							content: "Looking to enhance their negotiation skills for better business outcomes.",
-						},
-						{
-							subject: "Sales Professionals:",
-							content: "Aiming to close deals that benefit both parties.",
-						},
-						{
-							subject: "HR Professionals:",
-							content: "Seeking to negotiate effectively within their organization.",
-						},
-						{
-							subject: "Team Leaders:",
-							content: "Wanting to empower their teams and foster brand advocacy.",
-						},
-					]
-				}
-			},
-			{
-				title: "Sales Playbook: Game-Changing Strategies for Sales Professionals", 
-				content: "In the competitive world of sales, having a playbook of innovative strategies can significantly enhance your success. The <strong class='text-white/80'> Sales Playbook: Game-Changing Strategies for Sales Professionals </strong> program is designed to equip you with cutting-edge techniques and insights",
-				expandedContent: {
-					title: "Sales Playbook: Game-Changing Strategies for Sales Professionals",
-					synopsis: "In the competitive world of sales, having a playbook of innovative strategies can significantly enhance your success. The <strong class='text-white/80'> Sales Playbook: Game-Changing Strategies for Sales Professionals </strong> program is designed to equip you with cutting-edge techniques and insights to excel in sales. Inspired by top-performing sales organizations like Salesforce, which has revolutionized sales processes and customer engagement, this keynote offers practical strategies to boost your sales performance. Salesforce's focus on data-driven insights, customer-centric approaches, and innovative sales tactics sets a high standard for sales excellence. Dr. Jerome Joseph will guide you through the essential components of a successful sales playbook, including prospecting, relationship-building, closing deals, and leveraging technology. By mastering these strategies, you can drive sales growth, exceed targets, and achieve remarkable results.",
-					outcomes_list: [
-						{
-							content: "Master innovative prospecting techniques to identify and engage potential clients.",
-						},
-						{
-							content: "Develop strong relationship-building skills to foster long-term customer loyalty.",
-						},
-						{
-							content: "Implement effective closing strategies to seal deals confidently.",
-						},
-						{
-							content: "Leverage technology and data-driven insights to enhance sales performance.",
-						},
-						{
-							content: "Continuously adapt and innovate to stay ahead in the competitive sales landscape.",
-						},
-					],
-					ideal_for: [
-						{
-							subject: "Sales Professionals:",
-							content: "Looking to enhance their sales techniques and performance.",
-						},
-						{
-							subject: "Sales Managers:",
-							content: "Aiming to equip their teams with game-changing strategies.",
-						},
-						{
-							subject: "Business Leaders:",
-							content: "Seeking to drive sales growth and exceed targets.",
-						},
-						{
-							subject: "Marketing Professionals:",
-							content: "Interested in integrating advanced sales strategies into their efforts.",
-						},
-					]
-				}
-			},
-		]
-	},
-	{
 		title: "Customer Experience Series",
 		subtitle: "Create Extraordinary Customer Journeys",
 		icon: "/svg/fluent-person-filled.svg",
@@ -2166,87 +2065,227 @@ const MasterClasses = [
 				}
 			},
 			{
-				title: "Powerful Negotiations: Driving Win-Win Outcomes", 
-				content: "In the realm of business, effective negotiation is crucial for achieving successful and mutually beneficial outcomes. The <strong class='text-white/80'> Powerful Negotiations: Driving Win-Win Outcomes </strong> program provides you with the skills and strategies to negotiate with confidence, ensuring",
+				title: "The Touchpoint Advantage: Mapping, Managing, and Maximising the Customer & Brand Experience", 
+				content: "In a world where customers are more empowered and discerning than ever, every interaction with your brand counts. <strong class='text-white/80'>The Touchpoint Advantage</strong> is a high-impact program designed to help organisations map, manage, and maximise every customer and brand experience to drive loyalty, satisfaction, and long-term growth.",
 				expandedContent: {
-					title: "Powerful Negotiations: Driving Win-Win Outcomes",
-					synopsis: "In the realm of business, effective negotiation is crucial for achieving successful and mutually beneficial outcomes. The <strong class='text-white/80'> Powerful Negotiations: Driving Win-Win Outcomes </strong> program provides you with the skills and strategies to negotiate with confidence, ensuring that both parties leave the table feeling satisfied. Inspired by negotiation experts like Chris Voss, who advocates for empathetic and collaborative negotiation techniques, this keynote offers practical insights to enhance your negotiation abilities. Chris Voss's experience as a former FBI hostage negotiator showcases the power of understanding and leveraging human behavior to drive win-win outcomes. Dr. Jerome Joseph will guide you through the essential components of successful negotiations, from preparation and strategy to communication and closing deals. By mastering these techniques, you can achieve favorable agreements and build strong, long-lasting relationships. This program is designed to help you navigate complex negotiations and drive positive results for all parties involved.",
+					title: "The Touchpoint Advantage: Mapping, Managing, and Maximising the Customer & Brand Experience",
+					synopsis: "In a world where customers are more empowered and discerning than ever, every interaction with your brand counts. <strong class='text-white/80'>The Touchpoint Advantage</strong> is a high-impact program designed to help organisations map, manage, and maximise every customer and brand experience to drive loyalty, satisfaction, and long-term growth.<br/><br/>Every customer journey is made up of hundreds of micro-interactions—touchpoints that either strengthen or weaken your brand perception. Businesses that fail to understand, design, and manage these touchpoints leave customer loyalty to chance.<br/><br/>This program equips leaders and teams with a powerful, step-by-step approach to identifying every key touchpoint across the customer journey—from awareness to purchase, onboarding to retention, and beyond. You’ll learn how to transform ordinary moments into extraordinary experiences that delight customers, differentiate your brand, and drive business results.<br/><br/>Through hands-on exercises, real-world case studies, and proven frameworks, participants will master customer journey mapping, experience gap analysis, and touchpoint optimisation strategies. More than just a process, this is about embedding a customer-first mindset into your organisation’s DNA.<br/><br/>Whether you are a business leader, a customer experience professional, or part of a sales or service team, this program empowers you with the tools and strategies to turn every interaction into an opportunity to build trust, loyalty, and advocacy.<br/><br/>In today’s competitive world, experience is the brand. And touchpoints are where it all happens.",
 					outcomes_list: [
 						{
-							content: "Develop effective negotiation strategies for win-win outcomes.",
+							content: "Understand the science and psychology behind customer touchpoints and journey mapping.",
 						},
 						{
-							content: "Enhance communication skills to build rapport and understanding.",
+							content: "Identify, map, and evaluate every customer touchpoint across the full customer lifecycle.",
 						},
 						{
-							content: "Utilize empathy and active listening to understand the other party's perspective.",
+							content: "Detect experience gaps that impact satisfaction, loyalty, and revenue.",
 						},
 						{
-							content: "Prepare and plan strategically for successful negotiations.",
+							content: "Design and optimise high-impact touchpoints that elevate brand perception.",
 						},
 						{
-							content: "Close deals with confidence and ensure mutual satisfaction.",
+							content: "Create a customer-first strategy that aligns teams, drives consistency, and builds long-term loyalty.",
 						},
 					],
 					ideal_for: [
 						{
 							subject: "Business Leaders:",
-							content: "Looking to enhance their negotiation skills for better business outcomes.",
+							content: "Seeking to drive customer-centric transformation and brand growth.",
 						},
 						{
-							subject: "Sales Professionals:",
-							content: "Aiming to close deals that benefit both parties.",
+							subject: "Customer Experience (CX) Professionals:",
+							content: "Focused on designing seamless, impactful customer journeys.",
 						},
 						{
-							subject: "HR Professionals:",
-							content: "Seeking to negotiate effectively within their organization.",
+							subject: "Marketing, Sales & Service Teams:",
+							content: "Aiming to improve brand consistency, customer satisfaction, and loyalty through every interaction.",
 						},
 						{
-							subject: "Team Leaders:",
-							content: "Wanting to empower their teams and foster brand advocacy.",
+							subject: "Operations & Process Leaders:",
+							content: "Wanting to embed customer experience thinking into processes and systems.",
+						},
+					]
+				}
+			},
+			// {
+			// 	title: "Sales Playbook: Game-Changing Strategies for Sales Professionals", 
+			// 	content: "In the competitive world of sales, having a playbook of innovative strategies can significantly enhance your success. The <strong class='text-white/80'> Sales Playbook: Game-Changing Strategies for Sales Professionals </strong> program is designed to equip you with cutting-edge techniques and insights",
+			// 	expandedContent: {
+			// 		title: "Sales Playbook: Game-Changing Strategies for Sales Professionals",
+			// 		synopsis: "In the competitive world of sales, having a playbook of innovative strategies can significantly enhance your success. The <strong class='text-white/80'> Sales Playbook: Game-Changing Strategies for Sales Professionals </strong> program is designed to equip you with cutting-edge techniques and insights to excel in sales. Inspired by top-performing sales organizations like Salesforce, which has revolutionized sales processes and customer engagement, this keynote offers practical strategies to boost your sales performance. Salesforce's focus on data-driven insights, customer-centric approaches, and innovative sales tactics sets a high standard for sales excellence. Dr. Jerome Joseph will guide you through the essential components of a successful sales playbook, including prospecting, relationship-building, closing deals, and leveraging technology. By mastering these strategies, you can drive sales growth, exceed targets, and achieve remarkable results.",
+			// 		outcomes_list: [
+			// 			{
+			// 				content: "Master innovative prospecting techniques to identify and engage potential clients.",
+			// 			},
+			// 			{
+			// 				content: "Develop strong relationship-building skills to foster long-term customer loyalty.",
+			// 			},
+			// 			{
+			// 				content: "Implement effective closing strategies to seal deals confidently.",
+			// 			},
+			// 			{
+			// 				content: "Leverage technology and data-driven insights to enhance sales performance.",
+			// 			},
+			// 			{
+			// 				content: "Continuously adapt and innovate to stay ahead in the competitive sales landscape.",
+			// 			},
+			// 		],
+			// 		ideal_for: [
+			// 			{
+			// 				subject: "Sales Professionals:",
+			// 				content: "Looking to enhance their sales techniques and performance.",
+			// 			},
+			// 			{
+			// 				subject: "Sales Managers:",
+			// 				content: "Aiming to equip their teams with game-changing strategies.",
+			// 			},
+			// 			{
+			// 				subject: "Business Leaders:",
+			// 				content: "Seeking to drive sales growth and exceed targets.",
+			// 			},
+			// 			{
+			// 				subject: "Marketing Professionals:",
+			// 				content: "Interested in integrating advanced sales strategies into their efforts.",
+			// 			},
+			// 		]
+			// 	}
+			// },
+		]
+	},
+	{
+		title: "Motivation & Development Series",
+		subtitle: "Unlock Your True Potential",
+		icon: "/svg/mdi_fire.svg",
+		description: "Elevate your personal and professional growth with strategies to unleash your full potential. From self-awareness to actionable plans, these sessions are designed to help you achieve success and fulfilment in every aspect of your life.",
+		audience: "Individuals seeking personal and professional development to maximize their potential and impact.",
+		color: "#FF7C93",
+		btntxt: "Unlock Your True Potential",
+		faqs: [
+			{
+				title: "Your Brand Legacy: Creating a Brand That You Are Remembered For", 
+				content: "In an era where brands come and go, establishing a legacy that endures is a mark of true success. The <strong class='text-white/80'>Your Brand Legacy</strong> program empowers you to create a lasting brand by defining and communicating your unique value. Inspired by the enduring legacy of brands like Nike, which has",
+				expandedContent: {
+					title: "Your Brand Legacy: Creating a Brand That You Are Remembered For",
+					synopsis: "In an era where brands come and go, establishing a legacy that endures is a mark of true success. The <strong class='text-white/80'>Your Brand Legacy</strong> program empowers you to create a lasting brand by defining and communicating your unique value. Inspired by the enduring legacy of brands like Nike, which has consistently communicated its values and vision to build a global following, this keynote provides you with the tools to ensure your brand is remembered for years to come. Nike's focus on innovation, performance, and inspiration has left an indelible mark on the world, setting a high standard for brand legacy. Dr. Jerome Joseph will guide you through the process of building a brand that truly reflects your values and vision, helping you craft a legacy that stands the test of time. This program covers the essential steps to define your brand’s unique value, communicate it effectively, and build a lasting impact. By the end of this session, you will have the strategies needed to ensure your brand remains influential and cherished.",
+					outcomes_list: [
+						{
+							content: "Define and articulate your brand’s unique value and vision.",
+						},
+						{
+							content: "Communicate your brand values effectively to build trust and loyalty.",
+						},
+						{
+							content: "Create a brand strategy that ensures long-term impact and relevance.",
+						},
+						{
+							content: "Build a lasting emotional connection with your audience.",
+						},
+						{
+							content: "Foster a legacy that reflects your brand’s values and achievements.",
+						},
+					],
+					ideal_for: [
+						{
+							subject: "Business Leaders:",
+							content: "Looking to build a lasting brand legacy.",
+						},
+						{
+							subject: "Brand Managers:",
+							content: "Aiming to ensure their brand remains relevant and impactful.",
+						},
+						{
+							subject: "Entrepreneurs:",
+							content: "Seeking to define and communicate their unique value.",
+						},
+						{
+							subject: "Marketing Professionals:",
+							content: "Wanting to create a lasting impact through effective brand communication.",
 						},
 					]
 				}
 			},
 			{
-				title: "Sales Playbook: Game-Changing Strategies for Sales Professionals", 
-				content: "In the competitive world of sales, having a playbook of innovative strategies can significantly enhance your success. The <strong class='text-white/80'> Sales Playbook: Game-Changing Strategies for Sales Professionals </strong> program is designed to equip you with cutting-edge techniques and insights",
+				title: "Unbreakable Branding: Harnessing Your Personal Brand Power to Achieve Success",
+				content: "In an increasingly competitive landscape, your personal brand is a key asset that can set you apart and drive your career forward. The Unbreakable Branding program empowers you to leverage the power of your personal brand, using strategies that highlight your unique strengths and qualities.",
 				expandedContent: {
-					title: "Sales Playbook: Game-Changing Strategies for Sales Professionals",
-					synopsis: "In the competitive world of sales, having a playbook of innovative strategies can significantly enhance your success. The <strong class='text-white/80'> Sales Playbook: Game-Changing Strategies for Sales Professionals </strong> program is designed to equip you with cutting-edge techniques and insights to excel in sales. Inspired by top-performing sales organizations like Salesforce, which has revolutionized sales processes and customer engagement, this keynote offers practical strategies to boost your sales performance. Salesforce's focus on data-driven insights, customer-centric approaches, and innovative sales tactics sets a high standard for sales excellence. Dr. Jerome Joseph will guide you through the essential components of a successful sales playbook, including prospecting, relationship-building, closing deals, and leveraging technology. By mastering these strategies, you can drive sales growth, exceed targets, and achieve remarkable results.",
+					title: "Unbreakable Branding: Harnessing Your Personal Brand Power to Achieve Success",
+					synopsis: "In an increasingly competitive landscape, your personal brand is a key asset that can set you apart and drive your career forward. The <strong class='text-white/80'>Unbreakable Branding</strong> program empowers you to leverage the power of your personal brand, using strategies that highlight your unique strengths and qualities. Drawing inspiration from Oprah Winfrey, who has built a formidable personal brand based on authenticity, resilience, and connection, this session guides you in identifying and amplifying your personal brand. Oprah’s ability to stay true to her values while expanding her influence serves as a powerful example of how a strong personal brand can lead to unparalleled success. Dr. Jerome Joseph will provide you with practical tools and techniques to define and enhance your personal brand, positioning you for career growth and long-term success. This program is designed to help you stand out, build credibility, and create a lasting impact in your field.",
 					outcomes_list: [
 						{
-							content: "Master innovative prospecting techniques to identify and engage potential clients.",
+							content: "Identify and articulate your unique strengths and qualities.",
 						},
 						{
-							content: "Develop strong relationship-building skills to foster long-term customer loyalty.",
+							content: "Develop strategies to amplify your personal brand effectively.",
 						},
 						{
-							content: "Implement effective closing strategies to seal deals confidently.",
+							content: "Build credibility and trust with your audience.",
 						},
 						{
-							content: "Leverage technology and data-driven insights to enhance sales performance.",
+							content: "Enhance your visibility and influence in your field.",
 						},
 						{
-							content: "Continuously adapt and innovate to stay ahead in the competitive sales landscape.",
+							content: "Position yourself for career growth and long-term success.",
 						},
 					],
 					ideal_for: [
 						{
-							subject: "Sales Professionals:",
-							content: "Looking to enhance their sales techniques and performance.",
+							subject: "Professionals:",
+							content: "Looking to build and enhance their personal brand.",
 						},
 						{
-							subject: "Sales Managers:",
-							content: "Aiming to equip their teams with game-changing strategies.",
+							subject: "Entrepreneurs:",
+							content: "Aiming to establish a strong, unique brand identity.",
 						},
 						{
-							subject: "Business Leaders:",
-							content: "Seeking to drive sales growth and exceed targets.",
+							subject: "Leaders:",
+							content: "Seeking to leverage their personal brand for greater influence.",
 						},
 						{
 							subject: "Marketing Professionals:",
-							content: "Interested in integrating advanced sales strategies into their efforts.",
+							content: "Wanting to apply personal branding strategies for career advancement.",
+						},
+					]
+				}
+			},
+			{
+				title: "Raise Your Game: Unlocking Personal Potential for Success", 
+				content: "Achieving success begins with unlocking your true potential and harnessing your unique strengths. The <strong class='text-white/80'>Raise Your Game</strong> program is designed to help you tap into your personal potential, providing you with the tools and insights to achieve remarkable success in your career and personal life.",
+				expandedContent: {
+					title: "Raise Your Game: Unlocking Personal Potential for Success",
+					synopsis: "Achieving success begins with unlocking your true potential and harnessing your unique strengths. The <strong class='text-white/80'>Raise Your Game</strong> program is designed to help you tap into your personal potential, providing you with the tools and insights to achieve remarkable success in your career and personal life. Inspired by the principles of growth mindset advocated by thought leaders like Tony Robbins, who has transformed countless lives through his strategies for personal development and empowerment, this keynote offers practical techniques to elevate your game. Tony Robbins' approach to unlocking human potential and fostering a winning mindset serves as a powerful example of the impact personal development can have on success. Dr. Jerome Joseph will guide you through the essential steps to identify your strengths, overcome limiting beliefs, and develop a growth-oriented mindset. By the end of this session, you will be equipped to raise your game, achieve your goals, and unlock your full potential for lasting success.",
+					outcomes_list: [
+						{
+							content: "Identify and leverage your unique strengths.",
+						},
+						{
+							content: "Overcome limiting beliefs and develop a growth mindset.",
+						},
+						{
+							content: "Implement practical techniques for personal development.",
+						},
+						{
+							content: "Set and achieve meaningful goals.",
+						},
+						{
+							content: "Foster resilience and adaptability for long-term success.",
+						},
+					],
+					ideal_for: [
+						{
+							subject: "Professionals:",
+							content: "Looking to elevate their career and personal growth.",
+						},
+						{
+							subject: "Entrepreneurs:",
+							content: "Aiming to unlock their potential for business success.",
+						},
+						{
+							subject: "Leaders:",
+							content: "Seeking to inspire and empower their teams.",
+						},
+						{
+							subject: "Individuals:",
+							content: "Wanting to achieve personal fulfillment and success.",
 						},
 					]
 				}

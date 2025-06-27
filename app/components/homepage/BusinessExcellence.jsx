@@ -4,6 +4,7 @@ import { Autoplay, EffectCoverflow } from "swiper/modules";
 import { useEffect, useRef, useState } from "react";
 import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
 import { SwiperCard } from "./Inspiration";
+import { Link } from "@remix-run/react";
 
 const BusinessImages = [
 	// {
@@ -24,31 +25,37 @@ const BusinessImages = [
 		image: "/images/excellence4.avif",
 		id: 'Business_Online_Academy2_mikrbm',
 		type: "video",
+		link: "/online-academy",
 	},
 	{
 		image: "/images/excellence4.avif",
 		id: 'Prasonal_Brand_Coaching_ljuxcb',
 		type: "video",
+		link: "/personalbrandcoaching",
 	},
 	{
 		image: "/images/excellence4.avif",
 		id: 'Brand_Purpose_and_Leadership_lohwfk',
 		type: "video",
+		link: "/masterclasses",
 	},
 	{
 		image: "/images/excellence5.avif",
 		id: "videos/Untitled_design_2_gotfr3",
 		type: "video",
+		link: "/keynotes?keynote=keynote_culture_leadership"
 	},
 	{
 		image: "/images/excellence9.avif",
 		type: "image",
+		link: "/keynotes?keynote=keynote_ai_digital"
 	},
 	{
 		image: "/images/excellence6.avif",
 		// type: "image",
 		type: "video",
 		id: "Brand_Transformation_Power_tdto5c",
+		link: "/keynotes?keynote=keynote_brand_transformation"
 	},
 	// {
 	// 	image: "/images/excellence7.avif",
@@ -84,7 +91,7 @@ export default function BusinessExcellence() {
 	const swiperRefhere = useRef(null);
 	const [isBeginning, setIsBeginning] = useState(true);
 	const [isEnd, setIsEnd] = useState(false);
-	const [isHovering, setIsHovering] = useState(false);
+	// const [isHovering, setIsHovering] = useState(false);
 
 	useEffect(() => {
 		if (swiperRefhere.current) {
@@ -136,14 +143,14 @@ export default function BusinessExcellence() {
 	}, [hasAnimated]);
 
 	const handleMouseEnter = () => {
-		setIsHovering(true);
+		// setIsHovering(true);
 		if (swiperRefhere.current) {
 			swiperRefhere.current.autoplay.stop();
 		}
 	};
 
 	const handleMouseLeave = () => {
-		setIsHovering(false);
+		// setIsHovering(false);
 		if (swiperRefhere.current) {
 			swiperRefhere.current.autoplay.start();
 		}
@@ -201,6 +208,11 @@ export default function BusinessExcellence() {
 					</div>
 					<Swiper
 						modules={[Autoplay, EffectCoverflow]}
+						slideToClickedSlide={false}
+						onClickCapture={(e) => {
+							e.stopPropagation(); // Stop click bubbling to Swiper
+							e.preventDefault();  // Optional: prevent default action
+						}}
 						effect="coverflow"
 						centeredSlides={true}
 						slidesPerView={'auto'}
@@ -257,40 +269,42 @@ export default function BusinessExcellence() {
 								onMouseLeave={handleMouseLeave}
 								onClick={() => handleSlideClick(index)}
 							>
-								<div
-									className="transform transition-all px-6"
-									style={{
-										opacity: isVisible ? 1 : 0,
-										transform: isVisible
-											? 'translateY(0) scale(1)'
-											: 'translateY(0) scale(0.4)',
-										transition: `all 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) ${Math.abs(4 - index) * 150}ms`,
-									}}
-								>
-									{data?.type == 'image' ? 
-										<img
-											src={data.image}
-											alt=""
-											className="rounded-xl aspect-[5/7] w-full"
-											style={{
-												// transformStyle: 'preserve-3d',
-												backfaceVisibility: 'hidden',
-												transition: 'all 0.4s cubic-bezier(0.645, 0.045, 0.355, 1)',
-												// boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
-											}}
-											onMouseEnter={(e) => {
-												e.currentTarget.style.transform = 'translateY(-10px)';
-												// e.currentTarget.style.boxShadow = '0 30px 60px -12px rgba(0, 0, 0, 0.7), 0px 10px 20px rgba(255,255,255,0.8)';
-											}}
-											onMouseLeave={(e) => {
-												e.currentTarget.style.transform = 'none';
-												// e.currentTarget.style.boxShadow = '0 25px 50px -12px rgba(0, 0, 0, 0.25)';
-											}}
-										/>
-									:
-										<SwiperCard it={data} muted={true} />
-									}
-								</div>
+								<Link to={data?.link || '/'}>
+									<div
+										className="transform transition-all px-6"
+										style={{
+											opacity: isVisible ? 1 : 0,
+											transform: isVisible
+												? 'translateY(0) scale(1)'
+												: 'translateY(0) scale(0.4)',
+											transition: `all 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) ${Math.abs(4 - index) * 150}ms`,
+										}}
+									>
+										{data?.type == 'image' ?
+											<img
+												src={data.image}
+												alt=""
+												className="rounded-xl aspect-[5/7] w-full"
+												style={{
+													// transformStyle: 'preserve-3d',
+													backfaceVisibility: 'hidden',
+													transition: 'all 0.4s cubic-bezier(0.645, 0.045, 0.355, 1)',
+													// boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
+												}}
+												onMouseEnter={(e) => {
+													e.currentTarget.style.transform = 'translateY(-10px)';
+													// e.currentTarget.style.boxShadow = '0 30px 60px -12px rgba(0, 0, 0, 0.7), 0px 10px 20px rgba(255,255,255,0.8)';
+												}}
+												onMouseLeave={(e) => {
+													e.currentTarget.style.transform = 'none';
+													// e.currentTarget.style.boxShadow = '0 25px 50px -12px rgba(0, 0, 0, 0.25)';
+												}}
+											/>
+										:
+											<SwiperCard it={data} muted={true} />
+										}
+									</div>
+								</Link>
 							</SwiperSlide>
 						))}
 					</Swiper>

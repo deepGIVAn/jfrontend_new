@@ -81,27 +81,27 @@ const SpeakerVideos = [
 	{
 		title: "Brand minute: Creating Brand Leaders-Live in Bali",
 		created_at: "2025-05-07T12:28:00.000Z",
-		youtube: "https://www.youtube.com/embed/d1xj_YOF2mg?si=-kzEu3nS3yKUbxSz"
+		youtube: "https://www.youtube.com/embed/V0JsPXl2Jvs?si=2OJlFnIlmrWItz6N"
 	},
 	{
 		title: "Brand minute: Creating Brand Leaders-Live in Bali",
 		created_at: "2025-05-07T12:28:00.000Z",
-		youtube: "https://www.youtube.com/embed/W1ZZ_k6C30s?si=Xk-E4s00ADUHiYd4"
+		youtube: "https://www.youtube.com/embed/W1ZZ_k6C30s?si=vm9xykAA2dZjwkjj"
 	},
 	{
 		title: "Brand minute: Creating Brand Leaders-Live in Bali",
 		created_at: "2025-05-07T12:28:00.000Z",
-		youtube: "https://www.youtube.com/embed/K_o3xRwWOIQ?si=n27CAkqcA8JmKXiC"
+		youtube: "https://www.youtube.com/embed/K_o3xRwWOIQ?si=6WsbGjQ_8MVqB9jc"
 	},
 	{
 		title: "Brand minute: Creating Brand Leaders-Live in Bali",
 		created_at: "2025-05-07T12:28:00.000Z",
-		youtube: "https://www.youtube.com/embed/-nM7DLnKrBM?si=4GPpRFP22UxCIe-P"
+		youtube: "https://www.youtube.com/embed/d1xj_YOF2mg?si=fhdNF3Wtc_XIXFTe"
 	},
 	{
 		title: "Brand minute: Creating Brand Leaders-Live in Bali",
 		created_at: "2025-05-07T12:28:00.000Z",
-		youtube: "https://www.youtube.com/embed/WpF5jyIruAQ?si=HuIqtqA3Ic0XoJ7M"
+		youtube: "https://www.youtube.com/embed/X1eina5hkxk"
 	},
 	{
 		title: "Brand minute: Creating Brand Leaders-Live in Bali",
@@ -366,8 +366,10 @@ const Inspiration = () => {
 								disabled={isAnimating}
 							/>
 						</div>
-						<div className="flex flex-row gap-3">
-							<Button text="View all" size="Unknown-small" />
+						<div className="flex flex-row gap-3 items-center">
+							<Link to="/videos" prefetch="intent">
+								<Button text="View all" size="Unknown-small" />
+							</Link>
 							<button
 								className="relative z-40 h-11 w-11 rounded-full bg-dark-100/30 backdrop-blur-md border border-white/15 flex items-center justify-center disabled:opacity-50"
 								onClick={() => swiperRef.current?.slidePrev()}
@@ -490,12 +492,12 @@ export const SwiperCardYouTube = ({it, index}) => {
 		>
 		<div className="text-white w-full p-[1.5px] pb-0 rounded-2xl bg-gradient-to-t from-[rgba(55,58,77,0.12)] to-[#86B6FF]/30">
 			<div className="rounded-2xl p-3 md:p-4 bg-dark-100 bg-gradient-to-t from-[rgba(55,58,77,0.6)] to-dark-100 w-full">
-				<div className="w-full aspect-[336/189] rounded-xl md:rounded-2xl overflow-hidden mb-4 md:mb-6">
+				<div className="w-full aspect-[336/189] rounded-xl md:rounded-2xl overflow-hidden mb-0 md:mb-0">
 					<iframe width="100%" height="100%" src={it.youtube} frameBorder="0" title={it.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 				</div>
-				<p className="font-medium text-md md:text-xl mb-2">
+				{/* <p className="font-medium text-md md:text-xl mb-2">
 					{it.title}
-				</p>
+				</p> */}
 				{/* <p className="opacity-60 text-[12px]">
 					{formatTimeDifference(new Date(it.created_at))}
 				</p> */}

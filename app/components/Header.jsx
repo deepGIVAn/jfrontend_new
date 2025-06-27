@@ -16,6 +16,7 @@ export default function Header({user, profile, setProfile}) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
   const [isNotificationOpen, setIsNotificationOpen] = useState(false);
+  const [isLogoHovered, setIsLogoHovered] = useState(false);
   const profileMenuRef = useRef(null);
   let timeoutId = null;
 
@@ -162,7 +163,18 @@ export default function Header({user, profile, setProfile}) {
         <div className="p-[12px] rounded-[68px] bg-dark-100/40 mt-[12px] xl:mt-[24px] border-[0.5px] border-white/10 backdrop-blur-[44px]">
           <div className="flex justify-between items-center">
             <div className="pl-[16px] xl:pl-[44px]">
-              <Link to={Routespath.home}><img className="w-[100px] xl:w-[124px] h-[24px] xl:h-[30px]" src="/images/logo.png" alt="" /></Link>
+              <Link 
+                to={Routespath.home}
+                onMouseEnter={() => setIsLogoHovered(true)}
+                onMouseLeave={() => setIsLogoHovered(false)}
+                className="transition-all duration-500 ease-in-out flex items-center"
+              >
+                <img 
+                  className="w-[120px] xl:w-[144px] transition-all duration-500 ease-in-out" 
+                  src={isLogoHovered ? "/images/logo_glow.png" : "/images/logo.png"} 
+                  alt="Dr. Jerome Joseph" 
+                />
+              </Link>
             </div>
             <div className="hidden xl:flex gap-[18px] items-center">
               {!isAuthenticated || !isProtectedRoute() ? (

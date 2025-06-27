@@ -48,6 +48,7 @@ export function Layout({ children }) {
             expand={false}
             position="top-center"
             richColors
+            duration={4000}
           />
           <Scripts />
         </ReduxProvider>

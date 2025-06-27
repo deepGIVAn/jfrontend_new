@@ -27,11 +27,11 @@ const RecognitionData = [
 		title:"President, APSS",
 		description : "Dr. Jerome was also President of the Asia Professional Speakers Singapore (APSS) from 2017-2018."
 	},
-	// {
-	// 	icon : <img src="/svg/pmc.avif" alt="" className="h-14 md:h-16" />,
-	// 	title:"Practising Management Consultant (PMC)",
-	// 	description : "Which is held by only the top 12% speakers in the world as an award for speaking expertise"
-	// },
+	{
+		icon : <img src="/svg/pmc.png" alt="" className="h-14 md:h-16" />,
+		title:"Practising Management Consultant (PMC)",
+		description : "As a certified Practising Management Consultant (PMC), recognised in over 80 countries, Dr. Jerome Joseph brings globally endorsed expertise, credibility, and excellence to every client engagement."
+	},
 	{
 		icon : <img src="/svg/ggb.avif" alt="" className="h-14 md:h-16" />,
 		title:"Top 30 Global Gurus in Branding",

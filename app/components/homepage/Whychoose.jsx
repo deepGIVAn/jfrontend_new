@@ -15,7 +15,7 @@ const Features = [
   {
     title: "Thought Leadership",
     description:
-      "Author of 10 best-selling books shaping the future of branding.",
+      "Author of 12 best-selling books shaping the future of branding.",
     icon: <img src="/svg/books.svg" alt="Thought Leadership" className="w-22 h-22" />,
   },
   {
@@ -74,7 +74,7 @@ const Features = [
   },
 ];
 
-const Whychoose = () => {
+const Whychoose = ({discoverMore = true}) => {
   const { isMobile } =  useDeviceType();
 
   return (
@@ -84,7 +84,7 @@ const Whychoose = () => {
       transition={{ duration: 0.8 }}
       className="bg-dark-100 text-white relative"
     >
-      <div className="max-w-6xl 2xl:max-w-[1440px] m-auto py-[60px] md:py-[80px]  relative z-10">
+      <div className={`max-w-6xl 2xl:max-w-[1440px] m-auto ${discoverMore ? 'py-[60px] md:py-[80px]' : 'py-[40px]'} relative z-10`}>
         <div className="max-w-2xl m-auto px-4 xl:px-0">
           <SectionTitle
             text="WHY CHOOSE DR JEROME?"
@@ -105,11 +105,13 @@ const Whychoose = () => {
             <FeaturesSectionMobile />
           }
         </div>
-        <div className="flex justify-center">
-          <Link to={`${Routespath.about}`} prefetch="intent">
-            <Button text="Discover more" size="large" />
-          </Link>
-        </div>
+        {discoverMore &&
+          <div className="flex justify-center">
+            <Link to={`${Routespath.about}`} prefetch="intent">
+              <Button text="Discover more" size="large" />
+            </Link>
+          </div>
+        }
       </div>
       <img src="/images/star_1.png" alt="stardjksal" className="absolute z-0 right-0 top-[40%]" />
       <img src="/images/star_2.png" alt="stardjksal" className="absolute z-0 left-0 top-[10%]" />
