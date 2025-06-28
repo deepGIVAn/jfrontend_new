@@ -1,6 +1,6 @@
 export const CourseListData = [
 	{
-		id: "68443e84ede8f6e3b94f00cc",
+		_id: "685f88be1d3f0f3c7392dc99",
 		price: 297.00,
 		title: "The LinkedIn Personal Branding Masterclass",
 		imgSrc: "/images/course_image_tbumb.jpg",
@@ -8,7 +8,7 @@ export const CourseListData = [
 		slug: "the-linkedin-personal-branding-masterclass",
 	},
 	{
-		id: "68443e84ede8f6e3b94f00cd",
+		_id: "685f88be1d3f0f3c7392dc9c",
 		price: 297.00,
 		title: "Global Brand Trends Mini Course",
 		imgSrc: "/images/course_image_tbumb2.avif",
@@ -16,7 +16,7 @@ export const CourseListData = [
 		slug: "global-brand-trends-mini-course",
 	},
 	{
-		id: "68443e84ede8f6e3b94f00ce",
+		_id: "685f88be1d3f0f3c7392dc9f",
 		price: 197.00,
 		title: "The Brand Playbook Course",
 		imgSrc: "/images/course_image_tbumb3.avif",

@@ -3,9 +3,22 @@ import { IconX } from "@tabler/icons-react";
 import WebLayout from "../layouts/WebLayout";
 import Button from "../components/Button";
 import { Link } from "@remix-run/react";
-import { Routespath } from "../lib/routes";
+// import { Routespath } from "../lib/routes";
+import { useOrderService } from "../services/orderService";
+import { useEffect, useState } from "react";
 
-export default function Paymentfailedpage() {
+export default function Paymentfailedpage({user, order_id}) {
+  const { getOrder } = useOrderService();
+  const [productId, setProductId] = useState(null);
+  
+  useEffect(() => {
+    const fetchOrder = async () => {
+      const order = await getOrder({ user, data: { orderID: order_id } });
+      setProductId(order?.data?.data?.product?._id || null);
+    };
+    fetchOrder();
+  }, []);
+
   return (
     <WebLayout footer={false} animate={false} bot={false} header={false}>
       <div className="bg-dark-100 min-h-screen flex items-center justify-center p-4 sm:p-6 md:p-8">
@@ -28,7 +41,7 @@ export default function Paymentfailedpage() {
 
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center px-2 sm:px-0">
-              <Link to={Routespath.checkout} prefetch="intent" className="w-auto">
+              <Link to={`/order/${productId}`} prefetch="intent" className="w-auto">
                 <Button 
                   text="Try Again" 
                   size="large"

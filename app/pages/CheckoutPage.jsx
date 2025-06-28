@@ -1,4 +1,4 @@
-import { IconExclamationCircle, IconLockFilled, IconX } from "@tabler/icons-react";
+import { IconExclamationCircle, IconLockFilled, IconX, IconCreditCard } from "@tabler/icons-react";
 import { useNavigate } from "@remix-run/react";
 import WebLayout from "../layouts/WebLayout";
 import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
@@ -10,13 +10,15 @@ import { usePaymentServicing } from "../services/paymentService";
 export default function CheckoutPage({order_id, order, user}) {
 	// console.log(order_id, user);
 	const navigate = useNavigate();
-	const { applyCoupon, getItemNow, createOrder, capturePayment } = usePaymentServicing();
+	const { applyCoupon, getItemNow, createOrder, capturePayment, createStripePayment } = usePaymentServicing();
 
 	const [showCoupon, setShowCoupon] = useState(false);
 	const [discountCode, setDiscountCode] = useState(null);
 	const [isChecked, setIsChecked] = useState(false);
 	const [totalAmount, setTotalAmount] = useState(order?.price);
 	const [couponApplied, setCouponApplied] = useState(false);
+	const [isLoading, setIsLoading] = useState(false);
+	const [isStripeLoading, setIsStripeLoading] = useState(false);
 
 	const initialOptions = {
 		clientId: PAYPAL_CLIENT_ID,
@@ -115,6 +117,7 @@ export default function CheckoutPage({order_id, order, user}) {
 	
 	const getItNow = async (e) => {
 		e.preventDefault();
+		setIsLoading(true);
 		try {
 			const response = await getItemNow({data: { product_id: order_id,coupon_code: discountCode || null, }, user });
 			if (response?.status == 200) {
@@ -131,8 +134,36 @@ export default function CheckoutPage({order_id, order, user}) {
 		} catch (error) {
 			toast.error("An error occurred while applying the coupon.");
 			console.log(error);
+		} finally {
+			setIsLoading(false);
 		}
 	}
+
+	const handleStripePayment = async () => {
+		setIsStripeLoading(true);
+		try {
+			const response = await createStripePayment({ 
+				data: { 
+					product_id: order_id, 
+					coupon_code: discountCode || null,
+					amount: totalAmount 
+				}, 
+				user 
+			});
+			
+			if (response?.status === 200 && response?.data?.checkout_url) {
+				// Redirect to Stripe checkout
+				window.location.href = response.data.checkout_url;
+			} else {
+				toast.error("Something went wrong. Please try again.");
+			}
+		} catch (error) {
+			console.log(error);
+			toast.error("Payment failed. Please try again.");
+		} finally {
+			setIsStripeLoading(false);
+		}
+	};
 
 	return (
 		<WebLayout animate={false} footer={false} bot={false} header={false} >
@@ -222,27 +253,64 @@ export default function CheckoutPage({order_id, order, user}) {
 								</div>
 							)}
 							{totalAmount >= 0.01 && (
-								<PayPalScriptProvider options={initialOptions}>
-									<PayPalButtons
-										style={styles}
-										createOrder={onCreateOrder}
-										onApprove={onApprove}
-										onError={onError}
-										disabled={!isChecked}
-										fundingSource="paypal"
-									/>
-								</PayPalScriptProvider>
+								<div className="space-y-4">
+									{/* PayPal Payment */}
+									<PayPalScriptProvider options={initialOptions}>
+										<PayPalButtons
+											style={styles}
+											createOrder={onCreateOrder}
+											onApprove={onApprove}
+											onError={onError}
+											disabled={!isChecked}
+											fundingSource="paypal"
+										/>
+									</PayPalScriptProvider>
+									
+									{/* Divider */}
+									<div className="flex items-center gap-3">
+										<div className="flex-1 border-t border-gray-300"></div>
+										<span className="text-gray-500 text-sm">or</span>
+										<div className="flex-1 border-t border-gray-300"></div>
+									</div>
+									
+									{/* Stripe Payment Button */}
+									<button
+										onClick={handleStripePayment}
+										disabled={!isChecked || isStripeLoading}
+										type="button"
+										className="w-full flex items-center justify-center gap-3 text-white bg-[#635BFF] disabled:opacity-50 hover:bg-[#5A54E6] font-medium rounded-lg text-sm px-5 py-3 text-center disabled:cursor-not-allowed transition-colors duration-200"
+									>
+										{isStripeLoading ? (
+											<>
+												<div className="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent"></div>
+												Processing...
+											</>
+										) : (
+											<>
+												<IconCreditCard size={20} />
+												Pay with Stripe
+											</>
+										)}
+									</button>
+								</div>
 							)}
 							{totalAmount < 0.01 && (
 								<>
 									<p className="text-sm text-gray-700">Congratulations! You&apos;ve unlocked this <span className="font-medium text-blue-700">{order?.title}</span> for FREE.</p>
 									<button
 										onClick={(e) => getItNow(e)}
-										disabled={!isChecked}
+										disabled={!isChecked || isLoading}
 										type="button"
-										className="w-full text-white bg-green-600 disabled:opacity-50 hover:bg-green-700 font-medium rounded-lg text-sm px-5 py-2.5 text-center disabled:cursor-not-allowed transition-colors duration-200"
+										className="w-full flex items-center justify-center gap-2 text-white bg-green-600 disabled:opacity-50 hover:bg-green-700 font-medium rounded-lg text-sm px-5 py-2.5 text-center disabled:cursor-not-allowed transition-colors duration-200"
 									>
-										Get it Now
+										{isLoading ? (
+											<>
+												<div className="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent"></div>
+												Processing...
+											</>
+										) : (
+											"Get it Now"
+										)}
 									</button>
 								</>
 							)}

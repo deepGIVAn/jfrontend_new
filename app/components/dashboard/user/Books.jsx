@@ -26,12 +26,6 @@ export default function Books({openPopup, user}) {
 		fetchActiveBooks();
 	},[])
 
-	// const purchasedBooks = [
-		// { title: "Money Masters ®", author: "Lorem ipsum", image: "/images/Cover Get Aligned_page-0001.jpg" },
-		// { title: "Money Masters ®", author: "Lorem ipsum", image: "/images/Cover Internal Branding_page-0001.jpg" },
-		// { title: "Money Masters ®", author: "Lorem ipsum", image: "/images/Ultimate Personal Brand Checklist.jpg" }
-	// ];
-	
 	return (
 		<div>
 			<div className="max-w-7xl mx-auto py-20">
@@ -95,7 +89,7 @@ export default function Books({openPopup, user}) {
 											{item?.soldOut ? <>
 												<Button text="Buy now" size="small" customclassName="opacity-50 cursor-not-allowed disabled no-pointer-events" />
 											</>:<>
-												<Link to={`/order/${item.id}`} prefetch="intent">
+												<Link to={`/order/${item._id}`} prefetch="intent">
 													<Button text="Buy now" size="small" />
 												</Link>
 											</>}

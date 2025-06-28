@@ -303,7 +303,7 @@ const CardItem = ({item, index, activeButton, openPopup}) => {
 							{item?.soldOut ? <>
 								<Button text="Buy now" size="small" customclassName="opacity-50 cursor-not-allowed disabled no-pointer-events" />
 							</>:<>
-								<Link to={`/order/${item.id}`} prefetch="intent">
+								<Link to={`/order/${item._id}`} prefetch="intent">
 									<Button text="Buy now" size="small" />
 								</Link>
 							</>}

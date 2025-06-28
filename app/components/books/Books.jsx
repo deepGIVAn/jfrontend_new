@@ -41,7 +41,7 @@ export default function Books({openPopup}) {
 						<p className="text-md md:text-lg mb-6"><span className="opacity-60">Packed with powerful information and case studies, Internal is an very Branding: Building e...</span> <button type="button" onClick={()=>openPopup(BookItem)} className="cursor-pointer">Read more</button></p>
 						<div className="grid grid-cols-2 gap-4 md:gap-6">
 							<div className="w-full">
-								<Link  to={`/order/${BookItem.id}`} prefetch="intent"><Button text="Buy now" size="small" customclassName="w-full" /></Link>
+								<Link  to={`/order/${BookItem._id}`} prefetch="intent"><Button text="Buy now" size="small" customclassName="w-full" /></Link>
 							</div>
 							<Button text="View detail" size="smallin" customclassName="w-full" onClick={()=>openPopup(BookItem)} />
 							{/* <div className="w-full">

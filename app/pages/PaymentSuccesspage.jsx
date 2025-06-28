@@ -1,10 +1,32 @@
 import { IconCheck, IconDownload } from "@tabler/icons-react";
 import WebLayout from "../layouts/WebLayout";
 import Button from "../components/Button";
-import { Link } from "@remix-run/react";
+import { Link, useSearchParams } from "@remix-run/react";
 import { Routespath } from "../lib/routes";
+import { useOrderService } from "../services/orderService";
+import { usePaymentServicing } from "../services/paymentService";
+import { useEffect, useState } from "react";
 
-export default function PaymentSuccesspage() {
+export default function PaymentSuccesspage({user, order_id}) {
+  const { getOrder } = useOrderService();
+  const { stripePaymentStatus } = usePaymentServicing();
+  const [searchParams] = useSearchParams();
+  const session_id = searchParams.get('session_id');
+
+  const [orderDetails, setOrderDetails] = useState({});
+
+  useEffect(()=>{
+    const checkstripePaymentStatus = async () => {
+      const response = await stripePaymentStatus({ user, data: { order_id, session_id } });
+      console.log(response);
+    }
+
+    if (session_id) {
+      checkstripePaymentStatus();
+    }
+  },[])
+
+
   return (
     <WebLayout footer={false} animate={false} bot={false} header={false}>
       <div className="bg-dark-100 min-h-screen flex items-center justify-center p-4 sm:p-6 md:p-8">

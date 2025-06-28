@@ -39,7 +39,7 @@ export const CourseCard = ({item}) => {
 				</div>
 				<div className="flex justify-between items-center">
 					<div className="flex gap-4 items-center">
-						<Link to={`/order/${item.id}`} prefetch="intent">
+						<Link to={`/order/${item._id}`} prefetch="intent">
 							<Button text="Buy now" size="small" />
 						</Link>
 						<div>

@@ -89,7 +89,7 @@ export default function Courses({user}) {
 									</div>
 									<div className="flex justify-between items-center">
 										<div className="flex gap-4 items-center">
-											<Link to={`/order/${item.id}`} prefetch="intent">
+											<Link to={`/order/${item._id}`} prefetch="intent">
 												<Button text="Buy now" size="small" customclassName="shadow-lg" nohover={true} />
 											</Link>
 											<div>

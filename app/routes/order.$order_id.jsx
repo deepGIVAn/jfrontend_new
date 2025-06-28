@@ -1,6 +1,6 @@
 import { useEffect } from "react";
-import { BooksData } from "../data/books";
-import { CourseListData } from "../data/courses";
+// import { BooksData } from "../data/books";
+// import { CourseListData } from "../data/courses";
 import CheckoutPage from "../pages/CheckoutPage";
 import { useLoaderData, useNavigate } from "@remix-run/react";
 import { API_URL } from "../env";
@@ -22,27 +22,26 @@ export async function loader({params, request}) {
 	const { order_id } = params;
 
 	let order = null;
-	let type = null;
+	// let type = null;
 	let user = session.get("user");
 	let productexists = false;
 	// Check if order_id exists in either BooksData or CourseListData
-	const bookExists = BooksData.some(book => book.id === order_id);
-	const courseExists = CourseListData.some(course => course.id === order_id);
+	// const bookExists = BooksData.some(book => book._id === order_id);
+	// const courseExists = CourseListData.some(course => course._id === order_id);
 
-	if (!bookExists && !courseExists) {
-		return Response.json({ order_id:null, order: null, user: null, productexists: false });
-	}
+	// if (!bookExists && !courseExists) {
+	// 	return Response.json({ order_id:null, order: null, user: null, productexists: false });
+	// }
 
-	if (bookExists) {
-		// order = BooksData.find(book => book.id === order_id);
-		type = "book";
-	} else if (courseExists) {
-		// order = CourseListData.find(course => course.id === order_id);
-		type = "course";
-	}
-
+	// if (bookExists) {
+	// 	type = "book";
+	// } else if (courseExists) {
+	// 	type = "course";
+	// }
+	
+	// ?type=${type}
 	try {
-		const res = await fetch(`${API_URL}/products/product/${order_id}?type=${type}`, {
+		const res = await fetch(`${API_URL}/products/product/${order_id}`, {
 			method: "GET",
 			headers: {
 				"Content-Type": "application/json",
@@ -50,8 +49,9 @@ export async function loader({params, request}) {
 			},
 		});
 		const data = await res.json();
+		// console.log(data);
 		if (data?.success) {
-			order = data?.data?.product;
+			order = data?.data;
 			if (data?.productexists) {
 				productexists = true;
 			}
@@ -67,7 +67,7 @@ export async function loader({params, request}) {
 
 export default function Checkout() {
 	const { order_id, order, user, productexists } = useLoaderData();
-	console.log("Checkout Page Loaded", productexists);
+	// console.log("Checkout Page Loaded", productexists);
 	const navigate = useNavigate();
 
 	useEffect(() => {

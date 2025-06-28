@@ -108,7 +108,7 @@ const CourseCard = ({course_slug}) => {
 					<span className="font-medium">English</span>
 				</div>
 				<div className="px-3 w-full flex flex-col gap-3 border-b pb-5 border-gray-700">
-					<Link to={`/order/${Course.id}`} prefetch="intent"><Button text="Buy Now" size="small" customclassName="w-full" /></Link>
+					<Link to={`/order/${Course._id}`} prefetch="intent"><Button text="Buy Now" size="small" customclassName="w-full" /></Link>
 					{/* <button className="overflow-hidden bg-white/10 border border-white/10 text-white py-3 2xl:py-4 px-5 2xl:px-7 rounded-full font-semibold text-xs 2xl:!text-[14px] transition-all duration-100 hover:text-white hover:bg-dark-100/30 hover:backdrop-blur-md hover:border-white/15">
 						Add to Cart
 					</button> */}

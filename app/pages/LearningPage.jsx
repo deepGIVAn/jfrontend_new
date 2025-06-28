@@ -52,7 +52,7 @@ export default function LearningPage() {
 		setCurrentLesson({
 			title: "Expert Tips for Answering Common Interview Questions",
 			description: "How to approach this question",
-			playbackId: "JpHM2zq02ZqQro375x15w8JEEf6ecEq5Gs8aKqbd2rFk"
+			playbackId: "zYP2oPeI7sT9zMhclzg01uSBaWgzOO7vqaAfnQARkW38",
 		});
 	}, [id]);
 

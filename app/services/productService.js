@@ -16,6 +16,25 @@ export const useProductService = () => {
 		}
 	}
 	
+	const getCourses = async () => {
+		try {
+			const res = await httpservice.get(`/products/courses`);
+			return res;
+		} catch (error) {
+			console.log(error);
+			return false;
+		}
+	}
 	
-	return { getActiveProducts };
+	const getBooks = async () => {
+		try {
+			const res = await httpservice.get(`/products/books`);
+			return res;
+		} catch (error) {
+			console.log(error);
+			return false;
+		}
+	}
+	
+	return { getActiveProducts, getCourses, getBooks };
 }

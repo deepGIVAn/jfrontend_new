@@ -1,10 +1,10 @@
 export const BooksData = [
 	{
-		id: "684441e0498fae650236abbd",
+		_id: "685f89aee7a09d831c3e02f1",
 		title: "The Brand Playbook: 88 Game-Changing Strategies and Ideas To Win in the Marketplace (E-book)",
 		price: 25.00,
 		soldOut: false,
-		imgSrc: "/images/Cover Brand Playbook_page-0001.jpg",
+		imgSrc: "/images/cover_brand_playbook_page_0001.jpg",
 		description: [
 			{
 				type: "para",
@@ -46,11 +46,11 @@ export const BooksData = [
 		],
 	},
 	{
-		id: "684441e0498fae650236abbb",
+		_id: "685f89aee7a09d831c3e02fc",
 		title: "Internal Branding: Building your Brand from Within (e-book)",
 		price: 20.00,
 		soldOut: false,
-		imgSrc: "/images/Cover Internal Branding_page-0001.jpg",
+		imgSrc: "/images/cover_internal_branding_page_0001.jpg",
 		description: [
 			{
 				type: "para",
@@ -71,11 +71,11 @@ export const BooksData = [
 		]
 	},
 	{
-		id: "684441e0498fae650236abbc",
+		_id: "685f89afe7a09d831c3e0302",
 		title: "Stand Out! 30 Principles to Grow your Personal Brand",
 		price: 5.00,
 		soldOut: false,
-		imgSrc: "/images/Cover Stand Out_page-0001.jpg",
+		imgSrc: "/images/cover_stand_out_page_0001.jpg",
 		description: [
 			{
 				type: "para",
@@ -88,11 +88,11 @@ export const BooksData = [
 		]
 	},
 	{
-		id: "684441e0498fae650236abba",
+		_id: "685f89afe7a09d831c3e0307",
 		title: "Get Aligned: 10 Principles to Grow Your Internal Brand (e-book)",
 		price: 5.00,
 		soldOut: false,
-		imgSrc: "/images/Cover Get Aligned_page-0001.jpg",
+		imgSrc: "/images/cover_get_aligned_page_0001.jpg",
 		description: [
 			{
 				type: "para",
@@ -105,11 +105,11 @@ export const BooksData = [
 		]
 	},
 	{
-		id: "684441e0498fae650236abbe",
+		_id: "685f89afe7a09d831c3e030c",
 		title: "The Brand Theatre: Workbook (e-book)",
 		price: 20.00,
 		soldOut: false,
-		imgSrc: "/images/Cover TBT 2_page-0001.jpg",
+		imgSrc: "/images/cover_tbt_2_page_0001.jpg",
 		description: [
 			{
 				type: "para",
@@ -130,11 +130,11 @@ export const BooksData = [
 		]
 	},
 	{
-		id: "684441e0498fae650236abbf",
+		_id: "685f89afe7a09d831c3e0312",
 		title: "Stand Out! 30 Principles to Grow your Personal Brand (e-book)",
 		price: 5.00,
 		soldOut: false,
-		imgSrc: "/images/Cover Stand Out_page-0001.jpg",
+		imgSrc: "/images/cover_stand_out_page_0001.jpg",
 		description: [
 			{
 				type: "para",
@@ -147,11 +147,11 @@ export const BooksData = [
 		]
 	},
 	{
-		id: "684441e0498fae650236abc0",
+		_id: "685f89afe7a09d831c3e0317",
 		title: "Turn Me On: A Guide to Personal Branding (e-book)",
 		price: 20.00,
 		soldOut: true,
-		imgSrc: "/images/TurnMeOn.jpg",
+		imgSrc: "/images/turn_me_on.jpg",
 		description: [
 			{
 				type: "para",
@@ -174,11 +174,11 @@ export const BooksData = [
 		]
 	},
 	{
-		id: "684441e0498fae650236abc1",
+		_id: "685f89afe7a09d831c3e031d",
 		title: "Turn Me On: Workbook & Resource Kit (e-book)",
 		price: 20.00,
 		soldOut: true,
-		imgSrc: "/images/TurnMeOnWorkbook.jpg",
+		imgSrc: "/images/turn_me_on_workbook.jpg",
 		description: [
 			{
 				type: "para",
@@ -205,11 +205,11 @@ export const BooksData = [
 		],
 	},
 	{
-		id: "684441e0498fae650236abc2",
+		_id: "685f89b0e7a09d831c3e0324",
 		title: "The Brand Theatre: Staging Extraordinary Branded Customer Experiences (e-book)",
 		price: 20.00,
 		soldOut: false,
-		imgSrc: "/images/Cover TBT_page-0001.jpg",
+		imgSrc: "/images/cover_tbt_page_0001.jpg",
 		description: [
 			{
 				type: "para",
@@ -238,11 +238,11 @@ export const BooksData = [
 		]
 	},
 	{
-		id: "684441e0498fae650236abc3",
+		_id: "685f89b0e7a09d831c3e032c",
 		title: "Get Aligned: 10 Principles to Grow Your Internal Brand",
 		price: 5.00,
 		soldOut: false,
-		imgSrc: "/images/Cover Get Aligned_page-0001.jpg",
+		imgSrc: "/images/cover_get_aligned_page_0001.jpg",
 		description: [
 			{
 				type: "para",

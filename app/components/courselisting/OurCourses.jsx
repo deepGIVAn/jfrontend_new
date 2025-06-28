@@ -40,7 +40,7 @@ export default function OurCourses() {
 						<p className="text-md md:text-lg mb-6"><span className="opacity-60">Packed with powerful information and case studies, Internal is an very Branding: Building e...</span> <Link to="/courses/the-linkedin-personal-branding-masterclass" prefetch="intent" type="button" className="cursor-pointer">Read more</Link></p>
 						<div className="grid grid-cols-2 gap-4 md:gap-6">
 							<div className="w-full">
-								<Link  to={`/order/${Course.id}`} prefetch="intent"><Button text="Buy now" size="small" customclassName="w-full" /></Link>
+								<Link  to={`/order/${Course._id}`} prefetch="intent"><Button text="Buy now" size="small" customclassName="w-full" /></Link>
 							</div>
 							<Link to={`/courses/${Course.slug}`} prefetch="intent"  className="w-full">
 								<Button text="View detail" size="smallin" customclassName="w-full" />
