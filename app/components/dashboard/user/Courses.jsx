@@ -60,7 +60,7 @@ export default function Courses({user}) {
 															{course?.product?.lessons} Lessons
 														</p>
 													</div>
-													<Link to={`/learning/${course?.product?._id}`} className="w-8 h-8 rounded-full bg-black flex items-center justify-center self-end">
+													<Link to={`/learning/${course?.product?._id}`}  prefetch="intent" className="w-8 h-8 rounded-full bg-black flex items-center justify-center self-end">
 														<IconChevronRight size={18} className="text-white" />
 													</Link>
 												</div>

@@ -92,5 +92,5 @@ export default function Checkout() {
 		return <div>Loading..</div>;
 	}
 	
-	return <CheckoutPage order_id={order_id} order={order} user={user} />;
+	return <CheckoutPage order_id={order_id} order={order} user={user} checked={false} />;
 }

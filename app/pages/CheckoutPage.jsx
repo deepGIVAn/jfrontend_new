@@ -7,19 +7,36 @@ import { useEffect, useState, useRef } from "react";
 import { toast } from "sonner";
 import { usePaymentServicing } from "../services/paymentService";
 
-export default function CheckoutPage({order_id, order, user}) {
+export default function CheckoutPage({order_id, order, user, checked}) {
 	// console.log(order_id, user);
 	const navigate = useNavigate();
 	const { applyCoupon, getItemNow, createOrder, capturePayment, createStripePayment } = usePaymentServicing();
 
 	const [showCoupon, setShowCoupon] = useState(false);
 	const [discountCode, setDiscountCode] = useState(null);
-	const [isChecked, setIsChecked] = useState(false);
+	const [isChecked, setIsChecked] = useState(checked);
 	const [totalAmount, setTotalAmount] = useState(order?.price);
 	const [couponApplied, setCouponApplied] = useState(false);
 	const [isLoading, setIsLoading] = useState(false);
 	const [isStripeLoading, setIsStripeLoading] = useState(false);
 
+	useEffect(() => {
+    const handlePageShow = (event) => {
+      // Only reset if coming from bfcache (back-forward cache)
+      if (event.persisted) {
+        setIsChecked(false);
+      }
+    };
+
+    window.addEventListener("pageshow", handlePageShow);
+
+    return () => {
+      window.removeEventListener("pageshow", handlePageShow);
+    };
+  }, []);
+  
+  
+  
 	const initialOptions = {
 		clientId: PAYPAL_CLIENT_ID,
 		// Add other options as needed
@@ -52,6 +69,9 @@ export default function CheckoutPage({order_id, order, user}) {
 	const onCreateOrder = async () => {
 		try {
 			const response = await createOrder({ data: { product_id: order_id, coupon_code: discountCode || null }, user });
+			console.log(response);
+			console.log(response?.data?.order_id);
+
 			if (response?.status == 200) {
 				return response?.data?.order_id;
 			} else {
@@ -173,7 +193,8 @@ export default function CheckoutPage({order_id, order, user}) {
 						<button
 							className="absolute top-8 left-8 p-1 flex items-center justify-center rounded-lg border border-gray-200 bg-gray-100 text-gray-500 hover:bg-gray-200 focus:outline-none"
 							aria-label="Close"
-							onClick={() => navigate(-1)}
+							onClick={() => navigate('/dashboard')}
+							// onClick={() => navigate(-1)}
 						>
 							<IconX size={20} />
 						</button>

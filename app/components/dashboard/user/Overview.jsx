@@ -89,9 +89,9 @@ export default function Overview({user}) {
 																<h3 className="font-medium text-base mb-2">{program?.product?.title}</h3>
 															</div>
 															<div>
-																<button className="w-8 h-8 rounded-full bg-black flex items-center justify-center">
+																<Link to={`/learning/${program?.product?._id}`} prefetch="intent" className="w-8 h-8 rounded-full bg-black flex items-center justify-center">
 																	<IconChevronRight size={18} className="text-white" />
-																</button>
+																</Link>
 															</div>
 														</div>
 														<p className="text-xs mb-1">Course progress</p>
@@ -99,12 +99,12 @@ export default function Overview({user}) {
 															<div className="h-1.5 bg-[#0066CC1A] rounded-full overflow-hidden flex-1">
 																<div
 																	className="h-full bg-blue-500"
-																	style={{ width: `${program.progress}%` }}
+																	style={{ width: `${program?.courseProgress?.progressPercentage}%` }}
 																></div>
 															</div>
 															<div className="text-right flex-shrink-0 w-[90px]">
-																{program.progress > 0 ? (
-																	<p className="text-xs">{program.progress}% completed</p>
+																{program?.courseProgress?.progressPercentage > 0 ? (
+																	<p className="text-xs">{program?.courseProgress?.progressPercentage}% completed</p>
 																) : (
 																	<p className="text-xs">Not started</p>
 																)}
