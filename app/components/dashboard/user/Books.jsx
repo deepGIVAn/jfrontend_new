@@ -17,6 +17,9 @@ export default function Books({openPopup, user}) {
 		if (response.status == 200) {
 			setPurchasedBooks(response?.data?.data || []);
 			restartLenis(lenis);
+			setTimeout(() => {
+				restartLenis(lenis);
+			}, 1000);
 		}
 	}
 

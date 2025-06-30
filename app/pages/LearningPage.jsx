@@ -2,7 +2,7 @@ import MuxPlayer from "@mux/mux-player-react";
 import { useState, useEffect } from "react";
 import { Link, useParams } from "@remix-run/react";
 import WebLayout from "../layouts/WebLayout";
-import { IconArrowNarrowLeft, IconArrowNarrowRight, IconChevronLeft } from "@tabler/icons-react";
+import { IconArrowNarrowLeft, IconArrowNarrowRight, IconChevronLeft, IconVideo } from "@tabler/icons-react";
 import { useLessonService } from "../services/lessonService";
 // import { IconArrowNarrowLeft } from "@tabler/icons-react";
 
@@ -73,10 +73,23 @@ export default function LearningPage({active_product, user}) {
 								<IconChevronLeft size={18} />
 								<h3 className="text-sm font-medium">Go to Dashboard</h3>
 							</Link>
-							<div className="w-6"></div>
+							<div className="">
+								{isContentOpen && (
+									<button
+										onClick={toggleContent}
+										className="text-white md:hidden bg-gray-800 bg-opacity-70 p-2 rounded-full flex gap-1 px-4 hover:bg-opacity-100 transition"
+									>
+										<IconArrowNarrowLeft />
+										{/* <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+											<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+										</svg> */}
+										Close
+									</button>
+								)}
+							</div>
 						</div>
 						<div className="p-4 border-b border-gray-700">
-							<h1 className="text-xl font-semibold mb-4">{active_product?.product?.title || 'Loading...'}</h1>
+							<h1 className="text-xl font-semibold mb-4 min-h-[56px]">{active_product?.product?.title || 'Loading...'}</h1>
 							<div className="h-1 rounded-full bg-gray-200 w-full mb-3">
 							
 							</div>
@@ -136,7 +149,7 @@ export default function LearningPage({active_product, user}) {
 													</div>
 													<div className="flex flex-col">
 														<button onClick={()=>fetchLessonContent(section.id, lesson.id)} className="text-sm !text-start">{lesson.title}</button>
-														<span className="text-xs text-gray-400">{lesson.duration}</span>
+														<span className="text-xs text-gray-400 flex items-center flex-row gap-1"><IconVideo size={14} className="inline" /> Video: {lesson.duration}</span>
 													</div>
 												</li>
 											))}
@@ -150,47 +163,43 @@ export default function LearningPage({active_product, user}) {
 					<div className="h-screen flex-1 flex flex-col overflow-y-auto" data-lenis-prevent>
 						{/* Video Player */}
 						<div className="relative bg-black w-full">
-							{!isContentOpen && (
-								<button
-									onClick={toggleContent}
-									className="absolute top-1.5 left-4 z-10 text-white bg-gray-800 bg-opacity-70 p-2 rounded-full flex gap-1 px-4 hover:bg-opacity-100 transition"
-								>
-									<IconArrowNarrowRight />
-									{/* <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-										<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-									</svg> */}
-									Open
-								</button>
-							)}
-							{isContentOpen && (
-								<button
-									onClick={toggleContent}
-									className="absolute top-1.5 left-4 z-10 text-white bg-gray-800 bg-opacity-70 p-2 rounded-full flex gap-1 px-4 hover:bg-opacity-100 transition"
-								>
-									<IconArrowNarrowLeft />
-									{/* <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-										<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-									</svg> */}
-									Close
-								</button>
-							)}
-							
 
-						<div className={`bg-white border-b overflow-x-auto no-scrollbar min-h-[54px] pt-12 md:pt-0 md:ps-28`}>
-							<div className="flex items-center justify-between min-h-[54px] flex-col md:flex-row px-2 md:px-6 py-2 md:py-0">
+						<div className={`bg-white border-b overflow-x-auto no-scrollbar min-h-[54px]`}>
+							<div className="flex items-center min-h-[54px] gap-4 flex-row px-2 md:px-6 py-2 md:py-0">
+								{!isContentOpen && (
+									<button
+										onClick={toggleContent}
+										className="text-sm md:text-[14px] text-white bg-gray-800 bg-opacity-70 p-2 rounded-full flex gap-1 px-4 hover:bg-opacity-100 transition"
+									>
+										<IconArrowNarrowRight size={20} />
+										{/* <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+											<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+										</svg> */}
+										Open
+									</button>
+								)}
+								{isContentOpen && (
+									<button
+										onClick={toggleContent}
+										className="text-[14px] text-white bg-gray-800 bg-opacity-70 p-2 rounded-full flex gap-1 px-4 hover:bg-opacity-100 transition"
+									>
+										<IconArrowNarrowLeft size={20} />
+										{/* <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+											<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+										</svg> */}
+										Close
+									</button>
+								)}
 								<h1
 									className={`py-1 font-semibold text-sm md:text-md`}
 								>
 									{currentLesson.title}
 								</h1>
-								<button className="px-3 py-2 text-sm bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">
-									Complete and Continue
-								</button>
 							</div>
 						</div>
 						
 						<div className="flex items-center justify-center">
-							<div className="relative w-full pb-0 min-h-[70vh] max-h-[70vh]">
+							<div className="relative w-full pb-0 min-h-[50vh] md:min-h-[70vh] max-h-[70vh]">
 								<div className="absolute text-white top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">Loading...</div>
 								{currentLesson.playbackId && (
 									<MuxPlayer
@@ -200,7 +209,7 @@ export default function LearningPage({active_product, user}) {
 											video_title: currentLesson.title,
 											viewer_user_id: 'Placeholder (optional)',
 										}}
-										className="w-full h-full min-h-[70vh] max-h-[70vh] aspect-video relative z-10"
+										className="w-full h-full min-h-[50vh] md:min-h-[70vh] max-h-[70vh] aspect-video relative z-10"
 									/>
 								)}
 							</div>
@@ -217,7 +226,7 @@ export default function LearningPage({active_product, user}) {
 									Overview
 								</button>
 								<button
-									className={`px-6 py-4 font-medium text-sm border-b-2 ${activeTab === 'qa' ? 'border-blue-600 text-blue-600' : 'border-transparent hover:border-gray-300'}`}
+									className={`px-6 py-4 font-medium text-sm border-b-2 ${activeTab === 'download' ? 'border-blue-600 text-blue-600' : 'border-transparent hover:border-gray-300'}`}
 									onClick={() => setActiveTab('download')}
 								>
 									Downloadables
@@ -228,29 +237,15 @@ export default function LearningPage({active_product, user}) {
 						{/* Tab Content */}
 						<div className="flex-1 p-6">
 							{activeTab === 'overview' && (
-								<div>
-									<h2 className="text-lg font-bold mb-4">Synopsis</h2>
-									<p className="mb-4">
-										{currentLesson.synopsis}
-									</p>
+								<div 
+									className="mb-4"
+									dangerouslySetInnerHTML={{ __html: currentLesson.synopsis }}
+								>
 								</div>
 							)}
 
 							{activeTab === 'download' && (
 								<div>
-									<h2 className="text-xl font-bold mb-4">Questions & Answers</h2>
-									<p className="text-gray-600">No questions have been asked yet. Be the first to ask!</p>
-			
-									<div className="mt-6">
-										<textarea
-											className="w-full border rounded-lg p-3"
-											rows="4"
-											placeholder="Ask a question about this video..."
-										></textarea>
-										<button className="mt-2 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
-											Submit Question
-										</button>
-									</div>
 								</div>
 							)}
 						</div>

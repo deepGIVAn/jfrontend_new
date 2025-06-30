@@ -19,6 +19,9 @@ export default function Courses({user}) {
 		if (response.status == 200) {
 			setEnrolledPrograms(response?.data?.data || []);
 			restartLenis(lenis);
+			setTimeout(() => {
+				restartLenis(lenis);
+			}, 1000);
 		}
 	}
 

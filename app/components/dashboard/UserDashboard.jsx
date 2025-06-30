@@ -36,6 +36,7 @@ export default function UserDashboard({user, profile, setProfile}) {
 	useEffect(() => {
 		if (pageParam) {
 			setActiveTab(pageParam);
+			restartLenis(lenis);
 		}
 	}, [pageParam]);
 
@@ -44,7 +45,7 @@ export default function UserDashboard({user, profile, setProfile}) {
 		// Wait a bit for the content to render
 		const timer = setTimeout(() => {
 			restartLenis(lenis);
-		}, 100);
+		}, 1000);
 		return () => clearTimeout(timer);
 	}, [activeTab, lenis]);
 

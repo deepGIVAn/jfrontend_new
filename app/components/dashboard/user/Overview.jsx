@@ -16,6 +16,9 @@ export default function Overview({user}) {
 		if (response.status == 200) {
 			setRecentPrograms(response?.data?.data || []);
 			restartLenis(lenis);
+			setTimeout(() => {
+				restartLenis(lenis);
+			}, 1000);
 		}
 	}
 	
