@@ -19,7 +19,6 @@ export async function loader({ request }) {
 
 		const url = new URL(request.url);
 		const token = url.searchParams.get("token");
-		const return_path = url.searchParams.get("return_path") || null;
 
 		if (!token) {
 			return redirect(`${Routespath.signin}?error=missing_token`);
@@ -29,7 +28,7 @@ export async function loader({ request }) {
 				const response = await fetch(`${API_URL}/auth/google/verify`, {
 					method: 'POST',
 					headers: { 'Content-Type': 'application/json' },
-					body: JSON.stringify({ token:token, return_path: return_path })
+					body: JSON.stringify({ token:token })
 				});
 
 				if (!response.ok) {
@@ -39,14 +38,6 @@ export async function loader({ request }) {
 				const user = await response.json();
 				const session = await getSession();
 				session.set("user", user);
-				
-				if (user.return_path) {
-					return redirect(user.return_path, {
-						headers: {
-							"Set-Cookie": await commitSession(session),
-						},
-					});
-				}
 				
 				return redirect(Routespath.dashboard, {
 					headers: {

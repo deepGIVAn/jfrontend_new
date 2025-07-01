@@ -22,7 +22,7 @@ export async function loader({params, request}) {
       },
     });
     const data = await res.json();
-    console.log(data);
+    // console.log(data);
     
     if (!data?.success || data?.data?.productType != "course") {
       return redirect(`${Routespath.dashboard}`);

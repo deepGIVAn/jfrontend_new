@@ -370,7 +370,7 @@ export default function Herosection() {
 	
 				{/* Video Popup */}
 				<PopupOverlay isOpen={isVideoPopupOpen} onClose={() => closeVideoPopup()} >
-					<div className="w-full h-[100vh] flex items-center justify-center">
+					<div className="w-full flex items-center justify-center">
 						<div className="max-w-4xl aspect-video">
 							<video
 								ref={popupVideoRef}

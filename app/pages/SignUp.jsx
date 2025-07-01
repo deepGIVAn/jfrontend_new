@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate, useSearchParams } from "@remix-run/react";
+import { Link, useNavigate } from "@remix-run/react";
 import WebLayout from "../layouts/WebLayout";
 import Button from "../components/Button";
 import { IconEye, IconEyeOff, IconAlertCircle } from "@tabler/icons-react";
@@ -11,8 +11,8 @@ import { API_URL } from "../env";
 import { toast } from "sonner";
 
 export default function SignUp() {
-  const [searchParams] = useSearchParams();
-  const returnPath = searchParams.get("return_path") || null;
+  // const [searchParams] = useSearchParams();
+  // const returnPath = searchParams.get("return_path") || null;
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("+65");
@@ -146,11 +146,11 @@ export default function SignUp() {
 
   const handleGoogleSignUp = () => {
     setIsGoogleLoading(true);
-    if (returnPath) {
-      window.location.href = `${API_URL}/auth/google?return_path=${encodeURIComponent(returnPath)}`;
-    } else {
-      window.location.href = `${API_URL}/auth/google`;
-    }
+    window.location.href = `${API_URL}/auth/google`;
+    // if (returnPath) {
+    //   window.location.href = `${API_URL}/auth/google?return_path=${encodeURIComponent(returnPath)}`;
+    // } else {
+    // }
   };
 
   return (
@@ -322,9 +322,12 @@ export default function SignUp() {
                 {/* Login link */}
                 <div className="text-center">
                   <span className="text-white/60">Already have an account? </span>
-                  <Link to={`/signin${returnPath ? `?return_path=${encodeURIComponent(returnPath)}` : ""}`} className="text-[#71A3EE] hover:underline">
+                  <Link to={`/signin`} className="text-[#71A3EE] hover:underline">
                     Log in
                   </Link>
+                  {/* <Link to={`/signin${returnPath ? `?return_path=${encodeURIComponent(returnPath)}` : ""}`} className="text-[#71A3EE] hover:underline">
+                    Log in
+                  </Link> */}
                 </div>
               </form>
             </div>

@@ -53,6 +53,9 @@ const ToolKitCard = ({item}) => {
 				<p className="opacity-60 text-sm">
 					{item.text}
 				</p>
+				<p className="text-md text-yellow-300 font-medium mt-2">
+					Coming soon!
+				</p>
 			</div>
 		</div>
 	)

@@ -292,8 +292,8 @@ const ExploreMasterClass = () => {
 				</div>
 				{/* cta button */}
 				<PopupOverlay isOpen={isctaPopupOpen} onClose={()=>closectaPopup()} >
-					<div className="w-full max-w-4xl m-auto  py-12 xl:!py-24 h-full">
-						<div className="bg-[#0A0B11] rounded-lg xl:rounded-2xl py-5 xl:py-11 px-6 xl:px-16">
+					<div className="w-full max-w-4xl m-auto py-2 xl:!py-2 h-full">
+						<div className="bg-[#0A0B11] rounded-lg xl:rounded-2xl py-3 xl:py-4 px-4 xl:px-8">
 							<div className="text-md xl:text-[1.25rem] font-semibold mb-3 xl:mb-6">{ctaPopupData?.title}</div>
 							<ul className="mb-6">
 								{ctaPopupData?.faqs?.map((item, index) => (
@@ -321,8 +321,8 @@ const ExploreMasterClass = () => {
 				</PopupOverlay>
 				{/* know more */}
 				<PopupOverlay isOpen={isPopupOpen} onClose={()=> closePopup()}>
-					<div className="w-full max-w-4xl m-auto py-12 xl:!py-24 h-full">
-						<div className="bg-[#0A0B11] rounded-lg xl:rounded-2xl py-5 xl:py-11 px-6 xl:px-16">
+					<div className="w-full max-w-4xl m-auto h-full">
+						<div className="bg-[#0A0B11] rounded-lg xl:rounded-2xl py-4 xl:py-6 px-4 xl:px-6">
 							<div className="text-md xl:text-[1.25rem] font-semibold mb-2 xl:mb-4">{popupData?.title}</div>
 							{popupData?.synopsis && (
 								<>

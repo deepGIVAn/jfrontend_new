@@ -12,7 +12,7 @@ const Resources = [
 	},
 	{
 		image: '/images/download2.png',
-		resource: '',
+		resource: '/assets/strategic_advisory_brochure.pdf',
 		title: 'Strategic Advisory Brochure',
 		description:"Insights into Dr. Jerome's tailored advisory services.",
 	},
@@ -24,19 +24,19 @@ const Resources = [
 	},
 	{
 		image: '/images/download4.png',
-		resource: '/assets/JJ-KEYNOTES.pdf',
+		resource: '/assets/keynote_brochure.pdf',
 		title: 'Keynote Brochure',
 		description:"Details about Dr. Jerome's inspiring keynote topics.",
 	},
 	{
 		image: '/images/download5.png',
-		resource: '/assets/MasterClass Brochure V3.pdf',
+		resource: '/assets/masterclass_brochure.pdf',
 		title: 'Masterclass Brochure',
 		description:'In-depth information on interactive workshops and masterclasses',
 	},
 	{
 		image: '/images/download6.png',
-		resource: '/assets/Personal Brand Coaching-1.pdf',
+		resource: '/assets/personal_brand_coaching_brochure.pdf',
 		title: 'Personal Brand Coaching Brochure',
 		description:"An overview of Dr. Jerome's transformative coaching programs.",
 	},

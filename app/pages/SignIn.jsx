@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useActionData, useSearchParams } from "@remix-run/react";
 import WebLayout from "../layouts/WebLayout";
 import Button from "../components/Button";
@@ -6,6 +6,8 @@ import { IconEye, IconEyeOff, IconAlertCircle } from "@tabler/icons-react";
 import { inputFloatingClasses, labelFloatingClasses, isValidEmail } from "../lib/utils";
 import clsx from "clsx";
 import { API_URL } from "../env";
+import { useDispatch } from "react-redux";
+import { setReturnPath } from "../store/slices/helperSlice";
 
 export default function SignIn() {
   const [searchParams] = useSearchParams();
@@ -17,6 +19,13 @@ export default function SignIn() {
   const [emailError, setEmailError] = useState("");
   const [passwordError, setPasswordError] = useState("");
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
+  const dispatch = useDispatch();
+  
+  useEffect(() => {
+    if (returnPath && returnPath.trim() != "" && returnPath != null && returnPath != "null" && returnPath != "undefined" && returnPath != undefined) {
+      dispatch(setReturnPath(encodeURIComponent(returnPath)));
+    }
+  }, [returnPath]);
 
   const validateForm = () => {
     let isValid = true;
@@ -67,7 +76,7 @@ export default function SignIn() {
             email,
             password,
             rememberMe,
-            return_path: returnPath
+            // return_path: returnPath
           }),
         });
 
@@ -91,11 +100,11 @@ export default function SignIn() {
   const handleGoogleLogin = () => {
     setIsGoogleLoading(true);
     // Add return path to Google auth URL
-    if (returnPath) {
-      window.location.href = `${API_URL}/auth/google?return_path=${encodeURIComponent(returnPath)}`;
-    } else {
-      window.location.href = `${API_URL}/auth/google`;
-    }
+    window.location.href = `${API_URL}/auth/google`;
+    // if (returnPath) {
+    //   window.location.href = `${API_URL}/auth/google?return_path=${encodeURIComponent(returnPath)}`;
+    // } else {
+    // }
   };
 
   return (
@@ -204,9 +213,12 @@ export default function SignIn() {
                     {/* Sign up link */}
                     <div className="text-center">
                       <span className="text-white/60">Don&apos;t have an account? </span>
-                      <Link to={`/signup${returnPath ? `?return_path=${encodeURIComponent(returnPath)}` : ""}`} className="text-[#71A3EE] hover:underline">
+                      <Link to={`/signup`} className="text-[#71A3EE] hover:underline">
                         Sign up
                       </Link>
+                      {/* <Link to={`/signup${returnPath ? `?return_path=${encodeURIComponent(returnPath)}` : ""}`} className="text-[#71A3EE] hover:underline">
+                        Sign up
+                      </Link> */}
                     </div>
                   </form>
                 </div>

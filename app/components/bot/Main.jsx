@@ -701,9 +701,9 @@ const BotResponse = ({ content, play0511, openPopup, name, email }) => {
 	],
 	downloadResources: [
 		{ key: '{pdf_speaker_introduction}', text: 'Speaker introduction - PDF', path: `/assets/Speaker-Intro-2021.pptx` },
-		{ key: '{pdf_strategic_advisory_brochure}', text: 'Strategic Advisory Brochure - pdf', path: `` },
-		{ key: '{pdf_keynote_brochure}', text: 'Keynote Brochure - pdf', path: `/assets/JJ-KEYNOTES.pdf` },
-		{ key: '{pdf_personal_brand_coaching_brochure}', text: 'Personal Brand Coaching Brochure - pdf', path: `/assets/Personal Brand Coaching-1.pdf` },
+		{ key: '{pdf_strategic_advisory_brochure}', text: 'Strategic Advisory Brochure - pdf', path: `/assets/strategic_advisory_brochure.pdf` },
+		{ key: '{pdf_keynote_brochure}', text: 'Keynote Brochure - pdf', path: `/assets/keynote_brochure.pdf` },
+		{ key: '{pdf_personal_brand_coaching_brochure}', text: 'Personal Brand Coaching Brochure - pdf', path: `/assets/personal_brand_coaching_brochure.pdf` },
 		{ key: '{pricing_packages}', text: 'See Fee Structure', path: `/assets/Corporate_Trainer_Fee.png` , type: 'image' },
 	],
 	forms:[

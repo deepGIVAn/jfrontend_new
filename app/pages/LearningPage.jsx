@@ -7,7 +7,7 @@ import { useLessonService } from "../services/lessonService";
 // import { IconArrowNarrowLeft } from "@tabler/icons-react";
 
 export default function LearningPage({active_product, user}) {
-	console.log(active_product);
+	// console.log(active_product);
 	const [activeTab, setActiveTab] = useState("overview");
 	const [currentLesson, setCurrentLesson] = useState({});
 	const [courseContent, setCourseContent] = useState([]);

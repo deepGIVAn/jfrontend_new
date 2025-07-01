@@ -186,7 +186,7 @@ export default function BrandBluePrint() {
 			<Button text="Download your Free Brand Blue Print Template" size="large" onClick={() => openPopup()} />
 		</div>
 		<PopupOverlay isOpen={isPopupOpen} onClose={() => closePopup()}>
-			<div className="bg-[#0A0B11] rounded-lg xl:rounded-2xl py-5 xl:py-11 px-6 xl:px-12 w-full max-w-4xl mx-auto flex flex-row gap-6">
+			<div className="bg-[#0A0B11] rounded-lg xl:rounded-2xl w-full max-w-4xl mx-auto flex flex-col md:flex-row gap-6">
 				<div className="rounded-2xl p-6 text-white relative overflow-hidden w-full space-y-3">
 					<div className="text-md xl:text-[1.5rem] font-semibold mb-2 xl:mb-4">Personal Brand Blueprint</div>
 					<div className="space-y-1">
@@ -267,7 +267,7 @@ export default function BrandBluePrint() {
 						) : "Submit"}
 					</Button>
 				</div>
-				<div className="flex justify-end items-center">
+				<div className="hidden md:flex justify-end items-center">
 					<img src="/images/BrandBluePrint.avif" alt="" className="rounded-2xl max-w-sm w-full" />
 				</div>
 			</div>

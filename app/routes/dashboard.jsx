@@ -2,8 +2,10 @@ import { redirect } from "@remix-run/node";
 import Dashboard from "../pages/Dashboard";
 import { getSession } from "../sessions.server";
 import { Routespath } from "../lib/routes";
-import { useLoaderData } from "@remix-run/react";
-import { useState } from "react";
+import { useLoaderData, useNavigate } from "@remix-run/react";
+import { useState, useEffect, useRef } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { clearReturnPath } from "../store/slices/helperSlice";
 
 export async function loader({ request }) {
     const session = await getSession(request.headers.get("Cookie"));
@@ -17,8 +19,42 @@ export async function loader({ request }) {
 
 export default function DashboardPage() {
   const { user } = useLoaderData();
-
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const returnPath = useSelector(state => state.helper.returnPath);
   const [profile, setProfile] = useState(false);
+  const hasNavigated = useRef(false);
+
+  useEffect(() => {
+    // Check if we have a valid return path and haven't navigated yet
+    if (returnPath && 
+        returnPath.trim() !== "" && 
+        returnPath !== null && 
+        returnPath !== "null" && 
+        returnPath !== "undefined" && 
+        returnPath !== undefined && 
+        !hasNavigated.current) {
+      
+      hasNavigated.current = true;
+      dispatch(clearReturnPath());
+      
+      // decode the returnPath if it's encoded
+      console.log(decodeURIComponent(returnPath));
+      
+      // navigate to the returnPath
+      navigate(decodeURIComponent(returnPath));
+    }
+  }, [returnPath, navigate, dispatch]);
+
+  // Show loading if we're about to navigate
+  if (returnPath && 
+      returnPath.trim() !== "" && 
+      returnPath !== null && 
+      returnPath !== "null" && 
+      returnPath !== "undefined" && 
+      returnPath !== undefined) {
+    return <div>Loading..</div>;
+  }
 
   return <Dashboard user={user} profile={profile} setProfile={setProfile} />;
 }

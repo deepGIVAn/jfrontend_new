@@ -14,7 +14,8 @@ export async function loader({params, request}) {
 	const session = await getSession(request.headers.get("Cookie"));
 
 	if (!session.has("user")) {
-		const returnTo = encodeURIComponent(request.url);
+		const url = new URL(request.url);
+		const returnTo = encodeURIComponent(url.pathname + url.search);
 		return redirect(`${Routespath.signin}?return_path=${returnTo}`);
 		// return redirect(`${Routespath.signin}`);
 	}

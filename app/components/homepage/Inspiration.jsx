@@ -75,6 +75,20 @@ const Reels = [
 		link: "http://google.com",
 		title: "Vlog 08",
 	},
+	{
+		description: "February 29, 2024",
+		format: "mp4",
+		id: "videos/Baby_Jerome_vhpdjj",
+		link: "http://google.com",
+		title: "Vlog 08",
+	},
+	{
+		description: "February 29, 2024",
+		format: "mp4",
+		id: "videos/Global_Guru_mkfdnp",
+		link: "http://google.com",
+		title: "Vlog 08",
+	},
 ];
 
 const SpeakerVideos = [
@@ -392,7 +406,7 @@ const Inspiration = () => {
 								<Swiper
 									modules={[Autoplay, EffectFade]}
 									spaceBetween={28}
-									slidesPerView={3.2}
+									slidesPerView={2.8}
 									breakpoints={{
 										320: {
 											slidesPerView: 1,
@@ -407,7 +421,7 @@ const Inspiration = () => {
 											spaceBetween: 24
 										},
 										1024: {
-											slidesPerView: 3.2,
+											slidesPerView: 2.8,
 											spaceBetween: 28
 										}
 									}}

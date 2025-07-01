@@ -8,8 +8,8 @@ import { inputFloatingClasses, labelFloatingClasses } from '../../../lib/utils';
 import Button from '../../Button';
 import { useAuthService } from '../../../services/authService';
 import { toast } from 'sonner';
-import PopupOverlay from '../../common/PopupOverlay';
 import { Form } from '@remix-run/react'; // if using Remix
+import PopupOverlayWhite from '../../common/PopupOverlayWhite';
 
 export default function SettingsPage({user, profile, setProfile}) {
 	// const navigate = useNavigate();
@@ -645,9 +645,9 @@ export default function SettingsPage({user, profile, setProfile}) {
 						customclassName="!bg-black !text-white"
 					/>
 				</section>
-			<PopupOverlay isOpen={isPopupOpen} onClose={() => closePopup()}>
+			<PopupOverlayWhite isOpen={isPopupOpen} onClose={() => closePopup()}>
 				{popupType === 'accountDeletion' && (
-					<div className="p-5 bg-white rounded-lg shadow-lg max-w-md mx-auto">
+					<div className="p-0 bg-white rounded-lg max-w-md mx-auto">
 						<h3 className="text-lg font-medium mb-2">Confirm Account Deletion</h3>
 						<p className="text-sm text-gray-500 mb-4">
 							Are you sure you want to delete your account? This action cannot be undone.
@@ -673,7 +673,7 @@ export default function SettingsPage({user, profile, setProfile}) {
 					</div>
 				)}
 				{popupType === 'unlinkGoogle' && (
-					<div className="p-5 bg-white rounded-lg shadow-lg max-w-md mx-auto">
+					<div className="p-0 bg-white rounded-lg max-w-md mx-auto">
 						<h3 className="text-lg font-medium mb-2">Unlink Google Account</h3>
 						<p className="text-sm text-gray-500 mb-4">
 							Are you sure you want to unlink your Google account? You won’t be able to use it to sign in again unless you re-link it. This action won’t delete your account data.
@@ -698,7 +698,7 @@ export default function SettingsPage({user, profile, setProfile}) {
 						</div>
 					</div>
 				)}
-			</PopupOverlay>
+			</PopupOverlayWhite>
 			<Form ref={logoutFormRef} method="post" action="/logout" className='opacity-0 pointer-events-none'>
 				<button
 					type="submit"

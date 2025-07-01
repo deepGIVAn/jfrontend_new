@@ -3,8 +3,8 @@ import Button from "../Button";
 
 export default function BookDescriptionPopup({book}) {
   return (
-		<div className="w-full max-w-4xl m-auto  py-12 xl:!py-24 h-full text-white">
-			<div className="bg-[#0A0B11] rounded-lg xl:rounded-2xl py-5 xl:py-11 px-6 xl:px-16">
+		<div className="w-full max-w-4xl m-auto h-full text-white">
+			<div className="bg-[#0A0B11] rounded-lg xl:rounded-2xl py-5 xl:py-8 px-4 xl:px-8">
 				<div className="flex items-center justify-center mb-4">
 					<img src={book.imgSrc} alt="" className="h-full max-h-[12rem] xl:max-h-[16rem] rounded-lg" />
 				</div>

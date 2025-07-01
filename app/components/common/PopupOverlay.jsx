@@ -72,20 +72,30 @@ const PopupOverlay = ({ isOpen, onClose, children }) => {
 				exit="exit"
 				variants={overlayVariants}
 			>
-				<motion.button
+				{/* <motion.button
 					onClick={onClose}
 					className="fixed top-4 right-4 bg-white text-black p-1.5 rounded-lg text-xl z-10 hover:scale-101 transition-transform duration-150"
 					whileHover={{ scale: 1.125 }}
 					whileTap={{ scale: 0.95 }}
 				>
-				<IconX />
-				</motion.button>
+					<IconX />
+				</motion.button> */}
 
 				<motion.div
 				className="min-h-full flex items-center justify-center p-4"
 				variants={contentVariants}
 				>
-				{children}
+				<div className="bg-[#0A0B11] h-auto rounded-2xl my-24 py-10 px-2 md:px-10 relative">
+					<motion.button
+						onClick={onClose}
+						className="absolute top-4 right-4 bg-white text-black p-1 rounded-full text-xl z-10 hover:scale-101 transition-transform duration-150"
+						whileHover={{ scale: 1.125 }}
+						whileTap={{ scale: 0.95 }}
+					>
+						<IconX />
+					</motion.button>
+					{children}
+				</div>
 				</motion.div>
 			</motion.div>
 			)}

@@ -143,7 +143,7 @@ const Packages = () => {
 					<div className="text-sm md:text-lg text-white/60 font-medium text-center mb-6 md:mb-10">
 						Choose the program tailored to your goals and start transforming your career, business, and influence today.
 					</div>
-					<a href="/assets/Personal Branding Brochure.pdf" download target="_blank" rel="noreferrer">
+					<a href="/assets/personal_brand_coaching_brochure.pdf" download target="_blank" rel="noreferrer">
 						<Button size="large" text="Download Our Personal Branding Brochure" />
 					</a>
 				</div>
