@@ -19,7 +19,7 @@ export default function AIAvatarSecond() {
         <img
           src="http://www.deepgivan.com/images/jerome_animation.png"
           alt="hero"
-          height={720}
+          // height={720}
           width={1400}
           className="mx-auto rounded-2xl object-cover h-full object-left-top"
           draggable={false}
@@ -70,7 +70,7 @@ const ContainerScroll = ({
 
   return (
     <div
-      className="h-[60rem] md:h-[60rem] flex items-center justify-center relative p-2 md:p-10"
+      className="h-[60rem] md:h-[80rem] flex items-center justify-center relative p-2 md:p-10"
       ref={containerRef}>
       <div
         className="py-10 md:py-80 w-full relative"
@@ -81,7 +81,7 @@ const ContainerScroll = ({
         <Card rotate={rotate} translate={translate} scale={scale}>
           {children}
         </Card>
-        <div className="flex justify-center mt-24">
+        <div className="flex justify-center mt-2">
           <Button text="Talk to Dr. Jerome Joseph AI TWIN" size="large" onClick={handleBotNavigate} />
         </div>
       </div>
@@ -118,9 +118,9 @@ export const Card = ({
         // boxShadow:
         //   "0 0 #0000004d, 0 9px 20px #0000004a, 0 37px 37px #00000042, 0 84px 50px #00000026, 0 149px 60px #0000000a, 0 233px 65px #00000003",
       }}
-      className="max-w-5xl 2xl:max-w-7xl -mt-8 mx-auto h-[30rem] md:h-[40rem] w-full bg-[#222222] rounded-[30px] shadow-2xl">
+      className="max-w-5xl 2xl:max-w-7xl -mt-8 pt-12 mx-auto  w-full rounded-[30px]">
       <div
-        className="h-full w-full  overflow-hidden rounded-2xl bg-gray-100 dark:bg-zinc-900 md:rounded-2xl">
+        className="h-full w-full  overflow-hidden rounded-2xl md:rounded-2xl">
         {children}
       </div>
     </motion.div>
