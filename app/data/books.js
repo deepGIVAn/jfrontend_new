@@ -1,9 +1,10 @@
 export const BooksData = [
 	{
 		_id: "685f89aee7a09d831c3e02f1",
-		title: "The Brand Playbook: 88 Game-Changing Strategies and Ideas To Win in the Marketplace (E-book)",
+		title: "The Brand Playbook: 88 Game-Changing Strategies and Ideas To Win in the Marketplace (e-book)",
 		price: 25.00,
 		soldOut: false,
+		amazonLink: null,
 		imgSrc: "/images/cover_brand_playbook_page_0001.jpg",
 		description: [
 			{
@@ -47,9 +48,10 @@ export const BooksData = [
 	},
 	{
 		_id: "685f89aee7a09d831c3e02fc",
-		title: "Internal Branding: Building your Brand from Within (e-book)",
+		title: "Internal Branding: Building your Brand from Within",
 		price: 20.00,
 		soldOut: false,
+		amazonLink: "https://www.amazon.sg/Internal-Branding-Growing-Brand-Within/dp/9810741111",
 		imgSrc: "/images/cover_internal_branding_page_0001.jpg",
 		description: [
 			{
@@ -75,6 +77,7 @@ export const BooksData = [
 		title: "Stand Out! 30 Principles to Grow your Personal Brand",
 		price: 5.00,
 		soldOut: false,
+		amazonLink: "https://www.amazon.com/Stand-Out-Principles-Personal-Brand/dp/1729439659?ref_=ast_author_dp&dib=eyJ2IjoiMSJ9.oeJSWOnZ3uNaZqMGPbzuKidUYCVe8YtFccPJzhHVgUoNxSlkqeX_VvenImBDQilQyScriS9cBZl-qJraXI_8PRMKM_VxuRJn_9O_ZMmabDI.DIIPHxxja0pcQMm2bLbzQYzM84J6SYpcQGNfj3K96Ws&dib_tag=AUTHOR",
 		imgSrc: "/images/cover_stand_out_page_0001.jpg",
 		description: [
 			{
@@ -89,9 +92,10 @@ export const BooksData = [
 	},
 	{
 		_id: "685f89afe7a09d831c3e0307",
-		title: "Get Aligned: 10 Principles to Grow Your Internal Brand (e-book)",
+		title: "Get Aligned: 10 Principles to Grow Your Internal Brand",
 		price: 5.00,
 		soldOut: false,
+		amazonLink: "https://www.amazon.com/Get-Aligned-Principles-Internal-Brand/dp/172948526X?ref_=ast_author_dp&dib=eyJ2IjoiMSJ9.oeJSWOnZ3uNaZqMGPbzuKidUYCVe8YtFccPJzhHVgUoNxSlkqeX_VvenImBDQilQyScriS9cBZl-qJraXI_8PRMKM_VxuRJn_9O_ZMmabDI.DIIPHxxja0pcQMm2bLbzQYzM84J6SYpcQGNfj3K96Ws&dib_tag=AUTHOR",
 		imgSrc: "/images/cover_get_aligned_page_0001.jpg",
 		description: [
 			{
@@ -109,6 +113,7 @@ export const BooksData = [
 		title: "The Brand Theatre: Workbook (e-book)",
 		price: 20.00,
 		soldOut: false,
+		amazonLink: null,
 		imgSrc: "/images/cover_tbt_2_page_0001.jpg",
 		description: [
 			{
@@ -129,28 +134,30 @@ export const BooksData = [
 			},
 		]
 	},
-	{
-		_id: "685f89afe7a09d831c3e0312",
-		title: "Stand Out! 30 Principles to Grow your Personal Brand (e-book)",
-		price: 5.00,
-		soldOut: false,
-		imgSrc: "/images/cover_stand_out_page_0001.jpg",
-		description: [
-			{
-				type: "para",
-				data: "Personal Branding is creating an asset out of who a person is and what they can do. A personal Brand is a strong personal identity based on a clear perception about what that person stands for and what sets them apart from others.",
-			},
-			{
-				type: "para",
-				data: "The 30 Principles you’ll find in this book will show you the best way to revolutionise your personal Brand, through basic points that are practical and comprehensive."
-			}
-		]
-	},
+	// {
+	// 	_id: "685f89afe7a09d831c3e0312",
+	// 	title: "Stand Out! 30 Principles to Grow your Personal Brand (e-book)",
+	// 	price: 5.00,
+	// 	soldOut: false,
+	// 	amazonLink: null,
+	// 	imgSrc: "/images/cover_stand_out_page_0001.jpg",
+	// 	description: [
+	// 		{
+	// 			type: "para",
+	// 			data: "Personal Branding is creating an asset out of who a person is and what they can do. A personal Brand is a strong personal identity based on a clear perception about what that person stands for and what sets them apart from others.",
+	// 		},
+	// 		{
+	// 			type: "para",
+	// 			data: "The 30 Principles you’ll find in this book will show you the best way to revolutionise your personal Brand, through basic points that are practical and comprehensive."
+	// 		}
+	// 	]
+	// },
 	{
 		_id: "685f89afe7a09d831c3e0317",
 		title: "Turn Me On: A Guide to Personal Branding (e-book)",
 		price: 20.00,
 		soldOut: true,
+		amazonLink: null,
 		imgSrc: "/images/turn_me_on.jpg",
 		description: [
 			{
@@ -178,6 +185,7 @@ export const BooksData = [
 		title: "Turn Me On: Workbook & Resource Kit (e-book)",
 		price: 20.00,
 		soldOut: true,
+		amazonLink: null,
 		imgSrc: "/images/turn_me_on_workbook.jpg",
 		description: [
 			{
@@ -209,6 +217,7 @@ export const BooksData = [
 		title: "The Brand Theatre: Staging Extraordinary Branded Customer Experiences (e-book)",
 		price: 20.00,
 		soldOut: false,
+		amazonLink: null,
 		imgSrc: "/images/cover_tbt_page_0001.jpg",
 		description: [
 			{
@@ -237,21 +246,91 @@ export const BooksData = [
 			}
 		]
 	},
+	// {
+	// 	_id: "685f89b0e7a09d831c3e032c",
+	// 	title: "Get Aligned: 10 Principles to Grow Your Internal Brand",
+	// 	price: 5.00,
+	// 	soldOut: false,
+	// 	amazonLink: null,
+	// 	imgSrc: "/images/cover_get_aligned_page_0001.jpg",
+	// 	description: [
+	// 		{
+	// 			type: "para",
+	// 			data: "All about Internal Branding packed up in a comprehensive easy-to-read format, broken down to 10 fundamental principles that work. These principles provide the basics to build a successful Brand by aligning employee commitment to delivering the Brand promise of the organisation."
+	// 		},
+	// 		{
+	// 			type: "para",
+	// 			data: "Brands that want to be successful must tap into the full potential of their employees where they can activate their employees as powerful agents of change. For internal Branding to be successful, companies and organisations must begin with a strong Brand strategy that drives the Brand through operating principles in every area of the organisation. This book will provide you with key ideas that you can use to building your internal Brand and make it a permanent fixture in your organisation."
+	// 		}
+	// 	]
+	// },
 	{
-		_id: "685f89b0e7a09d831c3e032c",
-		title: "Get Aligned: 10 Principles to Grow Your Internal Brand",
-		price: 5.00,
+		_id: "djskaljd",
+		title: "The AI Customer Acquisition Playbook™: How to Attract, Nurture & Convert Customers at Scale",
+		price: null,
 		soldOut: false,
-		imgSrc: "/images/cover_get_aligned_page_0001.jpg",
+		amazonLink: "https://www.amazon.sg/AI-Customer-Acquisition-Playbook-Customers/dp/B0FD473BWB/ref=sr_1_1?crid=Y8S8V6698J65&dib=eyJ2IjoiMSJ9.nKmIw3zI4fvq3DYcvm8yWw.rbuKGJhMaDEe-awmFSmPAvJ5a0VqZGfvibpda9Cniaw&dib_tag=se&keywords=the+brand+playbook+jerome&qid=1750922561&sprefix=the+brand+playbook+jerome%2Caps%2C232&sr=8-1",
+		imgSrc: "/images/the_ai_customer_acquisition_playbook.jpg",
 		description: [
 			{
 				type: "para",
-				data: "All about Internal Branding packed up in a comprehensive easy-to-read format, broken down to 10 fundamental principles that work. These principles provide the basics to build a successful Brand by aligning employee commitment to delivering the Brand promise of the organisation."
+				data: "Most businesses today are drowning in AI noise — using tools without strategy, producing soulless content, and wondering why customers aren’t buying.",
 			},
 			{
 				type: "para",
-				data: "Brands that want to be successful must tap into the full potential of their employees where they can activate their employees as powerful agents of change. For internal Branding to be successful, companies and organisations must begin with a strong Brand strategy that drives the Brand through operating principles in every area of the organisation. This book will provide you with key ideas that you can use to building your internal Brand and make it a permanent fixture in your organisation."
-			}
+				data: "The AI Customer Acquisition Playbook™ is your blueprint to fix that. Discover how to attract, nurture, and convert customers at scale — faster, smarter, and more sustainably."
+			},
+			{
+				type: "para",
+				data: "Inside, you’ll learn how to:"
+			},
+			{
+				type: "list",
+				data: [
+					"Avoid the biggest mistakes people make with AI",
+					"Deploy the proven AI Customer Acquisition System™",
+					"Create persuasive, brand-driven content in minutes",
+					" Automate and scale your customer acquisition — ethically and authentically",
+				]
+			},
+			{
+				type: "para",
+				data: "This isn’t theory. This is the system top performers use to drive growth, build authority, and win clients in the age of AI."
+			},
+			{
+				type: "para",
+				data: "The future of customer acquisition is here. You now hold the blueprint."
+			},
 		]
 	},
+	{
+		_id: "djskaljdjk",
+		title: "Ultimate Personal Brand Checklist",
+		price: 0.00,
+		soldOut: false,
+		amazonLink: "https://www.amazon.com/Ultimate-Personal-Checklist-Jerome-Joseph/dp/B0CSWMTLWD",
+		imgSrc: "/images/Ultimate_Personal_Brand_Checklist.avif",
+		description: [
+			{
+				type: "para",
+				data: "ARE YOU READY TO TURN ON YOUR PERSONAL BRAND USING THE ULTIMATE CHECKLIST?"
+			},
+			{
+				type: "para",
+				data: "In today’s digital era, where your personal brand is your most powerful asset, ‘Ultimate Personal Brand Checklist’ emerges as your definitive guide to achieving personal branding excellence. Authored by Dr. Jerome Joseph, a globally recognized brand guru and best-selling author of ‘Turn Me On: Personal Branding in a Digital Age,’ this book offers an unparalleled checklist for anyone eager to elevate their personal brand to unprecedented heights."
+			},
+			{
+				type: "para",
+				data: "Structured across five comprehensive phases – Discover, Define, Develop, Deliver, and Drive – the book guides you on a transformative journey to forge a personal brand that is both authentic and profoundly influential. Unique in its approach, ‘Ultimate Personal Brand Checklist’ is replete with critical questions designed to provoke deep introspection and strategic analysis.",
+			},
+			{
+				type: "para",
+				data: "This is not just a checklist; it is the foundation of a holistic action plan for personal brand mastery. Whether you’re an entrepreneur, a seasoned executive, or in the midst of a career transition, this book is an indispensable ally. Let it be the catalyst that transforms your personal brand into your most significant asset. Are you ready to embark on this journey of transformation?",
+			},
+			{
+				type: "para",
+				data: "‘Ultimate Personal Brand Checklist’ is your compass, pointing the way to a brand that stands out in the digital age.",
+			}
+		]
+	}
 ]

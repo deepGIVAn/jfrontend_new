@@ -9,7 +9,9 @@ export default function BookDescriptionPopup({book}) {
 					<img src={book.imgSrc} alt="" className="h-full max-h-[12rem] xl:max-h-[16rem] rounded-lg" />
 				</div>
 				<div className="text-md xl:text-[1.25rem] font-semibold mb-1 xl:mb-1">{book?.title}</div>
-				<div className="text-lg xl:text-xl font-semibold mb-2 md:mb-3">$ {book?.price}</div>
+				{(book?.price != null && book?.price != 0) && (
+					<div className="text-lg xl:text-xl font-semibold mb-2 md:mb-3">$ {book?.price}</div>
+				)}
 				<div className="mb-7">
 					{book?.description?.map((item, index) => (
 						<div key={index} className="text-sm xl:text-md mb-2 md:mb-4">
@@ -26,10 +28,22 @@ export default function BookDescriptionPopup({book}) {
 						</div>
 					))}
 				</div>
-				<div className="relative">
-					<Link to={`/order/${book.id}`} prefetch="intent">
-						<Button text="Buy now" size="small" />
-					</Link>
+				<div className="relative flex items-center gap-3 flex-row">
+					{(book?.price != null && book?.price != 0) && (
+						<Link to={`/order/${book._id}`} prefetch="intent">
+							<Button text="Buy e-book (PDF)" size="small" />
+						</Link>
+					)}
+					{(book.title == "Ultimate Personal Brand Checklist") && (
+						<Link to={`/personalbrandcoaching`} prefetch="intent">
+							<Button text="Buy e-book (PDF)" size="small" />
+						</Link>
+					)}
+					{book?.amazonLink && (
+						<a href={book?.amazonLink} target="_blank" rel="noopener noreferrer">
+							<Button text="Buy on Amazon" size="small" />
+						</a>
+					)}
 				</div>
       </div>
     </div>

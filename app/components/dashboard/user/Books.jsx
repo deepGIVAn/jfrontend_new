@@ -90,25 +90,27 @@ export default function Books({openPopup, user, purchasedBooks}) {
 									<div className="flex justify-between items-center">
 										<div className="flex gap-4 items-center">
 											{item?.soldOut ? <>
-												<Button text="Buy now" size="small" customclassName="opacity-50 cursor-not-allowed disabled no-pointer-events" />
+												<Button text="Buy now" size="small" nohover={true} customclassName="opacity-50 cursor-not-allowed disabled no-pointer-events" />
 											</>:<>
 												<Link to={`/order/${item._id}`} prefetch="intent">
-													<Button text="Buy now" size="small" />
+													<Button text="Buy now" size="small" nohover={true} />
 												</Link>
 											</>}
 											{item?.soldOut ? <>
 											</>:<>
-												<div>
-													<p className="font-semibold text-md md:text-lg">
-														${item.price}
-													</p>
-												</div>
+												{(item?.price != null && item?.price != 0) &&
+													<div>
+														<p className="font-semibold text-md md:text-lg">
+															${item.price}
+														</p>
+													</div>
+												}
 											</>}
 										</div>
 										{item?.soldOut ? <>
 											<div className="text-yellow-500 text-sm">New editions in progress</div>
 										</>:<>
-											<Button text="View detail" size="smallin" onClick={() => openPopup(item)} />
+											<Button text="View detail" size="smallin" nohover={true} onClick={() => openPopup(item)} />
 										</>}
 									</div>
 								</div>

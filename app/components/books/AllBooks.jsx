@@ -49,11 +49,13 @@ const BookCard = ({item, openPopup}) => {
 						</>}
 						{item?.soldOut ? <>
 						</>:<>
-							<div>
-								<p className="font-semibold text-md md:text-lg">
-									${item.price}
-								</p>
-							</div>
+							{(item?.price != null && item?.price != 0) &&
+								<div>
+									<p className="font-semibold text-md md:text-lg">
+										${item.price}
+									</p>
+								</div>
+							}
 						</>}
 					</div>
 					{item?.soldOut ? <>
