@@ -140,7 +140,7 @@ export default function DownloadUltimatePersonalBrand() {
 	return (
 	<div className="bg-dark-100 relative text-white">
 		<div className="max-w-6xl 2xl:max-w-[1440px] m-auto pb-[0px] md:pt-20 px-4 xl:px-0">
-			<div className="max-w-4xl m-auto">
+			<div className="max-w-4xl m-auto" id="download_checklist">
 				<SectionTitle
 					text="DOWNLOAD THE ULTIMATE PERSONAL BRAND CHECKLIST FOR FREE"
 					className="uppercase text-white sf-inter-heading text-center text-3xl md:text-5xl font-bold pb-2"

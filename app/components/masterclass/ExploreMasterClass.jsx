@@ -212,15 +212,15 @@ const ExploreMasterClass = () => {
 											)}
 											{index == 1 && (
 												<>
-													<img src="/images/masterclasses/masterclass_d_2_r6qxio.png" alt="" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
-													<img src="/images/masterclasses/masterclass_m_2_cjtdzy.png" alt="" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_d_3_sntbbf.png" alt="" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_m_3_xcft3z.png" alt="" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 												</>
 												// <img src="/images/masterclass2back.png" alt="" className="absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 											)}
 											{index == 2 && (
 												<>
-													<img src="/images/masterclasses/masterclass_d_3_sntbbf.png" alt="" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
-													<img src="/images/masterclasses/masterclass_m_3_xcft3z.png" alt="" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_d_8_udfirl.png" alt="" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_m_8_lgmazk.png" alt="" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 												</>
 											)}
 											{index == 3 && (
@@ -249,8 +249,8 @@ const ExploreMasterClass = () => {
 											)}
 											{index == 7 && (
 												<>
-													<img src="/images/masterclasses/masterclass_d_8_udfirl.png" alt="" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
-													<img src="/images/masterclasses/masterclass_m_8_lgmazk.png" alt="" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_d_2_r6qxio.png" alt="" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_m_2_cjtdzy.png" alt="" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 												</>
 											)}
 											<div className="relative z-10">

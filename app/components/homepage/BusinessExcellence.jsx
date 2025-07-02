@@ -45,11 +45,11 @@ const BusinessImages = [
 		type: "video",
 		link: "/keynotes?keynote=keynote_culture_leadership"
 	},
-	{
-		image: "/images/excellence9.avif",
-		type: "image",
-		link: "/keynotes?keynote=keynote_ai_digital"
-	},
+	// {
+	// 	image: "/images/excellence9.avif",
+	// 	type: "image",
+	// 	link: "/keynotes?keynote=keynote_ai_digital"
+	// },
 	{
 		image: "/images/excellence6.avif",
 		// type: "image",
@@ -61,7 +61,7 @@ const BusinessImages = [
 		image: "/images/excellence6.avif",
 		type: "video",
 		id: "videos/download_2_tmj3d1",
-		link: "/keynotes?keynote=keynote_brand_transformation"
+		link: "/keynotes?keynote=keynote_ai_digital"
 	},
 	// {
 	// 	image: "/images/excellence7.avif",
