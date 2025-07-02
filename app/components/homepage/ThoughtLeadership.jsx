@@ -192,7 +192,15 @@ const ThoughtLeadership = () => {
 								/>
 							</div>
 							<div className="flex flex-row gap-3">
-								<Button text="View all" size="Unknown-small" />
+								{activeButton === "book" ? (
+									<Link to="/books" prefetch='intent' className='flex items-center'>
+										<Button text="View all" size="Unknown-small" />
+									</Link>
+								) : (
+									<Link to="/online-academy" prefetch='intent' className='flex items-center'>
+										<Button text="View all" size="Unknown-small" />
+									</Link>
+								)}
 								<button
 									className="relative z-40 h-11 w-11 rounded-full bg-dark-100/30 backdrop-blur-md border border-white/15 flex items-center justify-center disabled:opacity-50"
 									onClick={() => swiperRef.current?.slidePrev()}
@@ -303,10 +311,14 @@ const CardItem = ({item, index, activeButton, openPopup}) => {
 							{item?.soldOut ? <>
 								<Button text="Buy now" size="small" customclassName="opacity-50 cursor-not-allowed disabled no-pointer-events" />
 							</>:<>
-								{/* <Link to={`/order/${item._id}`} prefetch="intent">
-									<Button text="Buy now" size="small" />
-								</Link> */}
-								<Button text="Buy now" size="small" onClick={() => openPopup(item)} />
+								{activeButton == 'book' ? <>
+									<Button text="Buy now" size="small" onClick={() => openPopup(item)} />
+								</>: 
+								<>
+									<Link to={`/order/${item._id}`} prefetch="intent">
+										<Button text="Buy now" size="small" />
+									</Link>
+								</>}
 							</>}
 							{item?.soldOut ? <>
 							</>:<>

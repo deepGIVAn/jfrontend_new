@@ -1,6 +1,6 @@
 import { IconArrowBarToDown } from "@tabler/icons-react";
 import Button from "../../Button";
-import { Link } from "@remix-run/react";
+// import { Link } from "@remix-run/react";
 import { BooksData } from "../../../data/books";
 // import { useProductService } from "../../../services/productService";
 // import { useEffect, useState } from "react";
@@ -92,9 +92,10 @@ export default function Books({openPopup, user, purchasedBooks}) {
 											{item?.soldOut ? <>
 												<Button text="Buy now" size="small" nohover={true} customclassName="opacity-50 cursor-not-allowed disabled no-pointer-events" />
 											</>:<>
-												<Link to={`/order/${item._id}`} prefetch="intent">
+												{/* <Link to={`/order/${item._id}`} prefetch="intent">
 													<Button text="Buy now" size="small" nohover={true} />
-												</Link>
+												</Link> */}
+												<Button text="Buy now" size="small" nohover={true} onClick={() => openPopup(item)} />
 											</>}
 											{item?.soldOut ? <>
 											</>:<>

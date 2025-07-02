@@ -1,7 +1,7 @@
 export const BooksData = [
 	{
 		_id: "685f89aee7a09d831c3e02f1",
-		title: "The Brand Playbook: 88 Game-Changing Strategies and Ideas To Win in the Marketplace (e-book)",
+		title: "The Brand Playbook: 88 Game-Changing Strategies and Ideas To Win in the Marketplace",
 		price: 25.00,
 		soldOut: false,
 		amazonLink: null,
@@ -110,7 +110,7 @@ export const BooksData = [
 	},
 	{
 		_id: "685f89afe7a09d831c3e030c",
-		title: "The Brand Theatre: Workbook (e-book)",
+		title: "The Brand Theatre: Workbook",
 		price: 20.00,
 		soldOut: false,
 		amazonLink: null,
@@ -154,7 +154,7 @@ export const BooksData = [
 	// },
 	{
 		_id: "685f89afe7a09d831c3e0317",
-		title: "Turn Me On: A Guide to Personal Branding (e-book)",
+		title: "Turn Me On: A Guide to Personal Branding",
 		price: 20.00,
 		soldOut: true,
 		amazonLink: null,
@@ -182,7 +182,7 @@ export const BooksData = [
 	},
 	{
 		_id: "685f89afe7a09d831c3e031d",
-		title: "Turn Me On: Workbook & Resource Kit (e-book)",
+		title: "Turn Me On: Workbook & Resource Kit",
 		price: 20.00,
 		soldOut: true,
 		amazonLink: null,
@@ -214,7 +214,7 @@ export const BooksData = [
 	},
 	{
 		_id: "685f89b0e7a09d831c3e0324",
-		title: "The Brand Theatre: Staging Extraordinary Branded Customer Experiences (e-book)",
+		title: "The Brand Theatre: Staging Extraordinary Branded Customer Experiences",
 		price: 20.00,
 		soldOut: false,
 		amazonLink: null,

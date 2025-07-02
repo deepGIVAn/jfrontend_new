@@ -1,5 +1,5 @@
 // import React from 'react'
-import { Link } from "@remix-run/react";
+// import { Link } from "@remix-run/react";
 import { BooksData } from "../../data/books";
 import SectionTitle from "../SectionTitle";
 import Button from "../Button";
@@ -43,9 +43,10 @@ const BookCard = ({item, openPopup}) => {
 						{item?.soldOut ? <>
 							<Button text="Buy now" size="small" customclassName="opacity-50 cursor-not-allowed disabled no-pointer-events" />
 						</>:<>
-							<Link to={`/order/${item._id}`} prefetch="intent">
+							{/* <Link to={`/order/${item._id}`} prefetch="intent">
 								<Button text="Buy now" size="small" />
-							</Link>
+							</Link> */}
+							<Button text="Buy now" size="small" onClick={() => openPopup(item)} />
 						</>}
 						{item?.soldOut ? <>
 						</>:<>

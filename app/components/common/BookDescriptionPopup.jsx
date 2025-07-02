@@ -10,7 +10,7 @@ export default function BookDescriptionPopup({book}) {
 				</div>
 				<div className="text-md xl:text-[1.25rem] font-semibold mb-1 xl:mb-1">{book?.title}</div>
 				{(book?.price != null && book?.price != 0) && (
-					<div className="text-lg xl:text-xl font-semibold mb-2 md:mb-3">$ {book?.price}</div>
+					<div className="text-lg xl:text-xl font-semibold mb-2 md:mb-3">$ {book?.price} <span className="text-sm ms-1 text-white/80">(e-book)</span></div> 
 				)}
 				<div className="mb-7">
 					{book?.description?.map((item, index) => (
@@ -41,7 +41,10 @@ export default function BookDescriptionPopup({book}) {
 					)}
 					{book?.amazonLink && (
 						<a href={book?.amazonLink} target="_blank" rel="noopener noreferrer">
-							<Button text="Buy on Amazon" size="small" />
+							<Button size="small">
+								<img src="/images/amazon_icon.png" alt="Amazon" className="h-4 mr-1 inline-block rounded-full" /> Buy on Amazon (Paperback)
+							</Button>
+							{/* <Button text="Buy on Amazon (Paperback)" size="small" /> */}
 						</a>
 					)}
 				</div>
