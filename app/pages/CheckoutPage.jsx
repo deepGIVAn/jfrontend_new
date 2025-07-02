@@ -19,6 +19,7 @@ export default function CheckoutPage({order_id, order, user, checked}) {
 	const [couponApplied, setCouponApplied] = useState(false);
 	const [isLoading, setIsLoading] = useState(false);
 	const [isStripeLoading, setIsStripeLoading] = useState(false);
+	const [actualOrderId, setActualOrderId] = useState(false);
 
 	useEffect(() => {
     const handlePageShow = (event) => {
@@ -121,8 +122,10 @@ export default function CheckoutPage({order_id, order, user, checked}) {
 			const response = await applyCoupon({ data: { coupon_code: discountCode, product_id: order_id }, user });
 			if (response?.status == 200) {
 				toast.success("Coupon applied successfully!");
-				console.log(response?.data?.discount);
+				// console.log(response?.data);
+				// console.log(response?.data?.discount);
 				setTotalAmount(order?.price - response?.data?.discount);
+				setActualOrderId(response?.data?.order_id_actual);
 				setCouponApplied(response?.data?.discount.toString() || true);
 			} else {
 				toast.error("Invalid coupon code. Please try again.");
@@ -139,7 +142,7 @@ export default function CheckoutPage({order_id, order, user, checked}) {
 		e.preventDefault();
 		setIsLoading(true);
 		try {
-			const response = await getItemNow({data: { product_id: order_id,coupon_code: discountCode || null, }, user });
+			const response = await getItemNow({data: { product_id: order_id,coupon_code: discountCode || null, order_id:actualOrderId }, user });
 			if (response?.status == 200) {
 				toast.success("Purchased successfully!");
 				navigate(`/payment-success/${response?.data?.order_id}`);

@@ -7,6 +7,9 @@ import { motion } from "framer-motion";
 import PopupOverlay from "../common/PopupOverlay";
 // import { getCldImage } from "../../lib/cloud";
 import { useLenis } from "../LenisProvider";
+// import { AdvancedVideo, lazyload } from "@cloudinary/react";
+// import { cld } from "../../lib/cloud";
+// import { preview } from "@cloudinary/url-gen/actions/videoEdit";
 
 
 export default function Herosection() {
@@ -87,9 +90,17 @@ export default function Herosection() {
 
 		// Add useEffect to handle video transitions
 		useEffect(() => {
-			const videoTimer = setTimeout(() => {
-				setCurrentIndex((prev) => (prev % 3) + 1); // Cycles through 1, 2, 3
-			}, 15000); // 5 seconds matching the progress bar animation
+			// console.log(`Current Index: ${currentIndex}`);
+			let videoTimer;
+			if (currentIndex == 1) {
+				videoTimer = setTimeout(() => {
+					setCurrentIndex((prev) => (prev % 3) + 1); // Cycles through 1, 2, 3
+				}, 24000); // 30 seconds matching the progress bar animation
+			} else {
+				videoTimer = setTimeout(() => {
+					setCurrentIndex((prev) => (prev % 3) + 1); // Cycles through 1, 2, 3
+				}, 15000); // 15 seconds matching the progress bar animation
+			}
 	
 			return () => clearTimeout(videoTimer);
 		}, [currentIndex]);
@@ -285,6 +296,20 @@ export default function Herosection() {
 										transition={{ duration: 0.5 }}
 										className="relative xl:w-auto md:mt-20 h-full md:w-[20rem] xl:h-[65vh] w-full md:max-h-[36em] rounded-3xl overflow-hidden z-50 xl:right-[-3.8rem] my-12 md:my-0"
 									>
+										{/* <AdvancedVideo
+											className="w-full h-full object-cover video-gradient !aspect-[384/576]"
+											width={1080}
+											height={1920}
+											cldVid={cld
+												.video('0701_nctf54')
+												.videoEdit(preview().duration(24))
+												.quality("auto")
+												.format("auto")
+											}
+											autoPlay
+											muted
+											plugins={[lazyload()]}
+										/> */}
 										<video
 											ref={nextVdRef}
 											src={getVideoSrc(currentIndex)}
@@ -325,7 +350,7 @@ export default function Herosection() {
 															<div className="w-full h-full bg-white" />
 														)}
 														{index + 1 === currentIndex && (
-															<div className="w-full h-full bg-white animate-progress-bar" />
+															<div className={`w-full h-full bg-white animate-progress-bar${index + 1}`} />
 														)}
 													</button>
 												))}

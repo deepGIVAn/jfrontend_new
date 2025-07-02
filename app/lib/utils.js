@@ -54,3 +54,27 @@ export function scrollToBottom(lenisInstance, offset = 0) {
   // Scroll to the bottom with the specified offset
   lenisInstance.current.scrollTo(docHeight - window.innerHeight - offset);
 }
+
+export const formatDuration = (seconds) => {
+    if (!seconds || seconds === 0) {
+        return '0s';
+    }
+
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    const remainingSeconds = Math.floor(seconds % 60);
+
+    const parts = [];
+
+    if (hours > 0) {
+        parts.push(`${hours}hr`);
+    }
+    if (minutes > 0) {
+        parts.push(`${minutes}m`);
+    }
+    if (remainingSeconds > 0 || parts.length === 0) {
+        parts.push(`${remainingSeconds}s`);
+    }
+
+    return parts.join(' ');
+}

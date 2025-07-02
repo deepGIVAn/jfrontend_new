@@ -241,7 +241,15 @@ input[type="date"]::-moz-calendar-picker-indicator {
 	}
 }
 
-.animate-progress-bar {
+.animate-progress-bar1 {
+	animation: progress 24s linear;
+}
+
+.animate-progress-bar2 {
+	animation: progress 15s linear;
+}
+
+.animate-progress-bar3 {
 	animation: progress 15s linear;
 }
 

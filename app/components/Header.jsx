@@ -282,7 +282,7 @@ export default function Header({user, profile, setProfile}) {
                 /* User profile for authenticated users */
                 <div className="flex items-center gap-4">
                   {/* Notification bell */}
-                  <div className="relative">
+                  {/* <div className="relative">
                     <button
                       className="notification-bell relative p-2 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors"
                       onClick={toggleNotification}
@@ -293,14 +293,13 @@ export default function Header({user, profile, setProfile}) {
                       )}
                     </button>
 
-                    {/* Notification dropdown */}
                     <NotificationBox
                       isOpen={isNotificationOpen}
                       onClose={closeNotification}
                       notifications={notifications}
                       position="right"
                     />
-                  </div>
+                  </div> */}
 
                   {/* User profile dropdown */}
                   <div className="relative">

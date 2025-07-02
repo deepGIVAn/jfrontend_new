@@ -9,6 +9,8 @@ import Overview from './user/Overview';
 import Courses from './user/Courses';
 import Books from './user/Books';
 import PurchaseHistory from './user/PurchaseHistory';
+import { useProductService } from '../../services/productService';
+import { formatDuration } from '../../lib/utils';
 
 export default function UserDashboard({user, profile, setProfile}) {
 	const [searchParams] = useSearchParams();
@@ -49,30 +51,76 @@ export default function UserDashboard({user, profile, setProfile}) {
 		return () => clearTimeout(timer);
 	}, [activeTab, lenis]);
 
-	useEffect(() => {
-		const handleClickOutside = (event) => {
-		const dropdown = document.getElementById('filterDropdown');
-		const filterButton = document.querySelector('[data-filter-button]');
-		if (dropdown && !dropdown.contains(event.target) && !filterButton.contains(event.target)) {
-			dropdown.classList.add('hidden');
+	// useEffect(() => {
+	// 	const handleClickOutside = (event) => {
+	// 	const dropdown = document.getElementById('filterDropdown');
+	// 	const filterButton = document.querySelector('[data-filter-button]');
+	// 	if (dropdown && !dropdown.contains(event.target) && !filterButton.contains(event.target)) {
+	// 		dropdown.classList.add('hidden');
+	// 	}
+	// 	};
+	// 	document.addEventListener('mousedown', handleClickOutside);
+	// 	return () => document.removeEventListener('mousedown', handleClickOutside);
+	// }, []);
+
+	// Books
+	const { getActiveProducts } = useProductService();
+	const [purchasedBooks, setPurchasedBooks] = useState([]);
+
+	const fetchActiveBooks = async () => {
+		if (purchasedBooks.length > 0) return;
+		const response = await getActiveProducts({data: { type: 'book' }, user});
+		console.log(response);
+		if (response.status == 200) {
+			setPurchasedBooks(response?.data?.data || []);
+			restartLenis(lenis);
+			setTimeout(() => {
+				restartLenis(lenis);
+			}, 1000);
 		}
-		};
-		document.addEventListener('mousedown', handleClickOutside);
-		return () => document.removeEventListener('mousedown', handleClickOutside);
-	}, []);
+	}
+
+	useEffect(() => {
+		if (!user) return;
+		if (purchasedBooks.length > 0) return;
+		fetchActiveBooks();
+	},[])
+
+	// Courses
+	const [enrolledPrograms, setEnrolledPrograms] = useState([]);
+
+	const fetchActiveCourses = async () => {
+		if (enrolledPrograms.length > 0) return;
+		const response = await getActiveProducts({data: { type: 'course' }, user});
+		console.log(response?.data?.data,  "found");
+		if (response.status == 200) {
+			setEnrolledPrograms(response?.data?.data || []);
+			restartLenis(lenis);
+			setTimeout(() => {
+				restartLenis(lenis);
+			}, 1000);
+		}
+	}
+
+	useEffect(() => {
+		if (!user) return;
+		if (enrolledPrograms.length > 0) return;
+		fetchActiveCourses();
+	},[])
+
 
 	// Mock data for the dashboard
-	const recentCourse = {
-		title: "The LinkedIn personal branding masterclass",
-		progress: 67,
-		image: "/images/course-instructor.jpg"
-	};
+	// const recentCourse = {
+	// 	title: "The LinkedIn personal branding masterclass",
+	// 	progress: 67,
+	// 	image: "/images/course-instructor.jpg"
+	// };
 
 	const stats = [
-		{ value: 0, label: "Enrolled Courses", icon: "/svg/book_icon.svg", color: "#33231E" },
-		{ value: 0, label: "Ongoing", icon: "/svg/ongoing_icon.svg", color: "#302F52" },
-		{ value: 0, label: "Completed", icon: "/svg/completed_icon.svg", color: "#1E3320" },
-		{ value: 0, label: "Hours spent", icon: "/svg/hours_icon.svg", color: "#33281E" }
+		{ value: enrolledPrograms.length, label: "Enrolled Courses", icon: "/svg/book_icon.svg", color: "#33231E" },
+		{ value: enrolledPrograms.filter(program => program?.courseProgress?.progressPercentage > 0 && program?.courseProgress?.progressPercentage < 99.8).length, label: "Ongoing", icon: "/svg/ongoing_icon.svg", color: "#302F52" },
+		{ value: enrolledPrograms.filter(program => program?.courseProgress?.progressPercentage > 99.8).length, label: "Completed", icon: "/svg/completed_icon.svg", color: "#1E3320" },
+		{ value: formatDuration(enrolledPrograms.reduce((acc, program) => acc + (program?.courseProgress?.timeSpent || 0), 0)), label: "Hours spent", icon: "/svg/hours_icon.svg", color: "#33281E" }
 	];
 
 	return (
@@ -83,54 +131,58 @@ export default function UserDashboard({user, profile, setProfile}) {
 					<div className="grid grid-cols-1 md:grid-cols-12 gap-4 mb-2">
 						<div className="col-span-1 md:col-span-5 bg-gradient-to-br from-[#A6B2EB08] to-[#A6B2EB03] p-[1.5px] rounded-xl">
 							<div className="bg-white/10 backdrop-blur-[44px] rounded-xl p-4 h-full">
-							<div>
-								<div className="text-center">
-									<div className="mb-2">
-										<IconFolderOpen size={40} className='mx-auto font-light' />
-										{/* <img 
-											src="/svg/folder_icon.svg" 
-											alt="No courses" 
-											className="w-20 h-20 mx-auto opacity-30"
-										/> */}
-									</div>
-									<h2 className="text-1xl font-medium mb-4">
-										You haven&apos;t enrolled in any courses yet.
-									</h2>
-									<Link
-										to="/dashboard?page=courses"
-										className="inline-flex items-center px-4 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-									>
-										Browse Courses
-										<IconChevronRight size={18} className="ml-2" />
-									</Link>
-								</div>
-							</div>
-								{false && <div className="flex items-center gap-4 mt-auto h-full">
+								{enrolledPrograms.length > 0 ? <>
+								<div className="flex items-center gap-4 mt-auto h-full">
 									<div className="min-w-[140px] aspect-square rounded-lg overflow-hidden flex-shrink-0">
-										<img src="/images/course_image.jpg" alt="Course" className="w-full h-full object-cover" />
+										<img src={`${enrolledPrograms.sort((a, b) => new Date(b.courseProgress.lastAccessedAt) - new Date(a.courseProgress.lastAccessedAt))[0] && enrolledPrograms.sort((a, b) => new Date(b.courseProgress.lastAccessedAt) - new Date(a.courseProgress.lastAccessedAt))[0]?.product?.imgSrc}`} alt="Course" className="w-full h-full object-cover max-w-[160px]" />
 									</div>
 									<div className="flex-1 h-full flex flex-col justify-between">
 										<div className='flex justify-between items-center gap-6'>
 											<div className="mb-4">
 												<p className="text-sm text-white/60 mb-1">Recently played</p>
-												<h3 className="font-medium text-lg">{recentCourse.title}</h3>
+												{enrolledPrograms.sort((a, b) => new Date(b.courseProgress.lastAccessedAt) - new Date(a.courseProgress.lastAccessedAt))[0] && <h3 className="font-medium text-lg">{enrolledPrograms.sort((a, b) => new Date(b.courseProgress.lastAccessedAt) - new Date(a.courseProgress.lastAccessedAt))[0]?.product?.title}</h3>}
 											</div>
-											<button className="w-8 h-8 rounded-full bg-white flex items-center justify-center flex-shrink-0">
+											<Link to={`/learning/${enrolledPrograms.sort((a, b) => new Date(b.courseProgress.lastAccessedAt) - new Date(a.courseProgress.lastAccessedAt))[0] && enrolledPrograms.sort((a, b) => new Date(b.courseProgress.lastAccessedAt) - new Date(a.courseProgress.lastAccessedAt))[0]?.product?._id}`} prefetch="intent" className="w-8 h-8 rounded-full bg-white flex items-center justify-center flex-shrink-0">
 												<IconChevronRight size={18} className="text-black" />
-											</button>
+											</Link>
 										</div>
 										<div>
 											<p className="text-sm text-white/60 mb-2">Course progress</p>
 											<div className="h-2 bg-white/10 rounded-full overflow-hidden mb-1">
 												<div
 													className="h-full bg-blue-500"
-													style={{ width: `${recentCourse.progress}%` }}
+													style={{ width: `${enrolledPrograms.sort((a, b) => new Date(b.courseProgress.lastAccessedAt) - new Date(a.courseProgress.lastAccessedAt))[0] && enrolledPrograms.sort((a, b) => new Date(b.courseProgress.lastAccessedAt) - new Date(a.courseProgress.lastAccessedAt))[0]?.courseProgress?.progressPercentage}%` }}
 												></div>
 											</div>
-											<p className="text-xs text-white/60">{recentCourse.progress}% completed</p>
+											<p className="text-xs text-white/60"><span className='text-white font-bold'>{enrolledPrograms.sort((a, b) => new Date(b.courseProgress.lastAccessedAt) - new Date(a.courseProgress.lastAccessedAt))[0] && enrolledPrograms.sort((a, b) => new Date(b.courseProgress.lastAccessedAt) - new Date(a.courseProgress.lastAccessedAt))[0]?.courseProgress?.progressPercentage}%</span> completed</p>
 										</div>
 									</div>
-								</div>}
+								</div>
+								
+								</>:<>
+									<div>
+										<div className="text-center">
+											<div className="mb-2">
+												<IconFolderOpen size={40} className='mx-auto font-light' />
+												{/* <img 
+													src="/svg/folder_icon.svg" 
+													alt="No courses" 
+													className="w-20 h-20 mx-auto opacity-30"
+												/> */}
+											</div>
+											<h2 className="text-1xl font-medium mb-4">
+												You haven&apos;t enrolled in any courses yet.
+											</h2>
+											<Link
+												to="/dashboard?page=courses"
+												className="inline-flex items-center px-4 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+											>
+												Browse Courses
+												<IconChevronRight size={18} className="ml-2" />
+											</Link>
+										</div>
+									</div>
+								</>}
 							</div>
 						</div>
 						{/* Stats Cards */}
@@ -182,17 +234,17 @@ export default function UserDashboard({user, profile, setProfile}) {
 				<div className="mb-12 bg-white text-black pb-24 px-4 md:px-8">
 					{/* Overview Tab */}
 					{activeTab === 'overview' && (
-						<Overview user={user} />
+						<Overview user={user} enrolledPrograms={enrolledPrograms} />
 					)}
 
 					{/* Programs Tab */}
 					{activeTab === 'courses' && (
-						<Courses user={user} />
+						<Courses user={user} enrolledPrograms={enrolledPrograms} />
 					)}
 
 					{/* Books Tab */}
 					{activeTab === 'books' && (
-						<Books openPopup={openPopup} user={user} />
+						<Books openPopup={openPopup} user={user} purchasedBooks={purchasedBooks} />
 					)}
 
 					{/* Purchase History Tab */}

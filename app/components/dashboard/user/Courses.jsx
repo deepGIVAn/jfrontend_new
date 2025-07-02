@@ -4,32 +4,32 @@ import { Link } from "@remix-run/react";
 import { IconChevronRight } from "@tabler/icons-react";
 import Button from "../../Button";
 import { CourseListData } from "../../../data/courses";
-import { useEffect, useState } from "react";
-import { useProductService } from "../../../services/productService";
-import { restartLenis, useLenis } from "../../LenisProvider";
+// import { useEffect, useState } from "react";
+// import { useProductService } from "../../../services/productService";
+// import { restartLenis, useLenis } from "../../LenisProvider";
 
-export default function Courses({user}) {
-	const { getActiveProducts } = useProductService();
-	const [enrolledPrograms, setEnrolledPrograms] = useState([]);
-	const lenis = useLenis();
+export default function Courses({user, enrolledPrograms}) {
+	// const { getActiveProducts } = useProductService();
+	// const [enrolledPrograms, setEnrolledPrograms] = useState([]);
+	// const lenis = useLenis();
 
-	const fetchActiveCourses = async () => {
-		const response = await getActiveProducts({data: { type: 'course' }, user});
-		console.log(response);
-		if (response.status == 200) {
-			setEnrolledPrograms(response?.data?.data || []);
-			restartLenis(lenis);
-			setTimeout(() => {
-				restartLenis(lenis);
-			}, 1000);
-		}
-	}
+	// const fetchActiveCourses = async () => {
+	// 	const response = await getActiveProducts({data: { type: 'course' }, user});
+	// 	console.log(response);
+	// 	if (response.status == 200) {
+	// 		setEnrolledPrograms(response?.data?.data || []);
+	// 		restartLenis(lenis);
+	// 		setTimeout(() => {
+	// 			restartLenis(lenis);
+	// 		}, 1000);
+	// 	}
+	// }
 
-	useEffect(() => {
-		if (!user) return;
-		if (enrolledPrograms.length > 0) return;
-		fetchActiveCourses();
-	},[])
+	// useEffect(() => {
+	// 	if (!user) return;
+	// 	if (enrolledPrograms.length > 0) return;
+	// 	fetchActiveCourses();
+	// },[])
 	
 	return (
 		<div>
@@ -58,10 +58,11 @@ export default function Courses({user}) {
 													<h3 className="font-medium text-lg mb-2">{course?.product?.title}</h3>
 												</div>
 												<div className="flex justify-between items-center">
-													<div className="flex gap-4 items-center">
+													<div className="flex gap-1 items-start flex-col">
 														<p className="opacity-80 text-sm md:text-md">
 															{course?.product?.lessons} Lessons
 														</p>
+														<p className="text-xs mb-1">Course progress:  <span className="font-bold">{course?.courseProgress?.progressPercentage}%</span></p>
 													</div>
 													<Link to={`/learning/${course?.product?._id}`}  prefetch="intent" className="w-8 h-8 rounded-full bg-black flex items-center justify-center self-end">
 														<IconChevronRight size={18} className="text-white" />

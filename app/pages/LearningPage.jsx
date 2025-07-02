@@ -4,31 +4,68 @@ import { Link, useParams } from "@remix-run/react";
 import WebLayout from "../layouts/WebLayout";
 import { IconArrowNarrowLeft, IconArrowNarrowRight, IconChevronLeft, IconVideo } from "@tabler/icons-react";
 import { useLessonService } from "../services/lessonService";
+import PopupOverlayWhite from "../components/common/PopupOverlayWhite";
+import { API_URL } from "../env";
 // import { IconArrowNarrowLeft } from "@tabler/icons-react";
 
 export default function LearningPage({active_product, user}) {
-	// console.log(active_product);
+	const [activeProduct, setActiveProduct] = useState(active_product);
 	const [activeTab, setActiveTab] = useState("overview");
+	const [activeLessonId, setActiveLessonId] = useState(null);
 	const [currentLesson, setCurrentLesson] = useState({});
 	const [courseContent, setCourseContent] = useState([]);
 	const [isContentOpen, setIsContentOpen] = useState(true);
 	const [expandedSections, setExpandedSections] = useState({});
+	const [isCompleting, setIsCompleting] = useState(false);
 	const { id } = useParams();
-	const { getLessons, getLessonContent } = useLessonService();
+	const { getLessons, getLessonContent, completeVideo } = useLessonService();
+	const [courseNavigate, setCourseNavigate] = useState(false);
+
+	const [isPopupOpen, setIsPopupOpen] = useState(false);
+	const [popupType, setPopupType] = useState('');
+
+	const getActiveProduct = async () => {
+		const res = await fetch(`${API_URL}/products/get-active-product/${id}`, {
+			method: "GET",
+			headers: {
+				"Content-Type": "application/json",
+				"Authorization": user?.token ? `Bearer ${user.token}` : ''
+			},
+		});
+		const data = await res.json();
+		setActiveProduct(data?.data);
+	}
+	
+
+	const openPopup = (type) => {
+		setPopupType(type);
+		setIsPopupOpen(true);
+	}
+
+	const closePopup = () => {
+		setIsPopupOpen(false);
+	}
 
 	const fetchLessonContent = async (lessonId, videoId) => {
+		if (lessonId == activeLessonId && videoId == currentLesson.id) 
+			return;
 		setCurrentLesson({});
 		const response = await getLessonContent({ user, data: { lessonId, videoId } });
 		if (response?.status == 200) {
 			setCurrentLesson(response?.data?.data);
 		}
+		setCourseNavigate({
+			nextVideo: response?.data?.data?.nextVideo || null,
+			nextLesson: response?.data?.data?.nextLesson || null,
+		})
 		const initialExpandedState = {};
 		initialExpandedState[lessonId] = true;
+		setActiveLessonId(lessonId);
 		setExpandedSections(initialExpandedState);
 		// console.log(response);
 	}
 
-	const fetchLessons = async () => {
+	const fetchLessons = async (fetchLessonContent2 = true) => {
 		const response = await getLessons({ user, data: { productID: id } });
 		if (response?.status == 200) {
 			const courseLessons = response?.data?.data || [];
@@ -43,7 +80,9 @@ export default function LearningPage({active_product, user}) {
 			// });
 			// setExpandedSections(initialExpandedState);
 			setCourseContent(courseLessons);
-			fetchLessonContent(courseLessons[0].id, courseLessons[0].videos[0].id);
+			if (fetchLessonContent2) {
+				fetchLessonContent(courseLessons[0].id, courseLessons[0].videos[0].id);
+			}
 		}
 	}
 
@@ -61,6 +100,46 @@ export default function LearningPage({active_product, user}) {
 			[sectionId]: !prev[sectionId]
 		}));
 	};
+
+	const handleCompleteLesson = async () => {
+		setIsCompleting(true);
+		try {
+			const response = await completeVideo({ user, data: { lesson_id: activeLessonId, video_id: currentLesson.id } });
+			if (response?.status == 200) {
+				fetchLessons(false);
+				fetchLessonContent(activeLessonId, currentLesson.id);
+				getActiveProduct();
+				console.log(response?.data?.data);
+				setCourseNavigate({
+					nextVideo: response?.data?.data?.nextVideo || null,
+					nextLesson: response?.data?.data?.nextLesson || null,
+				})
+				if (!response?.data?.data?.nextVideo) {
+					openPopup('coursecomplete');
+				} else {
+					openPopup('lessoncomplete');
+				}
+			}
+		} catch (error) {
+			console.error('Error completing lesson:', error);
+		} finally {
+			setIsCompleting(false);
+		}
+	};
+	
+	const handleContinue = async () =>{
+		if (!courseNavigate.nextVideo) {
+			openPopup('coursecomplete');
+			return;
+		}
+		try{ 
+			closePopup();
+		} catch(error) {
+			console.log(error);
+		}
+		console.log(courseNavigate);
+		await fetchLessonContent(courseNavigate.nextLesson, courseNavigate.nextVideo);
+	}
 
 	return (
 		<WebLayout footer={false} animate={false} header={false} bot={false}>
@@ -89,12 +168,15 @@ export default function LearningPage({active_product, user}) {
 							</div>
 						</div>
 						<div className="p-4 border-b border-gray-700">
-							<h1 className="text-xl font-semibold mb-4 min-h-[56px]">{active_product?.product?.title || 'Loading...'}</h1>
+							<h1 className="text-xl font-semibold mb-4 min-h-[56px]">{activeProduct?.product?.title || 'Loading...'}</h1>
 							<div className="h-1 rounded-full bg-gray-200 w-full mb-3">
-							
+								<div
+									className="h-full bg-blue-500 rounded-full"
+									style={{ width: `${activeProduct?.courseProgress?.progressPercentage}%` }}
+								></div>
 							</div>
 							<div className="text-gray-100 text-sm">
-								<span className="font-bold">0%</span> Complete
+								<span className="font-bold">{activeProduct?.courseProgress?.progressPercentage}%</span> Complete
 							</div>
 						</div>
 						
@@ -112,18 +194,30 @@ export default function LearningPage({active_product, user}) {
 										aria-expanded={expandedSections[section.id]}
 										aria-controls={`section-content-${section.id}`}
 									>
-										<h4 className="font-medium text-base">{section.title}</h4>
-										<span className="flex items-center">
-											{expandedSections[section.id] ? (
-												<svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 transition-transform duration-500 ease-in-out" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-													<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+										<div className="flex items-center flex-row gap-2">
+											{section.completedvideos == section.totalvideos ? (
+												<svg className="h-3 w-3 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+													<path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
 												</svg>
 											) : (
-												<svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 transition-transform duration-500 ease-in-out" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-													<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-												</svg>
+												<div className="h-3 w-3 rounded-full border border-gray-500"></div>
 											)}
-										</span>
+											<h4 className="font-medium text-base">{section.title}</h4>
+										</div>
+										<div className="flex items-center gap-1">
+											<span className="text-xs">{section.completedvideos} / {section.totalvideos}</span>
+											<span className="flex items-center">
+												{expandedSections[section.id] ? (
+													<svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 transition-transform duration-500 ease-in-out" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+														<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+													</svg>
+												) : (
+													<svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 transition-transform duration-500 ease-in-out" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+														<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+													</svg>
+												)}
+											</span>
+										</div>
 									</button>
 									<ul 
 										id={`section-content-${section.id}`}
@@ -164,7 +258,7 @@ export default function LearningPage({active_product, user}) {
 						{/* Video Player */}
 						<div className="relative bg-black w-full">
 
-						<div className={`bg-white border-b overflow-x-auto no-scrollbar min-h-[54px]`}>
+						<div className={`bg-white border-b overflow-x-auto no-scrollbar min-h-[54px] sticky top-0 z-20`}>
 							<div className="flex items-center min-h-[54px] gap-4 flex-row px-2 md:px-6 py-2 md:py-0">
 								{!isContentOpen && (
 									<button
@@ -235,7 +329,7 @@ export default function LearningPage({active_product, user}) {
 						</div>
 			
 						{/* Tab Content */}
-						<div className="flex-1 p-6">
+						<div className="flex-1 p-6 pb-24">
 							{activeTab === 'overview' && (
 								<div 
 									className="mb-4"
@@ -249,8 +343,99 @@ export default function LearningPage({active_product, user}) {
 								</div>
 							)}
 						</div>
+						<div className="bg-white border-t py-4 px-6 flex justify-center items-center sticky bottom-0 w-full left-0">
+							{!currentLesson.completed ? (
+								currentLesson &&
+								<>
+									<button 
+										onClick={handleCompleteLesson}
+										disabled={isCompleting}
+										className="text-sm text-white bg-black p-2 rounded-md flex gap-1 px-4 hover:bg-opacity-100 disabled:opacity-50 disabled:cursor-not-allowed hover:scale-105 transition-all duration-300 ease-in-out group"
+									>
+										{isCompleting ? (
+											<>
+												<svg className="animate-spin h-5 w-5 mr-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+													<circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+													<path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+												</svg>
+												Completing...
+											</>
+										) : (
+											<>
+												Complete and Continue <IconArrowNarrowRight size={20} className="group-hover:translate-x-1 transition-transform duration-300" />
+											</>
+										)}
+									</button>
+								</>
+							) : (
+								<div className="flex gap-3 animate-in slide-in-from-bottom-4 duration-500">
+									{/* <button className="text-sm text-black bg-white border border-black p-2 rounded-md flex gap-1 px-4 hover:bg-gray-600 hover:text-white transform hover:scale-105 transition-all duration-300 ease-in-out">
+										Mark Incomplete
+									</button> */}
+									<button onClick={() => handleContinue()} className="text-sm text-white bg-black p-2 rounded-md flex gap-1 px-4 hover:bg-gray-800 transform hover:scale-105 transition-all duration-300 ease-in-out group">
+										Continue
+										<IconArrowNarrowRight size={20} className="group-hover:translate-x-1 transition-transform duration-300" />
+									</button>
+								</div>
+							)}
+						</div>
 					</div>
 				</div>
+				<PopupOverlayWhite isOpen={isPopupOpen} onClose={() => closePopup()}>
+					{popupType == 'lessoncomplete' && <>
+						<div className="p-2 bg-white rounded-lg max-w-md mx-auto text-center animate-in zoom-in-95 duration-300">
+							{/* Success Icon */}
+							<div className="mx-auto mb-6 w-16 h-16 bg-green-100 rounded-full flex items-center justify-center">
+								<svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+								</svg>
+							</div>
+							
+							{/* Title */}
+							<h2 className="text-2xl font-bold text-gray-800 mb-2">
+								You have completed
+							</h2>
+							<h3 className="text-md font-light text-gray-800 mb-6">
+								{currentLesson.title}
+							</h3>
+							
+							{/* Continue Button */}
+							<button 
+								onClick={() => handleContinue()}
+								
+								className="w-full bg-black text-white py-3 px-6 rounded-md text-sm font-medium hover:bg-gray-800 transition-colors duration-200"
+							>
+								CONTINUE
+							</button>
+						</div>
+					</>}
+					{popupType == 'coursecomplete' && <>
+						<div className="p-2 bg-white rounded-lg max-w-md mx-auto text-center animate-in zoom-in-95 duration-300">
+							{/* Success Icon */}
+							<div className="mx-auto mb-6 w-16 h-16 bg-green-100 rounded-full flex items-center justify-center">
+								<svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+								</svg>
+							</div>
+
+							{/* Title */}
+							<h2 className="text-2xl font-bold text-gray-800 mb-2">
+								Congratulations!
+							</h2>
+							<h3 className="text-md font-light text-gray-800 mb-6">
+								You have completed the course
+							</h3>
+
+							{/* Continue Button */}
+							<Link
+								to="/dashboard"
+								className="w-full bg-black text-white py-3 px-6 rounded-md text-sm font-medium hover:bg-gray-800 transition-colors duration-200"
+							>
+								GO TO DASHBOARD
+							</Link>
+						</div>
+					</>}
+				</PopupOverlayWhite>
 			</div>
 		</WebLayout>
 	)

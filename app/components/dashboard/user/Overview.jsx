@@ -1,32 +1,32 @@
 import { Link } from "@remix-run/react";
 import { IconChevronRight } from "@tabler/icons-react";
-import { useProductService } from "../../../services/productService";
-import { restartLenis, useLenis } from "../../LenisProvider";
-import { useEffect, useState } from "react";
+// import { useProductService } from "../../../services/productService";
+// import { restartLenis, useLenis } from "../../LenisProvider";
+// import { useEffect, useState } from "react";
 import { format, parseISO } from "date-fns";
 
-export default function Overview({user}) {
-	const { getActiveProducts } = useProductService();
-	const [recentPrograms, setRecentPrograms] = useState([]);
-	const lenis = useLenis();
+export default function Overview({user, enrolledPrograms}) {
+	// const { getActiveProducts } = useProductService();
+	// const [recentPrograms, setRecentPrograms] = useState([]);
+	// const lenis = useLenis();
 	
-	const fetchActiveCourses = async () => {
-		const response = await getActiveProducts({data: { type: 'course' }, user});
-		console.log(response);
-		if (response.status == 200) {
-			setRecentPrograms(response?.data?.data || []);
-			restartLenis(lenis);
-			setTimeout(() => {
-				restartLenis(lenis);
-			}, 1000);
-		}
-	}
+	// const fetchActiveCourses = async () => {
+	// 	const response = await getActiveProducts({data: { type: 'course' }, user});
+	// 	console.log(response);
+	// 	if (response.status == 200) {
+	// 		setRecentPrograms(response?.data?.data || []);
+	// 		restartLenis(lenis);
+	// 		setTimeout(() => {
+	// 			restartLenis(lenis);
+	// 		}, 1000);
+	// 	}
+	// }
 	
-	useEffect(() => {
-		if (!user) return;
-		if (recentPrograms.length > 0) return;
-		fetchActiveCourses();
-	},[])
+	// useEffect(() => {
+	// 	if (!user) return;
+	// 	if (recentPrograms.length > 0) return;
+	// 	fetchActiveCourses();
+	// },[])
 	
 	// const recentPrograms = [
 		// {
@@ -53,7 +53,7 @@ export default function Overview({user}) {
 		<>
 				{/* Recently Viewed Programs */}
 				<div className="max-w-7xl mx-auto py-20">
-						{recentPrograms.length === 0 ? (
+						{enrolledPrograms.length === 0 ? (
 							<>
 								<div className="bg-gradient-to-br from-[#A6B2EB08] to-[#A6B2EB03] p-[1.5px] rounded-2xl">
 									<div className="bg-[#F5F9FB] rounded-2xl p-8 text-center">
@@ -78,7 +78,7 @@ export default function Overview({user}) {
 									<Link to="/dashboard?page=programs" prefetch="intent" className="text-sm">View all programs</Link>
 								</div>
 								<div className="space-y-6">
-									{recentPrograms.map((program, index) => (
+									{enrolledPrograms.map((program, index) => (
 										<div key={index} className="bg-gradient-to-br from-[#A6B2EB08] to-[#A6B2EB03] p-[1.5px] rounded-2xl">
 											<div className="bg-[#F5F9FB] rounded-2xl p-6">
 												<div className="flex items-center gap-4">
@@ -97,15 +97,15 @@ export default function Overview({user}) {
 																</Link>
 															</div>
 														</div>
-														<p className="text-xs mb-1">Course progress</p>
+														<p className="text-xs mb-1">Course progress:  <span className="font-bold">{program?.courseProgress?.progressPercentage}%</span></p>
 														<div className='flex gap-4 items-center'>
 															<div className="h-1.5 bg-[#0066CC1A] rounded-full overflow-hidden flex-1">
 																<div
-																	className="h-full bg-blue-500"
+																	className="h-full bg-blue-500 rounded-full"
 																	style={{ width: `${program?.courseProgress?.progressPercentage}%` }}
 																></div>
 															</div>
-															<div className="text-right flex-shrink-0 w-[90px]">
+															<div className="text-right flex-shrink-0 w-[105px]">
 																{program?.courseProgress?.progressPercentage > 0 ? (
 																	<p className="text-xs">{program?.courseProgress?.progressPercentage}% completed</p>
 																) : (

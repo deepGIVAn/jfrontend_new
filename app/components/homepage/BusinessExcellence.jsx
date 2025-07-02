@@ -57,6 +57,12 @@ const BusinessImages = [
 		id: "Brand_Transformation_Power_tdto5c",
 		link: "/keynotes?keynote=keynote_brand_transformation"
 	},
+	{
+		image: "/images/excellence6.avif",
+		type: "video",
+		id: "videos/download_2_tmj3d1",
+		link: "/keynotes?keynote=keynote_brand_transformation"
+	},
 	// {
 	// 	image: "/images/excellence7.avif",
 	// 	type: "image",

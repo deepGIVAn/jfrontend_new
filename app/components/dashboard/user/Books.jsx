@@ -2,32 +2,32 @@ import { IconArrowBarToDown } from "@tabler/icons-react";
 import Button from "../../Button";
 import { Link } from "@remix-run/react";
 import { BooksData } from "../../../data/books";
-import { useProductService } from "../../../services/productService";
-import { useEffect, useState } from "react";
-import { restartLenis, useLenis } from "../../LenisProvider";
+// import { useProductService } from "../../../services/productService";
+// import { useEffect, useState } from "react";
+// import { restartLenis, useLenis } from "../../LenisProvider";
 
-export default function Books({openPopup, user}) {
-	const { getActiveProducts } = useProductService();
-	const [purchasedBooks, setPurchasedBooks] = useState([]);
-	const lenis = useLenis();
+export default function Books({openPopup, user, purchasedBooks}) {
+	// const { getActiveProducts } = useProductService();
+	// const [purchasedBooks, setPurchasedBooks] = useState([]);
+	// const lenis = useLenis();
 
-	const fetchActiveBooks = async () => {
-		const response = await getActiveProducts({data: { type: 'book' }, user});
-		console.log(response);
-		if (response.status == 200) {
-			setPurchasedBooks(response?.data?.data || []);
-			restartLenis(lenis);
-			setTimeout(() => {
-				restartLenis(lenis);
-			}, 1000);
-		}
-	}
+	// const fetchActiveBooks = async () => {
+	// 	const response = await getActiveProducts({data: { type: 'book' }, user});
+	// 	console.log(response);
+	// 	if (response.status == 200) {
+	// 		setPurchasedBooks(response?.data?.data || []);
+	// 		restartLenis(lenis);
+	// 		setTimeout(() => {
+	// 			restartLenis(lenis);
+	// 		}, 1000);
+	// 	}
+	// }
 
-	useEffect(() => {
-		if (!user) return;
-		if (purchasedBooks.length > 0) return;
-		fetchActiveBooks();
-	},[])
+	// useEffect(() => {
+	// 	if (!user) return;
+	// 	if (purchasedBooks.length > 0) return;
+	// 	fetchActiveBooks();
+	// },[])
 
 	return (
 		<div>
