@@ -236,7 +236,7 @@ export default function UserDashboard({user, profile, setProfile}) {
 				<div className="mb-12 bg-white text-black pb-24 px-4 md:px-8">
 					{/* Overview Tab */}
 					{activeTab === 'overview' && (
-						<Overview user={user} enrolledPrograms={enrolledPrograms} />
+						<Overview user={user} enrolledPrograms={enrolledPrograms} purchasedBooks={purchasedBooks} />
 					)}
 
 					{/* Programs Tab */}

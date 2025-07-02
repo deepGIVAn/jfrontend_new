@@ -1,7 +1,8 @@
-import { IconArrowBarToDown } from "@tabler/icons-react";
+import { IconArrowBarToDown, IconChevronRight } from "@tabler/icons-react";
 import Button from "../../Button";
 // import { Link } from "@remix-run/react";
 import { BooksData } from "../../../data/books";
+import { Link } from "@remix-run/react";
 // import { useProductService } from "../../../services/productService";
 // import { useEffect, useState } from "react";
 // import { restartLenis, useLenis } from "../../LenisProvider";
@@ -59,9 +60,9 @@ export default function Books({openPopup, user, purchasedBooks}) {
 											<div className='flex justify-between items-end'>
 												<div></div>
 												<div className="mt-4 flex justify-end items-end">
-													<button className="w-8 h-8 rounded-full bg-black flex items-center justify-center">
-														<IconArrowBarToDown color="white" size={18} />
-													</button>
+													<Link to={`/read-book/${book?.product?._id}`} prefetch="intent" className="w-8 h-8 rounded-full bg-black flex items-center justify-center">
+														<IconChevronRight size={18} className="text-white" />
+													</Link>
 												</div>
 											</div>
 										</div>

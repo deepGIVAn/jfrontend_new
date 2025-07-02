@@ -1,7 +1,7 @@
 // import React from 'react'
 import { motion } from "framer-motion";
 import { IconCheck, IconX } from "@tabler/icons-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useMemo } from "react";
 import { useBotService } from "../../services/botService";
 import { isValidEmail, isValidName } from "../../lib/utils";
 import { useDispatch, useSelector } from "react-redux";
@@ -14,8 +14,10 @@ import { Routespath } from "../../lib/routes.js";
 import Button from "../Button.jsx";
 import usePlayWav from "../common/Playwav.jsx";
 import PopupOverlay from "../common/PopupOverlay.jsx";
-import { useContactService } from "../../services/contactService.js";
-import { toast } from "sonner";
+// import { useContactService } from "../../services/contactService.js";
+// import { toast } from "sonner";
+// import { useLenis } from "../LenisProvider.jsx";
+import { useScrollActions, useLenisScrollVisibility } from '../../hooks/useLenisScrollVisibility';
 
 const Main = () => {
 	const [searchParams] = useSearchParams();
@@ -166,6 +168,44 @@ const Main = () => {
 		}
 	}
 
+	// Example 1: Single element visibility detection with custom actions
+	// const { isVisible: isChatSectionVisible, scrollToElement } = useLenisScrollVisibility(
+	// 	'chat-section', // Replace with your actual element ID
+	// 	{ offset: -110, duration: 4.5 }, // Scroll options
+	// 	{ threshold: 0.3 } // Observer options - trigger when 30% visible
+	// );
+
+	// Example 2: Multiple elements with different actions
+	const scrollActionConfig = useMemo(() => ({
+		'hero-section': (elementId) => {
+			console.log('Hero section is visible');
+			// Perform actions when hero section comes into view
+		},
+		'features-section': (elementId) => {
+			console.log('Features section is visible');
+			// Trigger animations, load content, etc.
+		},
+		'contact-section': (elementId) => {
+			console.log('Contact section is visible');
+			// Maybe auto-focus contact form, start typing animation, etc.
+		}
+	}), []);
+
+	const { visibilityMap } = useScrollActions(scrollActionConfig, {
+		threshold: 0.2, // Trigger when 20% of element is visible
+		rootMargin: '0px 0px -100px 0px' // Trigger 100px before element fully enters viewport
+	});
+
+	// Example 3: React to specific visibility changes
+	// useEffect(() => {
+	// 	if (isChatSectionVisible) {
+	// 		// Perform action when chat section becomes visible
+	// 		console.log('Chat section is now visible - triggering special action');
+	// 		// You could trigger animations, load data, etc.
+	// 	}
+	// }, [isChatSectionVisible]);
+
+
 	// const showNotification = () => {
 	// 	console.log(chatWindowVisible);
 	// 	if (!chatWindowVisible) {
@@ -175,18 +215,19 @@ const Main = () => {
 	// 	}
 	// }
 
-	const closeNotification = () => {
-		setNotifyClosed(true);
-		setTimeout(()=>{
-			setNotifyHidden(true);
-		},400)
-		console.log("notification closed");
-	}
+
+	// const closeNotification = () => {
+	// 	setNotifyClosed(true);
+	// 	setTimeout(()=>{
+	// 		setNotifyHidden(true);
+	// 	},400)
+	// 	console.log("notification closed");
+	// }
 
 	// useEffect(()=>{
-	// 	// setTimeout(()=>{
-	// 	// 	showNotification();
-	// 	// }, 4000)
+	// 	setTimeout(()=>{
+	// 		showNotification();
+	// 	}, 4000)
 	// },[])
 
 	// const [lang, setLang] = useState("english");
@@ -798,7 +839,7 @@ const BotResponse = ({ content, play0511, openPopup, name, email }) => {
 		return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 	};
 	
-	const { createContact } = useContactService();
+	// const { createContact } = useContactService();
 	
 	// const validateForm = () => {
 	// 	let isValid = true;

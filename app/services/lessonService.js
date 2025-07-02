@@ -45,10 +45,36 @@ export const useLessonService = () => {
 			return error;
 		}
 	}
+	
+	const getBookPdf = async ({ user, data }) => {
+		try {
+			const res = await httpservice.get(`/lessons/book/${data.productId}`, {
+				responseType: 'blob', // Ensure the response is treated as a Blob
+				headers: {
+					"Content-Type": "application/json",
+					"Authorization": user?.token ? `Bearer ${user.token}` : '',
+					// Add cache control for security
+					"Cache-Control": "no-cache, no-store, must-revalidate",
+					"Pragma": "no-cache"
+				}
+			});
+			
+			// Additional validation on the client side
+			if (res.data && res.data.size === 0) {
+				throw new Error('Empty PDF file received');
+			}
+			
+			return res;
+		} catch (error) {
+			console.log('PDF fetch error:', error);
+			throw error; // Re-throw to handle in component
+		}
+	}
 
 	return {
 		getLessons,
 		getLessonContent,
-		completeVideo
+		completeVideo,
+		getBookPdf,
 	}
 }
