@@ -10,6 +10,7 @@ import React, { useEffect, useRef, useState } from "react";
 import useDeviceType from "../../lib/device";
 import { Link } from "@remix-run/react";
 import { Routespath } from "../../lib/routes";
+import { BlogsData } from "../../data/blogs";
 // import { formatTimeDifference } from "../vlogs/AllVideos";
 
 const cld = new Cloudinary({
@@ -154,43 +155,43 @@ const SpeakerVideos = [
 	// },
 ];
 
-const Blogs = [
-	{
-		description: "February 26, 2024",
-		format: "mp4",
-		id: "videos/",
-		link: "http://google.com",
-		title: "Vlog 01",
-	},
-	{
-		description: "February 27, 2024",
-		format: "mp4",
-		id: "videos/",
-		link: "http://google.com",
-		title: "Vlog 02",
-	},
-	{
-		description: "February 27, 2024",
-		format: "mp4",
-		id: "videos/",
-		link: "http://google.com",
-		title: "Vlog 02",
-	},
-	{
-		description: "February 28, 2024",
-		format: "mp4",
-		id: "videos/",
-		link: "http://google.com",
-		title: "Vlog 03",
-	},
-	{
-		description: "February 29, 2024",
-		format: "mp4",
-		id: "videos/",
-		link: "http://google.com",
-		title: "Vlog 04",
-	},
-];
+// const Blogs = [
+// 	{
+// 		description: "February 26, 2024",
+// 		format: "mp4",
+// 		id: "videos/",
+// 		link: "http://google.com",
+// 		title: "Vlog 01",
+// 	},
+// 	{
+// 		description: "February 27, 2024",
+// 		format: "mp4",
+// 		id: "videos/",
+// 		link: "http://google.com",
+// 		title: "Vlog 02",
+// 	},
+// 	{
+// 		description: "February 27, 2024",
+// 		format: "mp4",
+// 		id: "videos/",
+// 		link: "http://google.com",
+// 		title: "Vlog 02",
+// 	},
+// 	{
+// 		description: "February 28, 2024",
+// 		format: "mp4",
+// 		id: "videos/",
+// 		link: "http://google.com",
+// 		title: "Vlog 03",
+// 	},
+// 	{
+// 		description: "February 29, 2024",
+// 		format: "mp4",
+// 		id: "videos/",
+// 		link: "http://google.com",
+// 		title: "Vlog 04",
+// 	},
+// ];
 
 const Inspiration = () => {
 	const swiperRef = useRef(null);
@@ -224,6 +225,16 @@ const Inspiration = () => {
 		}
 		if (swiperRef.current) {
 			swiperRef.current.slideTo(0);
+			// Refresh swiper after data change
+			setTimeout(() => {
+				swiperRef.current?.update();
+				swiperRef.current?.updateSlides();
+				swiperRef.current?.updateProgress();
+				swiperRef.current?.updateSlidesClasses();
+				// Update navigation states
+				setIsBeginning(swiperRef.current?.isBeginning || false);
+				setIsEnd(swiperRef.current?.isEnd || false);
+			}, 100);
 		}
 	}, [activeButton])
 
@@ -258,6 +269,18 @@ const Inspiration = () => {
 					card.style.opacity = '1';
 					card.style.transition = `all 0.5s ease ${index * 0.1}s`;
 				});
+				
+				// Refresh swiper after animation and data change
+				if (swiperRef.current) {
+					swiperRef.current.update();
+					swiperRef.current.updateSlides();
+					swiperRef.current.updateProgress();
+					swiperRef.current.updateSlidesClasses();
+					// Update navigation states
+					setIsBeginning(swiperRef.current.isBeginning);
+					setIsEnd(swiperRef.current.isEnd);
+				}
+				
 				setIsAnimating(false);
 			}, 100);
 		}, 800);
@@ -381,9 +404,15 @@ const Inspiration = () => {
 							/>
 						</div>
 						<div className="flex flex-row gap-3 items-center">
-							<Link to="/videos" prefetch="intent">
-								<Button text="View all" size="Unknown-small" />
-							</Link>
+							{activeButton == "blogs" ? (<>
+								<Link to="/blogs" prefetch="intent">
+									<Button text="View all" size="Unknown-small" />
+								</Link>
+							</>):(<>
+								<Link to="/videos" prefetch="intent">
+									<Button text="View all" size="Unknown-small" />
+								</Link>
+							</>)}
 							<button
 								className="relative z-40 h-11 w-11 rounded-full bg-dark-100/30 backdrop-blur-md border border-white/15 flex items-center justify-center disabled:opacity-50"
 								onClick={() => swiperRef.current?.slidePrev()}
@@ -437,6 +466,45 @@ const Inspiration = () => {
 									})}
 								</Swiper>
 							</>:
+							activeButton == "blogs" ?
+							<>
+								<Swiper
+									modules={[Autoplay, EffectFade]}
+									spaceBetween={28}
+									slidesPerView={3.4}
+									breakpoints={{
+										320: {
+											slidesPerView: 1,
+											spaceBetween: 16
+										},
+										640: {
+											slidesPerView: 2.4,
+											spaceBetween: 20
+										},
+										768: {
+											slidesPerView: 3,
+											spaceBetween: 24
+										},
+										1024: {
+											slidesPerView: 3.4,
+											spaceBetween: 28
+										}
+									}}
+									// onSlideChange={() => console.log('slide change')}
+									// onSwiper={(swiper) => console.log(swiper)}
+									onSwiper={(swiper) => (swiperRef.current = swiper)}
+									style={{overflow:"visible"}}
+									// autoplay={{delay:3000}}
+								>
+									{listdata.map((item, index) => {
+										return (
+											<SwiperSlide key={`blogone_${index}`}>
+												<SwiperCardBlog it={item} index={index} activeButton={activeButton} />
+											</SwiperSlide>
+										);
+									})}
+								</Swiper>
+							</>:	
 							<>
 								<Swiper
 									modules={[Autoplay, EffectFade]}
@@ -521,6 +589,107 @@ export const SwiperCardYouTube = ({it, index}) => {
 	)
 }
 
+export const SwiperCardBlog = ({it, index}) => {	
+	return (
+		<>
+			<div
+				className={`card-item-inpiration h-full w-full object-cover group relative rounded-2xl border border-white/10 
+					bg-gradient-to-br from-[#A6B2EB03] to-[#A6B2EB08] overflow-hidden 
+					transition-all duration-500 hover:border-white/20 
+					hover:shadow-[0_0_30px_-15px_rgba(255,255,255,0.15)]
+					transform translate-x-[100px] opacity-0`}
+				style={{
+					transitionDelay: `${index * 100}ms`,
+					transform: 'translateX(0)',
+					opacity: 1
+				}}
+			>
+				<div className="text-white w-full p-[1.5px] pb-0 rounded-2xl bg-gradient-to-t from-[rgba(55,58,77,0.12)] to-[#86B6FF]/30 h-full">
+					<div className="rounded-2xl p-3 md:p-4 bg-dark-100 bg-gradient-to-t from-[rgba(55,58,77,0.6)] to-dark-100 w-full h-full flex flex-col">
+						{/* Blog Image */}
+						<div className="w-full aspect-[16/9] rounded-xl overflow-hidden mb-3 md:mb-4 bg-gradient-to-br from-gray-800 to-gray-900">
+							<img 
+								src={it.imageUrl} 
+								alt={it.title}
+								className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+							/>
+						</div>
+						
+						{/* Blog Content */}
+						<div className="flex-1 flex flex-col">
+							{/* Category Badge */}
+							<div className="mb-2">
+								<span className="inline-block px-2 py-1 text-xs font-medium bg-white/10 text-white/80 rounded-full capitalize">
+									{it.category?.replace('_', ' ')}
+								</span>
+							</div>
+							
+							{/* Title */}
+							<h3 className="font-bold text-sm md:text-base mb-2 line-clamp-2 group-hover:text-blue-300 transition-colors duration-300">
+								{it.title}
+							</h3>
+							
+							{/* Description */}
+							<p className="text-xs md:text-sm text-white/60 mb-3 line-clamp-3">
+								{it.description}
+							</p>
+							
+							{/* Author and Read More */}
+							<div className="flex items-center justify-between mt-auto">
+								<span className="text-xs text-white/50">
+									By {it.author}
+								</span>
+								<Link 
+									to={`/blog/${it.slug}`}
+									className="inline-flex items-center text-xs font-medium text-blue-400 hover:text-blue-300 transition-colors duration-300 group/link"
+								>
+									Read More
+									<svg 
+										className="w-3 h-3 ml-1 transition-transform duration-300 group-hover/link:translate-x-1" 
+										fill="none" 
+										stroke="currentColor" 
+										viewBox="0 0 24 24"
+									>
+										<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+									</svg>
+								</Link>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			{/* <button
+				className={`card-item-inpiration h-full object-cover aspect-[268/378] group relative rounded-2xl border border-white/10 
+					bg-gradient-to-br from-[#A6B2EB03] to-[#A6B2EB08] overflow-hidden 
+					transition-all duration-500 hover:border-white/20 
+					hover:shadow-[0_0_30px_-15px_rgba(255,255,255,0.15)]
+					transform translate-x-[100px] opacity-0`}
+				style={{
+					transitionDelay: `${index * 100}ms`,
+					transform: 'translateX(0)',
+					opacity: 1
+				}}
+			>
+				<div className="w-full h-full">
+					<div className='h-full w-full flex justify-center items-center'>
+						<div className='!uppercase !text-white !sf-inter-heading !text-center !font-bold !text-2xl !mb-4 p-6 md:p-8'
+							style={{
+								textShadow: `
+								  0px -3.8px 33px rgba(255, 255, 255, 0.2),
+								  0px -0.8px 18px rgba(255, 90, 0, 0.05),
+								  0px 0.8px 18px rgba(0, 87, 255, 0.05)
+								`,
+							}}
+						>Coming Soon!</div>
+					</div>
+				</div>
+			</button> */}
+		</>
+	
+	);
+}
+
+
 export const SwiperCard = ({it, index, activeButton, muted=false}) => {
 	const playerRef = React.useRef(null);
 
@@ -592,34 +761,104 @@ export const SwiperCard = ({it, index, activeButton, muted=false}) => {
 					</>}
 				</button>
 				:
-				<button
-					className={`card-item-inpiration h-full object-cover aspect-[268/378] group relative rounded-2xl border border-white/10 
-						bg-gradient-to-br from-[#A6B2EB03] to-[#A6B2EB08] overflow-hidden 
-						transition-all duration-500 hover:border-white/20 
-						hover:shadow-[0_0_30px_-15px_rgba(255,255,255,0.15)]
-						transform translate-x-[100px] opacity-0`}
-					style={{
-						transitionDelay: `${index * 100}ms`,
-						transform: 'translateX(0)',
-						opacity: 1
-					}}
-				>
-					<div className="w-full h-full">
-						<div className='h-full w-full flex justify-center items-center'>
-							<div className='!uppercase !text-white !sf-inter-heading !text-center !font-bold !text-2xl !mb-4 p-6 md:p-8'
-								style={{
-									textShadow: `
-									  0px -3.8px 33px rgba(255, 255, 255, 0.2),
-									  0px -0.8px 18px rgba(255, 90, 0, 0.05),
-									  0px 0.8px 18px rgba(0, 87, 255, 0.05)
-									`,
-								}}
-							>Coming Soon!</div>
+				<>
+					<div
+						className={`card-item-inpiration h-full w-full object-cover aspect-[268/378] group relative rounded-2xl border border-white/10 
+							bg-gradient-to-br from-[#A6B2EB03] to-[#A6B2EB08] overflow-hidden 
+							transition-all duration-500 hover:border-white/20 
+							hover:shadow-[0_0_30px_-15px_rgba(255,255,255,0.15)]
+							transform translate-x-[100px] opacity-0`}
+						style={{
+							transitionDelay: `${index * 100}ms`,
+							transform: 'translateX(0)',
+							opacity: 1
+						}}
+					>
+						<div className="text-white w-full p-[1.5px] pb-0 rounded-2xl bg-gradient-to-t from-[rgba(55,58,77,0.12)] to-[#86B6FF]/30 h-full">
+							<div className="rounded-2xl p-3 md:p-4 bg-dark-100 bg-gradient-to-t from-[rgba(55,58,77,0.6)] to-dark-100 w-full h-full flex flex-col">
+								{/* Blog Image */}
+								<div className="w-full aspect-[16/9] rounded-xl overflow-hidden mb-3 md:mb-4 bg-gradient-to-br from-gray-800 to-gray-900">
+									<img 
+										src={it.imageUrl} 
+										alt={it.title}
+										className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+									/>
+								</div>
+								
+								{/* Blog Content */}
+								<div className="flex-1 flex flex-col">
+									{/* Category Badge */}
+									<div className="mb-2">
+										<span className="inline-block px-2 py-1 text-xs font-medium bg-white/10 text-white/80 rounded-full capitalize">
+											{it.category?.replace('_', ' ')}
+										</span>
+									</div>
+									
+									{/* Title */}
+									<h3 className="font-bold text-sm md:text-base mb-2 line-clamp-2 group-hover:text-blue-300 transition-colors duration-300">
+										{it.title}
+									</h3>
+									
+									{/* Description */}
+									<p className="text-xs md:text-sm text-white/60 mb-3 line-clamp-3">
+										{it.description}
+									</p>
+									
+									{/* Author and Read More */}
+									<div className="flex items-center justify-between mt-auto">
+										<span className="text-xs text-white/50">
+											By {it.author}
+										</span>
+										<Link 
+											to={`/blog/${it.slug}`}
+											className="inline-flex items-center text-xs font-medium text-blue-400 hover:text-blue-300 transition-colors duration-300 group/link"
+										>
+											Read More
+											<svg 
+												className="w-3 h-3 ml-1 transition-transform duration-300 group-hover/link:translate-x-1" 
+												fill="none" 
+												stroke="currentColor" 
+												viewBox="0 0 24 24"
+											>
+												<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+											</svg>
+										</Link>
+									</div>
+								</div>
+							</div>
 						</div>
 					</div>
-				</button>
+					{/* <button
+						className={`card-item-inpiration h-full object-cover aspect-[268/378] group relative rounded-2xl border border-white/10 
+							bg-gradient-to-br from-[#A6B2EB03] to-[#A6B2EB08] overflow-hidden 
+							transition-all duration-500 hover:border-white/20 
+							hover:shadow-[0_0_30px_-15px_rgba(255,255,255,0.15)]
+							transform translate-x-[100px] opacity-0`}
+						style={{
+							transitionDelay: `${index * 100}ms`,
+							transform: 'translateX(0)',
+							opacity: 1
+						}}
+					>
+						<div className="w-full h-full">
+							<div className='h-full w-full flex justify-center items-center'>
+								<div className='!uppercase !text-white !sf-inter-heading !text-center !font-bold !text-2xl !mb-4 p-6 md:p-8'
+									style={{
+										textShadow: `
+										  0px -3.8px 33px rgba(255, 255, 255, 0.2),
+										  0px -0.8px 18px rgba(255, 90, 0, 0.05),
+										  0px 0.8px 18px rgba(0, 87, 255, 0.05)
+										`,
+									}}
+								>Coming Soon!</div>
+							</div>
+						</div>
+					</button> */}
+				</>
 			}
 		</>
 	
 	);
 }
+
+const Blogs = BlogsData;
