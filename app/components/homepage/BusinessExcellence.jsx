@@ -23,25 +23,25 @@ const BusinessImages = [
 	// },
 	{
 		image: "/images/excellence4.avif",
-		id: 'Business_Online_Academy2_mikrbm',
+		id: 'Business_Online_Academy2_p2zavi',
 		type: "video",
 		link: "/online-academy",
 	},
 	{
 		image: "/images/excellence4.avif",
-		id: 'Prasonal_Brand_Coaching_ljuxcb',
+		id: 'Prasonal_Brand_Coaching_zszckv',
 		type: "video",
 		link: "/personalbrandcoaching",
 	},
 	{
 		image: "/images/excellence4.avif",
-		id: 'Brand_Purpose_and_Leadership_lohwfk',
+		id: 'Brand_Purpose_and_Leadership_ct4k3e',
 		type: "video",
 		link: "/masterclasses",
 	},
 	{
 		image: "/images/excellence5.avif",
-		id: "videos/Untitled_design_2_gotfr3",
+		id: "Untitled_design_2_gotfr3",
 		type: "video",
 		link: "/keynotes?keynote=keynote_culture_leadership"
 	},
@@ -54,13 +54,13 @@ const BusinessImages = [
 		image: "/images/excellence6.avif",
 		// type: "image",
 		type: "video",
-		id: "Brand_Transformation_Power_tdto5c",
+		id: "Brand_Transformation_Power_pkni1q",
 		link: "/keynotes?keynote=keynote_brand_transformation"
 	},
 	{
 		image: "/images/excellence6.avif",
 		type: "video",
-		id: "videos/download_2_tmj3d1",
+		id: "download_2_etlv14",
 		link: "/keynotes?keynote=keynote_ai_digital"
 	},
 	// {

@@ -404,7 +404,7 @@ const ExploreMasterClass = () => {
 										<BorderWrapper>
 											<img src="/images/jerome_action_one.jpg" alt="" className="h-full w-full rounded-xl object-cover" />
 											<div className="absolute top-[50%] left-[50%] transform translate-x-[-50%] translate-y-[-50%]">
-											<button className="rounded-full bg-white p-3.5 hover:bg-[#f1f1f1]" onClick={()=>openVideoPopup('https://res.cloudinary.com/jeromedev/video/upload/v1744566574/videos/DR._JEROME_JOSEPH_SHOWREEL_20231_f8igp4.mp4')} >
+											<button className="rounded-full bg-white p-3.5 hover:bg-[#f1f1f1]" onClick={()=>openVideoPopup('https://res.cloudinary.com/jeromeupdate/video/upload/v1750277438/DR._JEROME_JOSEPH_SHOWREEL_20231_f8igp4_z0rv7m.mp4')} >
 												<IconPlayerPlayFilled className="text-black" size={20}/>
 											</button>
 											</div>
@@ -415,7 +415,7 @@ const ExploreMasterClass = () => {
 											<BorderWrapper>
 												<img src="/images/jerome_action_two.jpg" alt="" className="h-full w-full rounded-xl object-cover" />
 												<div className="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] z-50">
-													<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-2 md:p-3  transition-all duration-300 ease-in-out opacity-0 transform group-hover:opacity-100 translate-y-2 group-hover:translate-y-0" onClick={()=>openVideoPopup('https://res.cloudinary.com/jeromedev/video/upload/v1745515944/videos/Crucial_Advice_from_Future_Self-Jerome_IN_Action_muwd5a.mp4')} >
+													<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-2 md:p-3  transition-all duration-300 ease-in-out opacity-0 transform group-hover:opacity-100 translate-y-2 group-hover:translate-y-0" onClick={()=>openVideoPopup('https://res.cloudinary.com/jeromeupdate/video/upload/v1750277448/Crucial_Advice_from_Future_Self-Jerome_IN_Action_muwd5a_pqgtpr.mp4')} >
 														<IconPlayerPlayFilled className="text-black hidden md:block" size={20} />
 														<IconPlayerPlayFilled className="text-black block md:hidden" size={16}/>
 													</button>
@@ -426,7 +426,7 @@ const ExploreMasterClass = () => {
 											<BorderWrapper>
 												<img src="/images/jerome_action_three.jpg" alt="" className="h-full w-full rounded-xl object-cover" />
 												<div className="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] z-50">
-													<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-2 md:p-3  transition-all duration-300 ease-in-out opacity-0 transform group-hover:opacity-100 translate-y-2 group-hover:translate-y-0" onClick={()=>openVideoPopup('https://res.cloudinary.com/jeromedev/video/upload/v1745515748/videos/Round_One_Leaders_vs._Technology_-Jerome_IN_Action_uaolfx.mp4')} >
+													<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-2 md:p-3  transition-all duration-300 ease-in-out opacity-0 transform group-hover:opacity-100 translate-y-2 group-hover:translate-y-0" onClick={()=>openVideoPopup('https://res.cloudinary.com/jeromeupdate/video/upload/v1750277437/Round_One_Leaders_vs._Technology_-Jerome_IN_Action_uaolfx_zats6y.mp4')} >
 														<IconPlayerPlayFilled className="text-black hidden md:block" size={20} />
 														<IconPlayerPlayFilled className="text-black block md:hidden" size={16}/>
 													</button>
@@ -441,7 +441,7 @@ const ExploreMasterClass = () => {
 				</PopupOverlay>
 				
 				<PopupOverlay isOpen={isVideoPopupOpen} onClose={() => closeVideoPopup()} >
-					<div className="w-full h-[100vh] flex items-center justify-center">
+					<div className="w-full p-1 flex items-center justify-center">
 							<div className="max-w-4xl aspect-video">
 								<video
 									src={isVideoPopupOpen}
