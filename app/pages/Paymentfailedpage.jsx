@@ -41,7 +41,7 @@ export default function Paymentfailedpage({user, order_id}) {
 
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center px-2 sm:px-0">
-              <Link to={`/order/${productId}`} prefetch="intent" className="w-auto">
+              <Link to={`/order/${productId}`} prefetch="intent" className={`w-auto ${productId ? '' : 'pointer-events-none opacity-50'}`}>
                 <Button 
                   text="Try Again" 
                   size="large"

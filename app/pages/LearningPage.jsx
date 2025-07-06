@@ -141,6 +141,25 @@ export default function LearningPage({active_product, user}) {
 		await fetchLessonContent(courseNavigate.nextLesson, courseNavigate.nextVideo);
 	}
 
+	const handleDownload = async (url, filename) => {
+		try {
+			const response = await fetch(url);
+			const blob = await response.blob();
+			const downloadUrl = window.URL.createObjectURL(blob);
+			const a = document.createElement('a');
+			a.href = downloadUrl;
+			a.download = filename;
+			document.body.appendChild(a);
+			a.click();
+			document.body.removeChild(a);
+			window.URL.revokeObjectURL(downloadUrl);
+		} catch (error) {
+			console.error('Download failed:', error);
+			// Fallback to opening in new tab
+			window.open(url, '_blank');
+		}
+	}
+
 	return (
 		<WebLayout footer={false} animate={false} header={false} bot={false}>
 			<div className="h-screen max-w-screen bg-gray-100 flex flex-col w-full">
@@ -339,7 +358,29 @@ export default function LearningPage({active_product, user}) {
 							)}
 
 							{activeTab === 'download' && (
-								<div>
+								<div
+								>
+									{currentLesson.downloads && currentLesson.downloads.length > 0 ? (
+										<div className="space-y-4 flex justify-center flex-col items-center">
+											<div>
+												{currentLesson.downloads.map((item, index) => (
+													<div key={index} className="bg-gray-50 border px-5 mb-5 border-gray-200 rounded-lg p-4 flex items-center justify-between transition-colors">
+														<div className="flex-1 text-start">
+															<h3 className="font-medium text-gray-800 mb-1">{item.name}</h3>
+														</div>
+														<button
+															onClick={() => handleDownload(item.url, item.name)}
+															className="bg-gray-800 ms-7 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-700 transition-colors"
+														>
+															DOWNLOAD
+														</button>
+													</div>
+												))}
+											</div>
+										</div>
+									) : (
+										<p>No downloadables available for this lesson.</p>
+									)}
 								</div>
 							)}
 						</div>
