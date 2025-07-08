@@ -98,14 +98,14 @@ const KeynotesSeries = () => {
 						text="The Brand Transformation Model"
 						className="uppercase text-white sf-inter-heading text-center text-3xl md:text-5xl font-bold mb-4"
 					/>
-					<div className="text-sm md:text-lg text-white/60 font-medium text-center mb-6 md:mb-10">
+					<div className="text-sm md:text-lg text-white/60 font-medium text-center mb-6 md:mb-10" id="keynotes_series">
 						This model captures Dr. Jerome Joseph&apos;s comprehensive approach to brand success. Each keynote series builds on the other, creating a powerful journey. Together, they shape brands that don&apos;t just compete - they lead.
 					</div>
 				</div>
 		
 				<div className="py-[3rem] md:py-[5rem] flex items-center justify-center relative z-[18] overflow-hidden">
 					<img src="/images/key_transformation_main.png" alt="" className="relative right-[-2rem] xl:right-[-4rem]" />
-					<div className="absolute top-[16%] xl:top-[20%] left-[4%] xl:left-[8%]">
+					<div className="absolute top-[16%] xl:top-[20%] left-[4%] xl:left-[10%] 2xl:left-[18%]">
 						<AnimatedBorderWrapper rayColor="#FF6C3B">
 							<button className="text-center bg-[radial-gradient(90.79%_92.39%_at_63.06%_110.8%,_#2C2F3D_0%,_#121319_100%)] py-2 xl:py-4 px-3 xl:px-10 rounded-sm md:rounded-2xl cursor-pointer" onClick={()=>(buttonClicked(1))} >
 								<div className="font-semibold text-[10px] md:text-lg mb-1 md:mb-3">Personal Branding </div>
@@ -113,7 +113,7 @@ const KeynotesSeries = () => {
 							</button>
 						</AnimatedBorderWrapper>
 					</div>
-					<div className="absolute top-[8%] xl:top-[15%] left-[44%] xl:left-[42%]">
+					<div className="absolute top-[8%] xl:top-[13%] left-[44%] xl:left-[46%]">
 						<AnimatedBorderWrapper rayColor="#83BF4F">
 							<button className="text-center bg-[radial-gradient(90.79%_92.39%_at_63.06%_110.8%,_#2C2F3D_0%,_#121319_100%)] py-2 xl:py-4 px-3 xl:px-10 rounded-md md:rounded-2xl cursor-pointer"  onClick={()=>(buttonClicked(2))}>
 								<div className="font-semibold text-[10px] md:text-lg mb-1 md:mb-3">Culture & Leadership<br/> Transformation</div>
@@ -121,7 +121,7 @@ const KeynotesSeries = () => {
 							</button>
 						</AnimatedBorderWrapper>
 					</div>
-					<div className="absolute top-[46%] left-[1%] md:left-[8%]">
+					<div className="absolute top-[46%] left-[1%] md:left-[8%] 2xl:left-[16%]">
 						<AnimatedBorderWrapper rayColor="#FFFFFF">
 							<button className="text-center bg-[radial-gradient(90.79%_92.39%_at_63.06%_110.8%,_#2C2F3D_0%,_#121319_100%)] py-2 xl:py-4 px-3 xl:px-10 rounded-md md:rounded-2xl cursor-pointer" onClick={()=>(buttonClicked(5))}>
 								<div className="font-semibold text-[10px] md:text-lg mb-1 md:mb-3">AI & Digital</div>
@@ -130,7 +130,7 @@ const KeynotesSeries = () => {
 						</AnimatedBorderWrapper>
 					</div>
 					
-					<div className="absolute top-[72%] left-[21%]">
+					<div className="absolute top-[72%] left-[21%] 2xl:left-[26%]">
 						<AnimatedBorderWrapper rayColor="#71A3EE">
 							<button className="text-center bg-[radial-gradient(90.79%_92.39%_at_63.06%_110.8%,_#2C2F3D_0%,_#121319_100%)] py-2 xl:py-4 px-3 xl:px-10 rounded-md md:rounded-2xl cursor-pointer"  onClick={()=>(buttonClicked(3))} >
 								<div className="font-semibold text-[10px] md:text-lg mb-1 md:mb-3">Customer Experience </div>
@@ -138,7 +138,7 @@ const KeynotesSeries = () => {
 							</button>
 						</AnimatedBorderWrapper>
 					</div>
-					<div className="absolute top-[45%] xl:top-[45%] left-[34%] xl:left-[38%]">
+					<div className="absolute top-[45%] xl:top-[45%] left-[34%] xl:left-[38%] 2xl:left-[42%]">
 						<AnimatedBorderWrapper rayColor="#564FFD">
 							<button className="text-center bg-[radial-gradient(90.79%_92.39%_at_63.06%_110.8%,_#2C2F3D_0%,_#121319_100%)] py-2 xl:py-4 px-3 xl:px-10 rounded-md md:rounded-2xl cursor-pointer" onClick={()=>(buttonClicked(0))}>
 								<div className="font-semibold text-[10px] md:text-lg mb-1 md:mb-3">Brand Transformation</div>

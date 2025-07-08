@@ -4,7 +4,7 @@ export const BooksData = [
 		title: "The Brand Playbook: 88 Game-Changing Strategies and Ideas To Win in the Marketplace",
 		price: 25.00,
 		soldOut: false,
-		amazonLink: null,
+		amazonLink: "https://www.amazon.com/Brand-Playbook-Game-Changing-Strategies-Marketplace-ebook/dp/B07QCWZ54H",
 		imgSrc: "/images/cover_brand_playbook_page_0001.jpg",
 		description: [
 			{
@@ -45,6 +45,45 @@ export const BooksData = [
 				data: "Are you ready to play?"
 			}
 		],
+	},
+	{
+		_id: "686c109940c04e1481052f1b",
+		title: "The AI Customer Acquisition Playbook™: How to Attract, Nurture & Convert Customers at Scale",
+		price: 15.00,
+		soldOut: false,
+		amazonLink: "https://www.amazon.sg/AI-Customer-Acquisition-Playbook-Customers/dp/B0FD473BWB/ref=sr_1_1?crid=Y8S8V6698J65&dib=eyJ2IjoiMSJ9.nKmIw3zI4fvq3DYcvm8yWw.rbuKGJhMaDEe-awmFSmPAvJ5a0VqZGfvibpda9Cniaw&dib_tag=se&keywords=the+brand+playbook+jerome&qid=1750922561&sprefix=the+brand+playbook+jerome%2Caps%2C232&sr=8-1",
+		imgSrc: "/images/the_ai_customer_acquisition_playbook.jpg",
+		description: [
+			{
+				type: "para",
+				data: "Most businesses today are drowning in AI noise — using tools without strategy, producing soulless content, and wondering why customers aren’t buying.",
+			},
+			{
+				type: "para",
+				data: "The AI Customer Acquisition Playbook™ is your blueprint to fix that. Discover how to attract, nurture, and convert customers at scale — faster, smarter, and more sustainably."
+			},
+			{
+				type: "para",
+				data: "Inside, you’ll learn how to:"
+			},
+			{
+				type: "list",
+				data: [
+					"Avoid the biggest mistakes people make with AI",
+					"Deploy the proven AI Customer Acquisition System™",
+					"Create persuasive, brand-driven content in minutes",
+					" Automate and scale your customer acquisition — ethically and authentically",
+				]
+			},
+			{
+				type: "para",
+				data: "This isn’t theory. This is the system top performers use to drive growth, build authority, and win clients in the age of AI."
+			},
+			{
+				type: "para",
+				data: "The future of customer acquisition is here. You now hold the blueprint."
+			},
+		]
 	},
 	{
 		_id: "685f89aee7a09d831c3e02fc",
@@ -264,45 +303,6 @@ export const BooksData = [
 	// 		}
 	// 	]
 	// },
-	{
-		_id: "djskaljd",
-		title: "The AI Customer Acquisition Playbook™: How to Attract, Nurture & Convert Customers at Scale",
-		price: null,
-		soldOut: false,
-		amazonLink: "https://www.amazon.sg/AI-Customer-Acquisition-Playbook-Customers/dp/B0FD473BWB/ref=sr_1_1?crid=Y8S8V6698J65&dib=eyJ2IjoiMSJ9.nKmIw3zI4fvq3DYcvm8yWw.rbuKGJhMaDEe-awmFSmPAvJ5a0VqZGfvibpda9Cniaw&dib_tag=se&keywords=the+brand+playbook+jerome&qid=1750922561&sprefix=the+brand+playbook+jerome%2Caps%2C232&sr=8-1",
-		imgSrc: "/images/the_ai_customer_acquisition_playbook.jpg",
-		description: [
-			{
-				type: "para",
-				data: "Most businesses today are drowning in AI noise — using tools without strategy, producing soulless content, and wondering why customers aren’t buying.",
-			},
-			{
-				type: "para",
-				data: "The AI Customer Acquisition Playbook™ is your blueprint to fix that. Discover how to attract, nurture, and convert customers at scale — faster, smarter, and more sustainably."
-			},
-			{
-				type: "para",
-				data: "Inside, you’ll learn how to:"
-			},
-			{
-				type: "list",
-				data: [
-					"Avoid the biggest mistakes people make with AI",
-					"Deploy the proven AI Customer Acquisition System™",
-					"Create persuasive, brand-driven content in minutes",
-					" Automate and scale your customer acquisition — ethically and authentically",
-				]
-			},
-			{
-				type: "para",
-				data: "This isn’t theory. This is the system top performers use to drive growth, build authority, and win clients in the age of AI."
-			},
-			{
-				type: "para",
-				data: "The future of customer acquisition is here. You now hold the blueprint."
-			},
-		]
-	},
 	{
 		_id: "djskaljdjk",
 		title: "Ultimate Personal Brand Checklist",

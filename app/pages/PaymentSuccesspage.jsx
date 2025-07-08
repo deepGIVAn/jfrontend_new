@@ -1,4 +1,4 @@
-import { IconCheck, IconDownload } from "@tabler/icons-react";
+import { IconCheck } from "@tabler/icons-react";
 import WebLayout from "../layouts/WebLayout";
 import Button from "../components/Button";
 import { Link, useSearchParams } from "@remix-run/react";
@@ -6,6 +6,7 @@ import { Routespath } from "../lib/routes";
 import { useOrderService } from "../services/orderService";
 import { usePaymentServicing } from "../services/paymentService";
 import { useEffect, useState } from "react";
+import { format } from "date-fns";
 
 export default function PaymentSuccesspage({user, order_id}) {
   const { getOrder } = useOrderService();
@@ -20,6 +21,14 @@ export default function PaymentSuccesspage({user, order_id}) {
       const response = await stripePaymentStatus({ user, data: { order_id, session_id } });
       console.log(response);
     }
+
+    const fetchOrder = async () => {
+      const response = await getOrder({ user, data: { orderID: order_id } });
+      console.log(response);
+      setOrderDetails(response?.data?.data || {});
+    };
+
+    fetchOrder();
 
     if (session_id) {
       checkstripePaymentStatus();
@@ -51,25 +60,32 @@ export default function PaymentSuccesspage({user, order_id}) {
             <div className="bg-white/5 rounded-2xl p-4 mb-8 mx-auto max-w-md">
               <div className="grid grid-cols-2 gap-3 text-sm">
                 <div className="text-white/60 text-left">Order ID:</div>
-                <div className="text-white text-right font-mono">#ORD-2025-06-13-001</div>
+                <div className="text-white text-right font-mono">{orderDetails?.orderId || '--'}</div>
                 
                 <div className="text-white/60 text-left">Transaction Date:</div>
-                <div className="text-white text-right">June 13, 2025, 15:30 GMT</div>
+                <div className="text-white text-right">
+                  {orderDetails?.updatedAt ? format(new Date(orderDetails?.updatedAt), "MMMM d, yyyy, HH:mm") : '--'}
+                </div>
+                
+                <div className="text-white/60 text-left">Product:</div>
+                <div className="text-white text-right">
+                  {orderDetails?.product ? orderDetails?.product?.title.slice(0, 50) + "..." : '--'}
+                </div>
                 
                 <div className="text-white/60 text-left">Amount Paid:</div>
-                <div className="text-white text-right font-medium">$299.00 USD</div>
-                
+                <div className="text-white text-right font-medium">${orderDetails?.price ? orderDetails.price.toFixed(2) : '0.00'} USD</div>
+
                 <div className="text-white/60 text-left">Payment Method:</div>
-                <div className="text-white text-right">Visa card ending in ****4242</div>
+                <div className="text-white text-right capitalize">{orderDetails?.paymentMethod || '--'}</div>
               </div>
             </div>
 
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center px-2 sm:px-0">
-              <button className="w-full sm:w-auto bg-white/10 border border-white/15 backdrop-blur-md text-white py-2.5 sm:py-3 px-5 sm:px-6 rounded-full flex items-center justify-center gap-2 hover:bg-white/20 transition-all duration-300">
+              {/* <button className="w-full sm:w-auto bg-white/10 border border-white/15 backdrop-blur-md text-white py-2.5 sm:py-3 px-5 sm:px-6 rounded-full flex items-center justify-center gap-2 hover:bg-white/20 transition-all duration-300">
                 <IconDownload size={18} className="" />
                 <span className="text-sm sm:text-base">Download Receipt</span>
-              </button>
+              </button> */}
               
               <Link to={Routespath.dashboard} className="w-auto">
                 <Button 

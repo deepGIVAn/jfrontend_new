@@ -9,7 +9,7 @@ import { setUser } from "../../store/slices/userSlice";
 import ReactMarkdown from "react-markdown";
 import { API_URL } from "../../env.js";
 import SpeechVoice from "./SpeechVoice";
-import { Link, useSearchParams } from "@remix-run/react";
+import { Link, useSearchParams, useLocation } from "@remix-run/react";
 import { Routespath } from "../../lib/routes.js";
 import Button from "../Button.jsx";
 import usePlayWav from "../common/Playwav.jsx";
@@ -21,6 +21,7 @@ import { useScrollActions, useLenisScrollVisibility } from '../../hooks/useLenis
 
 const Main = () => {
 	const [searchParams] = useSearchParams();
+	const location = useLocation();
 
 	const [popupData, setPopupData] = useState(false);
 	const [isPopupOpen, setIsPopupOpen] = useState(false);
@@ -44,6 +45,11 @@ const Main = () => {
 		// }
 	},[])
 
+	// Reset triggerFound when navigating to a new page
+	useEffect(() => {
+		setTriggerFound(false);
+	}, [location.pathname]);
+
 	const dispatch = useDispatch();
 	const play0511 = usePlayWav();
 	const { initializeChat, addUser, getChats } = useBotService();
@@ -63,6 +69,8 @@ const Main = () => {
 	const scrollableRef = useRef(null);
 	const [assistResponse, setAssistResponse] = useState(false);
 	const [response, setResponse] = useState("");
+	const [triggerFound, setTriggerFound] = useState(false);
+	const [notificationMessage, setNotificationMessage] = useState(null);
 
 	const sendMessage = async (custom_message=null) => {
 		play0511();
@@ -177,15 +185,26 @@ const Main = () => {
 
 	// Example 2: Multiple elements with different actions
 	const scrollActionConfig = useMemo(() => ({
+		'keynotes_series': (elementId) => {
+			if (triggerFound) return;
+			setTriggerFound(true);
+			setTimeout(() => {
+				showNotification("Hey! I see you're exploring Keynotes. If you'd like, I can help you find the perfect one for your audience. Just ask! 😊")
+			},4000)
+			console.log('Keynotes series is visible');
+		},
 		'hero-section': (elementId) => {
+			if (triggerFound) return;
 			console.log('Hero section is visible');
 			// Perform actions when hero section comes into view
 		},
 		'features-section': (elementId) => {
+			if (triggerFound) return;
 			console.log('Features section is visible');
 			// Trigger animations, load content, etc.
 		},
 		'contact-section': (elementId) => {
+			if (triggerFound) return;
 			console.log('Contact section is visible');
 			// Maybe auto-focus contact form, start typing animation, etc.
 		}
@@ -206,23 +225,23 @@ const Main = () => {
 	// }, [isChatSectionVisible]);
 
 
-	// const showNotification = () => {
-	// 	console.log(chatWindowVisible);
-	// 	if (!chatWindowVisible) {
-	// 		setNotifyHidden(false);
-	// 		setNotifyClosed(false);
-	// 		console.log("notification showed");
-	// 	}
-	// }
+	const showNotification = (message) => {
+		if (!message) return;
+		if (!chatWindowVisible) {
+			setNotifyHidden(false);
+			setNotifyClosed(false);
+			setNotificationMessage(message);
+			console.log("notification showed");
+		}
+	}
 
-
-	// const closeNotification = () => {
-	// 	setNotifyClosed(true);
-	// 	setTimeout(()=>{
-	// 		setNotifyHidden(true);
-	// 	},400)
-	// 	console.log("notification closed");
-	// }
+	const closeNotification = () => {
+		setNotifyClosed(true);
+		setTimeout(()=>{
+			setNotifyHidden(true);
+		},400)
+		console.log("notification closed");
+	}
 
 	// useEffect(()=>{
 	// 	setTimeout(()=>{
@@ -616,10 +635,10 @@ const Main = () => {
 									ease: "easeInOut", // Elastic-like effect
 								}}
 								>
-								<div className="max-w-md text-sm bg-dark-100 rounded-[15px] rounded-br-none p-4 flex gap-3 items-start">
+								<div className="max-w-[29rem] text-sm bg-dark-100 rounded-[15px] rounded-br-none p-4 flex gap-3 items-start">
 									<img src="/svg/chat.svg" alt="" className='w-6' />
 									<div>
-										Hello Marcus, good evening! If you want to know anything about Dr. Jerome Joseph&apos;s expertise, ask me.
+										{notificationMessage}
 									</div>
 								</div>
 							</motion.div>

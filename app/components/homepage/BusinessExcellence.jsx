@@ -124,7 +124,7 @@ export default function BusinessExcellence() {
 					setIsVisible(true);
 					setHasAnimated(true);
 					if (swiperRef.current) {
-						swiperRef.current.slideTo(5, 0);
+						swiperRef.current.slideTo(2, 0);
 						setTimeout(() => {
 							swiperRef.current.autoplay.start();
 						}, 1500);
@@ -240,12 +240,12 @@ export default function BusinessExcellence() {
 							"--swiper-animation-timing-function": "cubic-bezier(0.34, 1.56, 0.65, 1)",
 							...swiperCustomStyles
 						}}
-						initialSlide={4}
+						initialSlide={2}
 						onSwiper={(swiper) => {
 							swiperRefhere.current = swiper
 							swiperRef.current = swiper;
 							swiper.autoplay.stop();
-							swiper.slideTo(4, 0);
+							swiper.slideTo(2, 0);
 						}}
 						className="business-excellence-slider !overflow-visible"
 						loop={true}
@@ -283,7 +283,7 @@ export default function BusinessExcellence() {
 											transform: isVisible
 												? 'translateY(0) scale(1)'
 												: 'translateY(0) scale(0.4)',
-											transition: `all 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) ${Math.abs(4 - index) * 150}ms`,
+											transition: `all 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) ${Math.abs(2 - index) * 150}ms`,
 										}}
 									>
 										{data?.type == 'image' ?

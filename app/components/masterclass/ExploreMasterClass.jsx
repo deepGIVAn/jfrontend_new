@@ -106,7 +106,7 @@ const ExploreMasterClass = () => {
 
 					<div className="py-[4rem] md:py-[5rem] flex items-center justify-center relative z-[18] overflow-hidden">
 						<img src="/images/key_transformation_main.png" alt="" className="ms-[4rem]" />
-						<div className="absolute top-[16%] xl:top-[20%] left-[4%] xl:left-[8%]">
+						<div className="absolute top-[16%] xl:top-[20%] left-[4%] xl:left-[8%] 2xl:left-[16%]">
 							<AnimatedBorderWrapper rayColor="#FF6C3B">
 								<button className="text-center bg-[radial-gradient(90.79%_92.39%_at_63.06%_110.8%,_#2C2F3D_0%,_#121319_100%)] py-2 xl:py-4 px-3 xl:px-10 rounded-sm md:rounded-2xl cursor-pointer" onClick={()=>(buttonClicked(5))}>
 										<div className="font-semibold text-[10px] md:text-lg mb-1 md:mb-3">Personal Branding </div>
@@ -122,7 +122,7 @@ const ExploreMasterClass = () => {
 								</button>
 							</AnimatedBorderWrapper>
 						</div>
-						<div className="absolute top-[46%] left-[1%] md:left-[8%]">
+						<div className="absolute top-[46%] left-[1%] md:left-[8%] 2xl:left-[16%]">
 							<AnimatedBorderWrapper rayColor="#FFFFFF">
 								<button className="text-center bg-[radial-gradient(90.79%_92.39%_at_63.06%_110.8%,_#2C2F3D_0%,_#121319_100%)] py-2 xl:py-4 px-3 xl:px-8 rounded-2xl cursor-pointer" onClick={()=>(buttonClicked(2))}>
 										<div className="font-semibold text-[10px] md:text-lg mb-1 md:mb-3">AI & Digital</div>
@@ -130,7 +130,7 @@ const ExploreMasterClass = () => {
 								</button>
 							</AnimatedBorderWrapper>
 						</div>
-						<div className="absolute top-[72%] left-[21%]">
+						<div className="absolute top-[72%] left-[21%] 2xl:left-[26%]">
 							<AnimatedBorderWrapper rayColor="#71A3EE">
 								<button className="text-center bg-[radial-gradient(90.79%_92.39%_at_63.06%_110.8%,_#2C2F3D_0%,_#121319_100%)] py-2 xl:py-4 px-3 xl:px-8 rounded-2xl cursor-pointer" onClick={()=>(buttonClicked(7))}>
 										<div className="font-semibold text-[10px] md:text-lg mb-1 md:mb-3">Customer Experience </div>
@@ -138,7 +138,7 @@ const ExploreMasterClass = () => {
 								</button>
 							</AnimatedBorderWrapper>
 						</div>
-						<div className="absolute top-[45%] xl:top-[45%] left-[34%] xl:left-[38%]">
+						<div className="absolute top-[45%] xl:top-[45%] left-[34%] xl:left-[38%] 2xl:left-[40%]">
 							<AnimatedBorderWrapper rayColor="#564FFD">
 								<button className="text-center bg-[radial-gradient(90.79%_92.39%_at_63.06%_110.8%,_#2C2F3D_0%,_#121319_100%)] py-2 xl:py-4 px-3 xl:px-8 rounded-2xl cursor-pointer" onClick={()=>(buttonClicked(0))}>
 										<div className="font-semibold text-[10px] md:text-lg mb-1 md:mb-3">Brand Transformation</div>
@@ -146,7 +146,7 @@ const ExploreMasterClass = () => {
 								</button>
 							</AnimatedBorderWrapper>
 						</div>
-						<div className="absolute top-[34%] xl:top-[39%] left-[70%] xl:left-[68%]">
+						<div className="absolute top-[34%] xl:top-[39%] left-[70%] xl:left-[68%] 2xl:left-[65%]">
 							<AnimatedBorderWrapper rayColor="#F2B200">
 								<button className="text-center bg-[radial-gradient(90.79%_92.39%_at_63.06%_110.8%,_#2C2F3D_0%,_#121319_100%)] py-2 xl:py-4 px-3 xl:px-8 rounded-2xl cursor-pointer" onClick={()=>(buttonClicked(2))}>
 										<div className="font-semibold text-[10px] md:text-lg mb-1 md:mb-3">Sales</div>
