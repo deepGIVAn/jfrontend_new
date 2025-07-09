@@ -8,9 +8,10 @@ import PhoneInput from 'react-phone-number-input'
 // import { inputFloatingClasses, labelFloatingClasses, isValidEmail, isValidName } from '../../lib/utils'
 import { toast } from "sonner";
 import AnimatedTitle from "../AnimatedTitle";
-
+import { useContactService } from "../../services/contactService";
 
 export default function BrandBluePrint() {
+	const { createOthers } = useContactService();
 	const [isPopupOpen, setIsPopupOpen] = useState(false);
 
 	const [isSubmitting, setIsSubmitting] = useState(false);
@@ -20,6 +21,7 @@ export default function BrandBluePrint() {
 		phone: '+65',
 		company: '',
 		termsAccepted: false,
+		type: 'personal_brand_blueprint',
 	});
 
 	const [errors, setErrors] = useState({
@@ -104,24 +106,32 @@ export default function BrandBluePrint() {
 		if (validateForm()) {
 			setIsSubmitting(true);
 
-			let formData3 = {
-				fullName: formData.name,
+			const response = await createOthers({
+				name: formData.name,
 				email: formData.email,
 				phone: formData.phone,
-			}
+				company: formData.company,
+				type: formData.type,
+				termsAccepted: formData.termsAccepted,
+			})
 
-			console.log(formData3);
+			if (response.status != 200) {
+				toast.error("Something went wrong. Please try again later.");
+				setIsSubmitting(false);
+				return;
+			}
 
 			setFormData({
 				name: '',
 				email: '',
 				phone: '+65',
 				company: '',
+				type: 'personal_brand_blueprint',
 				termsAccepted: false,
 			});
 			toast.success("Thank you! Free e-book is downloading");
 			const link = document.createElement("a");
-			link.href = "/assets/2025%20Brand%20BluePrint%20Template.pdf";
+			link.href = "/assets/2025_brand_blueprint_template.pdf";
 			link.download = "2025 Brand BluePrint Template.pdf";
 			document.body.appendChild(link);
 			link.click();

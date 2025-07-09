@@ -54,7 +54,7 @@ const WhyChoose = () => {
                 <img src="/images/about_why_choose4.avif" alt="" className="w-full object-cover h-full aspect-square md:aspect-auto" />
                 <div className="absolute w-full h-full top-0 left-0 p-4 md:p-6 md:pe-24">
                   <div className="text-md md:!text-xl font-medium mb-2">Real-Life Experience</div>
-                  <div className="opacity-60 text-xs md:text-sm max-w-sm">As a former CEO and brand consultant, he brings practical, hands-on insights into brand growth, internal culture, and leadership transformation, speaking from a place of experience that truly resonates.</div>
+                  <div className="opacity-60 text-xs md:text-sm max-w-sm">As a former CEO of Public Listed Consultancy, he brings practical, hands-on insights into brand growth, internal culture, and leadership transformation, speaking from a place of experience that truly resonates.</div>
                 </div>
               </div>
             </AnimatedBorderWrapper>

@@ -4,8 +4,9 @@ import { getSession } from "../sessions.server";
 import { Routespath } from "../lib/routes";
 import { useLoaderData, useNavigate } from "@remix-run/react";
 import { useState, useEffect, useRef } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { clearReturnPath } from "../store/slices/helperSlice";
+// import { useDispatch, useSelector } from "react-redux";
+// import { clearReturnPath } from "../store/slices/helperSlice";
+import { clearReturnPath, getReturnPath } from "../utils/localStorage";
 
 export async function loader({ request }) {
     const session = await getSession(request.headers.get("Cookie"));
@@ -20,8 +21,9 @@ export async function loader({ request }) {
 export default function DashboardPage() {
   const { user } = useLoaderData();
   const navigate = useNavigate();
-  const dispatch = useDispatch();
-  const returnPath = useSelector(state => state.helper.returnPath);
+  // const dispatch = useDispatch();
+  const returnPath = getReturnPath();
+  // const returnPath = useSelector(state => state.helper.returnPath);
   const [profile, setProfile] = useState(false);
   const hasNavigated = useRef(false);
 
@@ -36,7 +38,8 @@ export default function DashboardPage() {
         !hasNavigated.current) {
       
       hasNavigated.current = true;
-      dispatch(clearReturnPath());
+      // dispatch(clearReturnPath());
+      clearReturnPath();
       
       // decode the returnPath if it's encoded
       console.log(decodeURIComponent(returnPath));
@@ -44,7 +47,7 @@ export default function DashboardPage() {
       // navigate to the returnPath
       navigate(decodeURIComponent(returnPath));
     }
-  }, [returnPath, navigate, dispatch]);
+  }, [returnPath, navigate]);
 
   // Show loading if we're about to navigate
   if (returnPath && 

@@ -6,9 +6,11 @@ import 'react-phone-number-input/style.css'
 import PhoneInput from 'react-phone-number-input'
 import { useState } from "react";
 import PopupOverlay from "../common/PopupOverlay";
+import { useContactService } from "../../services/contactService.js";
 // import AnimatedTitle from "../AnimatedTitle";
 
 export default function DownloadUltimatePersonalBrand() {
+	const { createOthers } = useContactService();
 	const [isPopupOpen, setIsPopupOpen] = useState(false);
 
 	const [isSubmitting, setIsSubmitting] = useState(false);
@@ -18,6 +20,7 @@ export default function DownloadUltimatePersonalBrand() {
 		phone: '+65',
 		company: '',
 		termsAccepted: false,
+		type: 'ultimate_brand_checklist',
 	});
 
 	const [errors, setErrors] = useState({
@@ -102,6 +105,21 @@ export default function DownloadUltimatePersonalBrand() {
 		if (validateForm()) {
 			setIsSubmitting(true);
 
+			const response = await createOthers({
+				name: formData.name,
+				email: formData.email,
+				phone: formData.phone,
+				company: formData.company,
+				type: formData.type,
+				termsAccepted: formData.termsAccepted
+			})
+
+			if (response.status != 200) {
+				toast.error("Something went wrong. Please try again later.");
+				setIsSubmitting(false);
+				return;
+			}
+
 			let formData3 = {
 				fullName: formData.name,
 				email: formData.email,
@@ -116,10 +134,11 @@ export default function DownloadUltimatePersonalBrand() {
 				phone: '+65',
 				company: '',
 				termsAccepted: false,
+				type: 'ultimate_brand_checklist',
 			});
 			toast.success("Thank you! Free e-book is downloading");
 			const link = document.createElement("a");
-			link.href = "/assets/Ultimate%20Personal%20Brand%20Checklist.pdf";
+			link.href = "/assets/ultimate_personal_brand_checklist.pdf";
 			link.download = "ultimate_personal_brand_checklist.pdf";
 			document.body.appendChild(link);
 			link.click();

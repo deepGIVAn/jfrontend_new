@@ -6,8 +6,9 @@ import { IconEye, IconEyeOff, IconAlertCircle } from "@tabler/icons-react";
 import { inputFloatingClasses, labelFloatingClasses, isValidEmail } from "../lib/utils";
 import clsx from "clsx";
 import { API_URL } from "../env";
-import { useDispatch } from "react-redux";
-import { setReturnPath } from "../store/slices/helperSlice";
+import { setReturnPath } from "../utils/localStorage";
+// import { useDispatch } from "react-redux";
+// import { setReturnPath } from "../store/slices/helperSlice";
 
 export default function SignIn() {
   const [searchParams] = useSearchParams();
@@ -19,11 +20,12 @@ export default function SignIn() {
   const [emailError, setEmailError] = useState("");
   const [passwordError, setPasswordError] = useState("");
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
-  const dispatch = useDispatch();
+  // const dispatch = useDispatch();
   
   useEffect(() => {
     if (returnPath && returnPath.trim() != "" && returnPath != null && returnPath != "null" && returnPath != "undefined" && returnPath != undefined) {
-      dispatch(setReturnPath(encodeURIComponent(returnPath)));
+      setReturnPath(encodeURIComponent(returnPath));
+      // dispatch(setReturnPath(encodeURIComponent(returnPath)));
     }
   }, [returnPath]);
 

@@ -5,7 +5,7 @@ import { Routespath } from "../lib/routes";
 import { useLenis } from "./LenisProvider";
 import { Form, Link, useLocation } from "@remix-run/react";
 import Button from "./Button";
-import NotificationBox from "./NotificationBox";
+// import NotificationBox from "./NotificationBox";
 import { useAuthService } from "../services/authService";
 
 export default function Header({user, profile, setProfile}) {

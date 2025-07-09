@@ -182,7 +182,7 @@ export default function BusinessExcellence() {
 				<div className="max-w-6xl 2xl:max-w-[1440px] m-auto relative mb-3">
 					<div className="relative">
 						<div
-							className="max-w-2xl m-auto text-center mb-20 uppercase text-2xl md:text-4xl 2xl:text-5xl sf-inter-heading font-bold"
+							className="max-w-2xl m-auto heading-class text-center mb-20 uppercase text-2xl md:text-4xl 2xl:text-5xl sf-inter-heading font-bold"
 							style={{
 								...headingShadowSecondStyle,
 								opacity: isVisible ? 1 : 0,

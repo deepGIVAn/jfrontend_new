@@ -27,9 +27,9 @@ export default function Books({openPopup}) {
 						Explore Dr. Jerome Joseph&apos;s collection of best-selling books, packed with actionable insights and proven strategies to transform your brand and career. Whether you&apos;re looking to inspire your team, build your personal brand, or master branding strategies, these books are your ultimate guides.
 					</div>
 				</div>
-				<div className="flex justify-center">
+				{/* <div className="flex justify-center">
 					<Button text="Browse Books" size="large" customclassName="px-[75px]" />
-				</div>
+				</div> */}
 			</div>
 			<div className="mt-[20px] md:mt-[60px] max-w-7xl 2xl:max-w-[1600px] m-auto pb-[20px] md:pb-[80px] px-4 xl:px-0">
 				<div className="mt-15 rounded-2xl border border-[#A6B2EB]/20 bg-gradient-to-r from-dark-100 to-[rgba(55,58,77,0.6)] py-6 md:py-8 px-4 md:px-8">

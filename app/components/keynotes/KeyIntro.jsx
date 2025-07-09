@@ -16,7 +16,7 @@ const KeyIntro = () => {
     <div className="">
       <div className="max-w-6xl 2xl:max-w-[1440px] m-auto relative z-[20] px-4 xl:px-0">
         <div
-          className="max-w-6xl m-auto text-center mb-20 uppercase text-2xl md:text-3xl 2xl:text-4xl sf-inter-heading font-bold text-white pt-2"
+          className="max-w-6xl m-auto heading-class text-center mb-20 uppercase text-2xl md:text-3xl 2xl:text-4xl sf-inter-heading font-bold text-white pt-2"
           style={{
             ...headingShadowSecondStyle,
             opacity: isVisible ? 1 : 0,

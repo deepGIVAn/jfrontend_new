@@ -1,5 +1,6 @@
 // import React from 'react'
 
+import { Link } from "@remix-run/react";
 import Button from "../Button";
 import SectionTitle from "../SectionTitle";
 
@@ -19,7 +20,7 @@ export default function GetStarted() {
           </div>
         </div>
         <div className="flex justify-center">
-          <Button text="Shop now" size="large"/>
+          <Link to="/online-academy" prefetch="intent" ><Button text="Shop now" size="large"/></Link>
         </div>
       </div>
     </div>

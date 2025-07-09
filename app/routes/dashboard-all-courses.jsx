@@ -2,6 +2,7 @@ import { redirect } from "@remix-run/node";
 import { Routespath } from "../lib/routes";
 import { getSession } from "../sessions.server";
 import { useLoaderData } from "@remix-run/react";
+import AdminCoursePage from "../pages/AdminCoursePage";
 
 export async function loader({ request }) {
 		const session = await getSession(request.headers.get("Cookie"));
@@ -22,5 +23,5 @@ export async function loader({ request }) {
 export default function AllCourses() {
 	const { user } = useLoaderData();
 
-	return <AllCourses user={user} />
+	return <AdminCoursePage user={user} />
 }

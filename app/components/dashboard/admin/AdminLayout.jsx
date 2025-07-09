@@ -1,5 +1,5 @@
-import { Link, NavLink } from "@remix-run/react";
-import { IconBrandParsinta, IconChevronLeft, IconHome, IconLogout2 } from "@tabler/icons-react";
+import { Form, Link, NavLink } from "@remix-run/react";
+import { IconBrandParsinta, IconChevronLeft, IconHome, IconLogout2, IconMail } from "@tabler/icons-react";
 import clsx from "clsx";
 import { useState } from "react";
 
@@ -7,22 +7,23 @@ const sidebarItems = [
 	{ label: 'Home', icon: <IconHome size={18} />, type: 'link' , to: '/dashboard' },
 	{ label: 'Courses', icon: <IconBrandParsinta size={18} />, type: 'dropdown',
 		dropdown: [
-			{ label: 'All Courses', to: '/dashboard/all-courses' },
-			{ label: 'Video Library', to: '/dashboard/video-library' },
+			{ label: 'All Courses', to: '/dashboard-all-courses' },
+			{ label: 'Video Library', to: '/dashboard-video-library' },
 		]
 	},
-	{ label: 'Courses', icon: <IconBrandParsinta size={18} />, type: 'dropdown',
-		dropdown: [
-			{ label: 'All Courses', to: '/dashboard/all-courses' },
-			{ label: 'Video Library', to: '/dashboard/video-library' },
-		]
-	},
-	{ label: 'Courses', icon: <IconBrandParsinta size={18} />, type: 'dropdown',
-		dropdown: [
-			{ label: 'All Courses', to: '/dashboard/all-courses' },
-			{ label: 'Video Library', to: '/dashboard/video-library' },
-		]
-	},
+	{ label: 'Enquiries', icon: <IconMail size={18} />, type: 'link' , to: '/dashboard-enquiries' },
+	// { label: 'Courses', icon: <IconBrandParsinta size={18} />, type: 'dropdown',
+	// 	dropdown: [
+	// 		{ label: 'All Courses', to: '/dashboard/all-courses' },
+	// 		{ label: 'Video Library', to: '/dashboard/video-library' },
+	// 	]
+	// },
+	// { label: 'Courses', icon: <IconBrandParsinta size={18} />, type: 'dropdown',
+	// 	dropdown: [
+	// 		{ label: 'All Courses', to: '/dashboard/all-courses' },
+	// 		{ label: 'Video Library', to: '/dashboard/video-library' },
+	// 	]
+	// },
 ]
 
 export default function AdminLayout({children, user}) {
@@ -116,6 +117,7 @@ export default function AdminLayout({children, user}) {
 					onMouseLeave={() => setHoverSidebar(false)}
 				>
 					<div className="flex flex-col gap-2">
+					<Form method="post" action="/logout">
 						<button
 							className={`flex items-center px-4 py-2 rounded-lg transition-colors ${!sidebarOpen ? 'justify-center px-0' : ''} text-gray-700 hover:bg-gray-100`}
 						>
@@ -124,6 +126,7 @@ export default function AdminLayout({children, user}) {
 							</span>
 							<span className={`transition-all text-xs font-semibold text-red-500 duration-200 ${!sidebarOpen ? 'opacity-0 w-0' : 'opacity-100 w-auto'}`}>Logout</span>
 						</button>
+					</Form>
 					</div>
 				</div>
 			</div>
