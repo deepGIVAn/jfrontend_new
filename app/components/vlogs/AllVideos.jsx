@@ -1,35 +1,101 @@
 // import React from 'react'
-
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import SectionTitle from "../SectionTitle";
 import PopupOverlay from "../common/PopupOverlay";
-import { IconPlayerPlayFilled } from "@tabler/icons-react";
+import { IconChevronLeft, IconChevronRight, IconPlayerPlayFilled } from "@tabler/icons-react";
+import { Swiper, SwiperSlide } from "swiper/react";
 
 export default function AllVideos() {
 	const [isVideoPopupOpen, setIsVideoPopupOpen] = useState(false);
+	const swiperRef = useRef(null);
+	const [isBeginning, setIsBeginning] = useState(true);
+	const [isEnd, setIsEnd] = useState(false);
 
 	const closeVideoPopup = () => {
 		setIsVideoPopupOpen(false);
 	}
-	
+
 	const openPopup = (link) => {
 		console.log(link);
 		setIsVideoPopupOpen(link);
 	}
-	
+
+	useEffect(() => {
+		if (swiperRef.current) {
+			const swiper = swiperRef.current;
+			setIsBeginning(swiper.isBeginning);
+			setIsEnd(swiper.isEnd);
+			
+			swiper.on("slideChange", () => {
+			setIsBeginning(swiper.isBeginning);
+			setIsEnd(swiper.isEnd);
+			});
+		}
+	}, []);
+
 	return (
 	<div className="bg-dark-100">
 		<div className="max-w-7xl 2xl:max-w-[1600px] m-auto px-4 xl:px-0 mb-10">
-			<SectionTitle
-				text="Videos"
-				className="text-white sf-inter-heading !text-start text-xl md:text-3xl font-bold pb-2"
-			/>
-			<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-8 mt-4">
-				{Videos.map((item, index)=>(
-					<div key={`vc_${index}`}>
-						<VideoCard item={item} />
-					</div>
-				))}
+			<div className="flex justify-between mb-0 md:mb-4">
+				<SectionTitle
+					text="Videos"
+					className="text-white sf-inter-heading !text-start text-xl md:text-3xl font-bold pb-2"
+				/>
+				<div className="flex flex-row gap-3">
+					<button
+						className="relative z-40 h-11 w-11 rounded-full bg-dark-100/30 backdrop-blur-md border border-white/15 flex items-center justify-center disabled:opacity-50"
+						onClick={() => swiperRef.current?.slidePrev()}
+						disabled={isBeginning}
+					>
+						<IconChevronLeft className="h-6 w-6 text-white" />
+					</button>
+					<button
+						className="relative z-40 h-11 w-11 rounded-full bg-dark-100/30 backdrop-blur-md border border-white/15 flex items-center justify-center disabled:opacity-50"
+						onClick={() => swiperRef.current?.slideNext()}
+						disabled={isEnd}
+					>
+						<IconChevronRight className="h-6 w-6 text-white" />
+					</button>
+				</div>
+			</div>
+			<div className="mt-4">
+				<Swiper
+					ref={swiperRef}
+					onSwiper={(swiper) => {
+						swiperRef.current = swiper;
+					}}
+					spaceBetween={28}
+					slidesPerView={2.9}
+					breakpoints={{
+						320: {
+							slidesPerView: 1,
+							spaceBetween: 16
+						},
+						640: {
+							slidesPerView: 1.8,
+							spaceBetween: 20
+						},
+						768: {
+							slidesPerView: 2.4,
+							spaceBetween: 24
+						},
+						1024: {
+							slidesPerView: 2.9,
+							spaceBetween: 28
+						}
+					}}
+					onSlideChange={() => {
+						setIsBeginning(swiperRef.current.isBeginning);
+						setIsEnd(swiperRef.current.isEnd);
+					}}
+					style={{overflow:"visible"}}
+				>
+					{Videos.map((item, index) => (
+						<SwiperSlide key={`video_${index}`}>
+							<VideoCard item={item} />
+						</SwiperSlide>
+					))}
+				</Swiper>
 			</div>
 		</div>
 		<div className="max-w-7xl 2xl:max-w-[1600px] m-auto px-4 xl:px-0 mb-10">
@@ -59,18 +125,20 @@ export default function AllVideos() {
 			</div>
 		</div>
 		<PopupOverlay isOpen={isVideoPopupOpen} onClose={() => closeVideoPopup()} >
-			<div className="w-full h-[100vh] flex items-center justify-center text-white">
-					<div className="max-w-4xl aspect-video">
-						<video
-							src={isVideoPopupOpen}
-							controls
-							autoPlay
-							className="h-full w-full object-contain"
-							// preload="metadata"
-							// crossOrigin="anonymous"
-						/>
-					</div>
+			<div className="w-full p-2 pb-0 flex items-center justify-center text-white">
+				<div className="max-w-4xl aspect-video">
+					<video
+						src={isVideoPopupOpen}
+						controls
+						autoPlay
+						className="h-full w-full object-contain"
+						// preload="metadata"
+						// crossOrigin="anonymous"
+					>
+						<track kind="captions" src="" label="English" srcLang="en" default />
+					</video>
 				</div>
+			</div>
 		</PopupOverlay>
 	</div>
 	)
@@ -95,13 +163,13 @@ const ReelsCard = ({item, openPopup}) => {
 const VideoCard = ({item}) => {
 	return (
 		<div className="text-white w-full p-[1.5px] pb-0 rounded-2xl bg-gradient-to-t from-[rgba(55,58,77,0.12)] to-[#86B6FF]/30">
-			<div className="rounded-2xl p-4 md:p-6 bg-dark-100 bg-gradient-to-t from-[rgba(55,58,77,0.6)] to-dark-100 w-full">
-				<div className="w-full aspect-[336/189] rounded-xl md:rounded-2xl overflow-hidden mb-4 md:mb-6">
+			<div className="rounded-2xl p-3 md:p-4 bg-dark-100 bg-gradient-to-t from-[rgba(55,58,77,0.6)] to-dark-100 w-full">
+				<div className="w-full aspect-[336/189] rounded-xl md:rounded-2xl overflow-hidden">
 					<iframe width="100%" height="100%" src={item.youtube} frameBorder="0" title={item.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 				</div>
-				<p className="font-medium text-md md:text-xl mb-2">
+				{/* <p className="font-medium text-md md:text-xl mb-2">
 					{item.title}
-				</p>
+				</p> */}
 				{/* <p className="opacity-60 text-[12px]">
 					{formatTimeDifference(new Date(item.created_at))}
 				</p> */}
@@ -231,51 +299,51 @@ const Videos = [
 		created_at: "2025-05-07T12:28:00.000Z",
 		youtube: "https://www.youtube.com/embed/K_o3xRwWOIQ?si=n27CAkqcA8JmKXiC"
 	},
-	// {
-	// 	title: "Brand minute: Creating Brand Leaders-Live in Bali",
-	// 	created_at: "2025-05-07T12:28:00.000Z",
-	// 	youtube: "https://www.youtube.com/embed/-nM7DLnKrBM?si=4GPpRFP22UxCIe-P"
-	// },
-	// {
-	// 	title: "Brand minute: Creating Brand Leaders-Live in Bali",
-	// 	created_at: "2025-05-07T12:28:00.000Z",
-	// 	youtube: "https://www.youtube.com/embed/WpF5jyIruAQ?si=HuIqtqA3Ic0XoJ7M"
-	// },
-	// {
-	// 	title: "Brand minute: Creating Brand Leaders-Live in Bali",
-	// 	created_at: "2025-05-07T12:28:00.000Z",
-	// 	youtube: "https://www.youtube.com/embed/ijOoiVKAq8U?si=OmheE94od9s99CvS"
-	// },
-	// {
-	// 	title: "Brand minute: Creating Brand Leaders-Live in Bali",
-	// 	created_at: "2025-05-07T12:28:00.000Z",
-	// 	youtube: "https://www.youtube.com/embed/j4wW9-XxUZ0?si=NuzASGSn73QhwpTM"
-	// },
-	// {
-	// 	title: "Brand minute: Creating Brand Leaders-Live in Bali",
-	// 	created_at: "2025-05-07T12:28:00.000Z",
-	// 	youtube: "https://www.youtube.com/embed/x1iRjKWS_2w?si=II-s4PCrFNkl-8cg"
-	// },
-	// {
-	// 	title: "Brand minute: Creating Brand Leaders-Live in Bali",
-	// 	created_at: "2025-05-07T12:28:00.000Z",
-	// 	youtube: "https://www.youtube.com/embed/X1eina5hkxk?si=If9jL4H_TOXxMkMP"
-	// },
-	// {
-	// 	title: "Brand minute: Creating Brand Leaders-Live in Bali",
-	// 	created_at: "2025-05-07T12:28:00.000Z",
-	// 	youtube: "https://www.youtube.com/embed/2xRo1bQoO88?si=k_3RGww_undr2vWK"
-	// },
-	// {
-	// 	title: "Brand minute: Creating Brand Leaders-Live in Bali",
-	// 	created_at: "2025-05-07T12:28:00.000Z",
-	// 	youtube: "https://www.youtube.com/embed/LnoL0wcBbuw?si=C1dv8q9lLfo_4n3M"
-	// },
-	// {
-	// 	title: "Brand minute: Creating Brand Leaders-Live in Bali",
-	// 	created_at: "2025-05-07T12:28:00.000Z",
-	// 	youtube: "https://www.youtube.com/embed/NLD8uNYOYGk?si=mckG2sR7BUKprcY_"
-	// },
+	{
+		title: "Brand minute: Creating Brand Leaders-Live in Bali",
+		created_at: "2025-05-07T12:28:00.000Z",
+		youtube: "https://www.youtube.com/embed/-nM7DLnKrBM?si=4GPpRFP22UxCIe-P"
+	},
+	{
+		title: "Brand minute: Creating Brand Leaders-Live in Bali",
+		created_at: "2025-05-07T12:28:00.000Z",
+		youtube: "https://www.youtube.com/embed/WpF5jyIruAQ?si=HuIqtqA3Ic0XoJ7M"
+	},
+	{
+		title: "Brand minute: Creating Brand Leaders-Live in Bali",
+		created_at: "2025-05-07T12:28:00.000Z",
+		youtube: "https://www.youtube.com/embed/ijOoiVKAq8U?si=OmheE94od9s99CvS"
+	},
+	{
+		title: "Brand minute: Creating Brand Leaders-Live in Bali",
+		created_at: "2025-05-07T12:28:00.000Z",
+		youtube: "https://www.youtube.com/embed/j4wW9-XxUZ0?si=NuzASGSn73QhwpTM"
+	},
+	{
+		title: "Brand minute: Creating Brand Leaders-Live in Bali",
+		created_at: "2025-05-07T12:28:00.000Z",
+		youtube: "https://www.youtube.com/embed/x1iRjKWS_2w?si=II-s4PCrFNkl-8cg"
+	},
+	{
+		title: "Brand minute: Creating Brand Leaders-Live in Bali",
+		created_at: "2025-05-07T12:28:00.000Z",
+		youtube: "https://www.youtube.com/embed/X1eina5hkxk?si=If9jL4H_TOXxMkMP"
+	},
+	{
+		title: "Brand minute: Creating Brand Leaders-Live in Bali",
+		created_at: "2025-05-07T12:28:00.000Z",
+		youtube: "https://www.youtube.com/embed/2xRo1bQoO88?si=k_3RGww_undr2vWK"
+	},
+	{
+		title: "Brand minute: Creating Brand Leaders-Live in Bali",
+		created_at: "2025-05-07T12:28:00.000Z",
+		youtube: "https://www.youtube.com/embed/LnoL0wcBbuw?si=C1dv8q9lLfo_4n3M"
+	},
+	{
+		title: "Brand minute: Creating Brand Leaders-Live in Bali",
+		created_at: "2025-05-07T12:28:00.000Z",
+		youtube: "https://www.youtube.com/embed/NLD8uNYOYGk?si=mckG2sR7BUKprcY_"
+	},
 ]
 
 const Reels = [

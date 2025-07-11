@@ -17,4 +17,10 @@ export const Routespath = {
 	signin: "/signin",
 	signup: "/singup",
 	dashboard: "/dashboard",
+
+	admin: "/admin",
+	adminEnquiries: "/admin/enquiries",
+	adminUsers: "/admin/users",
+	adminVideoLibrary: "/admin/video-library",
+	adminAllCourses: "/admin/all-courses",
 }

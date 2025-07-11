@@ -14,7 +14,7 @@ import { Routespath } from "../../lib/routes.js";
 import Button from "../Button.jsx";
 import usePlayWav from "../common/Playwav.jsx";
 import PopupOverlay from "../common/PopupOverlay.jsx";
-// import { useContactService } from "../../services/contactService.js";
+import { useContactService } from "../../services/contactService.js";
 // import { toast } from "sonner";
 // import { useLenis } from "../LenisProvider.jsx";
 import { useScrollActions, useLenisScrollVisibility } from '../../hooks/useLenisScrollVisibility';
@@ -857,8 +857,8 @@ const BotResponse = ({ content, play0511, openPopup, name, email }) => {
 	const validateEmail = (email) => {
 		return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 	};
-	
-	// const { createContact } = useContactService();
+
+	const { createContact } = useContactService();
 	
 	// const validateForm = () => {
 	// 	let isValid = true;
@@ -1048,18 +1048,35 @@ const BotResponse = ({ content, play0511, openPopup, name, email }) => {
 	// 	}
 	// };
 
+	const sendDatatoContact = async (form_type) => {
+		let formData2 = {
+			fullName: formData.name,
+			email: formData.email,
+			audience_size: formData.audience_size,
+			type: form_type,
+			profile: formData.profile,
+			event_type: formData.event_type || formData.preferred_format || formData.engagement_type,
+			event_location: formData.location || formData.touchpoints,
+			event_date: formData.event_date,
+			event_duration: formData.duration,
+			event_description: formData.message || formData.complexity || formData.coaching_goal,
+		}
+		await createContact(formData2);
+		// console.log(response);
+		return;
+	}
+
 	const handleSubmitKeynote = async (e) => {
 		e.preventDefault();
 		
 		if (validateKeynoteForm()) {
 			setIsSubmitting(true);
-			setTimeout(() => {
-				setIsSubmitting(false);
-				setShowKeynoteSuccess(true);
-				dispatch(setUser({
-					keynoteFormsubmitted: true,
-				}))
-			},1000);
+			await sendDatatoContact('keynotes_form')
+			setIsSubmitting(false);
+			setShowKeynoteSuccess(true);
+			dispatch(setUser({
+				keynoteFormsubmitted: true,
+			}))
 		}
 	}
 
@@ -1068,13 +1085,12 @@ const BotResponse = ({ content, play0511, openPopup, name, email }) => {
 
 		if (validateKeynoteForm()) {
 			setIsSubmitting(true);
-			setTimeout(() => {
-				setIsSubmitting(false);
-				setShowMasterclassSuccess(true);
-				dispatch(setUser({
-					masterclassFormsubmitted: true,
-				}))
-			},1000);
+			await sendDatatoContact('masterclass_form')
+			setIsSubmitting(false);
+			setShowMasterclassSuccess(true);
+			dispatch(setUser({
+				masterclassFormsubmitted: true,
+			}))
 		}
 	}
 
@@ -1083,13 +1099,12 @@ const BotResponse = ({ content, play0511, openPopup, name, email }) => {
 
 		if (validateAdvisoryForm()) {
 			setIsSubmitting(true);
-			setTimeout(() => {
-				setIsSubmitting(false);
-				setShowAdvisorySuccess(true);
-				dispatch(setUser({
-					advisoryFormsubmitted: true,
-				}))
-			},1000);
+			await sendDatatoContact('advisory_form')
+			setIsSubmitting(false);
+			setShowAdvisorySuccess(true);
+			dispatch(setUser({
+				advisoryFormsubmitted: true,
+			}))
 		}
 	}
 
@@ -1098,13 +1113,12 @@ const BotResponse = ({ content, play0511, openPopup, name, email }) => {
 
 		if (validateCoachingForm()) {
 			setIsSubmitting(true);
-			setTimeout(() => {
-				setIsSubmitting(false);
-				setShowCoachingSuccess(true);
-				dispatch(setUser({
-					coachingFormsubmitted: true,
-				}))
-			},1000);
+			await sendDatatoContact('coaching_form')
+			setIsSubmitting(false);
+			setShowCoachingSuccess(true);
+			dispatch(setUser({
+				coachingFormsubmitted: true,
+			}))
 		}
 	}
 
@@ -1518,8 +1532,8 @@ const BotResponse = ({ content, play0511, openPopup, name, email }) => {
 												<input
 													type="radio"
 													name="engagement_type"
-													value={option.toLowerCase().replace(/ /g, '_')}
-													checked={formData.engagement_type === option.toLowerCase().replace(/ /g, '_')}
+													value={option.toLowerCase().replace(/ /g, '-')}
+													checked={formData.engagement_type === option.toLowerCase().replace(/ /g, '-')}
 													onChange={handleChange}
 													className="form-radio h-4 w-4 text-[#71A3EE] bg-[#1C1C1F] border-[#27272B] focus:ring-[#71A3EE]"
 												/>

@@ -1,0 +1,429 @@
+import { useRouteLoaderData } from "@remix-run/react";
+import { useEffect, useState } from "react";
+import { IconEye, IconFilter, IconChevronDown, IconMail, IconPhone, IconUser, IconCalendar, IconMessageCircle } from "@tabler/icons-react";
+import PopupOverlayWhite from "../../components/common/PopupOverlayWhite";
+import clsx from "clsx";
+import { useContactService } from "../../services/contactService";
+import { format, parseISO } from "date-fns";
+
+export default function AdminEnquiresPage() {
+	// Define enquiry type arrays first
+	const enquiryAll = ['default', 'enquiry', 'keynotes_form', 'masterclass_form', 'coaching_form', 'advisory_form', 'ultimate_brand_checklist', 'personal_brand_blueprint'];
+	const enquiryContact = ['default'];
+	const enquiryMetting = ['enquiry'];
+	const enquiryCaraAi = ['keynotes_form', 'masterclass_form', 'coaching_form', 'advisory_form'];
+	const enquiryFreeGifts = ['ultimate_brand_checklist', 'personal_brand_blueprint'];
+
+	const [enquiries, setEnquiries] = useState([]);
+	const [isLoading, setIsLoading] = useState(true);
+	const { getAllEnquiries } = useContactService();
+	const { user } = useRouteLoaderData("routes/admin");
+	const [selectedEnquiry, setSelectedEnquiry] = useState(null);
+	const [isPopupOpen, setIsPopupOpen] = useState(false);
+	const [filterType, setFilterType] = useState(enquiryAll);
+	const [isFilterDropdownOpen, setIsFilterDropdownOpen] = useState(false);
+
+	useEffect(() => {
+		async function getEnq() {
+			setIsLoading(true);
+			try {
+				const response = await getAllEnquiries({user});
+				console.log('API Response:', response); // Debug log
+				if (response?.status === 200) {
+					// Ensure we're setting an array
+					const data = response?.data;
+					if (data && Array.isArray(data?.data)) {
+						setEnquiries(data.data);
+					} else {
+						setEnquiries([]); 
+					}
+				} else {
+					setEnquiries([]); // Fallback to empty array
+				}
+			} catch (error) {
+				console.error('Error fetching enquiries:', error);
+				setEnquiries([]); // Fallback to empty array
+			} finally {
+				setIsLoading(false);
+			}
+		}
+		if (enquiries.length == 0){
+			getEnq();
+		}
+	},[])
+
+	// Filter options based on enquiry types
+	const filterOptions = [
+		{ value: enquiryAll, label: "All Enquiries" },
+		{ value: enquiryContact, label: "Contact Enquiries" },
+		{ value: enquiryMetting, label: "Meeting Planner Enquiries" },
+		{ value: enquiryCaraAi, label: "Cara AI Enquiries" },
+		{ value: enquiryFreeGifts, label: "Free Gifts Enquiries" },
+	];
+
+	// Filter enquiries based on selected type
+	const filteredEnquiries = Array.isArray(enquiries) ? enquiries.filter(enquiry => {
+		if (filterType === enquiryAll) return true;
+		
+		// Check if the enquiry's type is included in the selected filter array
+		const enquiryType = enquiry.helpType || enquiry.enquiryType || enquiry.type || 'default';
+		return filterType.includes(enquiryType.toLowerCase());
+	}) : [];
+
+	const handleViewDetails = (enquiry) => {
+		setSelectedEnquiry(enquiry);
+		setIsPopupOpen(true);
+	};
+
+	const formatDate = (dateString) => {
+		if (!dateString) return "N/A";
+		try {
+			// Parse the UTC date string and format it to local timezone
+			const date = parseISO(dateString);
+			return format(date, 'MMM dd, yyyy • hh:mm a');
+		} catch {
+			return "N/A";
+		}
+	};
+
+	const parseDate = (dateString) => {
+		if (!dateString) return null;
+		try {
+			return parseISO(dateString);
+		} catch {
+			return null;
+		}
+	};
+
+	const getEnquiryTypeColor = (type) => {
+		const colors = {
+			"keynotes": "bg-blue-100 text-blue-800",
+			"masterclasses": "bg-purple-100 text-purple-800",
+			"coaching": "bg-green-100 text-green-800",
+			"strategic advisory": "bg-orange-100 text-orange-800",
+			"meeting": "bg-indigo-100 text-indigo-800",
+			"others": "bg-gray-100 text-gray-800"
+		};
+		return colors[type?.toLowerCase()] || "bg-gray-100 text-gray-800";
+	};
+
+	return (
+		<div>
+			<div className="flex justify-between items-center mb-6">
+				<div>
+					<h1 className="text-2xl font-bold text-gray-900">Enquiries Management</h1>
+					<p className="text-gray-600 mt-1">Manage and view all customer enquiries</p>
+				</div>
+				
+				{/* Filter Dropdown */}
+				<div className="relative">
+					<button
+						onClick={() => setIsFilterDropdownOpen(!isFilterDropdownOpen)}
+						className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+					>
+						<IconFilter size={18} />
+						<span className="text-sm font-medium">
+							{filterOptions.find(opt => JSON.stringify(opt.value) === JSON.stringify(filterType))?.label || "All Enquiries"}
+						</span>
+						<IconChevronDown size={16} className={`transition-transform ${isFilterDropdownOpen ? 'rotate-180' : ''}`} />
+					</button>
+					
+					{isFilterDropdownOpen && (
+						<div className="absolute right-0 mt-2 w-60 bg-white border border-gray-200 rounded-lg shadow-lg z-10">
+							{filterOptions.map((option) => (
+								<button
+									key={JSON.stringify(option.value)}
+									onClick={() => {
+										setFilterType(option.value);
+										setIsFilterDropdownOpen(false);
+									}}
+									className={clsx(
+										"w-full text-left px-4 py-2 text-sm hover:bg-gray-50 transition-colors first:rounded-t-lg last:rounded-b-lg",
+										JSON.stringify(filterType) === JSON.stringify(option.value) ? "bg-blue-50 text-blue-700 font-medium" : "text-gray-700"
+									)}
+								>
+									{option.label}
+								</button>
+							))}
+						</div>
+					)}
+				</div>
+			</div>
+
+			{/* Loading State */}
+			{isLoading ? (
+				<div className="flex items-center justify-center py-12">
+					<div className="text-center">
+						<div className="relative w-16 h-16 mx-auto mb-4">
+							<div className="absolute inset-0 border-4 border-gray-200 rounded-full"></div>
+							<div className="absolute inset-0 border-4 border-blue-600 rounded-full animate-spin border-t-transparent"></div>
+						</div>
+						<p className="text-gray-600 font-medium">Loading enquiries...</p>
+						<p className="text-sm text-gray-500 mt-1">Please wait while we fetch your data</p>
+					</div>
+				</div>
+			) : (
+				<>
+			{/* Statistics */}
+			<div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+				<div className="bg-white p-4 rounded-lg border border-gray-200">
+					<div className="flex items-center justify-between">
+						<div>
+							<p className="text-sm text-gray-600">Total Enquiries</p>
+							<p className="text-2xl font-bold text-gray-900">{Array.isArray(enquiries) ? enquiries.length : 0}</p>
+						</div>
+						<IconMail className="text-blue-500" size={24} />
+					</div>
+				</div>
+				<div className="bg-white p-4 rounded-lg border border-gray-200">
+					<div className="flex items-center justify-between">
+						<div>
+							<p className="text-sm text-gray-600">Filtered Results</p>
+							<p className="text-2xl font-bold text-gray-900">{filteredEnquiries.length}</p>
+						</div>
+						<IconFilter className="text-green-500" size={24} />
+					</div>
+				</div>
+				<div className="bg-white p-4 rounded-lg border border-gray-200">
+					<div className="flex items-center justify-between">
+						<div>
+							<p className="text-sm text-gray-600">This Month</p>
+							<p className="text-2xl font-bold text-gray-900">
+								{Array.isArray(enquiries) ? enquiries.filter(enq => {
+									const date = parseDate(enq.createdAt);
+									if (!date) return false;
+									const now = new Date();
+									return date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
+								}).length : 0}
+							</p>
+						</div>
+						<IconCalendar className="text-purple-500" size={24} />
+					</div>
+				</div>
+				<div className="bg-white p-4 rounded-lg border border-gray-200">
+					<div className="flex items-center justify-between">
+						<div>
+							<p className="text-sm text-gray-600">Recent (7 days)</p>
+							<p className="text-2xl font-bold text-gray-900">
+								{Array.isArray(enquiries) ? enquiries.filter(enq => {
+									const date = parseDate(enq.createdAt);
+									if (!date) return false;
+									const weekAgo = new Date();
+									weekAgo.setDate(weekAgo.getDate() - 7);
+									return date >= weekAgo;
+								}).length : 0}
+							</p>
+						</div>
+						<IconUser className="text-orange-500" size={24} />
+					</div>
+				</div>
+			</div>
+
+			{/* Enquiries Table */}
+			<div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
+				<div className="overflow-x-auto">
+					<table className="w-full">
+						<thead className="bg-gray-50 border-b border-gray-200">
+							<tr>
+								<th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+								<th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+								<th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Phone</th>
+								<th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Enquiry Type</th>
+								<th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Required Help</th>
+								<th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+								<th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+							</tr>
+						</thead>
+						<tbody className="bg-white divide-y divide-gray-200">
+							{filteredEnquiries.length > 0 ? (
+								filteredEnquiries.map((enquiry, index) => (
+									<tr key={enquiry._id || index} className="hover:bg-gray-50 transition-colors">
+										<td className="px-6 py-4 whitespace-nowrap">
+											<div className="flex items-center">
+												<div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mr-3">
+													<IconUser size={16} className="text-blue-600" />
+												</div>
+												<div>
+													<div className="text-sm font-medium text-gray-900">
+														{enquiry.fullName || enquiry.name || 'N/A'}
+													</div>
+												</div>
+											</div>
+										</td>
+										<td className="px-6 py-4 whitespace-nowrap">
+											<div className="text-sm text-gray-900">{enquiry.email || 'N/A'}</div>
+										</td>
+										<td className="px-6 py-4 whitespace-nowrap">
+											<div className="text-sm text-gray-900">{enquiry.phoneNumber || enquiry.phone || 'N/A'}</div>
+										</td>
+										<td className="px-6 py-4 whitespace-nowrap">
+											<span className={clsx(
+												"inline-flex px-2 py-1 text-xs font-semibold rounded-full",
+												getEnquiryTypeColor(enquiry.type)
+											)}>
+												{enquiry.type || 'General'}
+											</span>
+										</td>
+										<td className="px-6 py-4">
+											<div className="text-sm text-gray-900 max-w-xs truncate">
+												{enquiry.message || enquiry.subject || 'No details provided'}
+											</div>
+										</td>
+										<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+											{formatDate(enquiry.createdAt || enquiry.date)}
+										</td>
+										<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+											<button
+												onClick={() => handleViewDetails(enquiry)}
+												className="inline-flex items-center gap-1 px-3 py-1 bg-blue-50 text-blue-700 rounded-md hover:bg-blue-100 transition-colors"
+											>
+												<IconEye size={16} />
+												View Details
+											</button>
+										</td>
+									</tr>
+								))
+							) : (
+								<tr>
+									<td colSpan="7" className="px-6 py-12 text-center text-gray-500">
+										<div className="flex flex-col items-center">
+											<IconMail size={48} className="text-gray-300 mb-4" />
+											<p className="text-lg font-medium">No enquiries found</p>
+											<p className="text-sm">
+												{filterType === enquiryAll 
+													? "No enquiries have been submitted yet." 
+													: `No enquiries found for "${filterOptions.find(opt => JSON.stringify(opt.value) === JSON.stringify(filterType))?.label}".`
+												}
+											</p>
+										</div>
+									</td>
+								</tr>
+							)}
+						</tbody>
+					</table>
+				</div>
+			</div>
+
+			{/* Popup Overlay for Details */}
+			<PopupOverlayWhite isOpen={isPopupOpen} onClose={() => setIsPopupOpen(false)}>
+				{selectedEnquiry && (
+					<div className="max-w-2xl w-full">
+						<div className="mb-6">
+							<h2 className="text-2xl font-bold text-gray-900 mb-2">Enquiry Details</h2>
+							<div className="flex items-center gap-2">
+								<span className={clsx(
+									"inline-flex px-3 py-1 text-sm font-semibold rounded-full",
+									getEnquiryTypeColor(selectedEnquiry.helpType || selectedEnquiry.enquiryType)
+								)}>
+									{selectedEnquiry.helpType || selectedEnquiry.enquiryType || 'General'}
+								</span>
+								<span className="text-sm text-gray-500">
+									{formatDate(selectedEnquiry.createdAt || selectedEnquiry.date)}
+								</span>
+							</div>
+						</div>
+
+						<div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+							<div className="space-y-4">
+								<div className="flex items-start gap-3">
+									<IconUser size={20} className="text-gray-400 mt-0.5" />
+									<div>
+										<p className="text-sm font-medium text-gray-500">Full Name</p>
+										<p className="text-gray-900">{selectedEnquiry.fullName || selectedEnquiry.name || 'N/A'}</p>
+									</div>
+								</div>
+								
+								<div className="flex items-start gap-3">
+									<IconMail size={20} className="text-gray-400 mt-0.5" />
+									<div>
+										<p className="text-sm font-medium text-gray-500">Email</p>
+										<p className="text-gray-900">{selectedEnquiry.email || 'N/A'}</p>
+									</div>
+								</div>
+
+								<div className="flex items-start gap-3">
+									<IconPhone size={20} className="text-gray-400 mt-0.5" />
+									<div>
+										<p className="text-sm font-medium text-gray-500">Phone Number</p>
+										<p className="text-gray-900">{selectedEnquiry.phoneNumber || selectedEnquiry.phone || 'N/A'}</p>
+									</div>
+								</div>
+							</div>
+
+							<div className="space-y-4">
+								{selectedEnquiry.subject && (
+									<div className="flex items-start gap-3">
+										<IconMessageCircle size={20} className="text-gray-400 mt-0.5" />
+										<div>
+											<p className="text-sm font-medium text-gray-500">Subject</p>
+											<p className="text-gray-900">{selectedEnquiry.subject}</p>
+										</div>
+									</div>
+								)}
+
+								{selectedEnquiry.company && (
+									<div className="flex items-start gap-3">
+										<IconUser size={20} className="text-gray-400 mt-0.5" />
+										<div>
+											<p className="text-sm font-medium text-gray-500">Company</p>
+											<p className="text-gray-900">{selectedEnquiry.company}</p>
+										</div>
+									</div>
+								)}
+
+								{selectedEnquiry.budget && (
+									<div className="flex items-start gap-3">
+										<IconMessageCircle size={20} className="text-gray-400 mt-0.5" />
+										<div>
+											<p className="text-sm font-medium text-gray-500">Budget</p>
+											<p className="text-gray-900">{selectedEnquiry.budget}</p>
+										</div>
+									</div>
+								)}
+							</div>
+						</div>
+
+						{selectedEnquiry.message && (
+							<div className="mb-6">
+								<h3 className="text-lg font-semibold text-gray-900 mb-3">Message</h3>
+								<div className="bg-gray-50 rounded-lg p-4">
+									<p className="text-gray-700 whitespace-pre-wrap">{selectedEnquiry.message}</p>
+								</div>
+							</div>
+						)}
+
+						{selectedEnquiry.attachment && (
+							<div className="mb-6">
+								<h3 className="text-lg font-semibold text-gray-900 mb-3">Attachment</h3>
+								<div className="bg-gray-50 rounded-lg p-4">
+									<a 
+										href={selectedEnquiry.attachment} 
+										target="_blank" 
+										rel="noopener noreferrer"
+										className="text-blue-600 hover:text-blue-800 underline"
+									>
+										View Attachment
+									</a>
+								</div>
+							</div>
+						)}
+
+						{/* <div className="flex justify-end gap-3 pt-4 border-t border-gray-200">
+							<button
+								onClick={() => setIsPopupOpen(false)}
+								className="px-4 py-2 text-gray-600 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors"
+							>
+								Close
+							</button>
+							<button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+								Mark as Handled
+							</button>
+						</div> */}
+					</div>
+				)}
+			</PopupOverlayWhite>
+			</>
+			)}
+		</div>
+	)
+}

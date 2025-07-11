@@ -15,7 +15,12 @@ export async function loader({ request }) {
       return redirect(Routespath.signin);
     }
 
-    return Response.json({ user: session.get("user") });
+    let user = session.get("user");
+    if (user && user.role === "admin") {
+      return redirect(Routespath.admin);
+    }
+
+    return Response.json({ user: user });
 }
 
 export default function DashboardPage() {

@@ -43,5 +43,20 @@ export const useContactService = () => {
 		}
 	}
 
-	return { createContact, createMeetingEnquiry, createOthers };
+	const getAllEnquiries = async({ user }) => {
+		try {
+			const res = await httpservice.get('/contacts/get-all',{
+				headers: {
+					"Content-Type": "application/json",
+					"Authorization": user?.token ? `Bearer ${user.token}` : ''
+				}
+			});
+			return res;
+		} catch (error) {
+			console.log(error);
+			return false;
+		}
+	}
+
+	return { createContact, createMeetingEnquiry, createOthers, getAllEnquiries };
 }

@@ -120,7 +120,7 @@ export default function SignIn() {
               <div className="w-full lg:w-3/5 flex flex-col justify-center items-center px-4 pt-16 pb-12 md:py-0">
                 <div className="w-full max-w-md">
                   <h1 className="text-2xl md:text-3xl font-bold mb-8 md:mb-6 pt-8 md:pt-0">
-                      Log in to your account to continue where you left off
+                      Log in to your account to continue
                   </h1>
                   <form onSubmit={handleSubmit}>
                     {/* Email input */}

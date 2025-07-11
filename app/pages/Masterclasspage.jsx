@@ -23,10 +23,10 @@ const Masterclasspage = () => {
           target = "masterclass_0";
           break;
         case "masterclass_motivation":
-          target = "masterclass_1";
+          target = "masterclass_7";
           break;
         case "masterclass_ai_digital":
-          target = "masterclass_2";
+          target = "masterclass_1";
           break;
         case "masterclass_culture_transfer":
           target = "masterclass_3";
@@ -38,10 +38,10 @@ const Masterclasspage = () => {
           target = "masterclass_5";
           break;
         case "masterclass_sales":
-          target = "masterclass_6";
+          target = "masterclass_2";
           break;
         case "masterclass_customer_experience":
-          target = "masterclass_7";
+          target = "masterclass_6";
           break;
         default:
           break;
