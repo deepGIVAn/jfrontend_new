@@ -134,7 +134,7 @@ export default function SignUp() {
           throw new Error(errorData.message || 'Signup failed');
         }
 
-        toast.success("Signup successful!");
+        toast.success("Almost done! Verify your email to finish signup.");
 
         navigate("/signin");
       } catch (error) {
