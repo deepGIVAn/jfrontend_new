@@ -1,6 +1,7 @@
 // import React from 'react'
 // import { AdvancedImage } from "@cloudinary/react";
 // import { getCldImage } from "../../lib/cloud";
+import { AVATAR_URL } from "../../env";
 import { headingShadowSecondStyle } from "../../lib/utils"
 import Button from "../Button";
 
@@ -30,7 +31,7 @@ const AiHeroSection = () => {
               Explore Proven Frameworks and Insights with My Digital Avatar.
               </div>
 						<div>
-							<a href="https://www.avatar.deepgivan.com">
+							<a href={AVATAR_URL}>
 								<Button text="Talk to Dr. Jerome Joseph AI TWIN" size="large" />
 							</a>
 						</div>

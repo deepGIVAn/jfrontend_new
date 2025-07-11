@@ -1,12 +1,13 @@
 // import React from 'react'
 
+import { AVATAR_URL } from "../../env";
 import Button from "../Button"
 import SectionTitle from "../SectionTitle"
 
 const Ready = () => {
   
   const handleBotNavigate = () => {
-    window.location.href = "https://www.avatar.deepgivan.com";
+    window.location.href = AVATAR_URL;
   };
   
   return (

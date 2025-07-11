@@ -12,13 +12,14 @@ import WebLayout from "../layouts/WebLayout";
 import useDeviceType from "../lib/device";
 import WavingBot from "../components/WavingBot";
 import AIAvatarSecond from "../components/homepage/AIAvatarSecond";
+import { AVATAR_URL } from "../env";
 
 export default function Homepage() {
   const { isDesktop } =  useDeviceType();
 
   // Navigation handler for the bot button
   const handleBotNavigate = () => {
-    window.location.href = "https://www.avatar.deepgivan.com";
+    window.location.href = AVATAR_URL;
   };
 
   return (

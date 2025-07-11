@@ -4,11 +4,11 @@
 import AnimatedTitle from "../AnimatedTitle"
 import SectionTitle from "../SectionTitle"
 import Button from "../Button"
+import { AVATAR_URL } from "../../env";
 
 const InteracttoAi = () => {
-  
   const handleBotNavigate = () => {
-    window.location.href = "https://www.avatar.deepgivan.com";
+    window.location.href = AVATAR_URL;
   };
   
   return (

@@ -1,4 +1,7 @@
-// import React from 'react'
+import React, { useRef } from "react";
+import { useScroll, useTransform, motion } from "motion/react";
+import Button from "../Button";
+import { AVATAR_URL, FRONTEND_URL } from "../../env";
 
 export default function AIAvatarSecond() {
   return (
@@ -17,7 +20,7 @@ export default function AIAvatarSecond() {
         // }
       >
         <img
-          src="http://www.deepgivan.com/images/jerome_animation.png"
+          src={`${FRONTEND_URL}/images/jerome_animation.png`}
           alt="hero"
           // height={720}
           width={1400}
@@ -30,10 +33,6 @@ export default function AIAvatarSecond() {
     </>
   )
 }
-
-import React, { useRef } from "react";
-import { useScroll, useTransform, motion } from "motion/react";
-import Button from "../Button";
 
 const ContainerScroll = ({
   titleComponent,
@@ -65,7 +64,7 @@ const ContainerScroll = ({
   const translate = useTransform(scrollYProgress, [0, 1], [0, -100]);
 
   const handleBotNavigate = () => {
-    window.location.href = "https://www.avatar.deepgivan.com";
+    window.location.href = AVATAR_URL;
   };
 
   return (

@@ -6,6 +6,7 @@ import { useGSAP } from "@gsap/react";
 // import { ScrollTrigger } from "gsap/ScrollTrigger"
 // import { ScrollTrigger } from "gsap/all";
 import { useRef } from "react";
+import { AVATAR_URL } from "../../env";
 // gsap.registerPlugin(ScrollTrigger);
 
 const AIAvatar = () => {
@@ -104,7 +105,7 @@ const AIAvatar = () => {
   }, { scope: containerRef });
 
   const handleBotNavigate = () => {
-    window.location.href = "https://www.avatar.deepgivan.com";
+    window.location.href = AVATAR_URL;
   };
 
   return (
