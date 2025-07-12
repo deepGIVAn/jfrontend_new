@@ -8,6 +8,7 @@ import {
 } from "@remix-run/react";
 import LenisProvider from "./components/LenisProvider";
 import ReduxProvider from "./components/ReduxProvider";
+import APIInitializer from "./components/APIInitializer";
 import { Toaster } from "sonner";
 
 import "./tailwind.css";
@@ -40,7 +41,9 @@ export function Layout({ children }) {
       </head>
       <body>
         <ReduxProvider>
-          <LenisProvider>{children}</LenisProvider>
+          <APIInitializer>
+            <LenisProvider>{children}</LenisProvider>
+          </APIInitializer>
           {/* Remove ScrollRestoration as we're handling it with Lenis */}
           {/* <ScrollRestoration /> */}
           <Toaster

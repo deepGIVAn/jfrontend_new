@@ -4,7 +4,7 @@ import { IconEye, IconFilter, IconChevronDown, IconMail, IconPhone, IconUser, Ic
 import PopupOverlayWhite from "../../components/common/PopupOverlayWhite";
 import clsx from "clsx";
 import { useContactService } from "../../services/contactService";
-import { format, parseISO } from "date-fns";
+import { format, parseISO, startOfDay, endOfDay, startOfWeek, endOfWeek, startOfMonth, endOfMonth, subDays, subWeeks, subMonths, isWithinInterval } from "date-fns";
 
 export default function AdminEnquiresPage() {
 	// Define enquiry type arrays first
@@ -22,18 +22,22 @@ export default function AdminEnquiresPage() {
 	const [isPopupOpen, setIsPopupOpen] = useState(false);
 	const [filterType, setFilterType] = useState(enquiryAll);
 	const [isFilterDropdownOpen, setIsFilterDropdownOpen] = useState(false);
+	const [dateFilter, setDateFilter] = useState('all');
+	const [isDateFilterDropdownOpen, setIsDateFilterDropdownOpen] = useState(false);
 
 	useEffect(() => {
 		async function getEnq() {
 			setIsLoading(true);
 			try {
 				const response = await getAllEnquiries({user});
-				console.log('API Response:', response); // Debug log
+				// console.log('API Response:', response); // Debug log
 				if (response?.status === 200) {
 					// Ensure we're setting an array
 					const data = response?.data;
 					if (data && Array.isArray(data?.data)) {
 						setEnquiries(data.data);
+						// Debug: Log all enquiry types to see what we're getting
+						// console.log('Enquiry types from backend:', data.data.map(enq => ({ id: enq._id, type: enq.type })));
 					} else {
 						setEnquiries([]); 
 					}
@@ -47,10 +51,10 @@ export default function AdminEnquiresPage() {
 				setIsLoading(false);
 			}
 		}
-		if (enquiries.length == 0){
+		if (enquiries.length == 0) {
 			getEnq();
 		}
-	},[])
+	}, [])
 
 	// Filter options based on enquiry types
 	const filterOptions = [
@@ -61,13 +65,109 @@ export default function AdminEnquiresPage() {
 		{ value: enquiryFreeGifts, label: "Free Gifts Enquiries" },
 	];
 
-	// Filter enquiries based on selected type
-	const filteredEnquiries = Array.isArray(enquiries) ? enquiries.filter(enquiry => {
-		if (filterType === enquiryAll) return true;
+	// Date filter options
+	const dateFilterOptions = [
+		{ value: 'all', label: 'All Time' },
+		{ value: 'today', label: 'Today' },
+		{ value: 'yesterday', label: 'Yesterday' },
+		{ value: 'this_week', label: 'This Week' },
+		{ value: 'last_week', label: 'Last Week' },
+		{ value: 'this_month', label: 'This Month' },
+		{ value: 'last_month', label: 'Last Month' },
+		{ value: 'last_7_days', label: 'Last 7 Days' },
+		{ value: 'last_30_days', label: 'Last 30 Days' },
+		{ value: 'last_90_days', label: 'Last 90 Days' },
+	];
+
+	// Helper function to parse dates safely
+	const parseDate = (dateString) => {
+		if (!dateString) return null;
+		try {
+			return parseISO(dateString);
+		} catch {
+			return null;
+		}
+	};
+
+	// Function to check if a date matches the filter using date-fns
+	const isDateInRange = (dateString, filter) => {
+		if (filter === 'all') return true;
 		
-		// Check if the enquiry's type is included in the selected filter array
-		const enquiryType = enquiry.helpType || enquiry.enquiryType || enquiry.type || 'default';
-		return filterType.includes(enquiryType.toLowerCase());
+		const date = parseDate(dateString);
+		if (!date) return false;
+		
+		const now = new Date();
+		const today = startOfDay(now);
+		
+		switch (filter) {
+			case 'today': {
+				return date >= today;
+			}
+			case 'yesterday': {
+				const yesterday = startOfDay(subDays(now, 1));
+				const yesterdayEnd = endOfDay(subDays(now, 1));
+				return isWithinInterval(date, { start: yesterday, end: yesterdayEnd });
+			}
+			case 'this_week': {
+				const weekStart = startOfWeek(now);
+				return date >= weekStart;
+			}
+			case 'last_week': {
+				const lastWeekStart = startOfWeek(subWeeks(now, 1));
+				const lastWeekEnd = endOfWeek(subWeeks(now, 1));
+				return isWithinInterval(date, { start: lastWeekStart, end: lastWeekEnd });
+			}
+			case 'this_month': {
+				const monthStart = startOfMonth(now);
+				return date >= monthStart;
+			}
+			case 'last_month': {
+				const lastMonthStart = startOfMonth(subMonths(now, 1));
+				const lastMonthEnd = endOfMonth(subMonths(now, 1));
+				return isWithinInterval(date, { start: lastMonthStart, end: lastMonthEnd });
+			}
+			case 'last_7_days': {
+				const sevenDaysAgo = subDays(today, 7);
+				return date >= sevenDaysAgo;
+			}
+			case 'last_30_days': {
+				const thirtyDaysAgo = subDays(today, 30);
+				return date >= thirtyDaysAgo;
+			}
+			case 'last_90_days': {
+				const ninetyDaysAgo = subDays(today, 90);
+				return date >= ninetyDaysAgo;
+			}
+			default:
+				return true;
+		}
+	};
+
+	// Filter enquiries based on selected type and date
+	const filteredEnquiries = Array.isArray(enquiries) ? enquiries.filter(enquiry => {
+		// Type filter
+		let typeMatch = true;
+		if (JSON.stringify(filterType) !== JSON.stringify(enquiryAll)) {
+			const enquiryType = enquiry.type || 'default';
+			const normalizedType = enquiryType.toLowerCase().trim();
+			typeMatch = filterType.includes(normalizedType);
+		}
+		
+		// Date filter
+		const dateMatch = isDateInRange(enquiry.createdAt || enquiry.date, dateFilter);
+		
+		// Debug log to see what's being compared
+		// console.log('Filtering:', { 
+		// 	enquiryType: enquiry.type, 
+		// 	filterType, 
+		// 	typeMatch,
+		// 	date: enquiry.createdAt || enquiry.date,
+		// 	dateFilter,
+		// 	dateMatch,
+		// 	finalResult: typeMatch && dateMatch
+		// });
+		
+		return typeMatch && dateMatch;
 	}) : [];
 
 	const handleViewDetails = (enquiry) => {
@@ -83,15 +183,6 @@ export default function AdminEnquiresPage() {
 			return format(date, 'MMM dd, yyyy • hh:mm a');
 		} catch {
 			return "N/A";
-		}
-	};
-
-	const parseDate = (dateString) => {
-		if (!dateString) return null;
-		try {
-			return parseISO(dateString);
-		} catch {
-			return null;
 		}
 	};
 
@@ -115,38 +206,75 @@ export default function AdminEnquiresPage() {
 					<p className="text-gray-600 mt-1">Manage and view all customer enquiries</p>
 				</div>
 				
-				{/* Filter Dropdown */}
-				<div className="relative">
-					<button
-						onClick={() => setIsFilterDropdownOpen(!isFilterDropdownOpen)}
-						className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
-					>
-						<IconFilter size={18} />
-						<span className="text-sm font-medium">
-							{filterOptions.find(opt => JSON.stringify(opt.value) === JSON.stringify(filterType))?.label || "All Enquiries"}
-						</span>
-						<IconChevronDown size={16} className={`transition-transform ${isFilterDropdownOpen ? 'rotate-180' : ''}`} />
-					</button>
-					
-					{isFilterDropdownOpen && (
-						<div className="absolute right-0 mt-2 w-60 bg-white border border-gray-200 rounded-lg shadow-lg z-10">
-							{filterOptions.map((option) => (
-								<button
-									key={JSON.stringify(option.value)}
-									onClick={() => {
-										setFilterType(option.value);
-										setIsFilterDropdownOpen(false);
-									}}
-									className={clsx(
-										"w-full text-left px-4 py-2 text-sm hover:bg-gray-50 transition-colors first:rounded-t-lg last:rounded-b-lg",
-										JSON.stringify(filterType) === JSON.stringify(option.value) ? "bg-blue-50 text-blue-700 font-medium" : "text-gray-700"
-									)}
-								>
-									{option.label}
-								</button>
-							))}
-						</div>
-					)}
+				{/* Filter Controls */}
+				<div className="flex items-center gap-3">
+					{/* Date Filter Dropdown */}
+					<div className="relative">
+						<button
+							onClick={() => setIsDateFilterDropdownOpen(!isDateFilterDropdownOpen)}
+							className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+						>
+							<IconCalendar size={18} />
+							<span className="text-sm font-medium">
+								{dateFilterOptions.find(opt => opt.value === dateFilter)?.label || "All Time"}
+							</span>
+							<IconChevronDown size={16} className={`transition-transform ${isDateFilterDropdownOpen ? 'rotate-180' : ''}`} />
+						</button>
+						
+						{isDateFilterDropdownOpen && (
+							<div className="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-lg z-10 max-h-64 overflow-y-auto">
+								{dateFilterOptions.map((option) => (
+									<button
+										key={option.value}
+										onClick={() => {
+											setDateFilter(option.value);
+											setIsDateFilterDropdownOpen(false);
+										}}
+										className={clsx(
+											"w-full text-left px-4 py-2 text-sm hover:bg-gray-50 transition-colors first:rounded-t-lg last:rounded-b-lg",
+											dateFilter === option.value ? "bg-purple-50 text-purple-700 font-medium" : "text-gray-700"
+										)}
+									>
+										{option.label}
+									</button>
+								))}
+							</div>
+						)}
+					</div>
+
+					{/* Type Filter Dropdown */}
+					<div className="relative">
+						<button
+							onClick={() => setIsFilterDropdownOpen(!isFilterDropdownOpen)}
+							className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+						>
+							<IconFilter size={18} />
+							<span className="text-sm font-medium">
+								{filterOptions.find(opt => JSON.stringify(opt.value) === JSON.stringify(filterType))?.label || "All Enquiries"}
+							</span>
+							<IconChevronDown size={16} className={`transition-transform ${isFilterDropdownOpen ? 'rotate-180' : ''}`} />
+						</button>
+						
+						{isFilterDropdownOpen && (
+							<div className="absolute right-0 mt-2 w-60 bg-white border border-gray-200 rounded-lg shadow-lg z-10">
+								{filterOptions.map((option) => (
+									<button
+										key={JSON.stringify(option.value)}
+										onClick={() => {
+											setFilterType(option.value);
+											setIsFilterDropdownOpen(false);
+										}}
+										className={clsx(
+											"w-full text-left px-4 py-2 text-sm hover:bg-gray-50 transition-colors first:rounded-t-lg last:rounded-b-lg",
+											JSON.stringify(filterType) === JSON.stringify(option.value) ? "bg-blue-50 text-blue-700 font-medium" : "text-gray-700"
+										)}
+									>
+										{option.label}
+									</button>
+								))}
+							</div>
+						)}
+					</div>
 				</div>
 			</div>
 
@@ -290,9 +418,9 @@ export default function AdminEnquiresPage() {
 											<IconMail size={48} className="text-gray-300 mb-4" />
 											<p className="text-lg font-medium">No enquiries found</p>
 											<p className="text-sm">
-												{filterType === enquiryAll 
+												{JSON.stringify(filterType) === JSON.stringify(enquiryAll) && dateFilter === 'all'
 													? "No enquiries have been submitted yet." 
-													: `No enquiries found for "${filterOptions.find(opt => JSON.stringify(opt.value) === JSON.stringify(filterType))?.label}".`
+													: `No enquiries found for the selected filters.`
 												}
 											</p>
 										</div>
