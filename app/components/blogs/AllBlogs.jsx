@@ -68,8 +68,8 @@ export default function AllBlogs() {
 			.filter(item => {
 				if (!searchTerm) return true;
 				return (
-					item.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-					item.text.toLowerCase().includes(searchTerm.toLowerCase()) ||
+					(item.title && item.title.toLowerCase().includes(searchTerm.toLowerCase())) ||
+					(item.description && item.description.toLowerCase().includes(searchTerm.toLowerCase())) ||
 					(item.category && item.category.toLowerCase().includes(searchTerm.toLowerCase()))
 				);
 			});
