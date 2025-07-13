@@ -312,7 +312,11 @@ const CardItem = ({item, index, activeButton, openPopup}) => {
 								<Button text="Buy now" size="small" customclassName="opacity-50 cursor-not-allowed disabled no-pointer-events" />
 							</>:<>
 								{activeButton == 'book' ? <>
-									<Button text="Buy now" size="small" onClick={() => openPopup(item)} />
+									{item?.title.includes('Ultimate Personal Brand Checklist') ? <>
+										<Button text="Download for free" size="small" onClick={() => openPopup(item)} />
+									</> : <>
+										<Button text="Buy now" size="small" onClick={() => openPopup(item)} />
+									</> }
 								</>: 
 								<>
 									<Link to={`/order/${item._id}`} prefetch="intent">

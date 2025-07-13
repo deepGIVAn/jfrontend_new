@@ -36,7 +36,7 @@ export default function BookDescriptionPopup({book}) {
 					)}
 					{(book.title == "Ultimate Personal Brand Checklist") && (
 						<Link to={`/personalbrandcoaching?download_checklist=true`} prefetch="intent">
-							<Button text="Buy e-book (PDF)" size="small" />
+							<Button text="Download for free" size="small" />
 						</Link>
 					)}
 					{book?.amazonLink && (

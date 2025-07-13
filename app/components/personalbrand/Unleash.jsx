@@ -32,7 +32,10 @@ const Unleash = () => {
 				<div className="overflow-hidden rounded-xl md:rounded-3xl bg-white/20 p-1.5 md:p-2.5 relative max-w-5xl 2xl:max-w-6xl m-auto z-[5]">
 					<img src="/images/jerome_action_one.jpg" alt="" className="w-full h-full object-cover m-auto rounded-lg md:rounded-2xl opacity-80" />
 					<div className="absolute top-[50%] left-[50%] transform translate-x-[-50%] translate-y-[-50%]">
-						<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-4 md:p-6" onClick={()=>openPopup('https://res.cloudinary.com/jeromedev/video/upload/v1744566574/videos/DR._JEROME_JOSEPH_SHOWREEL_20231_f8igp4.mp4')} >
+						<button 
+							className="rounded-full bg-white hover:bg-[#f1f1f1] p-4 md:p-6" 
+							onClick={()=>openPopup('https://res.cloudinary.com/jeromeupdate/video/upload/v1750277438/DR._JEROME_JOSEPH_SHOWREEL_20231_f8igp4_z0rv7m.mp4')}
+						>
 							<IconPlayerPlayFilled className="text-black hidden md:block" size={32}/>
 							<IconPlayerPlayFilled className="text-black block md:hidden" size={20}/>
 						</button>
@@ -40,7 +43,7 @@ const Unleash = () => {
 				</div>
 			</div>
 			<PopupOverlay isOpen={isVideoPopupOpen} onClose={() => closeVideoPopup()} >
-				<div className="w-full h-[100vh] flex items-center justify-center">
+				<div className="w-full p-2 pb-0 flex items-center justify-center">
 						<div className="max-w-4xl aspect-video">
 							<video
 								src={isVideoPopupOpen}

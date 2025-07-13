@@ -88,7 +88,7 @@ const Recognition = () => {
 						</div>
 				</div>
 			</div>
-			<img src="/images/recognition_left.png" alt="" className="absolute left-0 top-[-10rem] z-[5]" />
+			<img src="/images/recognition_left.png" alt="" className="absolute left-0 top-[-10rem] z-[10]" />
 			<div className="w-full py-[2rem] pb-[70px] overflow-x-hidden">
 				<div className="max-w-6xl 2xl:max-w-[1440px] m-auto px-4 xl:px-0">
 					<Swiper

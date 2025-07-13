@@ -77,7 +77,7 @@ const ChallengesSolved = () => {
 					<div className="text-md md:text-xl text-white/80 font-medium text-center mb-6 md:mb-10">
 						Don&apos;t let challenges hold you back. Let&apos;s transform your obstacles into stepping stones for success!
 					</div>
-					<a href="mailto:info@theglobalbrandacademy.com"><Button size="large" text="Contact Us for Solutions" /></a>
+					<a href="mailto:jerome@jeromejoseph.com"><Button size="large" text="Contact Us for Solutions" /></a>
 				</div>
 			</div>
 		</div>

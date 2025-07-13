@@ -45,7 +45,7 @@ const WhyChoose = () => {
               <img src="/images/about_why_choose3.jpg" alt="" className="w-full object-cover h-full aspect-square md:aspect-auto" />
               <div className="absolute w-full h-full top-0 left-0 p-4 md:p-6 md:pe-24">
                 <div className="text-md md:!text-xl font-semibold mb-2">Thought Leadership</div>
-                <div className="opacity-60 text-xs md:text-sm">Ranked Numnber 2 in the World in 2022 and recognized among the top branding experts worldwide, Dr. Jerome&apos;s contributions to strategy, culture, and personal branding are widely acclaimed in both corporate and entrepreneurial circles.</div>
+                <div className="opacity-60 text-xs md:text-sm">Ranked Number 2 in the World in 2022 and recognized among the top branding experts worldwide, Dr. Jerome&apos;s contributions to strategy, culture, and personal branding are widely acclaimed in both corporate and entrepreneurial circles.</div>
               </div>
             </div>
             </AnimatedBorderWrapper>

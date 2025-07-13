@@ -53,7 +53,7 @@ const Features = [
   {
     title: "CEO-Level Insights",
     description:
-      "Former CEO of a public-listed agency, bridging strategy with execution.",
+      "Former CEO of a publicly-listed agency, bridging strategy with execution.",
     icon: (
       <img
         src="/svg/fluent_arrow-growth-20-filled.svg"

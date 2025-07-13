@@ -6,17 +6,17 @@ import SectionTitle from "../SectionTitle"
 
 const TechnicalSteps = [
 	{
-		icon: <img src="/svg/meeting_audio.svg" className="h-10" />,
+		icon: <img src="/svg/meeting_audio.svg" alt="" className="h-10" />,
 		title: "Audio/Visual Equipment",
 		description: "Recommended microphones, projectors, and sound systems.",
 	},
 	{
-		icon: <img src="/svg/meeting_mic.svg" className="h-10" />,
+		icon: <img src="/svg/meeting_mic.svg" alt="" className="h-10" />,
 		title: "Stage Setup",
 		description: "Ideal stage dimensions, lighting preferences, and seating arrangements.",
 	},
 	{
-		icon: <img src="/svg/meeting_wifi.svg" className="h-10" />,
+		icon: <img src="/svg/meeting_wifi.svg" alt="" className="h-10" />,
 		title: "Connectivity Needs",
 		description: "Internet access and backup equipment details.",
 	},
@@ -51,7 +51,9 @@ const Technical = () => {
 					))}
 				</div>
 				<div className="flex flex-col justify-center items-center">
-					<Button text="View Technical Requirements" size="large"/>
+					<a href="/assets/technical-requirements.pdf" download target="_blank" rel="noreferrer">
+						<Button text="View Technical Requirements" size="large"/>
+					</a>
 				</div>
 			</div>
 			<img src="/images/meeting_technical.png" alt="" className="absolute top-[-13rem] left-0" />

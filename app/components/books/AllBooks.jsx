@@ -46,7 +46,12 @@ const BookCard = ({item, openPopup}) => {
 							{/* <Link to={`/order/${item._id}`} prefetch="intent">
 								<Button text="Buy now" size="small" />
 							</Link> */}
-							<Button text="Buy now" size="small" onClick={() => openPopup(item)} />
+							{item?.title.includes('Ultimate Personal Brand Checklist') ? <>
+								<Button text="Download for free" size="small" onClick={() => openPopup(item)} />
+							</> : <>
+								<Button text="Buy now" size="small" onClick={() => openPopup(item)} />
+							</>}
+							{/* <Button text="Buy now" size="small" onClick={() => openPopup(item)} /> */}
 						</>}
 						{item?.soldOut ? <>
 						</>:<>

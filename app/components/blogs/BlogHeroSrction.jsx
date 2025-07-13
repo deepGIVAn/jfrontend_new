@@ -1,6 +1,6 @@
-// import React from 'react'
-
 import { headingShadowSecondStyle } from "../../lib/utils";
+import { BlogsData } from "../../data/blogs";
+import { Link } from "@remix-run/react";
 
 export default function BlogHeroSrction() {
 	return (
@@ -20,35 +20,52 @@ export default function BlogHeroSrction() {
 					</div>
 					<div className="flex justify-between flex-col md:flex-row w-full mt-4 md:mt-8 gap-8">
 						<div className="rounded-xl md:rounded-2xl overflow-hidden relative md:flex-grow">
-							<img src="/images/blog_1.png" alt="" className="h-[46vh] md:h-full w-full object-cover" />
-							<div className="absolute left-4 md:left-6 bottom-4 md:bottom-6 pe-4 md:pe-24">
-								<p className="font-medium mb-2 text-xl">Power through personal growth goals</p>
-								<p className="line-clamp-2 text-sm opacity-60">Personal growth is one of our deepest human needs. When we don&apos;t commit to a personal growth plan, we stay stagnant or become trapped by our limiting beliefs. However, we can&apos;t just say we want to grow and leave it at that. We…</p>
-							</div>
+							<Link to={`/blog/${BlogsData[0].slug}`}>
+								<img src={BlogsData[0].imageUrl} alt="" className="h-[46vh] md:h-full w-full object-cover" />
+								<div className="absolute left-0 bottom-0 p-6 md:pt-20 md:pe-24 bg-gradient-to-b from-transparent to-dark-100">
+									<p className="font-medium mb-2 text-xl">{BlogsData[0].title}</p>
+									<p className="line-clamp-2 text-sm opacity-60">{BlogsData[0].description}</p>
+								</div>
+							</Link>
 						</div>
 						<div className="flex flex-col justify-between h-full md:w-2/5 md:flex-shrink-0 items-start gap-4">
 							<div className="flex flex-row gap-6">
-								<img src="images/blog_2.png" alt="" className="rounded-xl" />
+								<Link to={`/blog/${BlogsData[1].slug}`}>
+									<img src={BlogsData[1].imageUrl} alt="" className="rounded-xl min-w-44 h-28 object-cover" />
+								</Link>
 								<div className="flex flex-col gap-3 text-lg">
-									<p>The power of passive income</p>
-									<p className="line-clamp-2 text-sm opacity-60">Entrepreneurs excel at creating solutions to big problems, but they all seem to struggle with scaling a business. Work stress: We&apos;ve all felt it, especially in
-									today&apos;s environment. Working from home</p>
+									<Link to={`/blog/${BlogsData[1].slug}`}>
+										<p>{BlogsData[1].title}</p>
+									</Link>
+									<p className="line-clamp-2 text-sm opacity-60">
+										{BlogsData[1].description}
+									</p>
 								</div>
 							</div>
 							<div className="flex flex-row gap-6">
-								<img src="images/blog_3.png" alt="" className="rounded-xl" />
+								<Link to={`/blog/${BlogsData[2].slug}`}>
+									<img src={BlogsData[2].imageUrl} alt="" className="rounded-xl min-w-44 h-28 object-cover" />
+								</Link>
 								<div className="flex flex-col gap-3 text-lg">
-									<p>Your guide to sleep supplements</p>
-									<p className="line-clamp-2 text-sm opacity-60">Entrepreneurs excel at creating solutions to big problems, but they all seem to struggle with scaling a business. Work stress: We&apos;ve all felt it, especially in
-									today&apos;s environment. Working from home</p>
+									<Link to={`/blog/${BlogsData[2].slug}`}>
+										<p>{BlogsData[2].title}</p>
+									</Link>
+									<p className="line-clamp-2 text-sm opacity-60">
+										{BlogsData[2].description}
+									</p>
 								</div>
 							</div>
 							<div className="flex flex-row gap-6">
-								<img src="images/blog_4.png" alt="" className="rounded-xl" />
+								<Link to={`/blog/${BlogsData[3].slug}`}>
+									<img src={BlogsData[3].imageUrl} alt="" className="rounded-xl min-w-44 h-28 object-cover" />
+								</Link>
 								<div className="flex flex-col gap-3 text-lg">
-									<p>How to deal with work stress</p>
-									<p className="line-clamp-2 text-sm opacity-60">Entrepreneurs excel at creating solutions to big problems, but they all seem to struggle with scaling a business. Work stress: We&apos;ve all felt it, especially in
-									today&apos;s environment. Working from home</p>
+									<Link to={`/blog/${BlogsData[3].slug}`}>
+										<p>{BlogsData[3].title}</p>
+									</Link>
+									<p className="line-clamp-2 text-sm opacity-60">
+										{BlogsData[3].description}
+									</p>
 								</div>
 							</div>
 						</div>

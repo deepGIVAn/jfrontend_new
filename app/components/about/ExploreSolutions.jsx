@@ -7,7 +7,7 @@ import Button from "../Button"
 
 const ExploreSolutions = () => {
   return (
-    <div className="w-full bg-dark-100 text-white relative">
+    <div className="w-full bg-dark-100 text-white">
       <div className="max-w-6xl 2xl:max-w-[1440px] m-auto !pt-[0px] py-[30px] md:!pt-[70px] md:py-[70px]">
         <div className="max-w-5xl 2xl:max-w-6xl m-auto px-4 xl:px-0">
           <SectionTitle
@@ -33,7 +33,7 @@ const ExploreSolutions = () => {
             <div className="absolute left-3 md:left-5 bottom-3 md:bottom-5 font-semibold text-lg md:text-xl">Advisory</div>
           </Link>
         </div>
-        <div className="flex justify-center flex-col items-center mt-7 md:mt-14">
+        <div className="flex justify-center flex-col items-center mt-7 md:mt-14 relative z-[20]">
           <Link to={`${Routespath.contact}`} prefetch="intent"><Button text="Reach out now!" size="large"/></Link>
         </div>
       </div>

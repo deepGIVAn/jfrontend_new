@@ -35,7 +35,7 @@ export default function AllVideos() {
 
 	return (
 	<div className="bg-dark-100">
-		<div className="max-w-7xl 2xl:max-w-[1600px] m-auto px-4 xl:px-0 mb-10">
+		<div className="max-w-7xl 2xl:max-w-[1600px] m-auto px-4 xl:px-0 mb-10 overflow-hidden">
 			<div className="flex justify-between mb-0 md:mb-4">
 				<SectionTitle
 					text="Videos"
@@ -64,8 +64,8 @@ export default function AllVideos() {
 					onSwiper={(swiper) => {
 						swiperRef.current = swiper;
 					}}
-					spaceBetween={28}
-					slidesPerView={2.9}
+					// spaceBetween={28}
+					// slidesPerView={2.9}
 					breakpoints={{
 						320: {
 							slidesPerView: 1,
@@ -103,7 +103,7 @@ export default function AllVideos() {
 				text="Shorts"
 				className="text-white sf-inter-heading !text-start text-xl md:text-3xl font-bold pb-2"
 			/>
-			<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-8 mt-4">
+			<div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-8 mt-4">
 				{Shorts.map((item, index)=>(
 					<div key={`short_${index}`}>
 						<ShortsCard item={item} />
@@ -116,7 +116,7 @@ export default function AllVideos() {
 				text="Reels"
 				className="text-white sf-inter-heading !text-start text-xl md:text-3xl font-bold pb-2"
 			/>
-			<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-8 mt-4">
+			<div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-8 mt-4">
 				{Reels.map((item, index)=>(
 					<div key={`reel_${index}`}>
 						<ReelsCard item={item} openPopup={openPopup} />
@@ -150,7 +150,7 @@ const ReelsCard = ({item, openPopup}) => {
 			<div className="rounded-2xl p-0 md:p-0 2xl:p-0 bg-dark-100 bg-gradient-to-t from-[rgba(55,58,77,0.6)] to-dark-100 w-full relative">
 				<img src={`/images/reels_thumbnail/${item.source}.avif`} alt={item.source} className="w-full h-auto rounded-2xl" />
 				<div className="absolute top-[50%] left-[50%] transform translate-x-[-50%] translate-y-[-50%]">
-					<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-4" onClick={()=>openPopup(`https://jeromebucketforasset.s3.ap-south-1.amazonaws.com/reels/${item.source.replace(/\s+/g, '+')}.mp4`)} >
+					<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-3 md:p-4" onClick={()=>openPopup(`https://jeromebucketforasset.s3.ap-south-1.amazonaws.com/reels/${item.source.replace(/\s+/g, '+')}.mp4`)} >
 						<IconPlayerPlayFilled className="text-black hidden md:block" size={22} />
 						<IconPlayerPlayFilled className="text-black block md:hidden" size={20}/>
 					</button>

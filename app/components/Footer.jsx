@@ -31,10 +31,10 @@ export default function Footer() {
                 autonomous negotiations
               </div> */}
             </div>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-[30px] md:gap-8">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-[10px] md:gap-4 gap-y-8">
               <div>
                 <div className="text-md md:text-lg font-bold">Expertise</div>
-                <ul className="flex flex-col mt-[20px] text-sm md:text-sm gap-[16px] md:gap-[16px]">
+                <ul className="flex flex-col mt-[20px] text-sm md:text-sm gap-[10px] md:gap-[16px]">
                   <li><Link to={Routespath.keynotes} className="opacity-70 hover:opacity-100 capitalize">Keynotes</Link></li>
                   <li><Link to={Routespath.masterclasses}  className="opacity-70 hover:opacity-100 capitalize">Masterclasses</Link></li>
                   <li><Link to={Routespath.personalbrandcoaching}  className="opacity-70 hover:opacity-100 capitalize">Personal brand coaching</Link></li>
@@ -42,8 +42,17 @@ export default function Footer() {
                 </ul>
               </div>
               <div>
+                <div className="text-md md:text-lg font-bold">Knowledge hub</div>
+                <ul className="flex flex-col mt-[20px] text-sm md:text-sm gap-[10px] md:gap-[16px]">
+                  <li><Link to={Routespath.books}  className="opacity-70 hover:opacity-100">Books</Link></li>
+                  <li><Link to={Routespath.blogs}  className="opacity-70 hover:opacity-100">Blogs</Link></li>
+                  <li><Link to={Routespath.podcasts}  className="opacity-70 hover:opacity-100">Podcasts</Link></li>
+                  <li><Link to={Routespath.vlogs}  className="opacity-70 hover:opacity-100">Videos</Link></li>
+                </ul>
+              </div>
+              <div>
                 <div className="text-md md:text-lg font-bold">Pages</div>
-                <ul className="flex flex-col mt-[20px] text-sm md:text-sm gap-[16px] md:gap-[16px]">
+                <ul className="flex flex-col mt-[20px] text-sm md:text-sm gap-[10px] md:gap-[16px]">
                   <li><Link to={Routespath.about}  className="opacity-70 hover:opacity-100">About Dr. Jerome Joseph</Link></li>
                   <li><Link to={Routespath.ai}  className="opacity-70 hover:opacity-100">Meet Dr. Jerome AI</Link></li>
                   <li><Link to={Routespath.onlineacademy}  className="opacity-70 hover:opacity-100">Online Academy</Link></li>
@@ -51,77 +60,64 @@ export default function Footer() {
                   <li><Link to={Routespath.contact}  className="opacity-70 hover:opacity-100">Contact us</Link></li>
                 </ul>
               </div>
+              <div className="md:hidden"></div>
               <div>
                 <div className="text-md md:text-lg font-bold">Socials</div>
-                <div className="flex flex-row mt-[20px] gap-[14px]">
+                <div className="flex flex-row mt-[20px] gap-[10px] md:gap-[14px] items-center">
                   <a  target="_blank" rel="noreferrer" href="https://www.instagram.com/jeromebrandguy/">
                     <img
                       src="/svg/insta.svg"
                       alt="instagram"
-                      width={18}
-                      height={18}
                       className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
-                      style={{ width: "18px", height: "18px" }}
+                      style={{ minWidth: "18px", maxWidth: "18px", maxHeight: "18px", alignSelf: "center" }}
                     />
                   </a>
                   <a target="_blank" rel="noreferrer" href="https://www.facebook.com/jeromejoseph">
                     <img
                       src="/svg/facebook.svg"
                       alt="facebook"
-                      width={18}
-                      height={18}
                       className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
-                      style={{ width: "18px", height: "18px" }}
+                      style={{ minWidth: "18px", maxWidth: "18px", maxHeight: "18px", alignSelf: "center" }}
                     />
                   </a>
                   <a  target="_blank" rel="noreferrer" href="https://twitter.com/jeromejoseph">
                     <img
                       src="/svg/twitter.svg"
                       alt="twitter"
-                      width={18}
-                      height={18}
                       className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
-                      style={{ width: "18px", height: "18px" }}
+                      style={{ minWidth: "18px", maxWidth: "18px", maxHeight: "18px", alignSelf: "center" }}
                     />
                   </a>
                   <a target="_blank" rel="noreferrer" href="https://www.tiktok.com/@drjeromejoseph">
                     <img
                       src="/svg/tiktok.svg"
                       alt="tiktok"
-                      width={18}
-                      height={18}
                       className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
-                      style={{ width: "18px", height: "18px" }}
+                      style={{ minWidth: "18px", maxWidth: "18px", maxHeight: "18px", alignSelf: "center" }}
                     />
                   </a>
                   <a  target="_blank" rel="noreferrer" href="https://www.youtube.com/jeromejoseph">
                     <img
                       src="/svg/youtube.svg"
                       alt="youtube"
-                      width={18}
-                      height={18}
                       className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
-                      style={{ width: "18px", height: "18px" }}
+                      style={{ minWidth: "18px", maxWidth: "18px", maxHeight: "18px", alignSelf: "center" }}
                     />
                   </a>
                   <a  target="_blank" rel="noreferrer" href="https://open.spotify.com/show/5QfQitEu5hjcuvQUL9fdd6">
                     <img
                       src="/svg/spotify.svg"
                       alt="spotify"
-                      width={18}
-                      height={18}
                       className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
-                      style={{ width: "18px", height: "18px" }}
+                      style={{ minWidth: "18px", maxWidth: "18px", maxHeight: "18px", alignSelf: "center" }}
                     />
                   </a>
                   <a  target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/jeromebrandguru/">
                     <img
                       src="/svg/linkedin.svg"
                       alt="linkedin"
-                      width={18}
-                      height={18}
                       className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
-                      style={{ width: "18px", height: "18px" }}
+                      style={{ minWidth: "18px", maxWidth: "18px", maxHeight: "18px", alignSelf: "center" }}
                     />
                   </a>
                 </div>

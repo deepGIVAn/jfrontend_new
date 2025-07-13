@@ -220,7 +220,9 @@ export default function Header({user, profile, setProfile}) {
                               </span>
                           </Link>
                         )
-                      }  else {
+                      } else if (index == 6) {
+                        return null;
+                      } else {
                         return (
                           <Link
                             key={`header_desktop1_${index}`}
@@ -475,13 +477,47 @@ export default function Header({user, profile, setProfile}) {
                     })}
 
                     {/* Add Contact Us to mobile nav items only when on Online Academy route */}
-                    {location.pathname === Routespath.onlineacademy && (
+                    {/* {location.pathname === Routespath.onlineacademy && (
                       <div key="header_mobile_contact" className="opacity-80 text-[14px] leading-[28px] py-[12px] border-b-2 border-b-white/10 capitalize">
                         <Link to={Routespath.contact} prefetch="intent">
                           Contact Us
                         </Link>
                       </div>
-                    )}
+                    )} */}
+                    <div className="flex items-center gap-6 pt-6 pb-2">
+                      <a target="_blank" rel="noreferrer" href="https://www.instagram.com/jeromebrandguy/">
+                        <img
+                            src="/svg/insta.svg"
+                            alt="instagram"
+                            className="opacity-80"
+                            style={{ width: "24px", height: "24px" }}
+                        />
+                      </a>
+                      <a target="_blank" rel="noreferrer" href="https://www.tiktok.com/@drjeromejoseph">
+                        <img
+                          src="/svg/tiktok.svg"
+                          alt="tiktok"
+                          className="opacity-80"
+                          style={{ width: "24px", height: "24px" }}
+                        />
+                      </a>
+                      <a target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/jeromebrandguru/">
+                        <img
+                          src="/svg/linkedin.svg"
+                          alt="linkedin"
+                          className="opacity-80"
+                          style={{ width: "24px", height: "24px" }}
+                        />
+                      </a>
+                      <a target="_blank" rel="noreferrer" href="https://www.facebook.com/jeromejoseph">
+                        <img
+                          src="/svg/facebook.svg"
+                          alt="facebook"
+                          className="opacity-80"
+                          style={{ width: "24px", height: "24px" }}
+                        />
+                      </a>
+                    </div>
                   </div>
                   <div className="flex gap-6 items-center pt-6 pb-2 relative z-[100]">
                     {/* Change Contact Us button to Sign In when on Online Academy route */}
@@ -494,30 +530,6 @@ export default function Header({user, profile, setProfile}) {
                         <Button text="Contact us" size="small" />
                       </Link>
                     )}
-                    <img
-                        src="/svg/insta.svg"
-                        alt="instagram"
-                        className="opacity-80"
-                        style={{ width: "24px", height: "24px" }}
-                    />
-                    <img
-                      src="/svg/tiktok.svg"
-                      alt="tiktok"
-                      className="opacity-80"
-                      style={{ width: "24px", height: "24px" }}
-                    />
-                    <img
-                      src="/svg/linkedin.svg"
-                      alt="linkedin"
-                      className="opacity-80"
-                      style={{ width: "24px", height: "24px" }}
-                    />
-                    <img
-                      src="/svg/facebook.svg"
-                      alt="facebook"
-                      className="opacity-80"
-                      style={{ width: "24px", height: "24px" }}
-                    />
                   </div>
                 </>
               ) : (
@@ -620,6 +632,10 @@ const navItems = [
     name: "Meeting Planner",
     link: Routespath.meeting,
   },
+  {
+    name: "Contact Us",
+    link: Routespath.contact,
+  }
 ];
 
 const knowledgeHubItems = [

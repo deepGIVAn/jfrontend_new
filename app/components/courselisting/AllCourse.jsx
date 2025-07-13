@@ -31,7 +31,7 @@ export const CourseCard = ({item}) => {
 			<div className="rounded-2xl h-full p-4 md:p-6 bg-dark-100 bg-gradient-to-t from-[rgba(55,58,77,0.6)] to-dark-100 w-full flex flex-col justify-between">
 				<div>
 					<div className="overflow-hidden mb-4 md:mb-6">
-						<img src={item.imgSrc} alt={item.title} className="h-[243px] m-auto object-cover rounded-lg w-full" />
+						<img src={item.imgSrc} alt={item.title} className="md:h-[243px] m-auto object-cover rounded-lg w-full" />
 					</div>
 					<p className="font-medium text-md md:text-xl mb-2">
 						{item.title}

@@ -45,7 +45,7 @@ const GrowthModelPartOne = [
   {
     title:"Marketing",
     icon: <img src="/svg/carbon_network_icon.svg" className="h-10 md:h-14" alt="Branding" />,
-    description: "Integrating brand into every step of the sales journey, enhancing trust, and converting prospects into long-term advocates.",
+    description: "Embedding brand strategy into every marketing touchpoint—boosting visibility, building emotional connection, and driving engagement that attracts and nurtures loyal customers.",
   },
 ]
 
