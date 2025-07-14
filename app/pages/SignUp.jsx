@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "@remix-run/react";
+import { Link } from "@remix-run/react";
 import WebLayout from "../layouts/WebLayout";
 import Button from "../components/Button";
 import { IconEye, IconEyeOff, IconAlertCircle } from "@tabler/icons-react";
@@ -8,7 +8,6 @@ import clsx from "clsx";
 import 'react-phone-number-input/style.css';
 import PhoneInput from 'react-phone-number-input';
 import { API_URL } from "../env";
-import { toast } from "sonner";
 
 export default function SignUp() {
   // const [searchParams] = useSearchParams();
@@ -101,8 +100,8 @@ export default function SignUp() {
   };
 
   // Add navigation hook
-  const navigate = useNavigate();
   const [signupError, setSignupError] = useState("");
+  const [signupSuccess, setSignupSuccess] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async (e) => {
@@ -110,6 +109,7 @@ export default function SignUp() {
     if (validateForm()) {
       setIsLoading(true);
       setSignupError("");
+      setSignupSuccess("");
 
       try {
         // Make the actual API call to signup endpoint
@@ -129,14 +129,22 @@ export default function SignUp() {
         });
 
         if (!response.ok) {
-          toast.error("Signup failed. Please try again.");
+          setSignupError("Signup failed. Please try again.");
           const errorData = await response.json();
           throw new Error(errorData.message || 'Signup failed');
         }
 
-        toast.success("Almost done! Verify your email to finish signup.");
+        setSignupSuccess("Almost done! Verify your email to finish signup.");
+        // toast.success("Almost done! Verify your email to finish signup.");
 
-        navigate("/signin");
+        // Clear form fields on success
+        setFullName("");
+        setEmail("");
+        setPhoneNumber("+65");
+        setBusiness("");
+        setPassword("");
+        setConfirmPassword("");
+        setIsLoading(false);
       } catch (error) {
         setSignupError(error.message || "Signup failed. Please try again.");
         setIsLoading(false);
@@ -291,6 +299,16 @@ export default function SignUp() {
                   <div className="mb-4 p-3 bg-red-500/20 border border-red-500/30 rounded-md flex items-center">
                     <IconAlertCircle size={18} className="text-red-500 mr-2" />
                     <span className="text-red-400 text-sm">{signupError}</span>
+                  </div>
+                )}
+
+                {/* Display signup success if any */}
+                {signupSuccess && (
+                  <div className="mb-4 p-3 bg-green-500/20 border border-green-500/30 rounded-md flex items-center">
+                    <svg className="w-5 h-5 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                    </svg>
+                    <span className="text-green-400 text-sm">{signupSuccess}</span>
                   </div>
                 )}
 

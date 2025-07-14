@@ -20,7 +20,17 @@ export default function SignIn() {
   const [emailError, setEmailError] = useState("");
   const [passwordError, setPasswordError] = useState("");
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
+  const [signInSuccess, setSignInSuccess] = useState("");
   // const dispatch = useDispatch();
+  
+  useEffect(() => {
+    // Check if ?email_verified=true is present in the URL
+    let email_verified = false;
+    email_verified = searchParams.get("email_verified");
+    if (email_verified == 'true') {
+      setSignInSuccess('Email Verified Successfully.');
+    }
+  },[])
   
   useEffect(() => {
     if (returnPath && returnPath.trim() != "" && returnPath != null && returnPath != "null" && returnPath != "undefined" && returnPath != undefined) {
@@ -66,6 +76,7 @@ export default function SignIn() {
     if (validateForm()) {
       setIsLoading(true);
       setSignInError("");
+      setSignInSuccess("");
 
       try {
         // Make the API call to signin endpoint
@@ -89,7 +100,9 @@ export default function SignIn() {
 
         const data = await response.json();
         if (response.status === 200) {
-            return window.location.href = data.url;
+          return window.location.href = data.url;
+        } else {
+          setIsLoading(false);
         }
       } catch (error) {
         console.error("Login error:", error);
@@ -189,6 +202,17 @@ export default function SignIn() {
                         <span className="text-red-400 text-sm">{loginError || signInError}</span>
                       </div>
                     )}
+
+                    {/* Display signup success if any */}
+                    {signInSuccess && (
+                      <div className="mb-4 p-3 bg-green-500/20 border border-green-500/30 rounded-md flex items-center">
+                        <svg className="w-5 h-5 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                        </svg>
+                        <span className="text-green-400 text-sm">{signInSuccess}</span>
+                      </div>
+                    )}
+
 
                     {/* Login button */}
                     <div className="mb-4 relative">
