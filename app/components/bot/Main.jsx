@@ -57,6 +57,7 @@ const Main = () => {
 	const inputRef = useRef(null);
 
 	const [chatWindowVisible, setChatWindowVisible] = useState(false);
+	const chatWindowVisibleRef = useRef(false);
 	const [notifyHidden, setNotifyHidden] = useState(true);
 	const [notifyClosed, setNotifyClosed] = useState(true);
 
@@ -154,6 +155,7 @@ const Main = () => {
 
 	const chatWindowAction = async (params) => {
 		setChatWindowVisible(params);
+		chatWindowVisibleRef.current = params;
 		if (params) {
 			setTimeout(()=>{
 				setNotifyHidden(true);
@@ -189,22 +191,33 @@ const Main = () => {
 			if (triggerFound) return;
 			setTriggerFound(true);
 			setTimeout(() => {
-				showNotification("Hey! I see you're exploring Keynotes. If you'd like, I can help you find the perfect one for your audience. Just ask! 😊")
+				showNotification("Hey! I see you're exploring Keynotes. If you'd like, I can help you find the perfect one for your audience. Just click CARA below to get started! 😊")
 			},4000)
 			console.log('Keynotes series is visible');
 		},
-		'hero-section': (elementId) => {
+		'explore_masterclass': (elementId) => {
 			if (triggerFound) return;
-			console.log('Hero section is visible');
-			// Perform actions when hero section comes into view
+			setTriggerFound(true);
+			setTimeout(() => {
+				showNotification("Hey! Looks like you're interested in Masterclasses. I can help you choose the perfect one to transform your audience. Just click CARA below to get started! 🚀")
+			},4000)
+			console.log('Masterclasses section is visible');
 		},
-		'features-section': (elementId) => {
+		'personal-brand-coaching-section': (elementId) => {
 			if (triggerFound) return;
+			setTriggerFound(true);
+			setTimeout(() => {
+				showNotification("Hey! I noticed you're checking out Personal Brand Coaching. I can help you discover the best way to elevate your personal brand. Just click CARA below to get started! ✨")
+			},4000)
 			console.log('Features section is visible');
 			// Trigger animations, load content, etc.
 		},
-		'contact-section': (elementId) => {
+		'strategic-advisory-section': (elementId) => {
 			if (triggerFound) return;
+			setTriggerFound(true);
+			setTimeout(() => {
+				showNotification("Hey! I see you're exploring Strategic Advisory services. I can guide you to the right solution for your business challenges. Just click CARA below to get started! 💡")
+			},4000)
 			console.log('Contact section is visible');
 			// Maybe auto-focus contact form, start typing animation, etc.
 		}
@@ -227,7 +240,7 @@ const Main = () => {
 
 	const showNotification = (message) => {
 		if (!message) return;
-		if (!chatWindowVisible) {
+		if (!chatWindowVisibleRef.current) {
 			setNotifyHidden(false);
 			setNotifyClosed(false);
 			setNotificationMessage(message);
@@ -763,6 +776,7 @@ const BotResponse = ({ content, play0511, openPopup, name, email }) => {
 		{ key: '{pdf_speaker_introduction}', text: 'Speaker introduction - PDF', path: `/assets/Speaker-Intro-2021.pptx` },
 		{ key: '{pdf_strategic_advisory_brochure}', text: 'Strategic Advisory Brochure - pdf', path: `/assets/strategic_advisory_brochure.pdf` },
 		{ key: '{pdf_keynote_brochure}', text: 'Keynote Brochure - pdf', path: `/assets/keynote_brochure.pdf` },
+		{ key: '{pdf_masterclass_brochure}', text: 'Masterclass Brochure - pdf', path: `/assets/masterclass_brochure.pdf` },
 		{ key: '{pdf_personal_brand_coaching_brochure}', text: 'Personal Brand Coaching Brochure - pdf', path: `/assets/personal_brand_coaching_brochure.pdf` },
 		{ key: '{pricing_packages}', text: 'See Fee Structure', path: `/assets/Corporate_Trainer_Fee.png` , type: 'image' },
 	],

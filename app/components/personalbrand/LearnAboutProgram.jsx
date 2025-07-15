@@ -53,7 +53,7 @@ const LearnAboutProgram = () => {
 					Whether you&apos;re a leader looking to inspire, an executive looking at climbing the corporate ladder, an entrepreneur seeking differentiation, or a sales professional striving to stand out, this coaching program is the gateway to achieving your personal and professional goals.
 				</div>
 				<div className="pb-[20px] flex justify-center flex-col items-center">
-					<div className="text-md md:text-xl text-white/80 font-medium text-center mb-6 md:mb-10">
+					<div className="text-md md:text-xl text-white/80 font-medium text-center mb-6 md:mb-10" id="personal-brand-coaching-section">
 						Your personal brand is your greatest asset. Let&apos;s unlock its true potential today.
 					</div>
 					<Link to={`${Routespath.contact}`} prefetch="intent">

@@ -46,7 +46,7 @@ const ChallengesSolved = () => {
 							title="Turning Challenges Into Opportunities for Growth"
 							containerClass="!uppercase !text-white !sf-inter-heading !text-center !font-bold !text-md md:text-2xl !mb-4 !leading-none"
 						/>
-						<div className="text-sm md:text-lg text-white/60 font-medium text-center mb-6 md:mb-10">
+						<div className="text-sm md:text-lg text-white/60 font-medium text-center mb-6 md:mb-10" id="strategic-advisory-section">
 							In an era of disruption and rapid change, businesses often grapple with:
 						</div>
 					</div>

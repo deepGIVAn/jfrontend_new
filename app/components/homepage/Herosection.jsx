@@ -11,7 +11,6 @@ import { useLenis } from "../LenisProvider";
 // import { cld } from "../../lib/cloud";
 // import { preview } from "@cloudinary/url-gen/actions/videoEdit";
 
-
 export default function Herosection() {
 		const [currentIndex, setCurrentIndex] = useState(1);
 		const [isVideoPopupOpen, setIsVideoPopupOpen] = useState(false);
@@ -96,7 +95,12 @@ export default function Herosection() {
 				videoTimer = setTimeout(() => {
 					setCurrentIndex((prev) => (prev % 3) + 1); // Cycles through 1, 2, 3
 				}, 24000); // 30 seconds matching the progress bar animation
-			} else {
+			} else if (currentIndex == 2) {
+				videoTimer = setTimeout(() => {
+					setCurrentIndex((prev) => (prev % 3) + 1); // Cycles through 1, 2, 3
+				}, 31000); // 30 seconds matching the progress bar animation
+			}
+			else {
 				videoTimer = setTimeout(() => {
 					setCurrentIndex((prev) => (prev % 3) + 1); // Cycles through 1, 2, 3
 				}, 15000); // 15 seconds matching the progress bar animation
@@ -301,8 +305,8 @@ export default function Herosection() {
 											width={1080}
 											height={1920}
 											cldVid={cld
-												.video('0701_nctf54')
-												.videoEdit(preview().duration(24))
+												.video('REEL2new_ddcvv7')
+												.videoEdit(preview().duration(30))
 												.quality("auto")
 												.format("auto")
 											}
