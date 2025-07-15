@@ -37,7 +37,7 @@ const KeyHeroSection = () => {
               keynotes
             </div>
             <div className="text-sm md:text-xl text-white/60 font-normal max-w-[40rem]">
-              Inspiring, Engaging, and Transformative - Insights to Shape Your Brand&apos;s Future
+              Inspiring, Engaging, and Transformative Insights to Shape Your Brand&apos;s Future
             </div>
           </div>
         </div>
