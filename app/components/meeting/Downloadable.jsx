@@ -18,7 +18,8 @@ const Resources = [
 	},
 	{
 		image: '/images/jerome_action_one.jpg',
-		resource: 'https://res.cloudinary.com/jeromedev/video/upload/v1744566574/videos/DR._JEROME_JOSEPH_SHOWREEL_20231_f8igp4.mp4',
+		resource: 'https://jeromebucketforasset.s3.ap-south-1.amazonaws.com/reels/DR._JEROME_JOSEPH_SHOWREEL_20231_f8igp4.mp4',
+		// resource: 'https://res.cloudinary.com/jeromedev/video/upload/v1744566574/videos/DR._JEROME_JOSEPH_SHOWREEL_20231_f8igp4.mp4',
 		title: 'Speaker videos',
 		description:"Dynamic videos showcasing Dr. Jerome's energy and expertise.",
 	},
