@@ -45,11 +45,6 @@ const Main = () => {
 		// }
 	},[])
 
-	// Reset triggerFound when navigating to a new page
-	useEffect(() => {
-		setTriggerFound(false);
-	}, [location.pathname]);
-
 	const dispatch = useDispatch();
 	const play0511 = usePlayWav();
 	const { initializeChat, addUser, getChats } = useBotService();
@@ -70,8 +65,14 @@ const Main = () => {
 	const scrollableRef = useRef(null);
 	const [assistResponse, setAssistResponse] = useState(false);
 	const [response, setResponse] = useState("");
-	const [triggerFound, setTriggerFound] = useState(false);
+	const triggerRef = useRef(false);
+	// const [triggerFound, setTriggerFound] = useState(false);
 	const [notificationMessage, setNotificationMessage] = useState(null);
+
+	// Reset triggerFound when navigating to a new page
+	useEffect(() => {
+		triggerRef.current = false;
+	}, [location.pathname]);
 
 	const sendMessage = async (custom_message=null) => {
 		play0511();
@@ -188,37 +189,37 @@ const Main = () => {
 	// Example 2: Multiple elements with different actions
 	const scrollActionConfig = useMemo(() => ({
 		'keynotes_series': (elementId) => {
-			if (triggerFound) return;
-			setTriggerFound(true);
+			if (triggerRef.current) return;
+			triggerRef.current = true;
 			setTimeout(() => {
 				showNotification("Hey! I see you're exploring Keynotes. If you'd like, I can help you find the perfect one for your audience. Just click CARA below to get started! 😊")
 			},4000)
-			console.log('Keynotes series is visible');
+			// console.log('Keynotes series is visible');
 		},
 		'explore_masterclass': (elementId) => {
-			if (triggerFound) return;
-			setTriggerFound(true);
+			if (triggerRef.current) return;
+			triggerRef.current = true;
 			setTimeout(() => {
 				showNotification("Hey! Looks like you're interested in Masterclasses. I can help you choose the perfect one to transform your audience. Just click CARA below to get started! 🚀")
 			},4000)
-			console.log('Masterclasses section is visible');
+			// console.log('Masterclasses section is visible');
 		},
 		'personal-brand-coaching-section': (elementId) => {
-			if (triggerFound) return;
-			setTriggerFound(true);
+			if (triggerRef.current) return;
+			triggerRef.current = true;
 			setTimeout(() => {
 				showNotification("Hey! I noticed you're checking out Personal Brand Coaching. I can help you discover the best way to elevate your personal brand. Just click CARA below to get started! ✨")
 			},4000)
-			console.log('Features section is visible');
+			// console.log('Features section is visible');
 			// Trigger animations, load content, etc.
 		},
 		'strategic-advisory-section': (elementId) => {
-			if (triggerFound) return;
-			setTriggerFound(true);
+			if (triggerRef.current) return;
+			triggerRef.current = true;
 			setTimeout(() => {
 				showNotification("Hey! I see you're exploring Strategic Advisory services. I can guide you to the right solution for your business challenges. Just click CARA below to get started! 💡")
 			},4000)
-			console.log('Contact section is visible');
+			// console.log('Contact section is visible');
 			// Maybe auto-focus contact form, start typing animation, etc.
 		}
 	}), []);
@@ -244,16 +245,15 @@ const Main = () => {
 			setNotifyHidden(false);
 			setNotifyClosed(false);
 			setNotificationMessage(message);
-			console.log("notification showed");
 		}
 	}
 
 	const closeNotification = () => {
+		chatWindowVisibleRef.current = false;
 		setNotifyClosed(true);
 		setTimeout(()=>{
 			setNotifyHidden(true);
 		},400)
-		console.log("notification closed");
 	}
 
 	// useEffect(()=>{
@@ -1579,7 +1579,7 @@ const BotResponse = ({ content, play0511, openPopup, name, email }) => {
 				)
 			}
 			
-			console.log(button.key);
+			// console.log(button.key);
 			
 			return <></>
 		})}
