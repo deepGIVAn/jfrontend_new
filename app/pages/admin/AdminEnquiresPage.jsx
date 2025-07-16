@@ -30,11 +30,11 @@ export default function AdminEnquiresPage() {
 			setIsLoading(true);
 			try {
 				const response = await getAllEnquiries({user});
-				console.log('API Response:', response); // Debug log
+				// console.log('API Response:', response); // Debug log
 				if (response?.status === 200) {
 					// Ensure we're setting an array
 					const data = response?.data;
-					console.log('Enquiries fetched from backend:', data.data);
+					// console.log('Enquiries fetched from backend:', data.data);
 					if (data && Array.isArray(data?.data)) {
 						setEnquiries(data.data);
 						// Debug: Log all enquiry types to see what we're getting
