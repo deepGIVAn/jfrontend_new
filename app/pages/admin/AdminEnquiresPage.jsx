@@ -442,9 +442,9 @@ export default function AdminEnquiresPage() {
 							<div className="flex items-center gap-2">
 								<span className={clsx(
 									"inline-flex px-3 py-1 text-sm font-semibold rounded-full",
-									getEnquiryTypeColor(selectedEnquiry.helpType || selectedEnquiry.enquiryType)
+									getEnquiryTypeColor(selectedEnquiry.type)
 								)}>
-									{selectedEnquiry.helpType || selectedEnquiry.enquiryType || 'General'}
+									{selectedEnquiry.type}
 								</span>
 								<span className="text-sm text-gray-500">
 									{formatDate(selectedEnquiry.createdAt || selectedEnquiry.date)}
