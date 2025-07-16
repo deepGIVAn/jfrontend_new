@@ -30,10 +30,11 @@ export default function AdminEnquiresPage() {
 			setIsLoading(true);
 			try {
 				const response = await getAllEnquiries({user});
-				// console.log('API Response:', response); // Debug log
+				console.log('API Response:', response); // Debug log
 				if (response?.status === 200) {
 					// Ensure we're setting an array
 					const data = response?.data;
+					console.log('Enquiries fetched from backend:', data.data);
 					if (data && Array.isArray(data?.data)) {
 						setEnquiries(data.data);
 						// Debug: Log all enquiry types to see what we're getting
@@ -433,7 +434,7 @@ export default function AdminEnquiresPage() {
 			</div>
 
 			{/* Popup Overlay for Details */}
-			<PopupOverlayWhite isOpen={isPopupOpen} onClose={() => setIsPopupOpen(false)}>
+			<PopupOverlayWhite isOpen={isPopupOpen} onClose={() => setIsPopupOpen(false)} fullScreen={true}>
 				{selectedEnquiry && (
 					<div className="max-w-2xl w-full">
 						<div className="mb-6">
@@ -451,65 +452,137 @@ export default function AdminEnquiresPage() {
 							</div>
 						</div>
 
-						<div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-							<div className="space-y-4">
-								<div className="flex items-start gap-3">
-									<IconUser size={20} className="text-gray-400 mt-0.5" />
-									<div>
-										<p className="text-sm font-medium text-gray-500">Full Name</p>
-										<p className="text-gray-900">{selectedEnquiry.fullName || selectedEnquiry.name || 'N/A'}</p>
-									</div>
-								</div>
-								
-								<div className="flex items-start gap-3">
-									<IconMail size={20} className="text-gray-400 mt-0.5" />
-									<div>
-										<p className="text-sm font-medium text-gray-500">Email</p>
-										<p className="text-gray-900">{selectedEnquiry.email || 'N/A'}</p>
-									</div>
-								</div>
+<div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+	<div className="space-y-4">
+	{selectedEnquiry.fullName || selectedEnquiry.name ? (
+		<div className="flex items-start gap-3">
+		<IconUser size={20} className="text-gray-400 mt-0.5" />
+		<div>
+			<p className="text-sm font-medium text-gray-500">Full Name</p>
+			<p className="text-gray-900">{selectedEnquiry.fullName || selectedEnquiry.name}</p>
+		</div>
+		</div>
+	) : null}
 
-								<div className="flex items-start gap-3">
-									<IconPhone size={20} className="text-gray-400 mt-0.5" />
-									<div>
-										<p className="text-sm font-medium text-gray-500">Phone Number</p>
-										<p className="text-gray-900">{selectedEnquiry.phoneNumber || selectedEnquiry.phone || 'N/A'}</p>
-									</div>
-								</div>
-							</div>
+	{selectedEnquiry.email ? (
+		<div className="flex items-start gap-3">
+		<IconMail size={20} className="text-gray-400 mt-0.5" />
+		<div>
+			<p className="text-sm font-medium text-gray-500">Email</p>
+			<p className="text-gray-900">{selectedEnquiry.email}</p>
+		</div>
+		</div>
+	) : null}
 
-							<div className="space-y-4">
-								{selectedEnquiry.subject && (
-									<div className="flex items-start gap-3">
-										<IconMessageCircle size={20} className="text-gray-400 mt-0.5" />
-										<div>
-											<p className="text-sm font-medium text-gray-500">Subject</p>
-											<p className="text-gray-900">{selectedEnquiry.subject}</p>
-										</div>
-									</div>
-								)}
+	{selectedEnquiry.phoneNumber || selectedEnquiry.phone ? (
+		<div className="flex items-start gap-3">
+		<IconPhone size={20} className="text-gray-400 mt-0.5" />
+		<div>
+			<p className="text-sm font-medium text-gray-500">Phone Number</p>
+			<p className="text-gray-900">{selectedEnquiry.phoneNumber || selectedEnquiry.phone}</p>
+		</div>
+		</div>
+	) : null}
 
-								{selectedEnquiry.company && (
-									<div className="flex items-start gap-3">
-										<IconUser size={20} className="text-gray-400 mt-0.5" />
-										<div>
-											<p className="text-sm font-medium text-gray-500">Company</p>
-											<p className="text-gray-900">{selectedEnquiry.company}</p>
-										</div>
-									</div>
-								)}
+	{selectedEnquiry.event_type ? (
+		<div className="flex items-start gap-3">
+		<IconMessageCircle size={20} className="text-gray-400 mt-0.5" />
+		<div>
+			<p className="text-sm font-medium text-gray-500">Event Type</p>
+			<p className="text-gray-900">{selectedEnquiry.event_type}</p>
+		</div>
+		</div>
+	) : null}
 
-								{selectedEnquiry.budget && (
-									<div className="flex items-start gap-3">
-										<IconMessageCircle size={20} className="text-gray-400 mt-0.5" />
-										<div>
-											<p className="text-sm font-medium text-gray-500">Budget</p>
-											<p className="text-gray-900">{selectedEnquiry.budget}</p>
-										</div>
-									</div>
-								)}
-							</div>
-						</div>
+	{selectedEnquiry.event_date ? (
+		<div className="flex items-start gap-3">
+		<IconCalendar size={20} className="text-gray-400 mt-0.5" />
+		<div>
+			<p className="text-sm font-medium text-gray-500">Event Date</p>
+			<p className="text-gray-900">
+			{(() => {
+				try {
+				return format(parseISO(selectedEnquiry.event_date), 'MMM dd, yyyy');
+				} catch {
+				return selectedEnquiry.event_date;
+				}
+			})()}
+			</p>
+		</div>
+		</div>
+	) : null}
+
+	{selectedEnquiry.event_location ? (
+		<div className="flex items-start gap-3">
+		<IconMessageCircle size={20} className="text-gray-400 mt-0.5" />
+		<div>
+			<p className="text-sm font-medium text-gray-500">Event Location</p>
+			<p className="text-gray-900">{selectedEnquiry.event_location}</p>
+		</div>
+		</div>
+	) : null}
+
+	{selectedEnquiry.event_description ? (
+		<div className="flex items-start gap-3">
+		<IconMessageCircle size={20} className="text-gray-400 mt-0.5" />
+		<div>
+			<p className="text-sm font-medium text-gray-500">Event Description</p>
+			<p className="text-gray-900">{selectedEnquiry.event_description}</p>
+		</div>
+		</div>
+	) : null}
+
+	{selectedEnquiry.organisation ? (
+		<div className="flex items-start gap-3">
+		<IconUser size={20} className="text-gray-400 mt-0.5" />
+		<div>
+			<p className="text-sm font-medium text-gray-500">Organisation</p>
+			<p className="text-gray-900">{selectedEnquiry.organisation}</p>
+		</div>
+		</div>
+	) : null}
+
+	{selectedEnquiry.profile ? (
+		<div className="flex items-start gap-3">
+		<IconUser size={20} className="text-gray-400 mt-0.5" />
+		<div>
+			<p className="text-sm font-medium text-gray-500">Profile</p>
+			<p className="text-gray-900">{selectedEnquiry.profile}</p>
+		</div>
+		</div>
+	) : null}
+
+	{selectedEnquiry.projectdetails ? (
+		<div className="flex items-start gap-3">
+		<IconMessageCircle size={20} className="text-gray-400 mt-0.5" />
+		<div>
+			<p className="text-sm font-medium text-gray-500">Project Details</p>
+			<p className="text-gray-900">{selectedEnquiry.projectdetails}</p>
+		</div>
+		</div>
+	) : null}
+
+	{selectedEnquiry.audience_size ? (
+		<div className="flex items-start gap-3">
+		<IconUser size={20} className="text-gray-400 mt-0.5" />
+		<div>
+			<p className="text-sm font-medium text-gray-500">Audience Size</p>
+			<p className="text-gray-900">{selectedEnquiry.audience_size}</p>
+		</div>
+		</div>
+	) : null}
+
+	{selectedEnquiry.budget ? (
+		<div className="flex items-start gap-3">
+		<IconMessageCircle size={20} className="text-gray-400 mt-0.5" />
+		<div>
+			<p className="text-sm font-medium text-gray-500">Budget</p>
+			<p className="text-gray-900">{selectedEnquiry.budget}</p>
+		</div>
+		</div>
+	) : null}
+	</div>
+</div>
 
 						{selectedEnquiry.message && (
 							<div className="mb-6">
@@ -520,12 +593,12 @@ export default function AdminEnquiresPage() {
 							</div>
 						)}
 
-						{selectedEnquiry.attachment && (
+						{selectedEnquiry.attachmentUrl && (
 							<div className="mb-6">
 								<h3 className="text-lg font-semibold text-gray-900 mb-3">Attachment</h3>
 								<div className="bg-gray-50 rounded-lg p-4">
 									<a 
-										href={selectedEnquiry.attachment} 
+										href={selectedEnquiry.attachmentUrl} 
 										target="_blank" 
 										rel="noopener noreferrer"
 										className="text-blue-600 hover:text-blue-800 underline"

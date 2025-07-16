@@ -4,8 +4,7 @@ import { useEffect } from "react";
 import { useLenis } from "../LenisProvider";
 import { motion, AnimatePresence } from "framer-motion";
 
-
-const PopupOverlayWhite = ({ isOpen, onClose, children }) => {
+const PopupOverlayWhite = ({ isOpen, onClose, children, fullScreen=false }) => {
 	const lenis = useLenis();
 
 	useEffect(() => {
@@ -85,7 +84,7 @@ const PopupOverlayWhite = ({ isOpen, onClose, children }) => {
 				className="min-h-full flex items-center justify-center p-4"
 				variants={contentVariants}
 				>
-				<div className="bg-white h-auto rounded-2xl my-24 py-10 pb-[1.6rem] px-2 md:px-10 relative">
+				<div className={`bg-white h-auto rounded-2xl ${!fullScreen ? 'my-24' : 'my-0'}  py-10 pb-[1.6rem] px-2 md:px-10 relative`}>
 					<motion.button
 						onClick={onClose}
 						className="absolute top-4 right-4 bg-white text-black p-1 rounded-full text-xl z-10 hover:scale-101 transition-transform duration-150"

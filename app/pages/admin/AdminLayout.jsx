@@ -1,7 +1,7 @@
 import { Outlet } from "@remix-run/react";
 import WebLayout from "../../layouts/WebLayout";
 import { Form, NavLink } from "@remix-run/react";
-import { IconBrandParsinta, IconChevronLeft, IconHome, IconLogout2, IconMail, IconUsers } from "@tabler/icons-react";
+import { IconBrandBlogger, IconBrandParsinta, IconChevronLeft, IconHome, IconLogout2, IconMail, IconUsers } from "@tabler/icons-react";
 import clsx from "clsx";
 import { useEffect, useState } from "react";
 import { Routespath } from "../../lib/routes";
@@ -16,6 +16,7 @@ const sidebarItems = [
 			{ label: 'Video Library', to: Routespath.adminVideoLibrary },
 		]
 	},
+	{label: 'Blogs', icon: <IconBrandBlogger size={18} />, type: 'link' , to: Routespath.adminBlogs },
 	{ label: 'Enquiries', icon: <IconMail size={18} />, type: 'link' , to: Routespath.adminEnquiries },
 	{ label: 'Users', icon: <IconUsers size={18} />, type: 'link' , to: Routespath.adminUsers },
 ]
