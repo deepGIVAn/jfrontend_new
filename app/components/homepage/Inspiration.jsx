@@ -4,8 +4,8 @@ import AnimatedTitle from "../AnimatedTitle";
 import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
 import { Swiper, SwiperSlide } from 'swiper/react';
 import {  Autoplay, EffectFade } from 'swiper/modules';
-import { Cloudinary } from "@cloudinary/url-gen";
-import { AdvancedImage, AdvancedVideo, lazyload } from "@cloudinary/react";
+// import { Cloudinary } from "@cloudinary/url-gen";
+// import { AdvancedImage, AdvancedVideo, lazyload } from "@cloudinary/react";
 import React, { useEffect, useRef, useState } from "react";
 import useDeviceType from "../../lib/device";
 import { Link } from "@remix-run/react";
@@ -14,11 +14,11 @@ import { BlogsData } from "../../data/blogs";
 import VideoCard from "../VideoCard";
 // import { formatTimeDifference } from "../vlogs/AllVideos";
 
-const cld = new Cloudinary({
-	cloud: {
-		cloudName: "jeromeupdate",
-	},
-});
+// const cld = new Cloudinary({
+// 	cloud: {
+// 		cloudName: "jeromeupdate",
+// 	},
+// });
 
 const Reels = [
 	{

@@ -253,7 +253,7 @@ input[type="date"]::-moz-calendar-picker-indicator {
 }
 
 .animate-progress-bar3 {
-	animation: progress 15s linear;
+	animation: progress 34s linear;
 }
 
 @keyframes fadeInOut {

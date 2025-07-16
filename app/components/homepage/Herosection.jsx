@@ -83,7 +83,7 @@ export default function Herosection() {
 			}
 		}, [currentIndex]);
 
-		const getVideoSrc = (index) => `/videos/reel_${index}.webm`;
+		const getVideoSrc = (index) => `/videos/reel_new_${index}.webm`;
 		// const hero_img = getCldImage('images/1a_obl8fe', 3000);
 		const hero_img = "/images/1a_obl8fe.avif";
 
@@ -94,16 +94,15 @@ export default function Herosection() {
 			if (currentIndex == 1) {
 				videoTimer = setTimeout(() => {
 					setCurrentIndex((prev) => (prev % 3) + 1); // Cycles through 1, 2, 3
-				}, 24000); // 30 seconds matching the progress bar animation
+				}, 24000); // 24 seconds matching the progress bar animation
 			} else if (currentIndex == 2) {
 				videoTimer = setTimeout(() => {
 					setCurrentIndex((prev) => (prev % 3) + 1); // Cycles through 1, 2, 3
-				}, 31000); // 30 seconds matching the progress bar animation
-			}
-			else {
+				}, 31000); // 31 seconds matching the progress bar animation
+			} else if (currentIndex == 3) {
 				videoTimer = setTimeout(() => {
 					setCurrentIndex((prev) => (prev % 3) + 1); // Cycles through 1, 2, 3
-				}, 15000); // 15 seconds matching the progress bar animation
+				}, 34000); // 34 seconds matching the progress bar animation
 			}
 	
 			return () => clearTimeout(videoTimer);
@@ -305,8 +304,8 @@ export default function Herosection() {
 											width={1080}
 											height={1920}
 											cldVid={cld
-												.video('REEL2new_ddcvv7')
-												.videoEdit(preview().duration(30))
+												.video('age_of_Ai_zoe1gs_n3ifkr_srka70')
+												// .videoEdit(preview().duration(35))
 												.quality("auto")
 												.format("auto")
 											}
