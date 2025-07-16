@@ -156,7 +156,8 @@ const SpeakerVideos = [
 	},
 ];
 
-const Inspiration = () => {
+const Inspiration = ({ blogs }) => {
+	const Blogs = blogs;
 	const swiperRef = useRef(null);
 	const [isBeginning, setIsBeginning] = useState(true);
 	const [isEnd, setIsEnd] = useState(false);
@@ -601,7 +602,7 @@ export const SwiperCardBlog = ({it, index}) => {
 							{/* Author and Read More */}
 							<div className="flex items-center justify-between mt-auto">
 								<span className="text-xs text-white/50">
-									By {it.author}
+									By {it?.author?.name}
 								</span>
 								<Link 
 									to={`/blog/${it.slug}`}
@@ -824,5 +825,3 @@ export const SwiperCardBlog = ({it, index}) => {
 	
 // 	);
 // }
-
-const Blogs = BlogsData;

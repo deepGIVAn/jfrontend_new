@@ -1,25 +1,52 @@
-import { BlogsData } from "../data/blogs";
+import { API_URL } from "../env";
 import BlogDetailPage from "../pages/BlogDetailPage";
 import { useLoaderData } from "@remix-run/react";
 
 export async function loader({ params }) {
 	const { blog_slug } = params;
 
-	const blog = BlogsData.find(blog => blog.slug === blog_slug);
+	let blog = null;
+	let blogs = [];
+
+	try {
+		const response = await fetch(`${API_URL}/blogs/getbyslug/${blog_slug}`, {
+			method: "GET",
+			headers: {
+				"Content-Type": "application/json",
+			},
+		});
+		const data = await response.json();
+		blog = data?.data || null;
+	} catch (error) {
+		console.log("Error fetching blogs:", error);
+	}
 
 	if (!blog) {
 		throw new Response("Blog not found", { status: 404 });
 	}
 
-	return { blog };
+  try {
+    const response = await fetch(`${API_URL}/blogs/getforhome`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    const data = await response.json();
+    blogs = data?.data || [];
+  } catch (error) {
+    console.log("Error fetching blogs:", error);
+  }
+
+	return { blog, blogs };
 }
 
 export default function BlogDetail() {
-	const { blog } = useLoaderData();
-	
+	const { blog, blogs } = useLoaderData();
+
 	return (
 		<>
-			<BlogDetailPage blog={blog} />
+			<BlogDetailPage blog={blog} blogs={blogs} />
 		</>
 	)
 }

@@ -1,12 +1,14 @@
 import { headingShadowSecondStyle } from "../../lib/utils";
-import { BlogsData } from "../../data/blogs";
+// import { BlogsData } from "../../data/blogs";
 import { Link } from "@remix-run/react";
 
-export default function BlogHeroSrction() {
+export default function BlogHeroSrction({blogs}) {
+	const BlogsData = blogs;
+
 	return (
 		<div className="bg-dark-100 min-h-screen relative">
 			<img src="/svg/vlog_top.svg" loading="lazy" className="absolute top-0 !w-full" alt="" />
-			<div className="relative !z-30 max-w-6xl 2xl:max-w-[1440px] m-auto text-white min-h-screen px-4 xl:px-0">
+			<div className="relative !z-30 max-w-7xl 2xl:max-w-[1600px] m-auto text-white min-h-screen px-4 xl:px-0">
 				<div className="flex justify-center items-center min-h-screen w-full flex-col">
 					<div className="flex flex-row justify-start w-full mt-28">
 						<div className="flex flex-col gap-[16px] md:gap-8 mb-12 lg:mb-0">

@@ -4,10 +4,12 @@ import SectionTitle from "../SectionTitle";
 import { inputFloatingClasses, labelFloatingClasses } from "../../lib/utils";
 import { IconChevronLeft, IconChevronRight, IconSearch } from "@tabler/icons-react";
 import { Link } from "@remix-run/react";
-import { BlogsData } from "../../data/blogs";
+// import { BlogsData } from "../../data/blogs";
 import { BlogCategories } from "../../utils/utils";
 
-export default function AllBlogs() {
+export default function AllBlogs({ blogs }) {
+	// const Blogs = blogs.slice(4) || [];
+	const Blogs = blogs || [];
 	const [selectedFilters, setSelectedFilters] = useState([]);
 	const [searchTerm, setSearchTerm] = useState('');
 	
@@ -149,7 +151,7 @@ export default function AllBlogs() {
 					const currentItems = filteredItems.slice(indexOfFirstItem, indexOfLastItem);
 					return currentItems.map((item, index) => (
 						<div key={`vc_${index}`}>
-							<Link to={`/blog/${item?.slug}`}>
+							<Link to={`/blog/${item?.slug}`} prefetch="intent">
 								<BlogCard item={item} />
 							</Link>
 						</div>
@@ -233,4 +235,4 @@ export const BlogCard = ({item}) => {
 
 
 
-export const Blogs = BlogsData;
+// export const Blogs = BlogsData;

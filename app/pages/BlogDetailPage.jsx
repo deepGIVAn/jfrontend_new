@@ -4,10 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { headingShadowSecondStyle } from "../lib/utils";
 import { Swiper, SwiperSlide } from 'swiper/react';
 // import {  Autoplay } from 'swiper/modules';
-import { BlogCard, Blogs } from "../components/blogs/AllBlogs";
+import { BlogCard } from "../components/blogs/AllBlogs";
 import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
 
-export default function BlogDetailPage({blog}) {
+export default function BlogDetailPage({blog, blogs}) {
+	const RelatedPosts = blogs || [];
 	// const { "*": blogId } = useParams();
 	// const [blog, setBlog] = useState(null);
 
@@ -173,7 +174,7 @@ export default function BlogDetailPage({blog}) {
 							<div className="flex flex-col md:flex-row justify-between items-start md:items-center">
 								<div>
 									<p className="text-white/60 text-sm">Written by</p>
-									<p className="text-white font-medium">{blog.author}</p>
+									<p className="text-white font-medium">{blog.author?.name}</p>
 								</div>
 								{/* <div className="mt-4 md:mt-0">
 									<p className="text-white/60 text-sm">Published on</p>
@@ -259,4 +260,4 @@ export default function BlogDetailPage({blog}) {
 }
 
 
-const RelatedPosts = Blogs;
+// const RelatedPosts = Blogs;

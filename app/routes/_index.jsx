@@ -1,4 +1,6 @@
+import { useLoaderData } from "@remix-run/react";
 import Homepage from "../pages/Homepage";
+import { API_URL } from "../env";
 
 export const meta = () => {
   return [
@@ -7,10 +9,30 @@ export const meta = () => {
   ];
 };
 
+export async function loader() {
+  let blogs = [];
+
+  try {
+    const response = await fetch(`${API_URL}/blogs/getforhome`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    const data = await response.json();
+    blogs = data?.data || [];
+  } catch (error) {
+    console.log("Error fetching blogs:", error);
+  }
+
+  return Response.json({ blogs: blogs });
+}
+
 export default function Index() {
+  const { blogs } = useLoaderData();
   return (
     <>
-      <Homepage />
+      <Homepage blogs={blogs} />
       {/* Home */}
     </>
   );
