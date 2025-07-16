@@ -1,3 +1,4 @@
+import httpservice from "../utils/httpservice";
 // Blog service for admin blog management (mock, can be replaced with API calls)
 import { BlogsData } from "../data/blogs";
 
@@ -23,5 +24,20 @@ export function useBlogService() {
     return { status: 404 };
   };
 
-  return { getAllBlogs, addBlog, updateBlog };
+  const createBlog = async({data, user}) => {
+		try {
+			const res = await httpservice.post(`/blogs/create`, data, {
+				headers: {
+					"Content-Type" : "multipart/form-data",
+					"Authorization" : user?.token ? `Bearer ${user.token}` : ''
+				}
+			});
+			return res;
+		} catch (error) {
+			console.log(error);
+			return error;
+		}
+  }
+
+  return { getAllBlogs, addBlog, updateBlog, createBlog };
 }

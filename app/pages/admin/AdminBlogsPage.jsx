@@ -1,24 +1,17 @@
 import { useEffect, useState } from "react";
 import { IconSearch, IconEdit, IconPlus } from "@tabler/icons-react";
-import PopupOverlayWhite from "../../components/common/PopupOverlayWhite";
-
 import { useBlogService } from "../../services/blogService";
 import { format, parseISO } from "date-fns";
-import { SimpleEditor } from "../../components/tiptap-templates/simple/simple-editor";
-
+import { Link } from "@remix-run/react";
 
 export default function AdminBlogsPage() {
   const [blogs, setBlogs] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
-  const [showModal, setShowModal] = useState(false);
-  const [editBlog, setEditBlog] = useState(null);
-  const [form, setForm] = useState({ title: "", description: "", content: "", category: "", imageUrl: "" });
-  const [imageFile, setImageFile] = useState(null);
 
   // Collect unique categories from blogs data for dropdown
   const categories = Array.from(new Set(blogs.map(b => b.category).filter(Boolean)));
-  const { getAllBlogs, addBlog, updateBlog } = useBlogService();
+  const { getAllBlogs, } = useBlogService();
 
   useEffect(() => {
     async function fetchBlogs() {
@@ -53,73 +46,6 @@ export default function AdminBlogsPage() {
     }
   };
 
-
-  const openAddModal = () => {
-    setEditBlog(null);
-    setForm({ title: "", description: "", content: "", category: categories[0] || "", imageUrl: "" });
-    setImageFile(null);
-    setShowModal(true);
-  };
-
-
-  const openEditModal = (blog) => {
-    setEditBlog(blog);
-    setForm({
-      title: blog.title || "",
-      description: blog.description || "",
-      content: blog.content || "",
-      category: blog.category || categories[0] || "",
-      imageUrl: blog.imageUrl || ""
-    });
-    setImageFile(null);
-    setShowModal(true);
-  };
-
-
-  const handleFormChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  };
-
-  const handleImageChange = (e) => {
-    const file = e.target.files[0];
-    setImageFile(file);
-    if (file) {
-      // For preview, not upload
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setForm(f => ({ ...f, imageUrl: reader.result }));
-      };
-      reader.readAsDataURL(file);
-    }
-  };
-
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setIsLoading(true);
-    let blogData = { ...form };
-    if (!blogData.category && categories.length > 0) blogData.category = categories[0];
-    if (imageFile) {
-      // In real app, upload image and get URL. Here, use base64 preview.
-      blogData.imageUrl = form.imageUrl;
-    }
-    if (editBlog) {
-      await updateBlog(editBlog._id, blogData);
-    } else {
-      await addBlog({ ...blogData, createdAt: new Date().toISOString() });
-    }
-    const response = await getAllBlogs();
-    setBlogs(response.data.data || []);
-    setShowModal(false);
-    setIsLoading(false);
-  };
-
-  const [htmlContent, setHtmlContent] = useState("");
-
-  const handleContentChange = (html) => {
-    setHtmlContent(html);
-  };
-
   return (
     <div>
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
@@ -140,12 +66,13 @@ export default function AdminBlogsPage() {
               className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
             />
           </div>
-          <button
-            onClick={openAddModal}
+          <Link
+            to="/admin/blog/"
+            intent="prefetch"
             className="flex items-center gap-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
           >
             <IconPlus size={18} /> Add Blog
-          </button>
+          </Link>
         </div>
       </div>
 
@@ -185,7 +112,6 @@ export default function AdminBlogsPage() {
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
                         <button
-                          onClick={() => openEditModal(blog)}
                           className="inline-flex items-center gap-1 px-3 py-1 rounded-md bg-yellow-50 text-yellow-700 hover:bg-yellow-100 transition-colors"
                         >
                           <IconEdit size={16} /> Edit
@@ -212,108 +138,6 @@ export default function AdminBlogsPage() {
           </div>
         </div>
       )}
-
-      {/* Add/Edit Modal */}
-      <PopupOverlayWhite isOpen={showModal} onClose={() => setShowModal(false)} fullScreen={true}>
-        <div className="w-[70vw] max-w-[1100px] mx-auto">
-          <h2 className="text-2xl font-bold mb-6">{editBlog ? "Edit Blog" : "Add Blog"}</h2>
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="flex flex-col gap-2">
-                <label htmlFor="blog-title" className="block text-sm font-medium text-gray-700">Title</label>
-                <input
-                  id="blog-title"
-                  type="text"
-                  name="title"
-                  value={form.title}
-                  onChange={handleFormChange}
-                  required
-                  className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-blue-500 focus:border-blue-500"
-                />
-              </div>
-              <div className="flex flex-col gap-2">
-                <label htmlFor="blog-category" className="block text-sm font-medium text-gray-700">Category</label>
-                <div className="relative">
-                  <select
-                    id="blog-category"
-                    name="category"
-                    value={form.category}
-                    onChange={handleFormChange}
-                    required
-                    className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 pr-10 focus:ring-blue-500 focus:border-blue-500 appearance-none"
-                  >
-                    {categories.map(cat => (
-                      <option key={cat} value={cat}>{cat}</option>
-                    ))}
-                    {!categories.length && <option value="">No categories</option>}
-                  </select>
-                  <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-gray-400">
-                    <svg width="20" height="20" fill="none" viewBox="0 0 20 20"><path d="M6 8l4 4 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                  </span>
-                </div>
-              </div>
-            </div>
-            <div>
-              <label htmlFor="blog-description" className="block text-sm font-medium text-gray-700">Description</label>
-              <textarea
-                id="blog-description"
-                name="description"
-                value={form.description}
-                onChange={handleFormChange}
-                required
-                rows={3}
-                className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-blue-500 focus:border-blue-500"
-              />
-            </div>
-            <div>
-              <label htmlFor="blog-content" className="block text-sm font-medium text-gray-700">Content</label>
-              <div className="border rounded-xl overflow-hidden">
-                <SimpleEditor content={htmlContent} onContentChange={handleContentChange} />
-              </div>
-              {/* <textarea
-                id="blog-content"
-                name="content"
-                value={form.content}
-                onChange={handleFormChange}
-                required
-                rows={10}
-                className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-blue-500 focus:border-blue-500 min-h-[200px]"
-                placeholder="Blog content (HTML allowed)"
-              /> */}
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* <div></div> */}
-              <div>
-                <label htmlFor="blog-image-upload" className="block text-sm font-medium text-gray-700 mb-1">Image Upload</label>
-                <div className="flex items-center gap-4">
-                  <label htmlFor="blog-image-upload" className="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 cursor-pointer hover:bg-blue-50 hover:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors">
-                    <svg className="mr-2" width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M12 16v-8m0 0l-3 3m3-3l3 3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><rect x="3" y="12" width="18" height="7" rx="2" stroke="currentColor" strokeWidth="2"/></svg>
-                    {imageFile ? (imageFile.name.length > 20 ? imageFile.name.slice(0, 17) + '...' : imageFile.name) : 'Choose Image'}
-                  </label>
-                  <input
-                    id="blog-image-upload"
-                    type="file"
-                    accept="image/*"
-                    onChange={handleImageChange}
-                    className="hidden"
-                  />
-                  {form.imageUrl && (
-                    <img src={form.imageUrl} alt="Preview" className="w-20 h-14 object-cover rounded border border-gray-200" />
-                  )}
-                </div>
-              </div>
-            </div>
-            <div className="flex justify-end">
-              <button
-                type="submit"
-                className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-md"
-              >
-                {editBlog ? "Update Blog" : "Add Blog"}
-              </button>
-            </div>
-          </form>
-        </div>
-      </PopupOverlayWhite>
     </div>
   );
 }

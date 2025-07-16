@@ -1,3 +1,4 @@
+import { API_URL } from "@/env"
 import type { Attrs, Node } from "@tiptap/pm/model"
 import type { Editor } from "@tiptap/react"
 
@@ -163,7 +164,7 @@ export const handleImageUpload = async (
     onProgress?.({ progress: 0 })
 
     // Make the upload request
-    const response = await fetch('http://localhost:5000/editor/upload', {
+    const response = await fetch(`${API_URL}/blogs/editor/upload`, {
       method: 'POST',
       body: formData,
       signal: abortSignal,
@@ -174,6 +175,9 @@ export const handleImageUpload = async (
     }
 
     const data = await response.json()
+    
+    console.log(data, "here");
+    
     
     // Report completion
     onProgress?.({ progress: 100 })

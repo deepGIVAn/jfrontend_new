@@ -5,30 +5,19 @@ import { inputFloatingClasses, labelFloatingClasses } from "../../lib/utils";
 import { IconChevronLeft, IconChevronRight, IconSearch } from "@tabler/icons-react";
 import { Link } from "@remix-run/react";
 import { BlogsData } from "../../data/blogs";
+import { BlogCategories } from "../../utils/utils";
 
 export default function AllBlogs() {
-	// State for search and filtering
 	const [selectedFilters, setSelectedFilters] = useState([]);
 	const [searchTerm, setSearchTerm] = useState('');
 	
-	// Pagination state
 	const [currentPage, setCurrentPage] = useState(1);
 	const [itemsPerPage, setItemsPerPage] = useState(9);
 	
-	// Ref for dropdown
 	const dropdownRef = useRef(null);
 	
-	// Category options
-	const categories = [
-		{name:"Brand Strategy", value:"brand_strategy"},
-		{name:"Internal Brand", value:"internal_brand"},
-		{name:"Brand Customer Experience", value:"brand_customer_experience"},
-		{name:"Sales & Marketing", value:"sales_marketing"},
-		{name:"AI", value:"ai"},
-		{name:"Leadership", value:"leadership"},
-	];
+	const categories = BlogCategories;
 	
-	// Handle click outside dropdown
 	useEffect(() => {
 		const handleClickOutside = (event) => {
 			if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
