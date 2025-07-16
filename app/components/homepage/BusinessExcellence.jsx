@@ -3,74 +3,59 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, EffectCoverflow } from "swiper/modules";
 import { useEffect, useRef, useState } from "react";
 import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
-import { SwiperCard } from "./Inspiration";
+// import { SwiperCard } from "./Inspiration";
 import { Link } from "@remix-run/react";
+import VideoCard from "../VideoCard";
 
 const BusinessImages = [
-	// {
-	// 	image: "/images/excellence1.avif",
-	// 	type: "image",
-	// },
-	// {
-	// 	image: "/images/excellence2.avif",
-	// 	id: "videos/PERSONAL_BRAND_COACHING_ffgbxd",
-	// 	type: "video",
-	// 	// type: "image",
-	// },
-	// {
-	// 	image: "/images/excellence3.avif",
-	// 	type: "image",
-	// },
 	{
 		image: "/images/excellence4.avif",
+		thumbUrl: "/images/business_excellence/Business_Online_Academy2_p2zavi.webp",
+		videoUrl: "https://jeromebucketforasset.s3.ap-south-1.amazonaws.com/reels/Business_Online_Academy2_p2zavi.mp4",
 		id: 'Business_Online_Academy2_p2zavi',
 		type: "video",
 		link: "/online-academy",
 	},
 	{
 		image: "/images/excellence4.avif",
+		thumbUrl: "/images/business_excellence/Prasonal_Brand_Coaching_zszckv.webp",
+		videoUrl: "https://jeromebucketforasset.s3.ap-south-1.amazonaws.com/reels/Prasonal_Brand_Coaching_zszckv.mp4",
 		id: 'Prasonal_Brand_Coaching_zszckv',
 		type: "video",
 		link: "/personalbrandcoaching",
 	},
 	{
 		image: "/images/excellence4.avif",
+		thumbUrl: "/images/business_excellence/Brand_Purpose_and_Leadership_ct4k3e.webp",
+		videoUrl: "https://jeromebucketforasset.s3.ap-south-1.amazonaws.com/reels/Brand_Purpose_and_Leadership_ct4k3e.mp4",
 		id: 'Brand_Purpose_and_Leadership_ct4k3e',
 		type: "video",
 		link: "/masterclasses",
 	},
 	{
 		image: "/images/excellence5.avif",
+		thumbUrl: "/images/business_excellence/Untitled_design_2_gotfr3.webp",
+		videoUrl: "https://jeromebucketforasset.s3.ap-south-1.amazonaws.com/reels/Untitled_design_2_gotfr3_jv6ipu.mp4",
 		id: "Untitled_design_2_gotfr3",
 		type: "video",
 		link: "/keynotes?keynote=keynote_culture_leadership"
 	},
-	// {
-	// 	image: "/images/excellence9.avif",
-	// 	type: "image",
-	// 	link: "/keynotes?keynote=keynote_ai_digital"
-	// },
 	{
 		image: "/images/excellence6.avif",
-		// type: "image",
+		thumbUrl: "/images/business_excellence/Brand_Transformation_Power_pkni1q.webp",
+		videoUrl: "https://jeromebucketforasset.s3.ap-south-1.amazonaws.com/reels/Brand_Transformation_Power_pkni1q.mp4",
 		type: "video",
 		id: "Brand_Transformation_Power_pkni1q",
 		link: "/keynotes?keynote=keynote_brand_transformation"
 	},
 	{
 		image: "/images/excellence6.avif",
+		thumbUrl: "/images/business_excellence/download_2_etlv14.webp",
+		videoUrl: "https://jeromebucketforasset.s3.ap-south-1.amazonaws.com/reels/download_2_etlv14.mp4",
 		type: "video",
 		id: "download_2_etlv14",
 		link: "/keynotes?keynote=keynote_ai_digital"
 	},
-	// {
-	// 	image: "/images/excellence7.avif",
-	// 	type: "image",
-	// },
-	// {
-	// 	image: "/images/excellence8.avif",
-	// 	type: "image",
-	// },
 ];
 
 const swiperCustomStyles = {
@@ -307,7 +292,8 @@ export default function BusinessExcellence() {
 												}}
 											/>
 										:
-											<SwiperCard it={data} muted={true} />
+											<VideoCard thumbUrl={data?.thumbUrl} videoUrl={data?.videoUrl} />
+											// <SwiperCard it={data} muted={true} />
 										}
 									</div>
 								</Link>
