@@ -4,6 +4,8 @@ import PopupOverlayWhite from "../../components/common/PopupOverlayWhite";
 
 import { useBlogService } from "../../services/blogService";
 import { format, parseISO } from "date-fns";
+import { SimpleEditor } from "../../components/tiptap-templates/simple/simple-editor";
+
 
 export default function AdminBlogsPage() {
   const [blogs, setBlogs] = useState([]);
@@ -110,6 +112,12 @@ export default function AdminBlogsPage() {
     setBlogs(response.data.data || []);
     setShowModal(false);
     setIsLoading(false);
+  };
+
+  const [htmlContent, setHtmlContent] = useState("");
+
+  const handleContentChange = (html) => {
+    setHtmlContent(html);
   };
 
   return (
@@ -259,7 +267,10 @@ export default function AdminBlogsPage() {
             </div>
             <div>
               <label htmlFor="blog-content" className="block text-sm font-medium text-gray-700">Content</label>
-              <textarea
+              <div className="border rounded-xl overflow-hidden">
+                <SimpleEditor content={htmlContent} onContentChange={handleContentChange} />
+              </div>
+              {/* <textarea
                 id="blog-content"
                 name="content"
                 value={form.content}
@@ -268,7 +279,7 @@ export default function AdminBlogsPage() {
                 rows={10}
                 className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-blue-500 focus:border-blue-500 min-h-[200px]"
                 placeholder="Blog content (HTML allowed)"
-              />
+              /> */}
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* <div></div> */}

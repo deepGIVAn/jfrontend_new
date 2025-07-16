@@ -1,3 +1,6 @@
+@import url("./styles/_keyframe-animations.scss");
+@import url("./styles/_variables.scss");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
