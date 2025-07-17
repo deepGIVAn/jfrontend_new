@@ -24,4 +24,5 @@ export const Routespath = {
 	adminVideoLibrary: "/admin/video-library",
 	adminAllCourses: "/admin/all-courses",
 	adminBlogs: "/admin/blogs",
+	adminPurchases: "/admin/purchases",
 }

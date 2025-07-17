@@ -1,7 +1,7 @@
 import { Outlet } from "@remix-run/react";
 import WebLayout from "../../layouts/WebLayout";
 import { Form, NavLink } from "@remix-run/react";
-import { IconBrandBlogger, IconBrandParsinta, IconChevronLeft, IconHome, IconLogout2, IconMail, IconUsers } from "@tabler/icons-react";
+import { IconBrandBlogger, IconBrandParsinta, IconChevronLeft, IconHome, IconLogout2, IconMail, IconShoppingBag, IconShoppingCart, IconUsers } from "@tabler/icons-react";
 import clsx from "clsx";
 import { useEffect, useState } from "react";
 import { Routespath } from "../../lib/routes";
@@ -17,8 +17,13 @@ const sidebarItems = [
 		]
 	},
 	{label: 'Blogs', icon: <IconBrandBlogger size={18} />, type: 'link' , to: Routespath.adminBlogs },
-	{ label: 'Enquiries', icon: <IconMail size={18} />, type: 'link' , to: Routespath.adminEnquiries },
-	{ label: 'Users', icon: <IconUsers size={18} />, type: 'link' , to: Routespath.adminUsers },
+	{label: 'Enquiries', icon: <IconMail size={18} />, type: 'link' , to: Routespath.adminEnquiries },
+	{label: 'Users', icon: <IconUsers size={18} />, type: 'link' , to: Routespath.adminUsers },
+	{label: 'Sales', icon: <IconShoppingBag size={18} />, type: 'dropdown',
+		dropdown: [
+			{ label: 'Orders', to: Routespath.adminPurchases },
+		]
+	},
 ]
 
 export default function AdminLayout({ user }) {
@@ -117,7 +122,7 @@ export default function AdminLayout({ user }) {
 						className={`relative transition-all duration-300 bg-white border-r shadow-lg flex flex-col ${sidebarOpen ? 'w-72' : 'w-16'}`}
 					>
 						<div className="flex items-center justify-center px-4 py-4 border-b relative">
-							<span className={`font-bold text-lg tracking-wide transition-all duration-200 ${!sidebarOpen ? 'opacity-0 w-0' : 'opacity-100 w-auto'}`}>DASHBOARD</span>
+							<span className={`font-bold text-lg tracking-wide  ${!sidebarOpen ? 'opacity-0 w-0 h-[28px]' : 'opacity-100 w-auto'}`}>DASHBOARD</span>
 							<button className="absolute -right-5 top-1/2 -translate-y-1/2 bg-white border shadow w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition z-30" onClick={() => setSidebarOpen(prev => !prev)}>
 								{sidebarOpen ? <>
 									<IconChevronLeft size={18} />
@@ -141,7 +146,7 @@ export default function AdminLayout({ user }) {
 												className={`flex items-center w-full px-4 py-2 rounded-lg transition-colors ${openDropdown === `${item.label}-${index}` && sidebarOpen ? 'text-blue-700 font-bold bg-blue-50' : 'text-gray-700 hover:bg-gray-100'} ${!sidebarOpen ? 'justify-center px-0' : ''}`}
 											>
 												<span className={`${!sidebarOpen ? '' : 'mr-3'}`}>{item.icon}</span>
-												<span className={`transition-all text-sm font-semibold duration-200 ${!sidebarOpen ? 'opacity-0 w-0' : 'opacity-100 w-auto'}`}>{item.label}</span>
+												<span className={`transition-all text-sm font-semibold duration-200 ${!sidebarOpen ? 'opacity-0 w-0 absolute' : 'opacity-100 w-auto'}`}>{item.label}</span>
 												{sidebarOpen && (
 													<span className={`ml-auto text-xs transition-transform ${openDropdown === `${item.label}-${index}` ? 'rotate-90' : ''}`}><IconChevronLeft size={18} className="rotate-180" /></span>
 												)}
@@ -183,7 +188,7 @@ export default function AdminLayout({ user }) {
 											}
 										>
 											<span className={`${!sidebarOpen ? '' : 'mr-3'}`}>{item.icon}</span>
-											<span className={`transition-all text-sm font-semibold duration-200 ${!sidebarOpen ? 'opacity-0 w-0' : 'opacity-100 w-auto'}`}>{item.label}</span>
+											<span className={`transition-all text-sm font-semibold duration-200 ${!sidebarOpen ? 'opacity-0 w-0 absolute' : 'opacity-100 w-auto'}`}>{item.label}</span>
 										</NavLink>
 									)}
 								</div>
@@ -202,7 +207,7 @@ export default function AdminLayout({ user }) {
 									<span className={`${!sidebarOpen ? '' : 'mr-2'}`}>
 										<IconLogout2 size={18} className="text-red-500"  />
 									</span>
-									<span className={`transition-all text-xs font-semibold text-red-500 duration-200 ${!sidebarOpen ? 'opacity-0 w-0' : 'opacity-100 w-auto'}`}>Logout</span>
+									<span className={`transition-all text-xs font-semibold text-red-500 duration-200 ${!sidebarOpen ? 'opacity-0 w-0 absolute' : 'opacity-100 w-auto'}`}>Logout</span>
 								</button>
 							</Form>
 							</div>
