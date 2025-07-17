@@ -11,6 +11,7 @@ import Books from './user/Books';
 import PurchaseHistory from './user/PurchaseHistory';
 import { useProductService } from '../../services/productService';
 import { formatDuration } from '../../lib/utils';
+import { usePurchaseService } from '../../services/purchaseService';
 
 export default function UserDashboard({user, profile, setProfile}) {
 	const [searchParams] = useSearchParams();
@@ -70,7 +71,7 @@ export default function UserDashboard({user, profile, setProfile}) {
 	const fetchActiveBooks = async () => {
 		if (purchasedBooks.length > 0) return;
 		const response = await getActiveProducts({data: { type: 'book' }, user});
-		console.log(response);
+		// console.log(response);
 		if (response.status == 200) {
 			setPurchasedBooks(response?.data?.data || []);
 			restartLenis(lenis);
@@ -92,7 +93,7 @@ export default function UserDashboard({user, profile, setProfile}) {
 	const fetchActiveCourses = async () => {
 		if (enrolledPrograms.length > 0) return;
 		const response = await getActiveProducts({data: { type: 'course' }, user});
-		console.log(response?.data?.data,  "found");
+		// console.log(response?.data?.data,  "found");
 		if (response.status == 200) {
 			setEnrolledPrograms(response?.data?.data || []);
 			restartLenis(lenis);
@@ -108,6 +109,26 @@ export default function UserDashboard({user, profile, setProfile}) {
 		fetchActiveCourses();
 	},[])
 
+	const { getUserPurchases } = usePurchaseService();
+	const [purchaseHistory, setPurchaseHistory] = useState([]);
+
+	const fetchUserPurchases = async () => {
+		if (purchaseHistory.length > 0) return;
+		const response = await getUserPurchases({ user });
+		if (response.status == 200) {
+			setPurchaseHistory(response?.data?.data || []);
+			restartLenis(lenis);
+			setTimeout(() => {
+				restartLenis(lenis);
+			}, 1000);
+		}
+	}
+
+	useEffect(() => {
+		if (!user) return;
+		if (purchaseHistory.length > 0) return;
+		fetchUserPurchases();
+	},[])
 
 	// Mock data for the dashboard
 	// const recentCourse = {
@@ -251,7 +272,7 @@ export default function UserDashboard({user, profile, setProfile}) {
 
 					{/* Purchase History Tab */}
 					{activeTab === 'purchase history' && (
-						<PurchaseHistory user={user} />
+						<PurchaseHistory user={user} purchaseHistory={purchaseHistory} />
 					)}
 
 					{/* Settings Tab */}

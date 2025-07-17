@@ -3,30 +3,32 @@ import clsx from 'clsx';
 import { inputFloatingClasses, labelFloatingClasses } from "../../../lib/utils";
 import { IconChevronLeft, IconChevronRight, IconSearch } from "@tabler/icons-react";
 
-export default function PurchaseHistory() {
-	const purchaseHistory = [
-		// {
-		// 	id: "#1532",
-		// 	date: "12/04/2024",
-		// 	product: "Jon Doe",
-		// 	type: "Book",
-		// 	amount: "$95.00"
-		// },
-		// {
-		// 	id: "#1531",
-		// 	date: "12/04/2024",
-		// 	product: "Jon Doe",
-		// 	type: "Book",
-		// 	amount: "$95.00"
-		// },
-		// {
-		// 	id: "#1530",
-		// 	date: "12/04/2024",
-		// 	product: "The LinkedIn personal branding masterclass",
-		// 	type: "Program",
-		// 	amount: "$95.00"
-		// },
-	];
+export default function PurchaseHistory({purchaseHistory=[]}) {
+	// console.log("PurchaseHistory component rendered with data:", purchaseHistory1);
+	
+	// const purchaseHistory = [
+	// 	{
+	// 		id: "#1532",
+	// 		date: "12/04/2024",
+	// 		product: "Jon Doe",
+	// 		type: "Book",
+	// 		amount: "$95.00"
+	// 	},
+	// 	// {
+	// 	// 	id: "#1531",
+	// 	// 	date: "12/04/2024",
+	// 	// 	product: "Jon Doe",
+	// 	// 	type: "Book",
+	// 	// 	amount: "$95.00"
+	// 	// },
+	// 	// {
+	// 	// 	id: "#1530",
+	// 	// 	date: "12/04/2024",
+	// 	// 	product: "The LinkedIn personal branding masterclass",
+	// 	// 	type: "Program",
+	// 	// 	amount: "$95.00"
+	// 	// },
+	// ];
 	
 	// Use an array to track multiple selected filter types
 	const [selectedFilters, setSelectedFilters] = useState([]);
@@ -54,14 +56,14 @@ export default function PurchaseHistory() {
 		return purchaseHistory
 			.filter(item => {
 				if (selectedFilters.length === 0) return true;
-				return selectedFilters.includes(item.type.toLowerCase());
+				return selectedFilters.includes(item?.product?.type.toLowerCase());
 			})
 			.filter(item => {
 				if (!searchTerm) return true;
 				return (
-					item.product.toLowerCase().includes(searchTerm.toLowerCase()) ||
-					item.type.toLowerCase().includes(searchTerm.toLowerCase()) ||
-					item.id.toLowerCase().includes(searchTerm.toLowerCase())
+					item?.product?.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+					item?.product?.type.toLowerCase().includes(searchTerm.toLowerCase()) ||
+					item?.orderId.toLowerCase().includes(searchTerm.toLowerCase())
 				);
 			});
 	};
@@ -86,6 +88,16 @@ export default function PurchaseHistory() {
 		setItemsPerPage(Number(e.target.value));
 		setCurrentPage(1); // Reset to first page when changing items per page
 	};
+
+	function formatDate(dateString) {
+		if (!dateString) return "N/A";
+		try {
+		const date = new Date(dateString);
+		return date.toLocaleString("en-US", { month: "short", day: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: true });
+		} catch {
+		return "N/A";
+		}
+	}
 	
 	return (
 		<div className="max-w-7xl mx-auto py-20">
@@ -137,7 +149,7 @@ export default function PurchaseHistory() {
 										/>
 										<span>Book</span>
 									</label>
-									<label className="flex items-center space-x-2 mb-2">
+									{/* <label className="flex items-center space-x-2 mb-2">
 										<input
 											type="checkbox"
 											checked={selectedFilters.includes('program')}
@@ -145,7 +157,7 @@ export default function PurchaseHistory() {
 											className="h-4 w-4 text-blue-600"
 										/>
 										<span>Program</span>
-									</label>
+									</label> */}
 									<label className="flex items-center space-x-2">
 										<input
 											type="checkbox"
@@ -165,6 +177,9 @@ export default function PurchaseHistory() {
 							<thead>
 								<tr className="bg-blue-600 text-white">
 									<th className="py-4 px-6 text-left font-medium">
+										Order ID
+									</th>
+									<th className="py-4 px-6 text-left font-medium">
 										Product name
 									</th>
 									<th className="py-4 px-6 text-left font-medium">Product type</th>
@@ -173,9 +188,12 @@ export default function PurchaseHistory() {
 										Amount
 									</th>
 									<th className="py-4 px-6 text-left font-medium">
-										Order ID
+										Payment Method
 									</th>
-									<th className="py-4 px-6 text-left font-medium">Receipt</th>
+									<th className="py-4 px-6 text-left font-medium">
+										Payment Status
+									</th>
+									{/* <th className="py-4 px-6 text-left font-medium">Receipt</th> */}
 								</tr>
 							</thead>
 							<tbody>
@@ -191,19 +209,21 @@ export default function PurchaseHistory() {
 											key={index}
 											className={index % 2 === 0 ? "bg-gray-50" : "bg-white"}
 										>
-											<td className="py-4 px-6 border-t">{item.product}</td>
-											<td className="py-4 px-6 border-t">{item.type}</td>
-											<td className="py-4 px-6 border-t">{item.date}</td>
-											<td className="py-4 px-6 border-t">{item.amount}</td>
-											<td className="py-4 px-6 border-t">{item.id}</td>
-											<td className="py-4 px-6 border-t">
+										<td className="py-4 px-6 border-t">{item?.orderId}</td>
+										<td className="py-4 px-6 border-t">{item?.product?.title}</td>
+										<td className="py-4 px-6 border-t !capitalize">{item?.product?.type}</td>
+										<td className="py-4 px-6 border-t">{formatDate(item?.createdAt)}</td>
+										<td className="py-4 px-6 border-t">${item?.price}</td>
+										<td className="py-4 px-6 border-t !capitalize">{item?.paymentMethod}</td>
+										<td className="py-4 px-6 border-t !capitalize">{item?.paymentStatus}</td>
+											{/* <td className="py-4 px-6 border-t">
 												<button
 													onClick={() => console.log(`Download receipt for ${item.id}`)}
 													className="text-blue-600 hover:underline"
 												>
 													Download
 												</button>
-											</td>
+											</td> */}
 										</tr>
 									));
 								})()}
