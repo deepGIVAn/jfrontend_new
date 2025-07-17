@@ -345,13 +345,13 @@ export default function Header({user, profile, setProfile}) {
                         className="absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white border border-gray-100 overflow-hidden z-50"
                       >
                         <div className="py-1">
-                          <Link
+                          {/* <Link
                             to="/dashboard"
                             className="flex items-center gap-2 px-4 py-2 text-sm text-gray-800 hover:bg-gray-50"
                           >
                             <IconUser size={16} className="text-gray-600" />
                             Dashboard
-                          </Link>
+                          </Link> */}
                           <Link
                             to="/dashboard?page=settings"
                             className="flex items-center gap-2 px-4 py-2 text-sm text-gray-800 hover:bg-gray-50"
@@ -558,10 +558,10 @@ export default function Header({user, profile, setProfile}) {
 
                     {/* Navigation links */}
                     <div className="opacity-80 text-[14px] leading-[28px] py-[12px] border-b-2 border-b-white/10">
-                      <Link to="/dashboard" className="flex items-center gap-2">
+                      {/* <Link to="/dashboard" className="flex items-center gap-2">
                         <IconUser size={18} />
                         Dashboard
-                      </Link>
+                      </Link> */}
                     </div>
                     <div className="opacity-80 text-[14px] leading-[28px] py-[12px] border-b-2 border-b-white/10">
                       <a href="/dashboard?page=settings" className="flex items-center gap-2">
