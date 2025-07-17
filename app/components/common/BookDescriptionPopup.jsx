@@ -1,5 +1,6 @@
 import { Link } from "@remix-run/react";
 import Button from "../Button";
+import { Routespath } from "../../lib/routes";
 
 export default function BookDescriptionPopup({book}) {
   return (
@@ -35,7 +36,7 @@ export default function BookDescriptionPopup({book}) {
 						</Link>
 					)}
 					{(book.title == "Ultimate Personal Brand Checklist") && (
-						<Link to={`/personalbrandcoaching?download_checklist=true`} prefetch="intent">
+						<Link to={`${Routespath.personalbrandcoaching}?download_checklist=true`} prefetch="intent">
 							<Button text="Download for free" size="small" />
 						</Link>
 					)}

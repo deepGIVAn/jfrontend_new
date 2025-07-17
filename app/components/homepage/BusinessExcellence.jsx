@@ -6,6 +6,7 @@ import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
 // import { SwiperCard } from "./Inspiration";
 import { Link } from "@remix-run/react";
 import VideoCard from "../VideoCard";
+import { Routespath } from "../../lib/routes";
 
 const BusinessImages = [
 	{
@@ -14,7 +15,7 @@ const BusinessImages = [
 		videoUrl: "https://jeromebucketforasset.s3.ap-south-1.amazonaws.com/reels/Business_Online_Academy2_p2zavi.mp4",
 		id: 'Business_Online_Academy2_p2zavi',
 		type: "video",
-		link: "/online-academy",
+		link: `${Routespath.onlineacademy}`,
 	},
 	{
 		image: "/images/excellence4.avif",
@@ -22,7 +23,7 @@ const BusinessImages = [
 		videoUrl: "https://jeromebucketforasset.s3.ap-south-1.amazonaws.com/reels/Prasonal_Brand_Coaching_zszckv.mp4",
 		id: 'Prasonal_Brand_Coaching_zszckv',
 		type: "video",
-		link: "/personalbrandcoaching",
+		link: `${Routespath.personalbrandcoaching}`,
 	},
 	{
 		image: "/images/excellence4.avif",
@@ -30,7 +31,7 @@ const BusinessImages = [
 		videoUrl: "https://jeromebucketforasset.s3.ap-south-1.amazonaws.com/reels/Brand_Purpose_and_Leadership_ct4k3e.mp4",
 		id: 'Brand_Purpose_and_Leadership_ct4k3e',
 		type: "video",
-		link: "/masterclasses",
+		link: `${Routespath.masterclasses}`,
 	},
 	{
 		image: "/images/excellence5.avif",
@@ -38,7 +39,7 @@ const BusinessImages = [
 		videoUrl: "https://jeromebucketforasset.s3.ap-south-1.amazonaws.com/reels/Untitled_design_2_gotfr3_jv6ipu.mp4",
 		id: "Untitled_design_2_gotfr3",
 		type: "video",
-		link: "/keynotes?keynote=keynote_culture_leadership"
+		link: `${Routespath.keynotes}?keynote=keynote_culture_leadership`
 	},
 	{
 		image: "/images/excellence6.avif",
@@ -46,7 +47,7 @@ const BusinessImages = [
 		videoUrl: "https://jeromebucketforasset.s3.ap-south-1.amazonaws.com/reels/Brand_Transformation_Power_pkni1q.mp4",
 		type: "video",
 		id: "Brand_Transformation_Power_pkni1q",
-		link: "/keynotes?keynote=keynote_brand_transformation"
+		link: `${Routespath.keynotes}?keynote=keynote_brand_transformation`
 	},
 	{
 		image: "/images/excellence6.avif",
@@ -54,7 +55,7 @@ const BusinessImages = [
 		videoUrl: "https://jeromebucketforasset.s3.ap-south-1.amazonaws.com/reels/download_2_etlv14.mp4",
 		type: "video",
 		id: "download_2_etlv14",
-		link: "/keynotes?keynote=keynote_ai_digital"
+		link: `${Routespath.keynotes}?keynote=keynote_ai_digital`
 	},
 ];
 

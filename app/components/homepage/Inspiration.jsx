@@ -400,11 +400,11 @@ const Inspiration = ({ blogs }) => {
 						</div>
 						<div className="flex flex-row gap-3 items-center">
 							{activeButton == "blogs" ? (<>
-								<Link to="/blogs" prefetch="intent">
+								<Link to={Routespath.blogs} prefetch="intent">
 									<Button text="View all" size="Unknown-small" />
 								</Link>
 							</>):(<>
-								<Link to="/videos" prefetch="intent">
+								<Link to={Routespath.vlogs} prefetch="intent">
 									<Button text="View all" size="Unknown-small" />
 								</Link>
 							</>)}

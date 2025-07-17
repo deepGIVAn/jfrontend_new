@@ -6,6 +6,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 // import {  Autoplay } from 'swiper/modules';
 import { BlogCard } from "../components/blogs/AllBlogs";
 import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
+import { Routespath } from "../lib/routes";
 
 export default function BlogDetailPage({blog, blogs}) {
 	const RelatedPosts = blogs || [];
@@ -185,7 +186,7 @@ export default function BlogDetailPage({blog, blogs}) {
 						{/* Back to Blogs */}
 						<div className="mt-12">
 							<Link
-								to="/blogs"
+								to={Routespath.blogs}
 								className="inline-flex items-center text-white hover:text-blue-400 transition-colors"
 							>
 								<svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">

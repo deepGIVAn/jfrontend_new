@@ -12,6 +12,7 @@ import { CourseListData } from '../../data/courses';
 import { Link } from '@remix-run/react';
 import PopupOverlay from '../common/PopupOverlay';
 import BookDescriptionPopup from '../common/BookDescriptionPopup';
+import { Routespath } from '../../lib/routes';
 
 const data = BooksData;
 
@@ -193,11 +194,11 @@ const ThoughtLeadership = () => {
 							</div>
 							<div className="flex flex-row gap-3">
 								{activeButton === "book" ? (
-									<Link to="/books" prefetch='intent' className='flex items-center'>
+									<Link to={Routespath.books} prefetch='intent' className='flex items-center'>
 										<Button text="View all" size="Unknown-small" />
 									</Link>
 								) : (
-									<Link to="/online-academy" prefetch='intent' className='flex items-center'>
+									<Link to={Routespath.onlineacademy} prefetch='intent' className='flex items-center'>
 										<Button text="View all" size="Unknown-small" />
 									</Link>
 								)}
