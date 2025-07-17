@@ -224,7 +224,7 @@ const Inspiration = ({ blogs }) => {
 			} else {
 				setListdata(Blogs);
 			}
-			
+
 			setTimeout(() => {
 				const newCards = document.querySelectorAll('.card-item-inpiration');
 				newCards.forEach((card, index) => {
@@ -232,22 +232,24 @@ const Inspiration = ({ blogs }) => {
 					card.style.opacity = '1';
 					card.style.transition = `all 0.5s ease ${index * 0.1}s`;
 				});
-				
+
 				// Refresh swiper after animation and data change
 				if (swiperRef.current) {
 					swiperRef.current.update();
 					swiperRef.current.updateSlides();
 					swiperRef.current.updateProgress();
 					swiperRef.current.updateSlidesClasses();
-					// Update navigation states
 					setIsBeginning(swiperRef.current.isBeginning);
 					setIsEnd(swiperRef.current.isEnd);
 				}
-				
+
 				setIsAnimating(false);
 			}, 100);
-		}, 800);
+			setIsAnimating(false);
+		}, 500);
+		setIsAnimating(false);
 	}
+	
 
 
 	if (isMobile) {
@@ -298,15 +300,44 @@ const Inspiration = ({ blogs }) => {
 								disabled={isAnimating}
 							/>
 						</div>
-						<div className="grid grid-cols-2 gap-4 my-10">
-							{listdata.map((item, index) => {
-								return (
-									<div key={`inpiration_${index}`}>
-										<VideoCard mutedOnHover={false} thumbUrl={item.thumbUrl} videoUrl={item.videoUrl} />
-										{/* <SwiperCard it={item} index={index} activeButton={activeButton} /> */}
+						<div className="my-10">
+							{activeButton == "speaker-videos" ? 
+								<>
+									<div className="grid grid-cols-1 gap-4">
+										{listdata.map((item, index)=>{
+											return (
+												<div key={`youtube_${index}`}>
+													<SwiperCardYouTube it={item} index={index} />
+												</div>
+											);
+										})}
 									</div>
-								);
-							})}
+								</>:
+								activeButton == "blogs" ?
+								<>
+									<div className="grid grid-cols-1 gap-4">
+										{listdata.map((item, index)=>{
+											return (
+												<div key={`blog_${index}`}>
+													<SwiperCardBlog it={item} index={index} activeButton={activeButton} />
+												</div>
+											);
+										})}
+									</div>
+								</>:
+								<>
+								<div className="grid grid-cols-2 gap-4">
+									{listdata.map((item, index) => {
+										return (
+											<div key={`inpiration_${index}`} className="card-item-inpiration">
+												<VideoCard mutedOnHover={false} thumbUrl={item.thumbUrl} videoUrl={item.videoUrl} />
+												{/* <SwiperCard it={item} index={index} activeButton={activeButton} /> */}
+											</div>
+										);
+									})}
+								</div>
+								</>
+							}
 						</div>
 					</div>
 					<div className="flex justify-center">
