@@ -3,9 +3,14 @@ import httpservice from "../utils/httpservice";
 import { BlogsData } from "../data/blogs";
 
 export function useBlogService() {
-  // Simulate async API
   const getAllBlogs = async () => {
-    return { status: 200, data: { data: BlogsData } };
+		try {
+			const res = await httpservice.get(`/blogs/getall`);
+			return res;
+		} catch (error) {
+			console.log(error);
+			return error;
+		}
   };
 
   const addBlog = async (blog) => {
@@ -38,6 +43,21 @@ export function useBlogService() {
 			return error;
 		}
   }
+  
+  const deleteBlog = async ({data, user}) => {
+    // In real app, DELETE to backend
+    try {
+      const res = await httpservice.delete(`/blogs/delete/${data.blogId}`, {
+				headers: {
+					"Authorization" : user?.token ? `Bearer ${user.token}` : ''
+				}
+			});
+      return res;
+    } catch (error) {
+      console.log(error);
+      return error;
+    }
+  }
 
-  return { getAllBlogs, addBlog, updateBlog, createBlog };
+  return { getAllBlogs, addBlog, updateBlog, createBlog, deleteBlog };
 }

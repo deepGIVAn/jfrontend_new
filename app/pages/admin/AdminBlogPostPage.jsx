@@ -8,21 +8,23 @@ import { useNavigate, useRouteLoaderData } from "@remix-run/react";
 
 const categories = BlogCategories;
 
-export default function AdminBlogPostPage({blog_id=null}) {
+export default function AdminBlogPostPage({ blog = null }) {
+	let istoEdit = blog && blog._id ? true : false;
 	const { createBlog } = useBlogService();
 	const navigate = useNavigate();
 	const { user } = useRouteLoaderData("routes/admin");
-	const [title, setTitle] = useState("");
-	const [category, setCategory] = useState(categories[0].name || "");
-	const [description, setDescription] = useState("");
-	const [image, setImage] = useState(null);
+	const [title, setTitle] = useState(blog ? blog.title : "");
+	const [category, setCategory] = useState(blog ? categories.find(cat => cat.value === blog.category)?.name : categories[0].name);
+	const [description, setDescription] = useState(blog ? blog.description : "");
+	const [image, setImage] = useState(blog ? blog.image : null);
 	// ...existing code...
-	const [imagePreview, setImagePreview] = useState(null);
+	const [imagePreview, setImagePreview] = useState(blog ? blog.imageUrl : null);
 	const [isCategoryDropdownOpen, setIsCategoryDropdownOpen] = useState(false);
-	const [content, setContent] = useState("");
+	const [content, setContent] = useState(blog ? blog.content : "");
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const [formError, setFormError] = useState("");
 	const [successMessage, setSuccessMessage] = useState("");
+	
 	const handleImageChange = (e) => {
 		const file = e.target.files[0];
 		if (file) {
@@ -36,14 +38,13 @@ export default function AdminBlogPostPage({blog_id=null}) {
 		if (!category || !categories.find(cat => cat.name === category)) return "Category is required.";
 		if (!description.trim()) return "Description is required.";
 		if (!content || (typeof content === "string" && !content.trim())) return "Content is required.";
-		if (!image) return "Blog image is required.";
+		if (!istoEdit && !image) return "Blog image is required.";
 		return "";
 	};
 
 	const handleContentChange = (html) => {
 		setContent(html);
 	};
-
 
 const handleSubmit = async (e) => {
 	e.preventDefault();
@@ -61,7 +62,8 @@ const handleSubmit = async (e) => {
 			'category': categories.find(cat => cat.name === category)?.value || null,
 			'description': description,
 			'content': content,
-			'image': image
+			'image': image,
+			'blog_id': istoEdit ? blog._id : null,
 		};
 		const response = await createBlog({data: formData, user});
 		// Optionally reset form or show success message here
@@ -76,6 +78,8 @@ const handleSubmit = async (e) => {
 			setIsCategoryDropdownOpen(false);
 			// setSuccessMessage("Blog has been published successfully!");
 			navigate("/admin/blogs") 
+		} else {
+			setFormError(response?.response?.data?.message || "Failed to create blog. Please try again.");
 		}
 	} catch (err) {
 		setFormError("Failed to create blog. Please try again.");
@@ -86,10 +90,13 @@ const handleSubmit = async (e) => {
 
 	return (
 	<div className="w-full mx-auto p-6 bg-white rounded-xl shadow-lg border border-gray-200">
-		<h1 className="text-3xl font-bold text-gray-900 mb-2 flex items-center gap-2">
-		<IconFileText size={28} className="text-blue-600" /> Add New Blog
-		</h1>
-		<p className="text-gray-600 mb-6">Create and publish a new blog post for your site.</p>
+			<h1 className="text-3xl font-bold text-gray-900 mb-2 flex items-center gap-2">
+			<IconFileText size={28} className="text-blue-600" />
+			{istoEdit ? "Edit Blog" : "Add New Blog"}
+			</h1>
+			<p className="text-gray-600 mb-6">
+			{istoEdit ? "Update and republish this blog post." : "Create and publish a new blog post for your site."}
+			</p>
 
 	<form onSubmit={handleSubmit} className="space-y-6" noValidate>
 		{/* Success Message */}
@@ -226,7 +233,9 @@ const handleSubmit = async (e) => {
 					<path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
 				</svg>
 			)}
-			{isSubmitting ? "Publishing..." : "Publish Blog"}
+				{isSubmitting
+				? (istoEdit ? "Saving..." : "Publishing...")
+				: (istoEdit ? "Save Changes" : "Publish Blog")}
 			</button>
 		</div>
 		</form>
