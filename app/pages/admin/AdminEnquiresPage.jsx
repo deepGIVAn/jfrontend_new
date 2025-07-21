@@ -5,6 +5,7 @@ import PopupOverlayWhite from "../../components/common/PopupOverlayWhite";
 import clsx from "clsx";
 import { useContactService } from "../../services/contactService";
 import { format, parseISO, startOfDay, endOfDay, startOfWeek, endOfWeek, startOfMonth, endOfMonth, subDays, subWeeks, subMonths, isWithinInterval } from "date-fns";
+import { API_URL } from "../../env";
 
 export default function AdminEnquiresPage() {
 	// Define enquiry type arrays first
@@ -24,6 +25,7 @@ export default function AdminEnquiresPage() {
 	const [isFilterDropdownOpen, setIsFilterDropdownOpen] = useState(false);
 	const [dateFilter, setDateFilter] = useState('all');
 	const [isDateFilterDropdownOpen, setIsDateFilterDropdownOpen] = useState(false);
+	const [exportLoading, setExportLoading] = useState(false);
 
 	useEffect(() => {
 		async function getEnq() {
@@ -199,6 +201,33 @@ export default function AdminEnquiresPage() {
 		return colors[type?.toLowerCase()] || "bg-gray-100 text-gray-800";
 	};
 
+	const handleDownloadExcel = async () => {
+		setExportLoading(true);
+		try {
+			const response = await fetch(`${API_URL}/contacts/export-contacts`, {
+				method: 'GET',
+				headers: {
+					"Content-Type": "application/json",
+					"Authorization": user?.token ? `Bearer ${user.token}` : ''
+				}
+			});
+			if (!response.ok) throw new Error('Failed to download');
+			const blob = await response.blob();
+			const url = window.URL.createObjectURL(blob);
+			const a = document.createElement('a');
+			a.href = url;
+			a.download = 'enquiries.xlsx';
+			document.body.appendChild(a);
+			a.click();
+			a.remove();
+			window.URL.revokeObjectURL(url);
+		} catch (error) {
+			console.log("Error downloading Excel:", error);
+		} finally {
+			setExportLoading(false);
+		}
+	}
+
 	return (
 		<div>
 			<div className="flex justify-between items-center mb-6">
@@ -208,7 +237,25 @@ export default function AdminEnquiresPage() {
 				</div>
 				
 				{/* Filter Controls */}
-				<div className="flex items-center gap-3">
+				<div className="flex flex-col md:flex-row gap-3 w-full md:w-auto md:items-center">
+					<button
+						onClick={() => handleDownloadExcel()}
+						className="bg-green-700 hover:bg-green-800 text-white font-semibold px-4 py-2 rounded-lg text-sm shadow-md transition-colors flex items-center justify-center"
+						style={{ minWidth: 120 }}
+						disabled={exportLoading}
+					>
+						{exportLoading ? (
+						<span className="flex items-center">
+							<svg className="animate-spin h-4 w-4 mr-2 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+							<circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+							<path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+							</svg>
+							Exporting...
+						</span>
+						) : (
+						"Export to Excel"
+						)}
+					</button>
 					{/* Date Filter Dropdown */}
 					<div className="relative">
 						<button

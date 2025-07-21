@@ -4,6 +4,7 @@ import { IconSearch, IconUser, IconMail, IconPhone, IconBuilding, IconUsers, Ico
 import clsx from "clsx";
 import { useUserService } from "../../services/userService";
 import { format, parseISO } from "date-fns";
+import { API_URL } from "../../env";
 
 export default function AdminUsersPage() {
 	const [users, setUsers] = useState([]);
@@ -11,6 +12,7 @@ export default function AdminUsersPage() {
 	const [searchQuery, setSearchQuery] = useState("");
 	const { getAllUsers, updateUserStatus } = useUserService();
 	const { user } = useRouteLoaderData("routes/admin");
+	const [exportLoading, setExportLoading] = useState(false);
 
 	useEffect(() => {
 		async function getUsers() {
@@ -90,6 +92,33 @@ export default function AdminUsersPage() {
 			: "bg-red-100 text-red-800";
 	};
 
+	const handleDownloadExcel = async () => {
+		setExportLoading(true);
+		try {
+			const response = await fetch(`${API_URL}/auth/export-users`, {
+				method: 'GET',
+				headers: {
+					"Content-Type": "application/json",
+					"Authorization": user?.token ? `Bearer ${user.token}` : ''
+				}
+			});
+			if (!response.ok) throw new Error('Failed to download');
+			const blob = await response.blob();
+			const url = window.URL.createObjectURL(blob);
+			const a = document.createElement('a');
+			a.href = url;
+			a.download = 'users.xlsx';
+			document.body.appendChild(a);
+			a.click();
+			a.remove();
+			window.URL.revokeObjectURL(url);
+		} catch (error) {
+			console.log("Error downloading Excel:", error);
+		} finally {
+			setExportLoading(false);
+		}
+	}
+
 	return (
 		<div>
 			<div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
@@ -97,19 +126,39 @@ export default function AdminUsersPage() {
 					<h1 className="text-2xl font-bold text-gray-900">Users Management</h1>
 					<p className="text-gray-600 mt-1">Manage and view all registered users</p>
 				</div>
-				
-				{/* Search Box */}
-				<div className="relative w-full sm:w-80">
-					<div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-						<IconSearch size={18} className="text-gray-400" />
+
+				<div className="flex flex-col md:flex-row gap-3 w-full md:w-auto md:items-center">
+					<button
+						onClick={() => handleDownloadExcel()}
+						className="bg-green-700 hover:bg-green-800 text-white font-semibold px-4 py-2 rounded-lg text-sm shadow-md transition-colors flex items-center justify-center"
+						style={{ minWidth: 120 }}
+						disabled={exportLoading}
+					>
+						{exportLoading ? (
+						<span className="flex items-center">
+							<svg className="animate-spin h-4 w-4 mr-2 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+							<circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+							<path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+							</svg>
+							Exporting...
+						</span>
+						) : (
+						"Export to Excel"
+						)}
+					</button>
+					{/* Search Box */}
+					<div className="relative w-full sm:w-80">
+						<div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+							<IconSearch size={18} className="text-gray-400" />
+						</div>
+						<input
+							type="text"
+							placeholder="Search by name, email, phone, or business..."
+							value={searchQuery}
+							onChange={(e) => setSearchQuery(e.target.value)}
+							className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
+						/>
 					</div>
-					<input
-						type="text"
-						placeholder="Search by name, email, phone, or business..."
-						value={searchQuery}
-						onChange={(e) => setSearchQuery(e.target.value)}
-						className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
-					/>
 				</div>
 			</div>
 

@@ -5,60 +5,7 @@ import { IconCreditCard, IconShoppingCart, IconCheck, IconX, IconSearch } from "
 import clsx from "clsx";
 import { usePurchaseService } from "../../services/purchaseService";
 import { useRouteLoaderData } from "@remix-run/react";
-
-// Dummy data for demonstration
-const dummyOrders = [
-	{
-	orderNo: "ORD-1001",
-	amount: 199.99,
-	date: "2025-07-15T10:30:00Z",
-	status: "Completed",
-	product: "Personal Brand Blueprint",
-	name: "Alice Johnson",
-	email: "alice@example.com",
-	paymentMethod: "Credit Card",
-	},
-	{
-	orderNo: "ORD-1002",
-	amount: 49.99,
-	date: "2025-07-14T14:20:00Z",
-	status: "Pending",
-	product: "Ultimate Brand Checklist",
-	name: "Bob Smith",
-	email: "bob@example.com",
-	paymentMethod: "PayPal",
-	},
-	{
-	orderNo: "ORD-1003",
-	amount: 299.0,
-	date: "2025-07-13T09:10:00Z",
-	status: "Failed",
-	product: "Masterclass Access",
-	name: "Carol Lee",
-	email: "carol@example.com",
-	paymentMethod: "Credit Card",
-	},
-	{
-	orderNo: "ORD-1004",
-	amount: 99.0,
-	date: "2025-07-12T16:45:00Z",
-	status: "Completed",
-	product: "Keynotes Ticket",
-	name: "David Kim",
-	email: "david@example.com",
-	paymentMethod: "Stripe",
-	},
-	{
-	orderNo: "ORD-1005",
-	amount: 59.0,
-	date: "2025-07-10T11:00:00Z",
-	status: "Completed",
-	product: "Coaching Session",
-	name: "Eva Green",
-	email: "eva@example.com",
-	paymentMethod: "Credit Card",
-	},
-];
+import { API_URL } from "../../env";
 
 function formatDate(dateString) {
 	if (!dateString) return "N/A";
@@ -76,7 +23,8 @@ export default function AdminPurchasesPage() {
 	const [search, setSearch] = useState("");
 	const { user } = useRouteLoaderData("routes/admin");
 	const { getAllPurchases } = usePurchaseService();
-	
+	const [exportLoading, setExportLoading] = useState(false);
+
 	const fetchOrders = () => {
 		async function fetchOrdersAll() {
 			setIsLoading(true);
@@ -94,7 +42,8 @@ export default function AdminPurchasesPage() {
 	}
 
 	useEffect(() => {
-		fetchOrders();
+	fetchOrders();
+	// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
 	// Top cards calculations
@@ -114,6 +63,33 @@ export default function AdminPurchasesPage() {
 		order?.product?.title.toLowerCase().includes(s)
 	);
 	});
+	
+	const handleDownloadExcel = async () => {
+		setExportLoading(true);
+		try {
+			const response = await fetch(`${API_URL}/purchases/export-excel`, {
+				method: 'GET',
+				headers: {
+					"Content-Type": "application/json",
+					"Authorization": user?.token ? `Bearer ${user.token}` : ''
+				}
+			});
+			if (!response.ok) throw new Error('Failed to download');
+			const blob = await response.blob();
+			const url = window.URL.createObjectURL(blob);
+			const a = document.createElement('a');
+			a.href = url;
+			a.download = 'purchases.xlsx';
+			document.body.appendChild(a);
+			a.click();
+			a.remove();
+			window.URL.revokeObjectURL(url);
+		} catch (error) {
+			console.log("Error downloading Excel:", error);
+		} finally {
+			setExportLoading(false);
+		}
+	}
 
 	return (
 	<div>
@@ -122,9 +98,27 @@ export default function AdminPurchasesPage() {
 			<h1 className="text-2xl font-bold text-gray-900">Purchases Management</h1>
 			<p className="text-gray-600 mt-1">Manage and view all customer orders</p>
 		</div>
-		{/* Search Bar */}
-		<div className="w-full md:w-80">
-			<div className="relative">
+		{/* Search Bar & Export Button */}
+		<div className="flex flex-col md:flex-row gap-3 w-full md:w-auto md:items-center">
+			<button
+			onClick={() => handleDownloadExcel()}
+			className="bg-green-700 hover:bg-green-800 text-white font-semibold px-4 py-2 rounded-lg text-sm shadow-md transition-colors flex items-center justify-center"
+			style={{ minWidth: 120 }}
+			disabled={exportLoading}
+		>
+			{exportLoading ? (
+			<span className="flex items-center">
+				<svg className="animate-spin h-4 w-4 mr-2 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+				<circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+				<path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+				</svg>
+				Exporting...
+			</span>
+			) : (
+			"Export to Excel"
+			)}
+		</button>
+			<div className="relative md:w-80 w-full">
 			<span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
 				<IconSearch size={18} />
 			</span>
