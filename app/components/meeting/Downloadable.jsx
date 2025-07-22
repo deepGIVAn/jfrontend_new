@@ -17,11 +17,12 @@ const Resources = [
 		description:"Insights into Dr. Jerome's tailored advisory services.",
 	},
 	{
-		image: '/images/jerome_action_one.jpg',
-		resource: 'https://jeromebucketforasset.s3.ap-south-1.amazonaws.com/reels/DR._JEROME_JOSEPH_SHOWREEL_20231_f8igp4.mp4',
+		image: '/images/marketing_brochure.jpeg',
+		resource: '/assets/dr_jerome_joseph_marketing_kit_2024.pdf',
+		// resource: 'https://jeromebucketforasset.s3.ap-south-1.amazonaws.com/reels/DR._JEROME_JOSEPH_SHOWREEL_20231_f8igp4.mp4',
 		// resource: 'https://res.cloudinary.com/jeromedev/video/upload/v1744566574/videos/DR._JEROME_JOSEPH_SHOWREEL_20231_f8igp4.mp4',
-		title: 'Speaker videos',
-		description:"Dynamic videos showcasing Dr. Jerome's energy and expertise.",
+		title: 'Marketing Brochure',
+		description:"Explore Dr. Jerome Joseph's story, keynotes, signature programs, client list, and brand impact — all in one powerful brochure.",
 	},
 	{
 		image: '/images/download4.png',

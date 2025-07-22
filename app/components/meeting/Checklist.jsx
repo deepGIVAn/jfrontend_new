@@ -64,7 +64,7 @@ const Checklist = () => {
 					))}
 				</div>
 				<div className="flex flex-col justify-center items-center">
-					<a href="/assets/Event Planning Checklist-2.pdf" download target="_blank" rel="noreferrer">
+					<a href="/assets/Event_Planning_Checklist_2.pdf" download target="_blank" rel="noreferrer">
 						<Button text="Download the Checklist Now" size="large"/>
 					</a>
 				</div>
