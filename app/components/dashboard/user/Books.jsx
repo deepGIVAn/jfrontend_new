@@ -1,13 +1,17 @@
+import { useState } from "react";
 import { IconArrowBarToDown, IconChevronRight } from "@tabler/icons-react";
 import Button from "../../Button";
 // import { Link } from "@remix-run/react";
 import { BooksData } from "../../../data/books";
 import { Link } from "@remix-run/react";
+import { API_URL } from "../../../env";
 // import { useProductService } from "../../../services/productService";
 // import { useEffect, useState } from "react";
 // import { restartLenis, useLenis } from "../../LenisProvider";
 
 export default function Books({openPopup, user, purchasedBooks}) {
+  const [downloadingId, setDownloadingId] = useState(null);
+
 	// const { getActiveProducts } = useProductService();
 	// const [purchasedBooks, setPurchasedBooks] = useState([]);
 	// const lenis = useLenis();
@@ -29,6 +33,37 @@ export default function Books({openPopup, user, purchasedBooks}) {
 	// 	if (purchasedBooks.length > 0) return;
 	// 	fetchActiveBooks();
 	// },[])
+
+  const handleDownload = async (book) => {
+	setDownloadingId(book?.product?._id);
+	try {
+		const response = await fetch(`${API_URL}/lessons/book-pdf/${book.product._id}`, {
+      method: 'GET',
+      headers: {
+		"Content-Type": "application/json",
+		"Authorization": user?.token ? `Bearer ${user.token}` : ''
+      }
+    });
+
+    if (response.ok) {
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = book?.product?.title || 'book.pdf';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.URL.revokeObjectURL(url);
+      setDownloadingId(null);
+    } else {
+		alert('Failed to download PDF');
+      setDownloadingId(null);
+    }
+	} catch (error) {
+		setDownloadingId(null);
+	}
+  };
 
 	return (
 		<div>
@@ -58,7 +93,21 @@ export default function Books({openPopup, user, purchasedBooks}) {
 												</div>
 											</div>
 											<div className='flex justify-between items-end'>
-												<div></div>
+<button
+  onClick={() => handleDownload(book)}
+  className="rounded-full p-2 bg-black flex items-center justify-center"
+  disabled={downloadingId === book?.product?._id}
+>
+  {downloadingId === book?.product?._id ? (
+	<svg className="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+		<circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+		
+		<path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+	</svg>
+  ) : (
+	<IconArrowBarToDown color="white" size={18} />
+  )}
+</button>
 												<div className="mt-4 flex justify-end items-end">
 													<Link to={`/read-book/${book?.product?._id}`} prefetch="intent" className="w-8 h-8 rounded-full bg-black flex items-center justify-center">
 														<IconChevronRight size={18} className="text-white" />
