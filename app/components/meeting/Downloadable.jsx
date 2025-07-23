@@ -18,7 +18,7 @@ const Resources = [
 	},
 	{
 		image: '/images/marketing_brochure.jpeg',
-		resource: '/assets/dr_jerome_joseph_marketing_kit_2024.pdf',
+		resource: '/assets/jerome_joseph_8p_brochure.pdf',
 		// resource: 'https://jeromebucketforasset.s3.ap-south-1.amazonaws.com/reels/DR._JEROME_JOSEPH_SHOWREEL_20231_f8igp4.mp4',
 		// resource: 'https://res.cloudinary.com/jeromedev/video/upload/v1744566574/videos/DR._JEROME_JOSEPH_SHOWREEL_20231_f8igp4.mp4',
 		title: 'Marketing Brochure',
