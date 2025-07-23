@@ -777,6 +777,7 @@ const BotResponse = ({ content, play0511, openPopup, name, email }) => {
 		{ key: '{pdf_strategic_advisory_brochure}', text: 'Strategic Advisory Brochure - pdf', path: `/assets/strategic_advisory_brochure.pdf` },
 		{ key: '{pdf_keynote_brochure}', text: 'Keynote Brochure - pdf', path: `/assets/keynote_brochure.pdf` },
 		{ key: '{pdf_masterclass_brochure}', text: 'Masterclass Brochure - pdf', path: `/assets/masterclass_brochure.pdf` },
+		{ key: '{pdf_marketing_brochure}', text: 'Marketing Brochure - pdf', path: `/assets/jerome_joseph_8p_brochure.pdf` },
 		{ key: '{pdf_personal_brand_coaching_brochure}', text: 'Personal Brand Coaching Brochure - pdf', path: `/assets/personal_brand_coaching_brochure.pdf` },
 		{ key: '{pricing_packages}', text: 'See Fee Structure', path: `/assets/Corporate_Trainer_Fee.png` , type: 'image' },
 	],

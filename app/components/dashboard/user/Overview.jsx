@@ -163,7 +163,13 @@ export default function Overview({user, enrolledPrograms, purchasedBooks}) {
 																	</div>
 																</div>
 																<div className="flex items-center justify-between">
-																	<p className="text-xs">Status: <span className="font-bold text-green-600">Ongoing</span></p>
+																	<p className="text-xs">Status: 
+																		{book?.ebookAccess?.isCompleted ? (
+																			<span className="font-bold text-green-600"> Completed</span>
+																		):(
+																			<span className="font-bold text-green-600"> Ongoing</span>
+																		)}
+																	</p>
 																</div>
 															</div>
 														</div>

@@ -70,11 +70,27 @@ export const useLessonService = () => {
 			throw error; // Re-throw to handle in component
 		}
 	}
+	
+	const completeBook = async ({ user, data }) => {
+		try {
+			const res = await httpservice.post(`/lessons/complete-book`, data, {
+				headers: {
+					"Content-Type": "application/json",
+					"Authorization": user?.token ? `Bearer ${user.token}` : ''
+				}
+			});
+			return res;
+		} catch (error) {
+			console.log(error);
+			return error;
+		}
+	}
 
 	return {
 		getLessons,
 		getLessonContent,
 		completeVideo,
 		getBookPdf,
+		completeBook,
 	}
 }

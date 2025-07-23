@@ -8,19 +8,19 @@ import {
 	// IconBook
 } from "@tabler/icons-react";
 import PopupOverlayWhite from "../components/common/PopupOverlayWhite";
-// import { useLessonService } from "../services/lessonService";
+import { useLessonService } from "../services/lessonService";
 import { API_URL } from "../env";
 
 export default function ReadingPage({user, active_product}) {
+	const { completeBook } = useLessonService();
 	// const [bookContent, setBookContent] = useState([]);
 	const [isContentOpen, setIsContentOpen] = useState(true);
 	// const [expandedSections, setExpandedSections] = useState({});
 	const [isCompleting, setIsCompleting] = useState(false);
 	const [isLoadingPdf, setIsLoadingPdf] = useState(true);
-
 	const [isPopupOpen, setIsPopupOpen] = useState(false);
 	const [popupType, setPopupType] = useState('');
-
+	const [readingProgress, setReadingProgress] = useState(active_product?.ebookAccess?.readingProgress || 0);
 
 	const openPopup = (type) => {
 		setPopupType(type);
@@ -57,6 +57,11 @@ export default function ReadingPage({user, active_product}) {
 	const handleCompleteChapter = async () => {
 		setIsCompleting(true);
 		try {
+			const response = await completeBook({ user, data: { productId: active_product?.product?._id } });
+			// console.log(response);
+			if (response.status == 200) {
+				setReadingProgress(100);
+			}
 			// Mock completion API call
 			setTimeout(() => {
 				openPopup('chaptercomplete');
@@ -68,10 +73,10 @@ export default function ReadingPage({user, active_product}) {
 		}
 	};
 
-	const handleContinue = async () => {
-		closePopup();
-		// Navigate to next chapter logic
-	}
+	// const handleContinue = async () => {
+	// 	closePopup();
+	// 	// Navigate to next chapter logic
+	// }
 
 	return (
 		<WebLayout footer={false} animate={false} header={false} bot={false}>
@@ -102,11 +107,11 @@ export default function ReadingPage({user, active_product}) {
 							<div className="h-1 rounded-full bg-gray-200 w-full mb-3">
 								<div
 									className="h-full bg-green-500 rounded-full"
-									style={{ width: `${active_product?.bookProgress?.progressPercentage || 0}%` }}
+									style={{ width: `${readingProgress}%` }}
 								></div>
 							</div>
 							<div className="text-gray-100 text-sm">
-								<span className="font-bold">{active_product?.bookProgress?.progressPercentage || 0}%</span> Complete
+								<span className="font-bold">{readingProgress}%</span> Complete
 							</div>
 						</div>
 						
@@ -250,7 +255,7 @@ export default function ReadingPage({user, active_product}) {
 
 						{/* Action Button */}
 						<div className="bg-white border-t py-4 px-6 flex justify-center items-center sticky bottom-0 w-full left-0">
-							{!active_product?.completed ? (
+							{!active_product?.ebookAccess?.isCompleted ? (
 								active_product._id && (
 									<button 
 										onClick={handleCompleteChapter}
@@ -274,10 +279,13 @@ export default function ReadingPage({user, active_product}) {
 								)
 							) : (
 								<div className="flex gap-3 animate-in slide-in-from-bottom-4 duration-500">
-									<button onClick={() => handleContinue()} className="text-sm text-white bg-green-600 p-2 rounded-md flex gap-1 px-4 hover:bg-green-700 transform hover:scale-105 transition-all duration-300 ease-in-out group">
+									<Link 
+										to="/dashboard"
+										className="text-sm text-white bg-green-600 p-2 rounded-md flex gap-1 px-4 hover:bg-green-700 transform hover:scale-105 transition-all duration-300 ease-in-out group"
+									>
 										Continue Reading
 										<IconArrowNarrowRight size={20} className="group-hover:translate-x-1 transition-transform duration-300" />
-									</button>
+									</Link>
 								</div>
 							)}
 						</div>
@@ -295,18 +303,19 @@ export default function ReadingPage({user, active_product}) {
 							</div>
 							
 							<h2 className="text-2xl font-bold text-gray-800 mb-2">
-								Book Completed!
+								Congratulations!
 							</h2>
 							<h3 className="text-md font-light text-gray-800 mb-6">
-								{active_product?.product?.title || 'Book Title'}
+								You have completed the book: {active_product?.product?.title || 'Book Title'}
 							</h3>
 							
-							<button 
-								onClick={() => handleContinue()}
+							<Link 
+								to="/dashboard"
+								// onClick={() => handleContinue()}
 								className="w-full bg-black text-white py-3 px-6 rounded-md text-sm font-medium hover:bg-gray-800 transition-colors duration-200"
 							>
-								CONTINUE READING
-							</button>
+								GO TO DASHBOARD
+							</Link>
 						</div>
 					)}
 				</PopupOverlayWhite>
