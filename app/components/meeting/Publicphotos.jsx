@@ -29,7 +29,7 @@ const Publicphotos = () => {
 					</div>
 					<div className="row-span-2">
 					<BorderWrapper>
-						<img src="/images/photo3.png" alt="he" className="w-full h-full rounded-lg md:rounded-xl object-cover" />
+						<img src="/images/photo3_updated.jpg" alt="he" className="w-full h-full rounded-lg md:rounded-xl object-cover" />
 						</BorderWrapper>
 					</div>
 					<div className="col-span-1 row-span-1">
@@ -39,7 +39,7 @@ const Publicphotos = () => {
 					</div>
 					<div className="col-span-1 row-span-1">
 					<BorderWrapper>
-						<img src="/images/photo5.png" alt="" className="w-full h-full rounded-lg md:rounded-xl object-cover"/>
+						<img src="/images/photo5_283.jpg" alt="" className="w-full h-full rounded-lg md:rounded-xl object-cover"/>
 						</BorderWrapper>
 					</div>
 					<div className="col-span-2 row-span-2 hidden md:block">
@@ -49,12 +49,12 @@ const Publicphotos = () => {
 					</div>
 					<div className="col-span-1 row-span-1">
 					<BorderWrapper>
-						<img src="/images/download5.png" alt="" className="w-full h-full rounded-lg md:rounded-xl object-cover" />
+						<img src="/images/download5_uppdated.jpeg" alt="" className="w-full h-full rounded-lg md:rounded-xl object-cover" />
 						</BorderWrapper>
 					</div>
 					<div className="col-span-1 row-span-1">
 						<BorderWrapper>
-							<img src="/images/download4.png" alt="" className="w-full h-full rounded-lg md:rounded-xl object-cover" />
+							<img src="/images/download4jeromej.jpeg" alt="" className="w-full h-full rounded-lg md:rounded-xl object-cover" />
 						</BorderWrapper>
 					</div>
 					<div className="col-span-1 row-span-1">

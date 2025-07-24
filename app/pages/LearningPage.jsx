@@ -350,11 +350,17 @@ export default function LearningPage({active_product, user}) {
 						{/* Tab Content */}
 						<div className="flex-1 p-6 pb-24">
 							{activeTab === 'overview' && (
-								<div 
-									className="mb-4"
-									dangerouslySetInnerHTML={{ __html: currentLesson.synopsis }}
-								>
-								</div>
+								(currentLesson.synopsis && currentLesson.synopsis.length > 0) ?
+								<>
+									<div 
+										className="mb-4"
+										dangerouslySetInnerHTML={{ __html: currentLesson.synopsis }}
+									>
+									</div>
+								</>:
+								<>
+									<p>No synopsis available.</p>
+								</>
 							)}
 
 							{activeTab === 'download' && (
