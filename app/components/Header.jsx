@@ -170,13 +170,13 @@ export default function Header({user, profile, setProfile}) {
                 className="transition-all duration-500 ease-in-out flex items-center"
               >
                 <img 
-                  className="w-[120px] xl:w-[144px] transition-all duration-500 ease-in-out" 
+                  className="w-[120px] lg:w-[144px] transition-all duration-500 ease-in-out" 
                   src={isLogoHovered ? "/images/logo_glow.png" : "/images/logo.png"} 
                   alt="Dr. Jerome Joseph" 
                 />
               </Link>
             </div>
-            <div className="hidden xl:flex gap-[18px] items-center">
+            <div className="hidden lg:flex gap-[18px] items-center">
               {!isAuthenticated || !isProtectedRoute() ? (
                 /* Navigation links for non-authenticated users */
                 <>
@@ -374,7 +374,7 @@ export default function Header({user, profile, setProfile}) {
                 </div>
               )}
             </div>
-            <div className="block xl:hidden">
+            <div className="block lg:hidden">
               <button className="p-3 rounded-full bg-white text-black cursor-pointer" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
                 {isMobileMenuOpen ? (
                   <IconX className="leading-none text-sm h-5 w-5" />
