@@ -36,7 +36,7 @@ export default function Books({openPopup}) {
 					<div className="flex flex-col-reverse md:flex-row">
 						<div className="w-full md:flex-grow flex flex-col justify-between">
 						<button className="self-start mb-1 text-xs px-2 py-1 text-[#FF8C66] bg-[#FF8C66]/10 rounded-md border border-[#FF8C66]/20">🔥 Trending</button>
-						<p className="text-2xl font-medium mb-4">{BookItem.title}</p>
+						<h3 className="text-2xl font-medium mb-4">{BookItem.title}</h3>
 						<p className="text-md md:text-lg mb-4 font-semibold">${BookItem.price}</p>
 						<p className="text-md md:text-lg mb-6"><span className="opacity-60">Packed with powerful information and case studies, Internal is an very Branding: Building e...</span> <button type="button" onClick={()=>openPopup(BookItem)} className="cursor-pointer">Read more</button></p>
 						<div className="grid grid-cols-2 gap-4 md:gap-6">

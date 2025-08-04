@@ -14,7 +14,7 @@ const StrategicIntro = () => {
   return (
     <div className="">
       <div className="max-w-6xl 2xl:max-w-[1440px] m-auto relative z-[20] px-4 xl:px-0">
-        <div
+        <h2
           className="max-w-6xl m-auto heading-class text-center mb-20 uppercase text-2xl md:text-3xl 2xl:text-4xl sf-inter-heading font-bold text-white pt-2"
           style={{
             ...headingShadowSecondStyle,
@@ -25,7 +25,7 @@ const StrategicIntro = () => {
           id="business_exellence_second"
         >
           For brands serious about scaling, standing out, and dominating their space.
-        </div>
+        </h2>
       </div>
       <div className="w-full relative md:h-[44rem] bg-dark-100 overflow-hidden">
         <img src="/images/startegic_intro_image.png" alt="" className="absolute left-0 w-[52%] !max-w-[52%] xl:w-[46%] z-[10] md:min-h-[30rem] max-h-[44rem] xl:h-auto object-cover hidden md:block" />

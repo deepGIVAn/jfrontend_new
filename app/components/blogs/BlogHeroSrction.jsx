@@ -12,61 +12,61 @@ export default function BlogHeroSrction({blogs}) {
 				<div className="flex justify-center items-center min-h-screen w-full flex-col">
 					<div className="flex flex-row justify-start w-full mt-28">
 						<div className="flex flex-col gap-[16px] md:gap-8 mb-12 lg:mb-0">
-							<div className="uppercase heading-class sf-inter-heading text-3xl md:text-5xl font-bold leading-none md:leading-[56px]"
+							<h1 className="uppercase heading-class sf-inter-heading text-3xl md:text-5xl font-bold leading-none md:leading-[56px]"
 								style={headingShadowSecondStyle}
 							>
 								Inspiration at your <br/>
 								fingertips
-							</div>
+							</h1>
 						</div>
 					</div>
 					<div className="flex justify-between flex-col md:flex-row w-full mt-4 md:mt-8 gap-8">
 						<div className="rounded-xl md:rounded-2xl overflow-hidden relative md:flex-grow">
-							<Link to={`/blog/${BlogsData[0].slug}`}>
-								<img src={BlogsData[0].imageUrl} alt="" className="h-[46vh] md:h-full w-full object-cover" />
+							<Link to={`/blog/${BlogsData[0]?.slug}`}>
+								<img src={BlogsData[0]?.imageUrl} alt="" className="h-[46vh] md:h-full w-full object-cover" />
 								<div className="absolute left-0 bottom-0 p-6 md:pt-20 md:pe-24 bg-gradient-to-b from-transparent to-dark-100">
-									<p className="font-medium mb-2 text-xl">{BlogsData[0].title}</p>
-									<p className="line-clamp-2 text-sm opacity-60">{BlogsData[0].description}</p>
+									<p className="font-medium mb-2 text-xl">{BlogsData[0]?.title}</p>
+									<p className="line-clamp-2 text-sm opacity-60">{BlogsData[0]?.description}</p>
 								</div>
 							</Link>
 						</div>
 						<div className="flex flex-col justify-between h-full md:w-2/5 md:flex-shrink-0 items-start gap-4">
 							<div className="flex flex-row gap-6">
-								<Link to={`/blog/${BlogsData[1].slug}`}>
-									<img src={BlogsData[1].imageUrl} alt="" className="rounded-xl min-w-44 h-28 object-cover" />
+								<Link to={`/blog/${BlogsData[1]?.slug}`}>
+									<img src={BlogsData[1]?.imageUrl} alt="" className="rounded-xl min-w-44 h-28 object-cover" />
 								</Link>
 								<div className="flex flex-col gap-3 text-lg">
-									<Link to={`/blog/${BlogsData[1].slug}`}>
-										<p>{BlogsData[1].title}</p>
+									<Link to={`/blog/${BlogsData[1]?.slug}`}>
+										<p>{BlogsData[1]?.title}</p>
 									</Link>
 									<p className="line-clamp-2 text-sm opacity-60">
-										{BlogsData[1].description}
+										{BlogsData[1]?.description}
 									</p>
 								</div>
 							</div>
 							<div className="flex flex-row gap-6">
-								<Link to={`/blog/${BlogsData[2].slug}`}>
-									<img src={BlogsData[2].imageUrl} alt="" className="rounded-xl min-w-44 h-28 object-cover" />
+								<Link to={`/blog/${BlogsData[2]?.slug}`}>
+									<img src={BlogsData[2]?.imageUrl} alt="" className="rounded-xl min-w-44 h-28 object-cover" />
 								</Link>
 								<div className="flex flex-col gap-3 text-lg">
-									<Link to={`/blog/${BlogsData[2].slug}`}>
-										<p>{BlogsData[2].title}</p>
+									<Link to={`/blog/${BlogsData[2]?.slug}`}>
+										<p>{BlogsData[2]?.title}</p>
 									</Link>
 									<p className="line-clamp-2 text-sm opacity-60">
-										{BlogsData[2].description}
+										{BlogsData[2]?.description}
 									</p>
 								</div>
 							</div>
 							<div className="flex flex-row gap-6">
-								<Link to={`/blog/${BlogsData[3].slug}`}>
-									<img src={BlogsData[3].imageUrl} alt="" className="rounded-xl min-w-44 h-28 object-cover" />
+								<Link to={`/blog/${BlogsData[3]?.slug}`}>
+									<img src={BlogsData[3]?.imageUrl} alt="" className="rounded-xl min-w-44 h-28 object-cover" />
 								</Link>
 								<div className="flex flex-col gap-3 text-lg">
-									<Link to={`/blog/${BlogsData[3].slug}`}>
-										<p>{BlogsData[3].title}</p>
+									<Link to={`/blog/${BlogsData[3]?.slug}`}>
+										<p>{BlogsData[3]?.title}</p>
 									</Link>
 									<p className="line-clamp-2 text-sm opacity-60">
-										{BlogsData[3].description}
+										{BlogsData[3]?.description}
 									</p>
 								</div>
 							</div>

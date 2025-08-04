@@ -4,6 +4,7 @@ import BorderWrapper from "../common/BorderWrapper"
 import Button from "../Button"
 import PopupOverlay from "../common/PopupOverlay"
 import { useState } from "react"
+import SectionTitleH4 from "../SectionTitleH4"
 
 const JeromeInAction = () => {
 	const [isVideoPopupOpen, setIsVideoPopupOpen] = useState(false);
@@ -20,10 +21,10 @@ const JeromeInAction = () => {
 		<div className="w-full bg-dark-100 text-white relative">
 			<div className="max-w-6xl 2xl:max-w-[1440px] m-auto pt-[0px] md:pt-[40px] pb-[40px] md:pb-[40px] ">
 				<div className="max-w-5xl 2xl:max-w-6xl m-auto px-4 xl:px-0">
-					<SectionTitle
-							text="WATCH DR JEROME joseph IN ACTION"
-							className="uppercase text-white sf-inter-heading text-center text-3xl md:text-5xl font-bold mb-4"
-						/>
+					<SectionTitleH4
+						text="WATCH DR JEROME joseph IN ACTION"
+						className="uppercase text-white sf-inter-heading text-center text-3xl md:text-5xl font-bold mb-4"
+					/>
 					<div className="text-sm md:text-lg text-white/60 font-medium text-center mb-6 md:mb-10">
 						Experience the energy, expertise, and impact of Dr. Jerome Joseph live. Check out his Showreel to see him in action as he transforms brands, inspires teams, and delivers compelling insights that shape the future of branding.
 					</div>

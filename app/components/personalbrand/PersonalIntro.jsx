@@ -18,7 +18,7 @@ const PersonalIntro = () => {
   return (
     <div className="">
       <div className="max-w-6xl 2xl:max-w-[1440px] m-auto relative z-[20] px-4 xl:px-0">
-        <div
+        <h2
           className="max-w-6xl m-auto heading-class text-center mb-20 uppercase text-2xl md:text-3xl 2xl:text-4xl sf-inter-heading font-bold text-white pt-2"
           style={{
             ...headingShadowSecondStyle,
@@ -29,7 +29,7 @@ const PersonalIntro = () => {
           id="business_exellence_second"
         >
           You are the brand. Let&apos;s make it powerful, visible, and unforgettable.
-        </div>
+        </h2>
       </div>
       <div className="w-full bg-dark-100 relative xl:h-[44rem] overflow-hidden">
         <img src="/images/aboutjerome_ktckyv.avif" alt="" className="absolute !z-[15] left-0 !max-w-[52%] h-[44rem] object-cover hidden md:block" />

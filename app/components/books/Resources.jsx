@@ -1,12 +1,13 @@
 // import React from 'react'
-import SectionTitle from "../SectionTitle"
+// import SectionTitle from "../SectionTitle"
+import SectionTitleH4 from "../SectionTitleH4";
 
 export default function Resources() {
 	return (
 		<div className="text-white bg-dark-100">
 		<div className="max-w-6xl 2xl:max-w-[1440px] m-auto py-[60px] md:py-[80px] px-4 xl:px-0">
 			<div className="max-w-4xl m-auto">
-				<SectionTitle
+				<SectionTitleH4
 					text="Why Choose These Resources?"
 					className="uppercase text-white sf-inter-heading text-center text-3xl md:text-5xl font-bold mb-4"
 				/>

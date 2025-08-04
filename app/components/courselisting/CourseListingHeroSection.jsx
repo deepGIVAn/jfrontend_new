@@ -19,12 +19,12 @@ export default function CourseListingHeroSection() {
 			<div className="relative !z-30 max-w-6xl 2xl:max-w-[1440px] m-auto text-white h-screen">
 				<div className="flex justify-between items-end md:items-center h-screen px-4 xl:px-0">
 						<div className="flex flex-col gap-[16px] md:gap-8 mb-12 md:mb-0">
-							<div className="uppercase heading-class sf-inter-heading text-3xl md:text-5xl font-bold md:leading-[56px]"
+							<h2 className="uppercase heading-class sf-inter-heading text-3xl md:text-5xl font-bold md:leading-[56px]"
 								style={headingShadowSecondStyle}
 							>
 							Learn. Apply.<br />
 							Transform.
-							</div>
+							</h2>
 							<div className="text-sm md:text-xl text-white/60 font-normal max-w-[60rem]">
 								Access Cutting-Edge Courses in Branding, Leadership, Sales, and AI.
 							</div>

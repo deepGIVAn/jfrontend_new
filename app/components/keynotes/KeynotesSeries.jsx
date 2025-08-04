@@ -257,7 +257,7 @@ const KeynotesSeries = () => {
 												</>
 											)}
 											<div className="relative z-10">
-												<div className="text-xl xl:text-3xl font-semibold mb-1 xl:mb-2">{item.title}</div>
+												<h3 className="text-xl xl:text-3xl font-semibold mb-1 xl:mb-2">{item.title}</h3>
 												<div className="font-semibold mb-3 xl:mb-5 text-md xl:text-xl">{item.subtitle}</div>
 												<div className="text-white/70 mb-4 xl:mb-7 text-sm xl:text-md">{item.description}</div>
 												<div className="text-white/70 mb-7 xl:mb-14 text-sm xl:text-md"><span className="font-semibold text-white/85">Audience:</span> {item.audience}</div>

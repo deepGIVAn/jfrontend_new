@@ -3,8 +3,8 @@ import Personalbrandcoaching from "../pages/Personalbrandcoaching";
 
 export const meta = () => {
   return [
-    { title: "Personal Branding Coaching by Professional Personal Branding Coach" },
-    { name: "description", content: "Unlock your true potential with our Personal Branding Coaching, led by a professional trainer and coach. Tailor your unique brand, enhance your online presence, and navigate your career with confidence." },
+    { title: "Personal Branding Coaching | Dr. Jerome Joseph Academy" },
+    { name: "description", content: "Transform your brand with Dr. Jerome Joseph’s personal branding coaching. Learn expert strategies to grow your personal and business identity." },
   ];
 };
 

@@ -41,7 +41,7 @@ const AnimatedTitle = ({ title, containerClass }) => {
   return (
     <motion.div ref={containerRef} className={clsx("animated-title", containerClass)}>
       {title.split("<br />").map((line, index) => (
-        <motion.div
+        <motion.h2
           key={`animated_${index}`}
           style={{ ...headingShadowSecondStyle, textShadow: textShadowValue }}
           className="flex-center max-w-full flex-wrap gap-2 px-10 md:gap-[7px]"
@@ -61,7 +61,7 @@ const AnimatedTitle = ({ title, containerClass }) => {
               dangerouslySetInnerHTML={{ __html: word }}
             />
           ))}
-        </motion.div>
+        </motion.h2>
       ))}
     </motion.div>
   );

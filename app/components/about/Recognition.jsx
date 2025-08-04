@@ -129,9 +129,9 @@ const Recognition = () => {
 											/>
 										}
 									</div>
-									<div className="text-md md:text-xl font-medium mb-4">
+									<h3 className="text-md md:text-xl font-medium mb-4">
 										{data.title}
-									</div>
+									</h3>
 									<div className="text-sm md:text-[16px] md:leading-[24px] opacity-60">
 										{data.description}
 									</div>

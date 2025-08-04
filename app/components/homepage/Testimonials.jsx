@@ -7,6 +7,7 @@ import AnimatedTitle from "../AnimatedTitle";
 import gsap from "gsap";
 import { Link } from "@remix-run/react";
 import { Routespath } from "../../lib/routes";
+import SectionTitleH4 from "../SectionTitleH4";
 // import { ScrollTrigger } from "gsap/all";
 // gsap.registerPlugin(ScrollTrigger);
 
@@ -266,7 +267,7 @@ const Testimonials = () => {
 		<div className="bg-dark-100 text-white relative">
 			<div className="pt-[80px] pb-[40px] relative z-10">
 				<div className="max-w-4xl m-auto px-4 xl:px-0">
-					<SectionTitle
+					<SectionTitleH4
 						text="Testimonials"
 						className="uppercase text-white sf-inter-heading text-center text-3xl md:text-5xl font-bold pb-2"
 					/>

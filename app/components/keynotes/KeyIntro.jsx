@@ -15,7 +15,7 @@ const KeyIntro = () => {
   return (
     <div className="">
       <div className="max-w-6xl 2xl:max-w-[1440px] m-auto relative z-[20] px-4 xl:px-0">
-        <div
+        <h1
           className="max-w-6xl m-auto heading-class text-center mb-20 uppercase text-2xl md:text-3xl 2xl:text-4xl sf-inter-heading font-bold text-white pt-2"
           style={{
             ...headingShadowSecondStyle,
@@ -26,7 +26,7 @@ const KeyIntro = () => {
           id="business_exellence_second"
         >
           A keynote should do more than inspire—it should ignite action.
-        </div>
+        </h1>
       </div>
       <div className="w-full relative md:h-[44rem] bg-dark-100">
         <img src="/images/key_intro.png" alt="" className="absolute  left-0 w-[58%] xl:w-[46%] md:h-[70%] xl:h-auto object-cover hidden md:block" />

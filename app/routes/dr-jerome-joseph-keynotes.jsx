@@ -4,8 +4,12 @@ import Keynotespage from "../pages/Keynotespage";
 
 export const meta = () => {
   return [
-    { title: "Global Keynote & Motivational Speaker in Singapore | Jerome Joseph" },
-    { name: "description", content: "Discover Singapore&#039;s premier Keynote and Motivational Speaker, igniting audiences with powerful, transformative talks. Experience unparalleled inspiration, practical wisdom, and motivational insights that drive personal and professional growth." },
+    { title: "Global Keynote Speaker | Dr. Jerome Joseph" },
+    { name: "description", content: "Book Dr. Jerome Joseph, a top global keynote speaker in Singapore. Expert in branding, leadership, and business success to inspire your next event." },
+    {
+      name: "keywords",
+      content: "Motivational keynotes, Business keynote sessions, Digital keynote presentations, Marketing keynote speaker, Top keynote speaker in Singapore, Business speaker Singapore, Singapore event speaker, Professional keynote speaker Singapore, Leadership training workshops, Entrepreneur speaker sessions, Personal branding masterclass, Corporate speaking engagements, Digital strategy workshops, Branding and storytelling keynotes, Business transformation talks, Growth marketing keynote"
+    },
   ];
 };
 

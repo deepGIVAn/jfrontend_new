@@ -99,9 +99,9 @@ const ExploreMasterClass = () => {
 								text="The Brand Transformation Model"
 								className="uppercase text-white sf-inter-heading text-center text-3xl md:text-5xl font-bold mb-4"
 							/>
-							<div className="text-sm md:text-lg text-white/60 font-medium text-center mb-6 md:mb-10" id="explore_masterclass">
-								This model captures Dr. Jerome Joseph&apos;s comprehensive approach to brand success. Each keynote series builds on the other, creating a powerful journey. Together, they shape brands that don&apos;t just compete - they lead.
-							</div>
+						<div className="text-sm md:text-lg text-white/60 font-medium text-center mb-6 md:mb-10" id="explore_masterclass">
+							This model captures Dr. Jerome Joseph&apos;s comprehensive approach to brand success. Each keynote series builds on the other, creating a powerful journey. Together, they shape brands that don&apos;t just compete - they lead.
+						</div>
 					</div>
 
 					<div className="py-[4rem] md:py-[5rem] flex items-center justify-center relative z-[18] overflow-hidden">
@@ -254,7 +254,7 @@ const ExploreMasterClass = () => {
 												</>
 											)}
 											<div className="relative z-10">
-												<div className="text-xl xl:text-3xl font-semibold mb-1 xl:mb-2">{item.title}</div>
+												<h3 className="text-xl xl:text-3xl font-semibold mb-1 xl:mb-2">{item.title}</h3>
 												<div className="font-semibold mb-3 xl:mb-5 text-md xl:text-xl">{item.subtitle}</div>
 												<div className="text-white/70 mb-4 xl:mb-7 text-sm xl:text-md">{item.description}</div>
 												<div className="text-white/70 mb-7 xl:mb-14 text-sm xl:text-md"><span className="font-semibold text-white/85">Audience:</span> {item.audience}</div>

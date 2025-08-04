@@ -4,8 +4,8 @@ import Aboutpage from "../pages/Aboutpage";
 
 export const meta = () => {
   return [
-    { title: "About Jerome Joseph | Motivational Speaker | Branding Coach | Consultant" },
-    { name: "description", content: "Jerome Joseph, one of the Top 30 Global Gurus in Branding in the world. Renowned for his wealth of practical and inspiring insights. Jerome helps organizations create brand experiences through talks, workshops, and coaching." },
+    { title: "About Best Keynote Speaker Singapore  | Dr.Jerome Joseph" },
+    { name: "description", content: "Discover Dr. Jerome Joseph – Singapore's top keynote speaker specializing in branding, leadership, and business growth. Learn more about him today." },
   ];
 };
 
