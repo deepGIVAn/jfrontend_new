@@ -1,7 +1,8 @@
 // import React from 'react'
 import AnimatedTitle from '../AnimatedTitle'
 import AnimatedBorderWrapper from '../common/AnimatedBorderWrapper'
-import SectionTitle from '../SectionTitle'
+// import SectionTitle from '../SectionTitle'
+import SectionTitleH3 from '../SectionTitleH3'
 
 
 const AreaExpertise = () => {
@@ -9,7 +10,7 @@ const AreaExpertise = () => {
     <div className="w-full bg-dark-100 text-white relative z-[20]">
       <div className="max-w-6xl 2xl:max-w-[1440px] m-auto py-[40px]">
         <div className="max-w-5xl 2xl:max-w-6xl m-auto px-4 xl:px-0">
-          <SectionTitle
+          <SectionTitleH3
             text="Key Areas of Expertise"
             className="uppercase text-white sf-inter-heading text-center text-3xl md:text-5xl font-bold mb-3 md:mb-4"
           />

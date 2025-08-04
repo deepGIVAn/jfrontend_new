@@ -140,12 +140,12 @@ const Help = () => {
                     whileHover={{ scale: 1.02 }}
                     transition={{ duration: 0.2 }}
                   >{step.icon}</motion.div>
-                  <motion.div 
+                  <motion.h3 
                   whileHover={{ y: -2 }}
                   transition={{ duration: 0.2 }}
                   className="mt-4 md:mt-6 text-md md:text-xl font-medium mb-6">
                     {step.title}
-                  </motion.div>
+                  </motion.h3>
                 </div>
                 <motion.p 
                 initial={{ opacity: 0.6 }}

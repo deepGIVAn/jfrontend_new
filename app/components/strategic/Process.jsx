@@ -1,6 +1,7 @@
 import AnimatedTitle from "../AnimatedTitle"
-import SectionTitle from "../SectionTitle"
+// import SectionTitle from "../SectionTitle"
 import Button from "../Button"
+import SectionTitleH3 from "../SectionTitleH3"
 
 const InteractSteps = [
 	{
@@ -38,7 +39,7 @@ const Process = () => {
 		<div className="w-full bg-dark-100 text-white relative">
 			<div className="max-w-6xl 2xl:max-w-[1440px] m-auto py-[40px] md:py-[70px] pb-[40px] relative z-10 px-4 xl:px-0">
 				<div className="max-w-5xl 2xl:max-w-6xl m-auto">
-					<SectionTitle
+					<SectionTitleH3
 						text="The Process"
 						className="uppercase text-white sf-inter-heading text-center text-3xl md:text-5xl font-bold mb-3 md:mb-4"
 					/>

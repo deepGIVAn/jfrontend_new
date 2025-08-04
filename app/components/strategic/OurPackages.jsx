@@ -1,10 +1,11 @@
 // import React from 'react'
 import { Swiper, SwiperSlide } from 'swiper/react';
 import AnimatedTitle from "../AnimatedTitle"
-import SectionTitle from "../SectionTitle"
+// import SectionTitle from "../SectionTitle"
 import Button from '../Button';
 import { useEffect, useRef, useState } from 'react';
 import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
+import SectionTitleH3 from '../SectionTitleH3';
 
 const Packages = [
 	{
@@ -122,7 +123,7 @@ const OurPackages = () => {
 		<div className="bg-dark-100 text-white relative">
 			<div className="max-w-6xl 2xl:max-w-[1440px] m-auto py-[20px] md:py-[70px] relative z-[5]">
 				<div className="max-w-5xl 2xl:max-w-6xl m-auto px-4 xl:px-0">
-					<SectionTitle 
+					<SectionTitleH3 
 						text="Our Packages"
 						className="uppercase text-white sf-inter-heading text-center text-3xl md:text-5xl font-bold mb-3 md:mb-4"
 					/>

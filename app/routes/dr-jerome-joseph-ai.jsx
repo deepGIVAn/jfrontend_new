@@ -2,6 +2,13 @@
 
 import Aipage from "../pages/Aipage";
 
+export const meta = () => {
+  return [
+    { title: "Meet Dr. Jerome Joseph AI | Branding & Leadership Expert" },
+    { name: "description", content: "Meet Dr. Jerome Joseph AI – your guide to leadership, branding, and business success. Discover expert insights from Singapore’s top speaker." },
+  ];
+};
+
 export default function Ai() {
   return (
     <>

@@ -4,9 +4,9 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 // import { ScrollTrigger } from "gsap/all";
 import clsx from "clsx";
-import SectionTitle from "../SectionTitle";
 import AnimatedTitle from "../AnimatedTitle";
 import { CARDS1, CARDS2, CARDS3 } from "../homepage/Testimonials";
+import SectionTitleH4 from "../SectionTitleH4";
 // gsap.registerPlugin(ScrollTrigger);
 
 const VerticalMarquee = ({ isReversed = false, className, ELEMENTS }) => {
@@ -122,7 +122,7 @@ const StrategicTestimonials = () => {
     <div className="bg-dark-100 text-white relative">
       <div className="container py-[40px] relative z-10">
         <div className="max-w-4xl m-auto">
-          <SectionTitle
+          <SectionTitleH4
             text="Testimonials"
             className="uppercase text-white sf-inter-heading text-center text-3xl md:text-5xl font-bold pb-2"
           />
