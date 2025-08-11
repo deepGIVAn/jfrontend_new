@@ -16,8 +16,10 @@ export async function loader({ request }) {
     }
 
     let user = session.get("user");
-    if (user && user.role === "admin") {
+    if (user && user.role == "admin") {
       return redirect(Routespath.admin);
+    } else if (user && user.role == "seo") {
+      return redirect(Routespath.adminFaqs);
     }
 
     return Response.json({ user: user });

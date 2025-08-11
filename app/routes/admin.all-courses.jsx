@@ -1,9 +1,5 @@
-// import React from 'react'
+import AdminCoursesPage from "../pages/admin/AdminCoursesPage";
 
 export default function AdminAllCourses() {
-  return (
-    <div>
-      
-    </div>
-  )
+  return <AdminCoursesPage />
 }

@@ -5,6 +5,7 @@ import { BlogCategories } from "../../utils/utils";
 import PopupOverlayWhite from "../../components/common/PopupOverlayWhite";
 import { format, parseISO } from "date-fns";
 import { Link, useRouteLoaderData } from "@remix-run/react";
+import { Routespath } from "../../lib/routes";
 
 export default function AdminBlogsPage() {
   const [blogs, setBlogs] = useState([]);
@@ -152,7 +153,7 @@ export default function AdminBlogsPage() {
             )}
           </div>
           <Link
-            to="/admin/add-blog"
+            to={Routespath.adminAddBlog}
             prefetch="intent"
             className="flex items-center gap-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm"
           >
@@ -215,7 +216,7 @@ export default function AdminBlogsPage() {
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap flex gap-2">
                         <Link
-                          to={`/admin/edit-blog/${blog?._id}`}
+                          to={`/admin/seo/edit-blog/${blog?._id}`}
                           prefetch="intent"
                           className="inline-flex items-center gap-1 px-3 py-1 rounded-md bg-yellow-50 text-yellow-700 hover:bg-yellow-100 transition-colors text-sm"
                         >

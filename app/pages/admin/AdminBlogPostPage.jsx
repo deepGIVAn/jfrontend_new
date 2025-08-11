@@ -5,6 +5,7 @@ import { IconUpload, IconFileText, IconCategory, IconEdit, IconPhoto, IconChevro
 import { SimpleEditor } from "@/components/tiptap-templates/simple/simple-editor";
 import { useBlogService } from "../../services/blogService";
 import { useNavigate, useRouteLoaderData } from "@remix-run/react";
+import { Routespath } from "../../lib/routes";
 
 const categories = BlogCategories;
 
@@ -77,7 +78,7 @@ const handleSubmit = async (e) => {
 			setImagePreview(null);
 			setIsCategoryDropdownOpen(false);
 			// setSuccessMessage("Blog has been published successfully!");
-			navigate("/admin/blogs") 
+			navigate(Routespath.adminBlogs); 
 		} else {
 			setFormError(response?.response?.data?.message || "Failed to create blog. Please try again.");
 		}

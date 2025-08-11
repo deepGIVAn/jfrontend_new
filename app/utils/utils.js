@@ -7,3 +7,8 @@ export const BlogCategories = [
 	{name:"Leadership", value:"leadership"},
 	{name:"Services", value:"services"},
 ]
+
+export const FaqPages = [
+	{name: "Contact us", value: "contact"},
+	{name: "Meeting Planners", value: "meetingplanners"},
+]

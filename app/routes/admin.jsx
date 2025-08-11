@@ -12,6 +12,14 @@ export async function loader({ request }) {
 
 	let user = session.get("user");
 
+	const url = new URL(request.url);
+	const pathname = url.pathname;
+	if (user && user?.role == "seo" && (pathname.includes("admin/seo"))) {
+		console.log("SEO User");
+	} else if (user && user?.role != "admin") {
+		return redirect(Routespath.dashboard);
+	}
+
 	return Response.json({ user: user });
 }
 
