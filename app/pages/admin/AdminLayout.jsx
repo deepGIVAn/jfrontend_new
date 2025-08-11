@@ -31,7 +31,7 @@ const sidebarItemsAdmin = [
 	{label: "Home Page", icon: <IconHome size={18} />, type: 'dropdown', 
 		dropdown: [
 			{label: 'Thought Leadership', to: Routespath.adminThoughtLeadership },
-			
+			{label: 'Inspiration', to: Routespath.adminInspiration },
 		]
 	}
 ]
