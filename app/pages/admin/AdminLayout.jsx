@@ -1,7 +1,7 @@
 import { Outlet } from "@remix-run/react";
 import WebLayout from "../../layouts/WebLayout";
 import { Form, NavLink } from "@remix-run/react";
-import { IconBook2, IconBrandBlogger, IconBrandParsinta, IconBrandYoutube, IconChevronLeft, IconHome, IconLogout2, IconMail, IconMessageChatbot, IconMessageQuestion, IconShoppingBag, IconShoppingCart, IconUsers, IconVideo } from "@tabler/icons-react";
+import { IconBook2, IconBrandBlogger, IconBrandParsinta, IconBrandYoutube, IconChevronLeft, IconFileText, IconHome, IconLogout2, IconMail, IconMessageChatbot, IconMessageQuestion, IconShoppingBag, IconShoppingCart, IconUsers, IconVideo } from "@tabler/icons-react";
 import clsx from "clsx";
 import { useEffect, useState } from "react";
 import { Routespath } from "../../lib/routes";
@@ -33,7 +33,8 @@ const sidebarItemsAdmin = [
 			{label: 'Thought Leadership', to: Routespath.adminThoughtLeadership },
 			{label: 'Inspiration', to: Routespath.adminInspiration },
 		]
-	}
+	},
+	{label: "Assets", icon: <IconFileText size={18} />, type: "link" , to: Routespath.adminAssets },
 ]
 
 const sidebarItemsSeo = [

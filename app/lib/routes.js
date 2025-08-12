@@ -34,4 +34,5 @@ export const Routespath = {
 	adminAddTestimonial: "/admin/add-testimonial",
 	adminThoughtLeadership: "/admin/thought-leadership",
 	adminInspiration: "/admin/inspiration",
+	adminAssets: "/admin/assets",
 }
