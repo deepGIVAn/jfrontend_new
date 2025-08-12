@@ -15,6 +15,7 @@ export default function AdminAssetsPage() {
 	const [isAddPopupOpen, setIsAddPopupOpen] = useState(false);
 	const [isDeletePopupOpen, setIsDeletePopupOpen] = useState(false);
 	const [assetToDelete, setAssetToDelete] = useState(null);
+	const [isLoading, setIsLoading] = useState(false);
 
 	// Add form state
 	const [addName, setAddName] = useState("");
@@ -24,6 +25,7 @@ export default function AdminAssetsPage() {
 
 	const fetchAssets = () => {
 		async function fetchAll() {
+			setIsLoading(true);
 			const response = await getAllAssets({user});
 			if (response?.status === 200) {
 				assetFetched.current = true;
@@ -31,6 +33,7 @@ export default function AdminAssetsPage() {
 			} else {
 				setAssets([]);
 			}
+			setIsLoading(false);
 		}
 		if (!assetFetched.current) {
 			fetchAll();
@@ -167,70 +170,83 @@ export default function AdminAssetsPage() {
 						</div>
 					</div>
 
-					{/* Table */}
-					<div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
-						<div className="overflow-x-auto">
-							<table className="w-full">
-								<thead className="bg-gray-50 border-b border-gray-200">
-									<tr>
-										<th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
-										{/* <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Filename</th> */}
-										<th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">URL</th>
-										<th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Upload Date</th>
-										<th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
-									</tr>
-								</thead>
-								<tbody className="bg-white divide-y divide-gray-200">
-									{filteredAssets.length > 0 ? (
-										filteredAssets.map((asset, idx) => (
-											<tr key={asset._id || idx} className="hover:bg-gray-50 transition-colors">
-												<td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 max-w-xs truncate">{asset.name || '-'}</td>
-												{/* <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700 max-w-xs truncate">{asset.fileName || '-'}</td> */}
-												<td className="px-6 py-4 whitespace-nowrap text-sm text-blue-700 max-w-xs truncate flex gap-2">
-													<a href={asset.url} target="_blank" rel="noopener noreferrer" className="underline">
-														Click here
-													</a>
-													<button
-														onClick={() => handleCopyUrl(asset.url)}
-														className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-gray-50 text-gray-700 hover:bg-gray-100 transition-colors text-sm"
-														title="Copy URL"
-													>
-														<IconCopy size={18} />
-													</button>
-													<button
-														onClick={() => handleDownloadQR(asset.qrurl)}
-														className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-gray-50 text-gray-700 hover:bg-gray-100 transition-colors text-sm"
-														title="Download QR"
-													>
-														<IconQrcode size={18} />
-													</button>
-												</td>
-												<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{asset.createdAt ? format(parseISO(asset.createdAt), 'MMM dd, yyyy') : '-'}</td>
-												<td className="px-6 py-4 whitespace-nowrap flex gap-2">
-													<button
-														onClick={() => openDeletePopup(asset)}
-														className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-red-50 text-red-700 hover:bg-red-100 transition-colors text-sm"
-														title="Delete"
-													>
-														<IconTrash size={18} />
-													</button>
-												</td>
+						{/* Loader or Table */}
+						{isLoading ? (
+							<div className="flex items-center justify-center py-12">
+								<div className="text-center">
+									<div className="relative w-16 h-16 mx-auto mb-4">
+										<div className="absolute inset-0 border-4 border-gray-200 rounded-full"></div>
+										<div className="absolute inset-0 border-4 border-blue-600 rounded-full animate-spin border-t-transparent"></div>
+									</div>
+									<p className="text-gray-600 font-medium">Loading assets...</p>
+									<p className="text-sm text-gray-500 mt-1">Please wait while we fetch asset data</p>
+								</div>
+							</div>
+						) : (
+							<div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
+								<div className="overflow-x-auto">
+									<table className="w-full">
+										<thead className="bg-gray-50 border-b border-gray-200">
+											<tr>
+												<th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+												{/* <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Filename</th> */}
+												<th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">URL</th>
+												<th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Upload Date</th>
+												<th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
 											</tr>
-										))
-									) : (
-										<tr>
-											<td colSpan="5" className="px-6 py-12 text-center text-gray-500">
-												<div className="flex flex-col items-center">
-													<p className="text-lg font-medium">No assets found</p>
-													<p className="text-sm">No assets have been added yet.</p>
-												</div>
-											</td>
-										</tr>
-									)}
-								</tbody>
-							</table>
-						</div>
-					</div>
+										</thead>
+										<tbody className="bg-white divide-y divide-gray-200">
+											{filteredAssets.length > 0 ? (
+												filteredAssets.map((asset, idx) => (
+													<tr key={asset._id || idx} className="hover:bg-gray-50 transition-colors">
+														<td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 max-w-xs truncate">{asset.name || '-'}</td>
+														{/* <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700 max-w-xs truncate">{asset.fileName || '-'}</td> */}
+														<td className="px-6 py-4 whitespace-nowrap text-sm text-blue-700 max-w-xs truncate flex gap-2">
+															<a href={asset.url} target="_blank" rel="noopener noreferrer" className="underline">
+																Click here
+															</a>
+															<button
+																onClick={() => handleCopyUrl(asset.url)}
+																className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-gray-50 text-gray-700 hover:bg-gray-100 transition-colors text-sm"
+																title="Copy URL"
+															>
+																<IconCopy size={18} />
+															</button>
+															<button
+																onClick={() => handleDownloadQR(asset.qrurl)}
+																className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-gray-50 text-gray-700 hover:bg-gray-100 transition-colors text-sm"
+																title="Download QR"
+															>
+																<IconQrcode size={18} />
+															</button>
+														</td>
+														<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{asset.createdAt ? format(parseISO(asset.createdAt), 'MMM dd, yyyy') : '-'}</td>
+														<td className="px-6 py-4 whitespace-nowrap flex gap-2">
+															<button
+																onClick={() => openDeletePopup(asset)}
+																className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-red-50 text-red-700 hover:bg-red-100 transition-colors text-sm"
+																title="Delete"
+															>
+																<IconTrash size={18} />
+															</button>
+														</td>
+													</tr>
+												))
+											) : (
+												<tr>
+													<td colSpan="5" className="px-6 py-12 text-center text-gray-500">
+														<div className="flex flex-col items-center">
+															<p className="text-lg font-medium">No assets found</p>
+															<p className="text-sm">No assets have been added yet.</p>
+														</div>
+													</td>
+												</tr>
+											)}
+										</tbody>
+									</table>
+								</div>
+							</div>
+						)}
 
 
 					{/* Add Asset Popup */}
