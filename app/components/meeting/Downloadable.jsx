@@ -19,7 +19,7 @@ const Resources = [
 	{
 		image: '/images/marketing_brochure.jpeg',
 		resource: '/assets/jerome_joseph_8p_brochure.pdf',
-		// resource: 'https://jeromebucketforasset.s3.ap-south-1.amazonaws.com/reels/DR._JEROME_JOSEPH_SHOWREEL_20231_f8igp4.mp4',
+		// resource: 'https://www.backend.jeromejoseph.com/uploads/reels/DR._JEROME_JOSEPH_SHOWREEL_20231_f8igp4.mp4',
 		// resource: 'https://res.cloudinary.com/jeromedev/video/upload/v1744566574/videos/DR._JEROME_JOSEPH_SHOWREEL_20231_f8igp4.mp4',
 		title: 'Marketing Brochure',
 		description:"Explore Dr. Jerome Joseph's story, keynotes, signature programs, client list, and brand impact — all in one powerful brochure.",

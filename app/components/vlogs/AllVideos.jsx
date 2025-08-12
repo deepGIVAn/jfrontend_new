@@ -132,8 +132,8 @@ export default function AllVideos() {
 						controls
 						autoPlay
 						className="h-full w-full object-contain"
-						// preload="metadata"
-						// crossOrigin="anonymous"
+						preload="metadata"
+						crossOrigin="anonymous"
 					>
 						<track kind="captions" src="" label="English" srcLang="en" default />
 					</video>
@@ -150,7 +150,7 @@ const ReelsCard = ({item, openPopup}) => {
 			<div className="rounded-2xl p-0 md:p-0 2xl:p-0 bg-dark-100 bg-gradient-to-t from-[rgba(55,58,77,0.6)] to-dark-100 w-full relative">
 				<img src={`/images/reels_thumbnail/${item.source}.avif`} alt={item.source} className="w-full h-auto rounded-2xl" />
 				<div className="absolute top-[50%] left-[50%] transform translate-x-[-50%] translate-y-[-50%]">
-					<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-3 md:p-4" onClick={()=>openPopup(`https://jeromebucketforasset.s3.ap-south-1.amazonaws.com/reels/${item.source.replace(/\s+/g, '+')}.mp4`)} >
+					<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-3 md:p-4" onClick={()=>openPopup(`https://www.backend.jeromejoseph.com/uploads/reels/${item.source}.mp4`)} >
 						<IconPlayerPlayFilled className="text-black hidden md:block" size={22} />
 						<IconPlayerPlayFilled className="text-black block md:hidden" size={20}/>
 					</button>

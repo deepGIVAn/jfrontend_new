@@ -34,7 +34,7 @@ const Unleash = () => {
 					<div className="absolute top-[50%] left-[50%] transform translate-x-[-50%] translate-y-[-50%]">
 						<button 
 							className="rounded-full bg-white hover:bg-[#f1f1f1] p-4 md:p-6" 
-							onClick={()=>openPopup('https://jeromebucketforasset.s3.ap-south-1.amazonaws.com/reels/DR._JEROME_JOSEPH_SHOWREEL_20231_f8igp4.mp4')}
+							onClick={()=>openPopup('https://www.backend.jeromejoseph.com/uploads/reels/DR._JEROME_JOSEPH_SHOWREEL_20231_f8igp4.mp4')}
 						>
 							<IconPlayerPlayFilled className="text-black hidden md:block" size={32}/>
 							<IconPlayerPlayFilled className="text-black block md:hidden" size={20}/>
@@ -50,9 +50,11 @@ const Unleash = () => {
 								controls
 								autoPlay
 								className="h-full w-full object-contain"
-								// preload="metadata"
-								// crossOrigin="anonymous"
-							/>
+								preload="metadata"
+								crossOrigin="anonymous"
+							>
+								<track kind="captions" src="" label="English" srcLang="en" default />
+							</video>
 						</div>
 					</div>
 			</PopupOverlay>

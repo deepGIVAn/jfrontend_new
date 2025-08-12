@@ -1,5 +1,4 @@
-
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { IconPlus, IconSearch, IconTrash } from "@tabler/icons-react";
 import PopupOverlayWhite from "../../components/common/PopupOverlayWhite";
 import clsx from "clsx";
@@ -9,11 +8,41 @@ const typeOptions = [
 ];
 
 // Dummy service for now
-const useVideoService = () => ({
-	getAllVideos: async () => ({ status: 200, data: { data: [] } }),
-	createVideo: async () => ({ status: 200 }),
-	deleteVideo: async () => ({ status: 200 }),
-});
+const dummyVideos = [
+	{
+		_id: "1",
+		title: "Sample Reel 1",
+		videoUrl: "https://www.youtube.com/watch?v=abcd1234",
+		type: "reels",
+		thumbnail: "https://img.youtube.com/vi/abcd1234/hqdefault.jpg",
+	},
+	{
+		_id: "2",
+		title: "Sample Reel 2",
+		videoUrl: "https://www.youtube.com/watch?v=efgh5678",
+		type: "reels",
+		thumbnail: "https://img.youtube.com/vi/efgh5678/hqdefault.jpg",
+	},
+];
+
+const useVideoService = () => {
+	let videos = [...dummyVideos];
+	return {
+		getAllVideos: async () => ({ status: 200, data: { data: videos } }),
+		createVideo: async ({ data }) => {
+			// Add a dummy thumbnail if not provided
+			const videoId = Math.random().toString(36).slice(2);
+			const ytMatch = data.videoUrl?.match(/v=([\w-]+)/);
+			const thumbnail = ytMatch ? `https://img.youtube.com/vi/${ytMatch[1]}/hqdefault.jpg` : "https://via.placeholder.com/120x68?text=No+Thumbnail";
+			videos.unshift({ _id: videoId, ...data, thumbnail });
+			return { status: 200 };
+		},
+		deleteVideo: async ({ videoId }) => {
+			videos = videos.filter((v) => v._id !== videoId);
+			return { status: 200 };
+		},
+	};
+};
 
 export default function AdminVideosPage() {
 	const [videos, setVideos] = useState([]);
@@ -28,6 +57,7 @@ export default function AdminVideosPage() {
 	// Add form state
 	const [addTitle, setAddTitle] = useState("");
 	const [addVideoUrl, setAddVideoUrl] = useState("");
+	const [addVideoFile, setAddVideoFile] = useState(null); // New state for file
 	const [addType, setAddType] = useState(typeOptions[0].value);
 	const [addFormError, setAddFormError] = useState("");
 	const [addIsSubmitting, setAddIsSubmitting] = useState(false);
@@ -51,24 +81,46 @@ export default function AdminVideosPage() {
 	};
 
 	// Initial fetch
-	useState(() => {
+
+	useEffect(() => {
 		fetchVideos();
+		// eslint-disable-next-line
 	}, []);
 
 	// Add Video
 	const handleAddVideo = async (e) => {
 		e.preventDefault();
 		setAddFormError("");
-		if (!addVideoUrl.trim()) {
-			setAddFormError("Video URL is required.");
+		// Validation: all fields required
+		if (!addTitle.trim()) {
+			setAddFormError("Title is required.");
+			return;
+		}
+		if (!addVideoFile && !addVideoUrl.trim()) {
+			setAddFormError("Either attach a video file or provide a video URL.");
+			return;
+		}
+		if (!addType) {
+			setAddFormError("Type is required.");
 			return;
 		}
 		setAddIsSubmitting(true);
 		try {
+			let videoUrl = addVideoUrl;
+			let thumbnail = "";
+			// If a file is attached, create a local URL for preview (in real app, upload to server)
+			if (addVideoFile) {
+				videoUrl = URL.createObjectURL(addVideoFile);
+				thumbnail = "https://via.placeholder.com/120x68?text=Video";
+			} else {
+				const ytMatch = addVideoUrl?.match(/v=([\w-]+)/);
+				thumbnail = ytMatch ? `https://img.youtube.com/vi/${ytMatch[1]}/hqdefault.jpg` : "https://via.placeholder.com/120x68?text=No+Thumbnail";
+			}
 			const formData = {
 				title: addTitle,
-				videoUrl: addVideoUrl,
+				videoUrl,
 				type: addType,
+				thumbnail,
 			};
 			const response = await createVideo({ data: formData });
 			if (response.status === 200) {
@@ -78,6 +130,7 @@ export default function AdminVideosPage() {
 				]);
 				setAddTitle("");
 				setAddVideoUrl("");
+				setAddVideoFile(null);
 				setAddType(typeOptions[0].value);
 				setIsAddPopupOpen(false);
 			} else {
@@ -160,6 +213,7 @@ export default function AdminVideosPage() {
 					<table className="w-full">
 						<thead className="bg-gray-50 border-b border-gray-200">
 							<tr>
+								<th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Thumbnail</th>
 								<th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Title</th>
 								<th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Video URL</th>
 								<th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
@@ -170,6 +224,13 @@ export default function AdminVideosPage() {
 							{filteredVideos.length > 0 ? (
 								filteredVideos.map((video, idx) => (
 									<tr key={video._id || idx} className="hover:bg-gray-50 transition-colors">
+										<td className="px-6 py-4 whitespace-nowrap">
+											<img
+												src={video.thumbnail || "https://via.placeholder.com/120x68?text=No+Thumbnail"}
+												alt={video.title || "Video thumbnail"}
+												className="w-24 h-16 object-cover rounded border"
+											/>
+										</td>
 										<td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 max-w-xs truncate">{video.title || '-'}</td>
 										<td className="px-6 py-4 whitespace-nowrap text-sm text-blue-700 max-w-xs truncate">
 											<a href={video.videoUrl} target="_blank" rel="noopener noreferrer" className="underline">
@@ -177,7 +238,7 @@ export default function AdminVideosPage() {
 											</a>
 										</td>
 										<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">{typeOptions.find(t => t.value === video.type)?.label || video.type}</td>
-										<td className="px-6 py-4 whitespace-nowrap flex gap-2">
+										<td className="px-6 py-4 whitespace-nowrap">
 											<button
 												onClick={() => openDeletePopup(video)}
 												className="inline-flex items-center gap-1 px-3 py-1 rounded-md bg-red-50 text-red-700 hover:bg-red-100 transition-colors text-sm"
@@ -189,7 +250,7 @@ export default function AdminVideosPage() {
 								))
 							) : (
 								<tr>
-									<td colSpan="4" className="px-6 py-12 text-center text-gray-500">
+									<td colSpan="5" className="px-6 py-12 text-center text-gray-500">
 										<div className="flex flex-col items-center">
 											<p className="text-lg font-medium">No videos found</p>
 											<p className="text-sm">No videos have been added yet.</p>
@@ -213,17 +274,18 @@ export default function AdminVideosPage() {
 							</div>
 						)}
 						<div>
-							<label htmlFor="video-title" className="block text-sm font-medium text-gray-700 mb-1">Title</label>
+							<label htmlFor="video-title" className="block text-sm font-medium text-gray-700 mb-1">Title <span className="text-red-500">*</span></label>
 							<input
 								id="video-title"
 								type="text"
 								value={addTitle}
 								onChange={(e) => setAddTitle(e.target.value)}
-								placeholder="Enter video title (optional)"
+								placeholder="Enter video title"
 								className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors border-gray-300"
+								required
 							/>
 						</div>
-						<div>
+						{/* <div>
 							<label htmlFor="video-url" className="block text-sm font-medium text-gray-700 mb-1">Video URL</label>
 							<input
 								id="video-url"
@@ -235,11 +297,24 @@ export default function AdminVideosPage() {
 									"w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors",
 									!addVideoUrl.trim() && addFormError ? "border-red-500" : "border-gray-300"
 								)}
-								required
 							/>
+						</div> */}
+						<div>
+							<label htmlFor="video-file" className="block text-sm font-medium text-gray-700 mb-1">Attach Video File <span className="text-red-500">*</span></label>
+							<input
+								id="video-file"
+								type="file"
+								accept="video/*"
+								onChange={e => setAddVideoFile(e.target.files[0])}
+								className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors border-gray-300"
+								// required={true} // Not using required here, validation is in JS
+							/>
+							{addVideoFile && (
+								<div className="mt-2 text-xs text-gray-600">Selected: {addVideoFile.name}</div>
+							)}
 						</div>
 						<div className="relative">
-							<label htmlFor="video-type" className="block text-sm font-medium text-gray-700 mb-1">Type</label>
+							<label htmlFor="video-type" className="block text-sm font-medium text-gray-700 mb-1">Type <span className="text-red-500">*</span></label>
 							<button
 								id="video-type"
 								type="button"
