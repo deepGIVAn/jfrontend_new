@@ -171,18 +171,18 @@ export default function BlogDetailPage({blog, blogs}) {
 							</div>
 						))} */}
 						{/* Author and Date */}
-						<div className="mt-12 pt-8 border-t border-white/20">
+						{/* <div className="mt-12 pt-8 border-t border-white/20">
 							<div className="flex flex-col md:flex-row justify-between items-start md:items-center">
 								<div>
 									<p className="text-white/60 text-sm">Written by</p>
 									<p className="text-white font-medium">{blog.author?.name}</p>
 								</div>
-								{/* <div className="mt-4 md:mt-0">
+								<div className="mt-4 md:mt-0">
 									<p className="text-white/60 text-sm">Published on</p>
 									<p className="text-white">{blog.createdAt}</p>
-								</div> */}
+								</div>
 							</div>
-						</div>
+						</div> */}
 						{/* Back to Blogs */}
 						<div className="mt-12">
 							<Link

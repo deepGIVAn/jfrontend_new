@@ -6,6 +6,7 @@ export const BlogCategories = [
 	{name:"AI", value:"ai"},
 	{name:"Leadership", value:"leadership"},
 	{name:"Services", value:"services"},
+	{name:"Case Studies", value:"case_studies"},
 ]
 
 export const FaqPages = [
