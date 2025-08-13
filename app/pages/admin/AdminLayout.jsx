@@ -1,7 +1,7 @@
 import { Outlet } from "@remix-run/react";
 import WebLayout from "../../layouts/WebLayout";
 import { Form, NavLink } from "@remix-run/react";
-import { IconBook2, IconBrandBlogger, IconBrandParsinta, IconBrandYoutube, IconChevronLeft, IconFileText, IconHome, IconLogout2, IconMail, IconMessageChatbot, IconMessageQuestion, IconShoppingBag, IconShoppingCart, IconUsers, IconVideo } from "@tabler/icons-react";
+import { IconBook2, IconBrandBlogger, IconBrandParsinta, IconBrandYoutube, IconChevronLeft, IconFileText, IconHome, IconLogout2, IconMail, IconMessageChatbot, IconMessageQuestion, IconShoppingBag, IconUsers } from "@tabler/icons-react";
 import clsx from "clsx";
 import { useEffect, useState } from "react";
 import { Routespath } from "../../lib/routes";
@@ -16,7 +16,12 @@ const sidebarItemsAdmin = [
 			{ label: 'Video Library', to: Routespath.adminVideoLibrary },
 		]
 	},
-	{label: "Books", icon: <IconBook2 size={18} />, type: "link" , to: Routespath.adminBooks },
+	{ label: 'Books', icon: <IconBook2 size={18} />, type: 'dropdown',
+		dropdown: [
+			{ label: 'All Books', to: Routespath.adminBooks },
+			{ label: 'Toolkits', to: Routespath.adminToolkits },
+		]
+	},
 	{label: "Faqs", icon: <IconMessageQuestion size={18} />, type: "link" , to: Routespath.adminFaqs },
 	{label: 'Blogs', icon: <IconBrandBlogger size={18} />, type: 'link' , to: Routespath.adminBlogs },
 	{label: 'Testimonials', icon: <IconMessageChatbot size={18} />, type: 'link' , to: Routespath.adminTestimonials },
