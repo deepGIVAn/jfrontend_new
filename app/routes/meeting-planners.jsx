@@ -1,4 +1,6 @@
 // import React from 'react'
+import { useLoaderData } from "@remix-run/react";
+import { API_URL } from "../env";
 import Meetingpage from "../pages/Meetingpage";
 
 export const meta = () => {
@@ -8,11 +10,30 @@ export const meta = () => {
   ];
 };
 
+export async function loader() {
+  let faqs = [];
+
+  try {
+    const response = await fetch(`${API_URL}/courses/get-faqs/meetingplanners`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    const data = await response.json();
+    faqs = data?.data || [];
+  } catch (error) {
+    console.log("Error fetching faqs:", error);
+  }
+
+  return Response.json({ faqs: faqs });
+}
 
 export default function Meetingplanners() {
+  const { faqs } = useLoaderData();
   return (
     <>
-      <Meetingpage />
+      <Meetingpage faqs={faqs} />
     </>
   )
 }

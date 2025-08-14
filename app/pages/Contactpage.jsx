@@ -10,7 +10,7 @@ import Whychoose from "../components/homepage/Whychoose"
 // import { useLenis } from "../components/LenisProvider"
 import WebLayout from "../layouts/WebLayout"
 
-const Contactpage = () => {
+const Contactpage = ({ faqs }) => {
 	// const lenis = useLenis();
 	
 	// const gotoContactForm = () => {
@@ -30,7 +30,7 @@ const Contactpage = () => {
 				<Enquiryform />
 				{/* <Consultancy gotoContactForm={gotoContactForm} /> */}
 				<BrandBluePrint />
-				<Faq />
+				<Faq faqs={faqs} />
 				<Whychoose discoverMore={false} />
 				{/* <Whywork /> */}
 			</div>

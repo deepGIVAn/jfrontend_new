@@ -12,7 +12,7 @@ import Technical from "../components/meeting/Technical"
 import WebLayout from "../layouts/WebLayout"
 import { useEffect } from "react"
 
-const Meetingpage = () => {
+const Meetingpage = ({ faqs }) => {
 	const lenis = useLenis();
 	const [searchParams] = useSearchParams();
 	const target = searchParams.get("target");
@@ -29,16 +29,16 @@ const Meetingpage = () => {
 
 	return (
 		<WebLayout>
-				<div className="bg-dark-100">
-					<MeetingHeroSection />
-					<Checklist />
-					<Technical />
-					<Meetingfaq />
-					<Downloadable />
-					{/* <Casestudies /> */}
-					<Enquiryform />
-					<Publicphotos />
-				</div>
+			<div className="bg-dark-100">
+				<MeetingHeroSection />
+				<Checklist />
+				<Technical />
+				<Meetingfaq faqs={faqs} />
+				<Downloadable />
+				{/* <Casestudies /> */}
+				<Enquiryform />
+				<Publicphotos />
+			</div>
 		</WebLayout>
 	)
 }

@@ -44,5 +44,43 @@ export const useAdminService = () => {
 		}
 	}
 
-	return { createAsset, getAllAssets, deleteAsset };
+	const createFaq = async({ data, user }) => {
+		try {
+			const res = await httpservice.post(`/courses/create-faq`, data, {
+				headers: {
+					"Authorization" : user?.token ? `Bearer ${user.token}` : ''
+				}
+			});
+			return res;
+		} catch (error) {
+			console.log(error);
+			return error;
+		}
+	}
+	
+	const getAllFaqs = async() => {
+		try {
+			const res = await httpservice.get(`/courses/get-faqs/null`);
+			return res;
+		} catch (error) {
+			console.log(error);
+			return error;
+		}
+	}
+	
+	const deleteFaq = async({ data, user }) => {
+		try {
+			const res = await httpservice.delete(`/courses/delete-faq/${data.faqId}`, {
+				headers: {
+					"Authorization" : user?.token ? `Bearer ${user.token}` : ''
+				}
+			});
+			return res;
+		} catch (error) {
+			console.log(error);
+			return error;
+		}
+	}
+	
+	return { createAsset, getAllAssets, deleteAsset, createFaq, getAllFaqs, deleteFaq };
 }

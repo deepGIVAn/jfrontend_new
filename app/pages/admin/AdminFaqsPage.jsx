@@ -5,25 +5,19 @@ import { FaqPages } from "../../utils/utils";
 import PopupOverlayWhite from "../../components/common/PopupOverlayWhite";
 import { Link, useRouteLoaderData } from "@remix-run/react";
 import { format, parseISO } from "date-fns";
-// import { useFaqService } from "../../services/faqService"; // Uncomment when service is available
-
-// Dummy service for now
-const useFaqService = () => ({
-	getAllFaqs: async () => ({ status: 200, data: { data: [] } }),
-	deleteFaq: async () => ({ status: 200 }),
-});
+import { useAdminService } from "../../services/adminService";
 
 export default function AdminFaqsPage() {
 	const [faqs, setFaqs] = useState([]);
 	const faqFetched = useRef(false);
-					const routeData = useRouteLoaderData("routes/admin");
-					const user = routeData?.user || {};
+	const routeData = useRouteLoaderData("routes/admin");
+	const user = routeData?.user || {};
 	const [isLoading, setIsLoading] = useState(true);
 	const [searchQuery, setSearchQuery] = useState("");
 	const [isPageDropdownOpen, setIsPageDropdownOpen] = useState(false);
 	const [pageFilter, setPageFilter] = useState("all");
 	const pages = FaqPages;
-	const { getAllFaqs, deleteFaq } = useFaqService();
+	const { getAllFaqs, deleteFaq } = useAdminService();
 	const [isDeletePopupOpen, setIsDeletePopupOpen] = useState(false);
 	const [faqToDelete, setFaqToDelete] = useState(null);
 
@@ -57,9 +51,9 @@ export default function AdminFaqsPage() {
 	const handleDeleteConfirm = async () => {
 		if (!faqToDelete) return;
 		try {
-			const response = await deleteFaq({ data: { faqId: faqToDelete._id }, user: { token: user?.token } });
+			const response = await deleteFaq({ data: { faqId: faqToDelete?._id }, user: { token: user?.token } });
 			if (response?.status == 200) {
-				setFaqs(prev => prev.filter(f => f._id !== faqToDelete._id));
+				setFaqs(prev => prev.filter(f => f._id !== faqToDelete?._id));
 				setIsDeletePopupOpen(false);
 				setFaqToDelete(null);
 			} else {
@@ -192,7 +186,6 @@ export default function AdminFaqsPage() {
 							<thead className="bg-gray-50 border-b border-gray-200">
 								<tr>
 									<th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Question</th>
-									<th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Answer</th>
 									<th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Page</th>
 									<th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Created</th>
 									<th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
@@ -203,7 +196,6 @@ export default function AdminFaqsPage() {
 									filteredFaqs.map((faq, idx) => (
 										<tr key={faq._id || idx} className="hover:bg-gray-50 transition-colors">
 											<td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 max-w-xs truncate">{faq.question}</td>
-											<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700 max-w-xs truncate">{faq.answer}</td>
 											<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700 max-w-xs truncate">{
 												pages.find(p => p.value === faq.page)?.name || faq.page || 'N/A'
 											}</td>

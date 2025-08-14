@@ -1,24 +1,17 @@
-
-import React, { useState } from "react";
+import { useState } from "react";
 import { FaqPages } from "../../utils/utils";
 import clsx from "clsx";
 import { IconFileText, IconChevronDown, IconEdit } from "@tabler/icons-react";
 import { SimpleEditor } from "@/components/tiptap-templates/simple/simple-editor";
-// import { useFaqService } from "../../services/faqService"; // Uncomment when service is available
 import { useNavigate, useRouteLoaderData } from "@remix-run/react";
-// import { Routespath } from "../../lib/routes";
+import { useAdminService } from "../../services/adminService";
+import { Routespath } from "../../lib/routes";
 
 const pages = FaqPages;
 
-// Dummy service for now
-const useFaqService = () => ({
-	createFaq: async () => ({ status: 200 }),
-});
-
 export default function AdminFaqPage({ faq = null }) {
 	let istoEdit = faq && faq._id ? true : false;
-	// const { createFaq } = useFaqService();
-	const { createFaq } = useFaqService();
+	const { createFaq } = useAdminService();
 	const navigate = useNavigate();
 	const { user } = useRouteLoaderData("routes/admin");
 	const [question, setQuestion] = useState(faq ? faq.question : "");
@@ -29,16 +22,16 @@ export default function AdminFaqPage({ faq = null }) {
 	const [formError, setFormError] = useState("");
 	const [successMessage, setSuccessMessage] = useState("");
 
-		const validateForm = () => {
-			if (!question.trim()) return "Question is required.";
-			if (!answer || (typeof answer === "string" && !answer.trim())) return "Answer is required.";
-			if (!page || !pages.find(p => p.name === page)) return "Page is required.";
-			return "";
-		};
+	const validateForm = () => {
+		if (!question.trim()) return "Question is required.";
+		if (!answer || (typeof answer === "string" && !answer.trim())) return "Answer is required.";
+		if (!page || !pages.find(p => p.name === page)) return "Page is required.";
+		return "";
+	};
 
-		const handleAnswerChange = (html) => {
-			setAnswer(html);
-		};
+	const handleAnswerChange = (html) => {
+		setAnswer(html);
+	};
 
 	const handleSubmit = async (e) => {
 		e.preventDefault();
@@ -63,8 +56,8 @@ export default function AdminFaqPage({ faq = null }) {
 				setAnswer("");
 				setPage(pages[0].name || "");
 				setIsPageDropdownOpen(false);
-				// setSuccessMessage("FAQ has been published successfully!");
-				// navigate(Routespath.adminFaqs);
+				setSuccessMessage("FAQ has been published successfully!");
+				navigate(Routespath.adminFaqs);
 			} else {
 				setFormError(response?.response?.data?.message || "Failed to create FAQ. Please try again.");
 			}
