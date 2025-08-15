@@ -11,6 +11,7 @@ export const meta = () => {
 
 export async function loader() {
   let blogs = [];
+  let testimonials = [];
 
   try {
     const response = await fetch(`${API_URL}/blogs/getforhome`, {
@@ -19,20 +20,28 @@ export async function loader() {
         "Content-Type": "application/json",
       },
     });
+    const response2 = await fetch(`${API_URL}/courses/get-testis/homepage`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
     const data = await response.json();
+    const data2 = await response2.json();
     blogs = data?.data || [];
+    testimonials = data2?.data || [];
   } catch (error) {
     console.log("Error fetching blogs:", error);
   }
 
-  return Response.json({ blogs: blogs });
+  return Response.json({ blogs: blogs, testimonials: testimonials });
 }
 
 export default function Index() {
-  const { blogs } = useLoaderData();
+  const { blogs, testimonials } = useLoaderData();
   return (
     <>
-      <Homepage blogs={blogs} />
+      <Homepage blogs={blogs} testimonials={testimonials} />
       {/* Home */}
     </>
   );

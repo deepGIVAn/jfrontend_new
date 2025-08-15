@@ -82,5 +82,43 @@ export const useAdminService = () => {
 		}
 	}
 	
-	return { createAsset, getAllAssets, deleteAsset, createFaq, getAllFaqs, deleteFaq };
+	const createTestimonial = async({ data, user }) => {
+		try {
+			const res = await httpservice.post(`/courses/create-testi`, data, {
+				headers: {
+					"Authorization" : user?.token ? `Bearer ${user.token}` : ''
+				}
+			});
+			return res;
+		} catch (error) {
+			console.log(error);
+			return error;
+		}
+	}
+	
+	const getAllTestimonials = async() => {
+		try {
+			const res = await httpservice.get(`/courses/get-testis/null`);
+			return res;
+		} catch (error) {
+			console.log(error);
+			return error;
+		}
+	}
+	
+	const deleteTestimonial = async({ testimonialId, user }) => {
+		try {
+			const res = await httpservice.delete(`/courses/delete-testi/${testimonialId}`, {
+				headers: {
+					"Authorization" : user?.token ? `Bearer ${user.token}` : ''
+				}
+			});
+			return res;
+		} catch (error) {
+			console.log(error);
+			return error;
+		}
+	}
+	
+	return { createAsset, getAllAssets, deleteAsset, createFaq, getAllFaqs, deleteFaq, createTestimonial, getAllTestimonials, deleteTestimonial };
 }

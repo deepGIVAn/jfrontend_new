@@ -1,5 +1,7 @@
 // import React from 'react'
+import { useLoaderData } from "@remix-run/react";
 import Personalbrandcoaching from "../pages/Personalbrandcoaching";
+import { API_URL } from "../env";
 
 export const meta = () => {
   return [
@@ -8,11 +10,31 @@ export const meta = () => {
   ];
 };
 
+export async function loader() {
+  let testimonials = [];
+
+  try {
+    const response2 = await fetch(`${API_URL}/courses/get-testis/personalbrandpage`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    const data2 = await response2.json();
+    testimonials = data2?.data || [];
+  } catch (error) {
+    console.log("Error fetching testimonials:", error);
+  }
+
+  return Response.json({ testimonials: testimonials });
+}
 
 export default function PersonalbrandcoachingPage() {
+  const { testimonials } = useLoaderData();
+
   return (
     <>
-      <Personalbrandcoaching />
+      <Personalbrandcoaching testimonials={testimonials} />
     </>
   )
 }

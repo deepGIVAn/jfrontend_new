@@ -5,7 +5,6 @@ import { useGSAP } from "@gsap/react";
 // import { ScrollTrigger } from "gsap/all";
 import clsx from "clsx";
 import AnimatedTitle from "../AnimatedTitle";
-import { CARDS1, CARDS2, CARDS3 } from "../homepage/Testimonials";
 import SectionTitleH4 from "../SectionTitleH4";
 // gsap.registerPlugin(ScrollTrigger);
 
@@ -75,18 +74,21 @@ const VerticalMarquee = ({ isReversed = false, className, ELEMENTS }) => {
           >
             <blockquote>
               <div className="flex justify-center items-center font-medium  bg-dark-100 text-white h-[2.5rem] w-[2.5rem] rounded-full mb-5">
-                {item.initial}
+								{item?.name?.charAt(0).toUpperCase()}
               </div>
-              <div className="relative z-20 text-sm leading-[1.6] text-white font-medium">
-                {item.review}
-              </div>
+							<div
+								className="relative z-20 text-sm leading-[1.6] text-white font-medium"
+								dangerouslySetInnerHTML={{ __html: item?.review }}
+							/>
               <div className="my-5 border-t border-white/25"></div>
               <div className="relative z-20 mt-6 flex flex-col">
-                <span className="text-md leading-[1.2] mb-2 text-white font-medium">
-                  {item.name}
-                </span>
+								{item?.name.length > 1 && (
+									<span className="text-md leading-[1.2] mb-2 text-white font-medium">
+										{item?.name}
+									</span>
+								)}
                 <span className="text-sm leading-[1.2] text-white/60 font-medium">
-                  {item.designation}
+                  {item?.designation}
                 </span>
               </div>
             </blockquote>
@@ -117,7 +119,16 @@ const VerticalMarquee = ({ isReversed = false, className, ELEMENTS }) => {
   );
 };
 
-const StrategicTestimonials = () => {
+const StrategicTestimonials = ({ testimonials }) => {
+	const size1 = Math.ceil(testimonials.length / 3); // 7
+	const size2 = Math.ceil((testimonials.length - size1) / 2); // 6
+	// const size3 = testimonials.length - size1 - size2; // 6
+
+	const CARDS1 = testimonials.slice(0, size1);
+	const CARDS2 = testimonials.slice(size1, size1 + size2);
+	const CARDS3 = testimonials.slice(size1 + size2);
+	// console.log(CARDS1, CARDS2, CARDS3);
+
   return (
     <div className="bg-dark-100 text-white relative">
       <div className="container py-[40px] relative z-10">

@@ -9,7 +9,7 @@ import StrategicTestimonials from '../components/strategic/StrategicTestimonials
 import WebLayout from '../layouts/WebLayout';
 
 
-const Strategicadvisory = () => {
+const Strategicadvisory = ({testimonials}) => {
   return (
     <WebLayout>
       <div className='bg-dark-100'>
@@ -20,7 +20,7 @@ const Strategicadvisory = () => {
         <AreaExpertise />
         <Process />
         <OurPackages />
-        <StrategicTestimonials />
+        <StrategicTestimonials testimonials={testimonials} />
       </div>
     </WebLayout>
   )

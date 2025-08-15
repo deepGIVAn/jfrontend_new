@@ -13,3 +13,9 @@ export const FaqPages = [
 	{name: "Contact us", value: "contact"},
 	{name: "Meeting Planners", value: "meetingplanners"},
 ]
+
+export const TestiPages = [
+	{ value: "homepage", label: "Home" },
+	{ value: "personalbrandpage", label: "Personal Branding Coaching" },
+	{ value: "strategicadvisory", label: "Strategic Advisory" },
+]

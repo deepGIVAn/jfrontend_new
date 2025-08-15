@@ -1,5 +1,5 @@
-// import React from 'react'
-
+import { useLoaderData } from "@remix-run/react";
+import { API_URL } from "../env";
 import Strategicadvisory from "../pages/Strategicadvisory";
 
 export const meta = () => {
@@ -9,10 +9,31 @@ export const meta = () => {
   ];
 };
 
+export async function loader() {
+  let testimonials = [];
+
+  try {
+    const response2 = await fetch(`${API_URL}/courses/get-testis/strategicadvisory`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    const data2 = await response2.json();
+    testimonials = data2?.data || [];
+  } catch (error) {
+    console.log("Error fetching testimonials:", error);
+  }
+
+  return Response.json({ testimonials: testimonials });
+}
+
 export default function StrategicadvisoryPage() {
+  const { testimonials } = useLoaderData();
+
   return (
     <>
-      <Strategicadvisory />
+      <Strategicadvisory testimonials={testimonials} />
     </>
   )
 }

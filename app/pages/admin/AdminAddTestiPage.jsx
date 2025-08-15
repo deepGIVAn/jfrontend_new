@@ -1,32 +1,23 @@
-
 import { useState } from "react";
 import clsx from "clsx";
 import { IconFileText, IconChevronDown, IconEdit } from "@tabler/icons-react";
 import { SimpleEditor } from "@/components/tiptap-templates/simple/simple-editor";
-// import { useTestimonialService } from "../../services/testimonialService";
-// import { useNavigate, useRouteLoaderData } from "@remix-run/react";
+import { useAdminService } from "../../services/adminService";
+import { useNavigate, useRouteLoaderData } from "@remix-run/react";
+import { Routespath } from "../../lib/routes";
+import { TestiPages } from "../../utils/utils";
 
-const typeOptions = [
-	{ value: "homepage", label: "Home" },
-	{ value: "personalbrandpage", label: "Personal Branding Coaching" },
-];
-
-// Dummy service for now
-const useTestimonialService = () => ({
-	createTestimonial: async () => ({ status: 200 }),
-});
+const typeOptions = TestiPages;
 
 export default function AdminAddTestiPage({ testimonial = null }) {
-	const isToEdit = testimonial && testimonial._id ? true : false;
-	// const { createTestimonial } = useTestimonialService();
-	const { createTestimonial } = useTestimonialService();
-	// const navigate = useNavigate();
-	// const { user } = useRouteLoaderData("routes/admin");
-	const [initial, setInitial] = useState(testimonial ? testimonial.initial : "");
-	const [name, setName] = useState(testimonial ? testimonial.name : "");
-	const [review, setReview] = useState(testimonial ? testimonial.review : "");
-	const [designation, setDesignation] = useState(testimonial ? testimonial.designation : "");
-	const [type, setType] = useState(testimonial ? testimonial.type : typeOptions[0].value);
+	const isToEdit = testimonial && testimonial?._id ? true : false;
+	const { createTestimonial } = useAdminService();
+	const navigate = useNavigate();
+	const { user } = useRouteLoaderData("routes/admin");
+	const [name, setName] = useState(testimonial ? testimonial?.name : "");
+	const [review, setReview] = useState(testimonial ? testimonial?.review : "");
+	const [designation, setDesignation] = useState(testimonial ? testimonial?.designation : "");
+	const [type, setType] = useState(testimonial ? testimonial?.type : typeOptions[0].value);
 	const [isTypeDropdownOpen, setIsTypeDropdownOpen] = useState(false);
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const [formError, setFormError] = useState("");
@@ -55,22 +46,20 @@ export default function AdminAddTestiPage({ testimonial = null }) {
 		setIsSubmitting(true);
 		try {
 			const formData = {
-				initial,
 				name,
 				review,
 				designation,
 				type,
-				testimonial_id: isToEdit ? testimonial._id : null,
+				testimonial_id: isToEdit ? testimonial?._id : null,
 			};
-			const response = await createTestimonial({ data: formData });
+			const response = await createTestimonial({ data: formData, user: user });
 			if (response.status === 200) {
-				setInitial("");
 				setName("");
 				setReview("");
 				setDesignation("");
 				setType(typeOptions[0].value);
-				// setSuccessMessage("Testimonial has been published successfully!");
-				// navigate(Routespath.adminTestimonials);
+				setSuccessMessage("Testimonial has been published successfully!");
+				navigate(Routespath.adminTestimonials);
 			} else {
 				setFormError(response?.response?.data?.message || "Failed to create testimonial. Please try again.");
 			}
@@ -103,21 +92,7 @@ export default function AdminAddTestiPage({ testimonial = null }) {
 						{formError}
 					</div>
 				)}
-				{/* Initial */}
-				<div>
-					<label htmlFor="testimonial-initial" className="block text-sm font-medium text-gray-700 mb-1">Initial</label>
-					<input
-						id="testimonial-initial"
-						type="text"
-						value={initial}
-						onChange={(e) => setInitial(e.target.value)}
-						placeholder="Enter initial (optional)"
-						className={clsx(
-							"w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors",
-							formError && formError.toLowerCase().includes("initial") ? "border-red-500" : "border-gray-300"
-						)}
-					/>
-				</div>
+					{/* ...removed initial field... */}
 				{/* Name */}
 				<div>
 					<label htmlFor="testimonial-name" className="block text-sm font-medium text-gray-700 mb-1">Name</label>

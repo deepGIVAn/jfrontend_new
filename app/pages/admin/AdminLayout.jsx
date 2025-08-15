@@ -174,7 +174,9 @@ export default function AdminLayout({ user }) {
 												className={`flex items-center w-full px-4 py-2 rounded-lg transition-colors ${openDropdown === `${item.label}-${index}` && sidebarOpen ? 'text-blue-700 font-bold bg-blue-50' : 'text-gray-700 hover:bg-gray-100'} ${!sidebarOpen ? 'justify-center px-0' : ''}`}
 											>
 												<span className={`${!sidebarOpen ? '' : 'mr-3'}`}>{item.icon}</span>
-												<span className={`transition-all text-sm font-semibold duration-200 ${!sidebarOpen ? 'opacity-0 w-0 absolute' : 'opacity-100 w-auto'}`}>{item.label}</span>
+												{sidebarOpen && (
+													<div className={`relative text-sm font-semibold !duration-0 ${!sidebarOpen ? 'opacity-0 w-0 absolute !text-white' : 'opacity-100 w-auto'}`}>{item.label}</div>
+												)}
 												{sidebarOpen && (
 													<span className={`ml-auto text-xs transition-transform ${openDropdown === `${item.label}-${index}` ? 'rotate-90' : ''}`}><IconChevronLeft size={18} className="rotate-180" /></span>
 												)}
@@ -216,7 +218,10 @@ export default function AdminLayout({ user }) {
 											}
 										>
 											<span className={`${!sidebarOpen ? '' : 'mr-3'}`}>{item.icon}</span>
-											<span className={`transition-all text-sm font-semibold duration-200 ${!sidebarOpen ? 'opacity-0 w-0 absolute' : 'opacity-100 w-auto'}`}>{item.label}</span>
+											{sidebarOpen && (
+												<div className={`relative text-sm font-semibold !duration-0 ${!sidebarOpen ? 'opacity-0 w-0 absolute !text-white' : 'opacity-100 w-auto'}`}>{item.label}</div>
+											)}
+											{/* <span className={`transition-all text-sm font-semibold duration-200 ${!sidebarOpen ? 'opacity-0 w-0 absolute' : 'opacity-100 w-auto'}`}>{item.label}</span> */}
 										</NavLink>
 									)}
 								</div>

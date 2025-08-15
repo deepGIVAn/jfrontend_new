@@ -1,29 +1,22 @@
-
 import { useEffect, useRef, useState } from "react";
-import { IconEdit, IconPlus, IconSearch } from "@tabler/icons-react";
+import { IconEdit, IconPlus, IconSearch, IconFilter } from "@tabler/icons-react";
 import PopupOverlayWhite from "../../components/common/PopupOverlayWhite";
-// import { useTestimonialService } from "../../services/testimonialService";
-// import { Routespath } from "../../lib/routes";
-import { Link } from "@remix-run/react";
+import { Link, useRouteLoaderData } from "@remix-run/react";
 import { Routespath } from "../../lib/routes";
-
-// Dummy service for now
-const useTestimonialService = () => ({
-  getAllTestimonials: async () => ({ status: 200, data: { data: [] } }),
-  deleteTestimonial: async () => ({ status: 200 }),
-});
+import { useAdminService } from "../../services/adminService";
+import { TestiPages } from "../../utils/utils";
 
 export default function AdminTesttimonialsPage() {
   const [testimonials, setTestimonials] = useState([]);
   const testimonialFetched = useRef(false);
-  // const { user } = useRouteLoaderData("routes/admin");
+  const { user } = useRouteLoaderData("routes/admin");
   const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
-  const { getAllTestimonials, deleteTestimonial } = useTestimonialService();
+  const [isPageDropdownOpen, setIsPageDropdownOpen] = useState(false);
+  const [pageFilter, setPageFilter] = useState("all");
+  const { getAllTestimonials, deleteTestimonial } = useAdminService();
   const [isDeletePopupOpen, setIsDeletePopupOpen] = useState(false);
   const [testimonialToDelete, setTestimonialToDelete] = useState(null);
-
-
 
   useEffect(() => {
     // Inline fetchTestimonials to avoid dependency warning
@@ -53,7 +46,7 @@ export default function AdminTesttimonialsPage() {
   const handleDeleteConfirm = async () => {
     if (!testimonialToDelete) return;
     try {
-      const response = await deleteTestimonial({ testimonialId: testimonialToDelete._id });
+      const response = await deleteTestimonial({ testimonialId: testimonialToDelete._id, user: user });
       if (response?.status === 200) {
         setTestimonials((prev) => prev.filter((t) => t._id !== testimonialToDelete._id));
         setIsDeletePopupOpen(false);
@@ -73,6 +66,7 @@ export default function AdminTesttimonialsPage() {
   };
 
   const filteredTestimonials = testimonials.filter((t) => {
+    if (pageFilter !== "all" && t.type !== pageFilter) return false;
     if (!searchQuery) return true;
     const query = searchQuery.toLowerCase();
     return (
@@ -104,8 +98,42 @@ export default function AdminTesttimonialsPage() {
               className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm"
             />
           </div>
+          {/* Page Filter Dropdown */}
+          <div className="relative">
+            <button
+              onClick={() => setIsPageDropdownOpen(!isPageDropdownOpen)}
+              className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+            >
+              <IconFilter size={18} />
+              <span className="text-sm font-medium">
+                {pageFilter === "all"
+                  ? "All Pages"
+                  : (TestiPages.find(p => p.value === pageFilter)?.label || pageFilter)}
+              </span>
+              <svg className={`w-4 h-4 ml-1 transition-transform ${isPageDropdownOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+            </button>
+            {isPageDropdownOpen && (
+              <div className="absolute right-0 mt-2 w-56 bg-white border border-gray-200 rounded-lg shadow-lg z-10 max-h-64 overflow-y-auto">
+                <button
+                  onClick={() => { setPageFilter("all"); setIsPageDropdownOpen(false); }}
+                  className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-50 transition-colors first:rounded-t-lg last:rounded-b-lg ${pageFilter === "all" ? "bg-blue-50 text-blue-700 font-medium" : "text-gray-700"}`}
+                >
+                  All Pages
+                </button>
+                {TestiPages.map(page => (
+                  <button
+                    key={page.value}
+                    onClick={() => { setPageFilter(page.value); setIsPageDropdownOpen(false); }}
+                    className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-50 transition-colors first:rounded-t-lg last:rounded-b-lg ${pageFilter === page.value ? "bg-blue-50 text-blue-700 font-medium" : "text-gray-700"}`}
+                  >
+                    {page.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
           <Link
-            to={Routespath.adminAddTestimonial} // Replace with your add testimonial route
+            to={Routespath.adminAddTestimonial}
             className="flex items-center gap-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm"
           >
             <IconPlus size={18} /> Add Testimonial
@@ -143,10 +171,10 @@ export default function AdminTesttimonialsPage() {
             <table className="w-full">
               <thead className="bg-gray-50 border-b border-gray-200">
                 <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Initial</th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Designation</th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Review</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Page</th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
                 </tr>
               </thead>
@@ -154,13 +182,25 @@ export default function AdminTesttimonialsPage() {
                 {filteredTestimonials.length > 0 ? (
                   filteredTestimonials.map((t, idx) => (
                     <tr key={t._id || idx} className="hover:bg-gray-50 transition-colors">
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{t.initial || '-'}</td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{t.name || '-'}</td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">{t.designation || '-'}</td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700 max-w-xs truncate">{t.review || '-'}</td>
+                      <td
+                        className="px-6 py-4 whitespace-nowrap text-sm text-gray-700 max-w-xs truncate"
+                        dangerouslySetInnerHTML={{ __html: t.review || '-' }}
+                      />
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+                        {t.type ? (
+                          <span className="inline-flex items-center px-2 py-1 text-xs font-medium text-blue-600 bg-blue-100 rounded-full">
+                            {TestiPages.find(p => p.value === t.type)?.label || t.type}
+                          </span>
+                        ) : (
+                          "-"
+                        )}
+                      </td>
                       <td className="px-6 py-4 whitespace-nowrap flex gap-2">
                         <Link
-                          to={`#edit-testimonial/${t._id}`}
+                          to={`/admin/edit-testimonial/${t?._id}`}
+                          prefetch="intent"
                           className="inline-flex items-center gap-1 px-3 py-1 rounded-md bg-yellow-50 text-yellow-700 hover:bg-yellow-100 transition-colors text-sm"
                         >
                           <IconEdit size={14} /> Edit

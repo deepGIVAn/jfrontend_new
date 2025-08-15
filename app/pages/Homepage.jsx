@@ -14,7 +14,7 @@ import WavingBot from "../components/WavingBot";
 import AIAvatarSecond from "../components/homepage/AIAvatarSecond";
 import { AVATAR_URL } from "../env";
 
-export default function Homepage({blogs}) {
+export default function Homepage({ blogs , testimonials }) {
   const { isDesktop } =  useDeviceType();
 
   // Navigation handler for the bot button
@@ -43,7 +43,7 @@ export default function Homepage({blogs}) {
         } */}
         <ThoughtLeadership />
         <Inspiration blogs={blogs} />
-        <Testimonials />
+        <Testimonials testimonials={testimonials} />
       </div>
     </WebLayout>
   )

@@ -15,7 +15,7 @@ import Unleash from '../components/personalbrand/Unleash';
 import WebLayout from '../layouts/WebLayout';
 import { useEffect } from 'react';
 
-const Personalbrandcoaching = () => {
+const Personalbrandcoaching = ({testimonials}) => {
 	const lenis = useLenis();
   const [searchParams] = useSearchParams();
   const download_checklist = searchParams.get("download_checklist");
@@ -42,7 +42,7 @@ const Personalbrandcoaching = () => {
         <Unleash />
         <Packages />
         <DownloadUltimatePersonalBrand />
-        <PersonalTestimonials />
+        <PersonalTestimonials testimonials={testimonials} />
         {/* <Testimonials /> */}
         {/* <ExploreCoaching /> */}
         <LImitedSlots />
