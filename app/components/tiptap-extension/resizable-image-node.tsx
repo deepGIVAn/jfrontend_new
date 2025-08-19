@@ -24,9 +24,12 @@ export const ResizableImageNode: React.FC<NodeViewProps> = ({
 }) => {
   const { src, alt, title, width, height } = node.attrs
   const [isResizing, setIsResizing] = useState(false)
+  const [isEditingDimensions, setIsEditingDimensions] = useState(false)
+  const [editWidth, setEditWidth] = useState<string>('')
   const [naturalWidth, setNaturalWidth] = useState<number>(0)
   const [naturalHeight, setNaturalHeight] = useState<number>(0)
   const imageRef = useRef<HTMLImageElement>(null)
+  const widthInputRef = useRef<HTMLInputElement>(null)
   const startPos = useRef<{ x: number; y: number }>({ x: 0, y: 0 })
   const startDimensions = useRef<{ width: number; height: number }>({ width: 0, height: 0 })
   const activeHandle = useRef<ResizeHandle['direction'] | null>(null)
@@ -149,6 +152,39 @@ export const ResizableImageNode: React.FC<NodeViewProps> = ({
     })
   }, [naturalWidth, naturalHeight, updateAttributes])
 
+  const startEditingDimensions = useCallback(() => {
+    setEditWidth(width?.toString() || '')
+    setIsEditingDimensions(true)
+    // Focus the width input after state update
+    setTimeout(() => {
+      if (widthInputRef.current) {
+        widthInputRef.current.focus()
+        widthInputRef.current.select()
+      }
+    }, 0)
+  }, [width])
+
+  const applyDimensions = useCallback(() => {
+    const newWidth = parseInt(editWidth)
+    
+    if (!isNaN(newWidth) && newWidth > 0 && naturalWidth > 0 && naturalHeight > 0) {
+      // Calculate height maintaining aspect ratio
+      const aspectRatio = naturalHeight / naturalWidth
+      const newHeight = Math.round(newWidth * aspectRatio)
+      
+      updateAttributes({
+        width: newWidth,
+        height: newHeight,
+      })
+    }
+    setIsEditingDimensions(false)
+  }, [editWidth, updateAttributes, naturalWidth, naturalHeight])
+
+  const cancelEditingDimensions = useCallback(() => {
+    setIsEditingDimensions(false)
+    setEditWidth('')
+  }, [])
+
   return (
     <NodeViewWrapper className={`resizable-image-wrapper ${selected ? 'selected' : ''}`}>
       <div className="resizable-image-container">
@@ -185,9 +221,53 @@ export const ResizableImageNode: React.FC<NodeViewProps> = ({
                   <path d="M3 3v5h5" />
                 </svg>
               </button>
-              <span className="dimensions-display">
-                {width} × {height}
-              </span>
+              
+              {!isEditingDimensions ? (
+                <>
+                  <button 
+                    className="edit-dimensions-btn"
+                    onClick={startEditingDimensions}
+                    title="Edit dimensions"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                      <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                    </svg>
+                  </button>
+                  <span className="dimensions-display" onClick={startEditingDimensions}>
+                    {width} × {height}
+                  </span>
+                </>
+              ) : (
+                <div className="dimension-inputs">
+                  <input
+                    ref={widthInputRef}
+                    type="number"
+                    className="dimension-input"
+                    value={editWidth}
+                    onChange={(e) => setEditWidth(e.target.value)}
+                    placeholder="Width"
+                    min="1"
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') applyDimensions()
+                      if (e.key === 'Escape') cancelEditingDimensions()
+                    }}
+                  />
+                  <span>×</span>
+                  <span className="calculated-height">
+                    {editWidth && !isNaN(parseInt(editWidth)) && naturalWidth > 0 && naturalHeight > 0
+                      ? Math.round((parseInt(editWidth) * naturalHeight) / naturalWidth)
+                      : height || '---'}
+                  </span>
+                  <button 
+                    className="apply-btn"
+                    onClick={applyDimensions}
+                    title="Apply dimensions"
+                  >
+                    ✓
+                  </button>
+                </div>
+              )}
             </div>
           </>
         )}
