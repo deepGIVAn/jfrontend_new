@@ -30,11 +30,11 @@ const Unleash = () => {
 					/>
 				</div>
 				<div className="overflow-hidden rounded-xl md:rounded-3xl bg-white/20 p-1.5 md:p-2.5 relative max-w-5xl 2xl:max-w-6xl m-auto z-[5]">
-					<img src="/images/jerome_action_one.jpg" alt="" className="w-full h-full object-cover m-auto rounded-lg md:rounded-2xl opacity-80" />
+					<img src="/images/jerome_action_one_updated.jpg" alt="" className="w-full h-full object-cover m-auto rounded-lg md:rounded-2xl opacity-80" />
 					<div className="absolute top-[50%] left-[50%] transform translate-x-[-50%] translate-y-[-50%]">
 						<button 
 							className="rounded-full bg-white hover:bg-[#f1f1f1] p-4 md:p-6" 
-							onClick={()=>openPopup('https://www.backend.jeromejoseph.com/uploads/reels/DR._JEROME_JOSEPH_SHOWREEL_20231_f8igp4.mp4')}
+							onClick={()=>openPopup('/videos/build-a-powerful-personal-brand-today-personal-brand-coaching-with-dr-jerome-joseph.mp4')}
 						>
 							<IconPlayerPlayFilled className="text-black hidden md:block" size={32}/>
 							<IconPlayerPlayFilled className="text-black block md:hidden" size={20}/>
