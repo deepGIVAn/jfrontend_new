@@ -1,15 +1,19 @@
 // import React from 'react'
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import SectionTitle from "../SectionTitle";
 import PopupOverlay from "../common/PopupOverlay";
 import { IconChevronLeft, IconChevronRight, IconPlayerPlayFilled } from "@tabler/icons-react";
 import { Swiper, SwiperSlide } from "swiper/react";
+import { useAdminService } from "../../services/adminService";
 
 export default function AllVideos() {
 	const [isVideoPopupOpen, setIsVideoPopupOpen] = useState(false);
 	const swiperRef = useRef(null);
 	const [isBeginning, setIsBeginning] = useState(true);
 	const [isEnd, setIsEnd] = useState(false);
+	const [reels, setReels] = useState([]);
+	const [isLoadingReels, setIsLoadingReels] = useState(true);
+	const { getAllVideos } = useAdminService();
 
 	const closeVideoPopup = () => {
 		setIsVideoPopupOpen(false);
@@ -19,6 +23,23 @@ export default function AllVideos() {
 		console.log(link);
 		setIsVideoPopupOpen(link);
 	}
+
+	const fetchReels = useCallback(async () => {
+		setIsLoadingReels(true);
+		try {
+			const response = await getAllVideos({ type: 'reels' });
+			if (response?.status === 200) {
+				setReels(response.data.data || []);
+			} else {
+				setReels([]);
+			}
+		} catch (error) {
+			console.error('Error fetching reels:', error);
+			setReels([]);
+		} finally {
+			setIsLoadingReels(false);
+		}
+	}, []);
 
 	useEffect(() => {
 		if (swiperRef.current) {
@@ -31,6 +52,9 @@ export default function AllVideos() {
 			setIsEnd(swiper.isEnd);
 			});
 		}
+		
+		// Fetch reels on component mount
+		fetchReels();
 	}, []);
 
 	return (
@@ -117,11 +141,27 @@ export default function AllVideos() {
 				className="text-white sf-inter-heading !text-start text-xl md:text-3xl font-bold pb-2"
 			/>
 			<div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-8 mt-4">
-				{Reels.map((item, index)=>(
-					<div key={`reel_${index}`}>
-						<ReelsCard item={item} openPopup={openPopup} />
+				{isLoadingReels ? (
+					Array.from({ length: 10 }).map((_, index) => (
+						<div key={`reel_loading_${index}`} className="text-white w-full p-[1.5px] pb-0 rounded-2xl bg-gradient-to-t from-[rgba(55,58,77,0.12)] to-[#86B6FF]/30">
+							<div className="rounded-2xl p-0 md:p-0 2xl:p-0 bg-dark-100 bg-gradient-to-t from-[rgba(55,58,77,0.6)] to-dark-100 w-full relative">
+								<div className="w-full aspect-[9/16] rounded-2xl bg-gray-700 animate-pulse flex items-center justify-center">
+									<div className="text-gray-500">Loading...</div>
+								</div>
+							</div>
+						</div>
+					))
+				) : reels.length > 0 ? (
+					reels.map((item, index) => (
+						<div key={`reel_${index}`}>
+							<ReelsCard item={item} openPopup={openPopup} />
+						</div>
+					))
+				) : (
+					<div className="col-span-full text-center text-gray-400 py-8">
+						<p>No reels available</p>
 					</div>
-				))}
+				)}
 			</div>
 		</div>
 		<PopupOverlay isOpen={isVideoPopupOpen} onClose={() => closeVideoPopup()} >
@@ -148,13 +188,25 @@ const ReelsCard = ({item, openPopup}) => {
 	return (
 		<div className="text-white w-full p-[1.5px] pb-0 rounded-2xl bg-gradient-to-t from-[rgba(55,58,77,0.12)] to-[#86B6FF]/30">
 			<div className="rounded-2xl p-0 md:p-0 2xl:p-0 bg-dark-100 bg-gradient-to-t from-[rgba(55,58,77,0.6)] to-dark-100 w-full relative">
-				<img src={`/images/reels_thumbnail/${item.source}.avif`} alt={item.source} className="w-full h-auto rounded-2xl" />
+				<img 
+					src={item.thumbnail || "https://via.placeholder.com/300x533/374155/ffffff?text=No+Thumbnail"} 
+					alt={item.name || "Reel"} 
+					className="w-full h-auto rounded-2xl aspect-[9/16] object-cover" 
+				/>
 				<div className="absolute top-[50%] left-[50%] transform translate-x-[-50%] translate-y-[-50%]">
-					<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-3 md:p-4" onClick={()=>openPopup(`https://www.backend.jeromejoseph.com/uploads/reels/${item.source}.mp4`)} >
+					<button 
+						className="rounded-full bg-white hover:bg-[#f1f1f1] p-3 md:p-4" 
+						onClick={() => openPopup(item.videoUrl)}
+					>
 						<IconPlayerPlayFilled className="text-black hidden md:block" size={22} />
 						<IconPlayerPlayFilled className="text-black block md:hidden" size={20}/>
 					</button>
 				</div>
+				{item.name && (
+					<div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3 rounded-b-2xl">
+						<p className="text-white text-sm font-medium truncate">{item.name}</p>
+					</div>
+				)}
 			</div>
 		</div>
 	)
@@ -343,107 +395,5 @@ const Videos = [
 		title: "Brand minute: Creating Brand Leaders-Live in Bali",
 		created_at: "2025-05-07T12:28:00.000Z",
 		youtube: "https://www.youtube.com/embed/NLD8uNYOYGk?si=mckG2sR7BUKprcY_"
-	},
-]
-
-const Reels = [
-	{
-		source: "You Got This",
-	},
-	{
-		source: "Wow Your Customers",
-	},
-	{
-		source: "Why You Need the Right Mindset to Grow",
-	},
-	{
-		source: "Why Purpose Matters for You",
-	},
-	{
-		source: "Why Personal Branding Matters",
-	},
-	{
-		source: "Why Empathy Makes You a Better Leader",
-	},
-	{
-		source: "Want Your Brand to Grow",
-	},
-	{
-		source: "Unlock Sales Success",
-	},
-	{
-		source: "Turning 'No' into 'Not Yet'",
-	},
-	{
-		source: "Transform Employees into Brand Champions",
-	},
-	{
-		source: "The Surprising Truth About AI & Human Connection",
-	},
-	{
-		source: "The Secret to Powerful Brand",
-	},
-	{
-		source: "The One Platform You MUST Have in 2025",
-	},
-	{
-		source: "The Number 1 Sales Strategy",
-	},
-	{
-		source: "Selling to High Net Worth Individuals",
-	},
-	{
-		source: "Sales Strategy Unleashed",
-	},
-	{
-		source: "Revolutionize Your Personal Brand with AI",
-	},
-	{
-		source: "Real-Time Marketing Optimization with AI",
-	},
-	{
-		source: "Personal Branding_ Be Real, Not Perfect",
-	},
-	{
-		source: "Personal Branding",
-	},
-	{
-		source: "MY AI DIGITAL BRAND",
-	},
-	{
-		source: "Mindset Matters",
-	},
-	{
-		source: "Leave Your Legacy",
-	},
-	{
-		source: "From Noise To Influence",
-	},
-	{
-		source: "EQ is Important for Leaders",
-	},
-	{
-		source: "Digital Marketing is Key for Your Brand",
-	},
-	{
-		source: "Digital ",
-	},
-	{
-		source: "Copy of The Future of Leadership",
-	},
-	{
-		source: "Brand Legacy Over Currency",
-	},
-	{
-		source: "Beyond 2-2- Why AI Can't Teach!",
-	},
-	{
-		source: "AI-Powered Personal Branding- 5 Game-Changing Tools to Elevate Your Brand",
-	},
-	{
-		source: "AI & BRAND - 03192024 - TikTok - Reels",
-	},
-	{
-		source: "Add Value to Your Clients",
 	},
 ]

@@ -2,61 +2,26 @@ import { useState, useRef, useEffect } from "react";
 import { IconPlus, IconSearch, IconTrash } from "@tabler/icons-react";
 import PopupOverlayWhite from "../../components/common/PopupOverlayWhite";
 import clsx from "clsx";
+import { useAdminService } from "../../services/adminService";
+import { useRouteLoaderData } from "@remix-run/react";
 
 const typeOptions = [
 	{ value: "reels", label: "Reels" },
 ];
 
-// Dummy service for now
-const dummyVideos = [
-	{
-		_id: "1",
-		title: "Sample Reel 1",
-		videoUrl: "https://www.youtube.com/watch?v=abcd1234",
-		type: "reels",
-		thumbnail: "https://img.youtube.com/vi/abcd1234/hqdefault.jpg",
-	},
-	{
-		_id: "2",
-		title: "Sample Reel 2",
-		videoUrl: "https://www.youtube.com/watch?v=efgh5678",
-		type: "reels",
-		thumbnail: "https://img.youtube.com/vi/efgh5678/hqdefault.jpg",
-	},
-];
-
-const useVideoService = () => {
-	let videos = [...dummyVideos];
-	return {
-		getAllVideos: async () => ({ status: 200, data: { data: videos } }),
-		createVideo: async ({ data }) => {
-			// Add a dummy thumbnail if not provided
-			const videoId = Math.random().toString(36).slice(2);
-			const ytMatch = data.videoUrl?.match(/v=([\w-]+)/);
-			const thumbnail = ytMatch ? `https://img.youtube.com/vi/${ytMatch[1]}/hqdefault.jpg` : "https://via.placeholder.com/120x68?text=No+Thumbnail";
-			videos.unshift({ _id: videoId, ...data, thumbnail });
-			return { status: 200 };
-		},
-		deleteVideo: async ({ videoId }) => {
-			videos = videos.filter((v) => v._id !== videoId);
-			return { status: 200 };
-		},
-	};
-};
-
 export default function AdminVideosPage() {
 	const [videos, setVideos] = useState([]);
 	const videoFetched = useRef(false);
-		// const [isLoading, setIsLoading] = useState(true);
+	const { user } = useRouteLoaderData("routes/admin");
+	const [isLoading, setIsLoading] = useState(true);
 	const [searchQuery, setSearchQuery] = useState("");
-	const { getAllVideos, createVideo, deleteVideo } = useVideoService();
+	const { getAllVideos, createVideo, deleteVideo } = useAdminService();
 	const [isAddPopupOpen, setIsAddPopupOpen] = useState(false);
 	const [isDeletePopupOpen, setIsDeletePopupOpen] = useState(false);
 	const [videoToDelete, setVideoToDelete] = useState(null);
 
 	// Add form state
 	const [addTitle, setAddTitle] = useState("");
-	const [addVideoUrl, setAddVideoUrl] = useState("");
 	const [addVideoFile, setAddVideoFile] = useState(null); // New state for file
 	const [addType, setAddType] = useState(typeOptions[0].value);
 	const [addFormError, setAddFormError] = useState("");
@@ -65,15 +30,15 @@ export default function AdminVideosPage() {
 
 	const fetchVideos = () => {
 		async function fetchAll() {
-			// setIsLoading(true);
-			const response = await getAllVideos();
+			setIsLoading(true);
+			const response = await getAllVideos({type: 'all'});
 			if (response?.status === 200) {
 				videoFetched.current = true;
 				setVideos(response.data.data || []);
 			} else {
 				setVideos([]);
 			}
-			// setIsLoading(false);
+			setIsLoading(false);
 		}
 		if (!videoFetched.current) {
 			fetchAll();
@@ -96,7 +61,7 @@ export default function AdminVideosPage() {
 			setAddFormError("Title is required.");
 			return;
 		}
-		if (!addVideoFile && !addVideoUrl.trim()) {
+		if (!addVideoFile) {
 			setAddFormError("Either attach a video file or provide a video URL.");
 			return;
 		}
@@ -106,30 +71,19 @@ export default function AdminVideosPage() {
 		}
 		setAddIsSubmitting(true);
 		try {
-			let videoUrl = addVideoUrl;
-			let thumbnail = "";
-			// If a file is attached, create a local URL for preview (in real app, upload to server)
-			if (addVideoFile) {
-				videoUrl = URL.createObjectURL(addVideoFile);
-				thumbnail = "https://via.placeholder.com/120x68?text=Video";
-			} else {
-				const ytMatch = addVideoUrl?.match(/v=([\w-]+)/);
-				thumbnail = ytMatch ? `https://img.youtube.com/vi/${ytMatch[1]}/hqdefault.jpg` : "https://via.placeholder.com/120x68?text=No+Thumbnail";
-			}
+			
 			const formData = {
 				title: addTitle,
-				videoUrl,
 				type: addType,
-				thumbnail,
+				video: addVideoFile,
 			};
-			const response = await createVideo({ data: formData });
+			const response = await createVideo({ data: formData, user: user });
+			console.log(response);
 			if (response.status === 200) {
-				setVideos((prev) => [
-					{ _id: Math.random().toString(36).slice(2), ...formData },
-					...prev,
-				]);
+				videoFetched.current = false;
+				fetchVideos();
 				setAddTitle("");
-				setAddVideoUrl("");
+				// setAddVideoUrl("");
 				setAddVideoFile(null);
 				setAddType(typeOptions[0].value);
 				setIsAddPopupOpen(false);
@@ -148,12 +102,14 @@ export default function AdminVideosPage() {
 		setVideoToDelete(video);
 		setIsDeletePopupOpen(true);
 	};
+
 	const handleDeleteConfirm = async () => {
 		if (!videoToDelete) return;
 		try {
-			const response = await deleteVideo({ videoId: videoToDelete._id });
+			const response = await deleteVideo({ videoId: videoToDelete._id, user: user });
 			if (response?.status === 200) {
-				setVideos((prev) => prev.filter((v) => v._id !== videoToDelete._id));
+				videoFetched.current = false;
+				fetchVideos();
 				setIsDeletePopupOpen(false);
 				setVideoToDelete(null);
 			} else {
@@ -163,6 +119,7 @@ export default function AdminVideosPage() {
 			alert("Failed to delete video. Please try again.");
 		}
 	};
+
 	const handleDeleteCancel = () => {
 		setIsDeletePopupOpen(false);
 		setVideoToDelete(null);
@@ -221,7 +178,17 @@ export default function AdminVideosPage() {
 							</tr>
 						</thead>
 						<tbody className="bg-white divide-y divide-gray-200">
-							{filteredVideos.length > 0 ? (
+							{isLoading ? (
+								<tr>
+									<td colSpan="5" className="px-6 py-12 text-center text-gray-500">
+										<div className="flex flex-col items-center">
+											<div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mb-4"></div>
+											<p className="text-lg font-medium">Loading videos...</p>
+											<p className="text-sm">Please wait while we fetch the videos.</p>
+										</div>
+									</td>
+								</tr>
+							) : filteredVideos.length > 0 ? (
 								filteredVideos.map((video, idx) => (
 									<tr key={video._id || idx} className="hover:bg-gray-50 transition-colors">
 										<td className="px-6 py-4 whitespace-nowrap">
@@ -231,7 +198,7 @@ export default function AdminVideosPage() {
 												className="w-24 h-16 object-cover rounded border"
 											/>
 										</td>
-										<td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 max-w-xs truncate">{video.title || '-'}</td>
+										<td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 max-w-xs truncate">{video.name || '-'}</td>
 										<td className="px-6 py-4 whitespace-nowrap text-sm text-blue-700 max-w-xs truncate">
 											<a href={video.videoUrl} target="_blank" rel="noopener noreferrer" className="underline">
 												{video.videoUrl}
@@ -285,20 +252,6 @@ export default function AdminVideosPage() {
 								required
 							/>
 						</div>
-						{/* <div>
-							<label htmlFor="video-url" className="block text-sm font-medium text-gray-700 mb-1">Video URL</label>
-							<input
-								id="video-url"
-								type="url"
-								value={addVideoUrl}
-								onChange={(e) => setAddVideoUrl(e.target.value)}
-								placeholder="Enter video URL"
-								className={clsx(
-									"w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors",
-									!addVideoUrl.trim() && addFormError ? "border-red-500" : "border-gray-300"
-								)}
-							/>
-						</div> */}
 						<div>
 							<label htmlFor="video-file" className="block text-sm font-medium text-gray-700 mb-1">Attach Video File <span className="text-red-500">*</span></label>
 							<input
