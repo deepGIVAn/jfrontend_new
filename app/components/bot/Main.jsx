@@ -1,13 +1,13 @@
 // import React from 'react'
 import { motion } from "framer-motion";
 import { IconCheck, IconX } from "@tabler/icons-react";
-import { useEffect, useRef, useState, useMemo } from "react";
-import { useBotService } from "../../services/botService";
+import { useState, useEffect, useRef, useMemo, lazy, Suspense } from "react";
+// import { useBotService } from "../../services/botService";
 import { isValidEmail, isValidName } from "../../lib/utils";
 import { useDispatch, useSelector } from "react-redux";
 import { setUser } from "../../store/slices/userSlice";
 import ReactMarkdown from "react-markdown";
-import { API_URL } from "../../env.js";
+// import { API_URL } from "../../env.js";
 import SpeechVoice from "./SpeechVoice";
 import { Link, useSearchParams, useLocation } from "@remix-run/react";
 import { Routespath } from "../../lib/routes.js";
@@ -18,6 +18,14 @@ import { useContactService } from "../../services/contactService.js";
 // import { toast } from "sonner";
 // import { useLenis } from "../LenisProvider.jsx";
 import { useScrollActions, useLenisScrollVisibility } from '../../hooks/useLenisScrollVisibility';
+import { CHATAPI_URL } from "../../env.js";
+
+// Create lazy loaded components
+const SyntaxHighlighter = lazy(() => 
+  import('react-syntax-highlighter').then(module => ({
+    default: module.Prism
+  }))
+);
 
 const Main = () => {
 	const [searchParams] = useSearchParams();
@@ -47,7 +55,7 @@ const Main = () => {
 
 	const dispatch = useDispatch();
 	const play0511 = usePlayWav();
-	const { initializeChat, addUser, getChats } = useBotService();
+	// const { initializeChat, addUser, getChats } = useBotService();
 	const user = useSelector((state) => state.user) || null;
 	const inputRef = useRef(null);
 
@@ -55,6 +63,14 @@ const Main = () => {
 	const chatWindowVisibleRef = useRef(false);
 	const [notifyHidden, setNotifyHidden] = useState(true);
 	const [notifyClosed, setNotifyClosed] = useState(true);
+
+	const [syntaxStyle, setSyntaxStyle] = useState(null);
+
+	useEffect(() => {
+		import('react-syntax-highlighter/dist/esm/styles/prism').then(styles => {
+			setSyntaxStyle(styles.tomorrow);
+		});
+	}, []);
 
 	const [showSecondScreen, setShowSecondScreen] = useState(false);
 	const [showthirdScreen, setShowthirdScreen] = useState(false);
@@ -87,36 +103,50 @@ const Main = () => {
 		setAssistResponse(true)
 		
 		try {
-			var fullText = "";
-			const controller = new AbortController();
-			const res = await fetch(`${API_URL}/bot/ask-bot`, {
+			const res = await fetch(`${CHATAPI_URL}/ask-bot`, {
 				method: 'POST',
 				headers: {
 					"Content-Type": "application/json",
 				},
 				body: JSON.stringify({ content: user_message, sessionId: user?.sessionId, userId: user?.userId }),
-				signal: controller.signal,
 			})
-			const reader = res.body.getReader();
-			const decoder = new TextDecoder();
-			while (true) {
-				const { done, value } = await reader.read();
-				if (done) break;
-				
-				const chunk = decoder.decode(value);
-				fullText += chunk;
-				setResponse((prev) => prev + chunk);
-				if (scrollableRef.current) {
-					inputRef.current.focus();
-					scrollableRef.current.scrollTop = scrollableRef.current.scrollHeight;
-				}
-			}
-			if (res?.status == 200) {
+			const data = await res.json();
+			if (data?.message) {
 				setAssistResponse(false);
 				setHistory((prev) => (
-					[...prev, {'role':'assistant', 'content':fullText}]
+					[...prev, {'role':'assistant', 'content':data?.message}]
 				))
 			}
+			// var fullText = "";
+			// const controller = new AbortController();
+			// const res = await fetch(`${CHATAPI_URL}/ask-bot`, {
+			// 	method: 'POST',
+			// 	headers: {
+			// 		"Content-Type": "application/json",
+			// 	},
+			// 	body: JSON.stringify({ content: user_message, sessionId: user?.sessionId, userId: user?.userId }),
+			// 	signal: controller.signal,
+			// })
+			// const reader = res.body.getReader();
+			// const decoder = new TextDecoder();
+			// while (true) {
+			// 	const { done, value } = await reader.read();
+			// 	if (done) break;
+				
+			// 	const chunk = decoder.decode(value);
+			// 	fullText += chunk;
+			// 	setResponse((prev) => prev + chunk);
+			// 	if (scrollableRef.current) {
+			// 		inputRef.current.focus();
+			// 		scrollableRef.current.scrollTop = scrollableRef.current.scrollHeight;
+			// 	}
+			// }
+			// if (res?.status == 200) {
+			// 	setAssistResponse(false);
+			// 	setHistory((prev) => (
+			// 		[...prev, {'role':'assistant', 'content':fullText}]
+			// 	))
+			// }
 		} catch (error) {
 			console.log(error);
 		} finally {
@@ -137,10 +167,16 @@ const Main = () => {
 			if (user?.name) setName(user?.name);
 			if (user?.email) setEmail(user?.email);
 		}
-		const response = await getChats();
-		if(response?.status == 200) {
-			if (response?.data?.data.length > 0) {
-				setHistory(()=>response?.data?.data.map((item)=>({role:item?.role, content:item?.message})));
+		const res = await fetch(`${CHATAPI_URL}/chats?sessionId=${user?.sessionId}&userId=${user?.userId}`, {
+				method: 'GET',
+				headers: {
+					"Content-Type": "application/json",
+				},
+		});
+		const response = await res.json();
+		if(response?.chats) {
+			if (response?.chats.length > 0) {
+				setHistory(()=>response?.chats.map((item)=>({role:item?.role, content:item?.message})));
 			}
 			setTimeout(()=> {
 				setShowthirdScreen(true)
@@ -277,28 +313,46 @@ const Main = () => {
 
 	const handleThirdScreen = async () => {
 		setStepThree(true);
-		const response = await addUser({
-			"name":name,
-			"email":email,
+
+		const res = await fetch(`${CHATAPI_URL}/user/add-user`, {
+			method: 'POST',
+			headers: {
+				'Content-Type': 'application/json'
+			},
+			body: JSON.stringify({
+				"name": name,
+				"email": email,
+				"language": "english",
+			})
 		});
-		if (response?.status == 200) {
+		const response = await res.json();
+		console.log(response);
+		if (response?.success == true) {
 			dispatch(setUser({
-				name: response?.data?.data?.name,
-				email: response?.data?.data?.email,
-				language: response?.data?.data?.language,
-				userId: response?.data?.data?.id,
+				name: response?.data?.name,
+				email: response?.data?.email,
+				language: response?.data?.language,
+				userId: response?.data?.id,
 				keynoteFormsubmitted: false,
 				masterclassFormsubmitted: false,
 				advisoryFormsubmitted: false,
 				coachingFormsubmitted: false,
 			}))
 			// initilizing chat
-			const resppnse2 = await initializeChat({
-				userId: response?.data?.data?.id
+			const res2 = await fetch(`${CHATAPI_URL}/initialize-session`, {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json'
+				},
+				body: JSON.stringify({
+					userId: response?.data?.id
+				})
 			});
-			if (resppnse2?.status == 200) {
+			const response2 = await res2.json();
+			console.log(response2);
+			if (response2?.success == true) {
 				dispatch(setUser({
-					sessionId: resppnse2?.data?.data?.id,
+					sessionId: response2?.data?.id,
 					keynoteFormsubmitted: false,
 					masterclassFormsubmitted: false,
 					advisoryFormsubmitted: false,
@@ -320,9 +374,19 @@ const Main = () => {
 				advisoryFormsubmitted: false,
 				coachingFormsubmitted: false,
 			}))
-			const resppnse2 = await initializeChat({
-				userId: userId
+			const res2 = await fetch(`${CHATAPI_URL}/initialize-session`, {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json'
+				},
+				body: JSON.stringify({
+					userId: userId
+				})
 			});
+			const response2 = await res2.json();
+			// const resppnse2 = await initializeChat({
+			// 	userId: userId
+			// });
 			if (user) {
 				if (user?.name) setName(user?.name);
 				if (user?.email) setEmail(user?.email);
@@ -332,9 +396,9 @@ const Main = () => {
 			// 	setName(respponse3?.data?.data?.name);
 			// 	setEmail(respponse3?.data?.data?.email);
 			// }
-			if (resppnse2?.status == 200) {
+			if (response2?.success == true) {
 				dispatch(setUser({
-					sessionId: resppnse2?.data?.data?.id,
+					sessionId: response2?.data?.id,
 					keynoteFormsubmitted: false,
 					masterclassFormsubmitted: false,
 					advisoryFormsubmitted: false,
@@ -507,7 +571,7 @@ const Main = () => {
 																							background:'linear-gradient(225deg, #EBF8FC 0%, #7FB8EF 30%, #5142F1 58%, #1D1D29 100%)'
 																						}}>
 																							<div className={`bg-[#1C1C1F] border border-[#27272B] py-2 px-3 rounded-2xl rounded-tl-md  self-start w-full h-full tracking-wide`} >
-																								<BotResponse content={item.content} play0511={play0511} openPopup={openPopup} name={name} email={email} />
+																								<BotResponse content={item.content} play0511={play0511} openPopup={openPopup} name={name} email={email} syntaxStyle={syntaxStyle} />
 																							</div>
 																						</div>
 																					</div>
@@ -545,10 +609,12 @@ const Main = () => {
 																					<div className="p-[1px] rounded-[15.5px] rounded-tl-[5.5px]  max-w-[86%]" style={{
 																						background:'linear-gradient(225deg, #EBF8FC 0%, #7FB8EF 30%, #5142F1 58%, #1D1D29 100%)'
 																					}}>
-																						<div className={`bg-[#1C1C1F] border border-[#27272B] py-2 px-3 rounded-2xl rounded-tl-md  self-start w-full h-full tracking-wide`} >
+																						<div className={`bg-[#1C1C1F] border border-[#27272B] py-2 px-3 rounded-2xl rounded-tl-md  self-start w-full h-full tracking-wide`}>
+																							<div className="markdown-content">
 																							<ReactMarkdown>
 																								{response}
 																							</ReactMarkdown>
+																							</div>
 																						</div>
 																					</div>
 																				</div>
@@ -726,7 +792,7 @@ const Qtemplates = [
 	},
 ]
 
-const BotResponse = ({ content, play0511, openPopup, name, email }) => {
+const BotResponse = ({ content, play0511, openPopup, name, email, syntaxStyle }) => {
 	const buttonTypes = {
 	mainButtons: [
 		{ key: '{about_jerome}', text: 'About Jerome', path: `${Routespath.about}?chat=open` },
@@ -1139,10 +1205,12 @@ const BotResponse = ({ content, play0511, openPopup, name, email }) => {
 
 	return (
 	<>
+		<div className="markdown-content">
 		<ReactMarkdown>
-		{cleanContent()}
+			{cleanContent()}
 		</ReactMarkdown>
-		<div className="flex gap-2 flex-wrap">
+		</div>
+		<div className="flex gap-2 flex-wrap mt-2">
 		{activeButtons.forms.map((button) => {
 			if (button.key.includes('keynotes_form')) {
 				return (
@@ -1308,6 +1376,7 @@ const BotResponse = ({ content, play0511, openPopup, name, email }) => {
 								<label htmlFor="event_type" className="text-sm text-white/70 block mb-1">Event Type</label>
 								<div className="flex items-center gap-4">
 									{['Virtual', 'Hybrid', 'Live'].map((option) => (
+
 										<label key={option} className="flex items-center space-x-2 cursor-pointer">
 											<input
 												type="radio"
