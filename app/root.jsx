@@ -1,29 +1,30 @@
 import {
-  Links,
-  Meta,
-  Outlet,
-  Scripts,
-  // Remove ScrollRestoration as we're handling it with Lenis
-  // ScrollRestoration,
+	Links,
+	Meta,
+	Outlet,
+	Scripts,
+	// Remove ScrollRestoration as we're handling it with Lenis
+	// ScrollRestoration,
 } from "@remix-run/react";
 import LenisProvider from "./components/LenisProvider";
 import ReduxProvider from "./components/ReduxProvider";
 import APIInitializer from "./components/APIInitializer";
+import { generateOrganizationSchema, generatePersonSchema, generateWebsiteSchema } from "./utils/schema";
 import { Toaster } from "sonner";
 
 import "./tailwind.css";
 
 export const links = () => [
-  { rel: "preconnect", href: "https://fonts.googleapis.com" },
-  {
-    rel: "preconnect",
-    href: "https://fonts.gstatic.com",
-    crossOrigin: "anonymous",
-  },
-  {
-    rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
-  },
+	{ rel: "preconnect", href: "https://fonts.googleapis.com" },
+	{
+		rel: "preconnect",
+		href: "https://fonts.gstatic.com",
+		crossOrigin: "anonymous",
+	},
+	{
+		rel: "stylesheet",
+		href: "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
+	},
 ];
 
 import 'swiper/css';
@@ -31,47 +32,70 @@ import "swiper/css/effect-coverflow";
 import 'swiper/css/autoplay';
 
 export function Layout({ children }) {
-  return (
-    <html lang="en">
-      <head>
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="google-site-verification" content="Ztn6sEYpVVBbLDzrSbEXBnnetAWnxL2HFsM-tZahVRM" />
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-03NDM73CMX"></script>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-03NDM73CMX');
-            `,
-          }}
-        />
-        <Meta />
-        <Links />
-      </head>
-      <body>
-        <ReduxProvider>
-          <APIInitializer>
-            <LenisProvider>{children}</LenisProvider>
-          </APIInitializer>
-          {/* Remove ScrollRestoration as we're handling it with Lenis */}
-          {/* <ScrollRestoration /> */}
-          <Toaster
-            closeButton
-            expand={false}
-            position="top-center"
-            richColors
-            duration={4000}
-          />
-          <Scripts />
-        </ReduxProvider>
-      </body>
-    </html>
-  );
+	const personSchema = generatePersonSchema();
+	const organizationSchema = generateOrganizationSchema();
+	const websiteSchema = generateWebsiteSchema();
+
+	return (
+		<html lang="en">
+			<head>
+				<meta charSet="utf-8" />
+				<meta name="viewport" content="width=device-width, initial-scale=1" />
+				<meta name="google-site-verification" content="Ztn6sEYpVVBbLDzrSbEXBnnetAWnxL2HFsM-tZahVRM" />
+				<script async src="https://www.googletagmanager.com/gtag/js?id=G-03NDM73CMX"></script>
+				<script
+					dangerouslySetInnerHTML={{
+						__html: `
+							window.dataLayer = window.dataLayer || [];
+							function gtag(){dataLayer.push(arguments);}
+							gtag('js', new Date());
+							gtag('config', 'G-03NDM73CMX');
+						`,
+					}}
+				/>
+				{/* Schema.org JSON-LD markup */}
+				<script
+					type="application/ld+json"
+					dangerouslySetInnerHTML={{
+						__html: JSON.stringify(personSchema),
+					}}
+				/>
+				<script
+					type="application/ld+json"
+					dangerouslySetInnerHTML={{
+						__html: JSON.stringify(organizationSchema),
+					}}
+				/>
+				<script
+					type="application/ld+json"
+					dangerouslySetInnerHTML={{
+						__html: JSON.stringify(websiteSchema),
+					}}
+				/>
+				<Meta />
+				<Links />
+			</head>
+			<body>
+				<ReduxProvider>
+					<APIInitializer>
+						<LenisProvider>{children}</LenisProvider>
+					</APIInitializer>
+					{/* Remove ScrollRestoration as we're handling it with Lenis */}
+					{/* <ScrollRestoration /> */}
+					<Toaster
+						closeButton
+						expand={false}
+						position="top-center"
+						richColors
+						duration={4000}
+					/>
+					<Scripts />
+				</ReduxProvider>
+			</body>
+		</html>
+	);
 }
 
 export default function App() {
-  return <Outlet />;
+	return <Outlet />;
 }
