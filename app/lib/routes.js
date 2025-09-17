@@ -9,7 +9,7 @@ export const Routespath = {
 	contact:"/dr-jerome-joseph-contact-us",
 	meeting:"/meeting-planners",
 	books: "/dr-jerome-joseph-books",
-	blogs: "/dr-jerome-joseph-blogs",
+	blogs: "/blogs",
 	podcasts: "https://open.spotify.com/show/5QfQitEu5hjcuvQUL9fdd6",
 	// podcasts: "/podcasts",
 	vlogs: "/videos",
