@@ -20,7 +20,7 @@ export default function AIAvatarSecond() {
         // }
       >
         <img
-          src={`${FRONTEND_URL}/images/jerome_animation.png`}
+          src={`${FRONTEND_URL}/images/jerome_animation.avif`}
           alt="hero"
           // height={720}
           width={1400}
