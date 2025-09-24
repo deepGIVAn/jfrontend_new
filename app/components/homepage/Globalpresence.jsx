@@ -390,7 +390,7 @@ const Globalpresence = () => {
           </div>
         </div>
       </div>
-      <img src="/images/global_right.png" alt="Global" className="absolute right-0 -top-1 z-0" />
+      <img src="/images/global_right.avif" alt="Global" className="absolute right-0 -top-1 z-0" />
       <div className="absolute left-[-80rem] top-[-60rem] w-full z-0">
         <div className="relative w-[2457.377px] h-[1377.571px] rotate-[16.489deg] flex-shrink-0 opacity-10">
         </div>

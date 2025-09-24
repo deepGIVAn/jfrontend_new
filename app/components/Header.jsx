@@ -171,7 +171,7 @@ export default function Header({user, profile, setProfile}) {
               >
                 <img 
                   className="w-[120px] lg:w-[144px] transition-all duration-500 ease-in-out" 
-                  src={isLogoHovered ? "/images/logo_glow.png" : "/images/logo.png"} 
+                  src={isLogoHovered ? "/images/logo_glow.png" : "/images/logo.avif"} 
                   alt="Dr. Jerome Joseph" 
                 />
               </Link>

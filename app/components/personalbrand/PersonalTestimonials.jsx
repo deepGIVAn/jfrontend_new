@@ -166,7 +166,7 @@ const PersonalTestimonials = ({ testimonials }) => {
           </Link>
         </div>
       </div>
-      <img src="/images/ecc.png" alt="ecc" className="absolute -top-96 left-0 -z-1" />
+      <img src="/images/ecc.avif" alt="ecc" className="absolute -top-96 left-0 -z-1" />
     </div>
   );
 };
