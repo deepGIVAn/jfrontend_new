@@ -3,6 +3,7 @@ import {
 	Meta,
 	Outlet,
 	Scripts,
+	useLocation,
 	// Remove ScrollRestoration as we're handling it with Lenis
 	// ScrollRestoration,
 } from "@remix-run/react";
@@ -32,9 +33,23 @@ import "swiper/css/effect-coverflow";
 import 'swiper/css/autoplay';
 
 export function Layout({ children }) {
+	const location = useLocation();
 	const personSchema = generatePersonSchema();
 	const organizationSchema = generateOrganizationSchema();
 	const websiteSchema = generateWebsiteSchema();
+
+	// Get the current host dynamically
+	const getCanonicalUrl = () => {
+		if (typeof window !== 'undefined') {
+			// Client-side: use window.location
+			return `${window.location.protocol}//${window.location.host}${location.pathname}`;
+		} else {
+			// Server-side: fallback to your domain
+			return `https://jeromejoseph.com${location.pathname}`;
+		}
+	};
+
+	const canonicalUrl = getCanonicalUrl();
 
 	return (
 		<html lang="en">
@@ -42,6 +57,13 @@ export function Layout({ children }) {
 				<meta charSet="utf-8" />
 				<meta name="viewport" content="width=device-width, initial-scale=1" />
 				<meta name="google-site-verification" content="Ztn6sEYpVVBbLDzrSbEXBnnetAWnxL2HFsM-tZahVRM" />
+
+				<link rel="canonical" href={canonicalUrl} />
+
+				<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+				<meta name="author" content="Dr. Jerome Joseph" />
+				<meta name="publisher" content="Dr. Jerome Joseph" />
+				
 				<script async src="https://www.googletagmanager.com/gtag/js?id=G-03NDM73CMX"></script>
 				<script
 					dangerouslySetInnerHTML={{

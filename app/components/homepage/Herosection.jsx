@@ -232,7 +232,7 @@ export default function Herosection() {
 										variants={itemVariants}
 										className="h-auto overflow-hidden perspective-[2000px] bg-transparent relative"
 									>
-										<motion.div
+										<motion.h1
 											key={currentHeading}
 											initial={{ 
 												rotateX: -90,
@@ -262,7 +262,7 @@ export default function Herosection() {
 												animate={{ scaleX: 1 }}
 												transition={{ duration: 0.8, delay: 0.2 }}
 											/>
-										</motion.div>
+										</motion.h1>
 									</motion.div>
 	
 									<motion.div 
