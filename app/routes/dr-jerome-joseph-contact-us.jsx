@@ -1,7 +1,6 @@
-// import React from 'react'
-import { useLoaderData } from "@remix-run/react";
+import { redirect, useLoaderData } from "@remix-run/react";
 import Contactpage from "../pages/Contactpage";
-import { API_URL } from "../env";
+// import { API_URL } from "../env";
 
 export const meta = () => {
 	return [
@@ -11,22 +10,23 @@ export const meta = () => {
 };
 
 export async function loader() {
-	let faqs = [];
+	return redirect("/contact-us");
+	// let faqs = [];
 
-	try {
-		const response = await fetch(`${API_URL}/courses/get-faqs/contact`, {
-			method: "GET",
-			headers: {
-				"Content-Type": "application/json",
-			},
-		});
-		const data = await response.json();
-		faqs = data?.data || [];
-	} catch (error) {
-    console.log("Error fetching faqs:", error);
-	}
+	// try {
+	// 	const response = await fetch(`${API_URL}/courses/get-faqs/contact`, {
+	// 		method: "GET",
+	// 		headers: {
+	// 			"Content-Type": "application/json",
+	// 		},
+	// 	});
+	// 	const data = await response.json();
+	// 	faqs = data?.data || [];
+	// } catch (error) {
+    // console.log("Error fetching faqs:", error);
+	// }
 
-	return Response.json({ faqs: faqs });
+	// return Response.json({ faqs: faqs });
 }
 
 export default function Contactus() {

@@ -10,6 +10,7 @@ const initialState = {
 	masterclassFormsubmitted: false,
 	advisoryFormsubmitted: false,
 	coachingFormsubmitted: false,
+	allFormsubmitted: false,
 	// formsubmitted: false,
 }
 

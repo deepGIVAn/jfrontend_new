@@ -852,6 +852,7 @@ const BotResponse = ({ content, play0511, openPopup, name, email, syntaxStyle })
 		{ key: '{masterclass_form}' },
 		{ key: '{coaching_form}' },
 		{ key: '{advisory_form}' },
+		{ key: '{all_form}' },
 	]
 	};
 
@@ -891,6 +892,8 @@ const BotResponse = ({ content, play0511, openPopup, name, email, syntaxStyle })
 		engagement_type: '',
 		coaching_goal: '',
 		preferred_format: '',
+		helpType: '',
+		phoneNumber: '',
 	});
 	
 	const [errors, setErrors] = useState({
@@ -908,6 +911,8 @@ const BotResponse = ({ content, play0511, openPopup, name, email, syntaxStyle })
 		engagement_type: '',
 		coaching_goal: '',
 		preferred_format: '',
+		helpType: '',
+		phoneNumber: '',
 	});
 
 	const dispatch = useDispatch();
@@ -918,6 +923,7 @@ const BotResponse = ({ content, play0511, openPopup, name, email, syntaxStyle })
 	const [showMasterclassSuccess, setShowMasterclassSuccess] = useState(user?.masterclassFormsubmitted || false);
 	const [showAdvisorySuccess, setShowAdvisorySuccess] = useState(user?.advisoryFormsubmitted || false);
 	const [showCoachingSuccess, setShowCoachingSuccess] = useState(user?.coachingFormsubmitted || false);
+	const [showAllFormSuccess, setShowAllFormSuccess] = useState(user?.allFormsubmitted || false);
 
 	const handleChange = (e) => {
 		const { name, value } = e.target;
@@ -1097,37 +1103,40 @@ const BotResponse = ({ content, play0511, openPopup, name, email, syntaxStyle })
 		return isValid;
 	}
 
-	// const handleSubmit = async (e) => {
-	// 	e.preventDefault();
+	const validateAllForm = () => {
+		let isValid = true;
+		const newErrors = { ...errors };
 		
-	// 	if (validateForm()) {
-	// 		setIsSubmitting(true);
-			
-	// 		let formData2 = {
-	// 			fullName: formData.name,
-	// 			email: formData.email,
-	// 			message: formData.message,
-	// 			type: 'custom',
-	// 		}
-			
-	// 		const response = await createContact(formData2);
-	// 		if (response?.status == 200) {
-	// 			setShowSuccess(true);
-	// 			dispatch(setUser({
-	// 				formsubmitted: true,
-	// 			}))
-	// 			// Reset form after submission
-	// 			setFormData({
-	// 				name: '',
-	// 				email: '',
-	// 				message: '',
-	// 			});
-	// 		} else {
-	// 			toast.error('Error submitting form');
-	// 		}
-	// 		setIsSubmitting(false);
-	// 	}
-	// };
+		// Validate name
+		if (!formData.name.trim()) {
+			newErrors.name = "Name is required";
+			isValid = false;
+		} else {
+			newErrors.name = "";
+		}
+		
+		// Validate email
+		if (!formData.email.trim()) {
+			newErrors.email = "Email is required";
+			isValid = false;
+		} else if (!validateEmail(formData.email)) {
+			newErrors.email = "Please enter a valid email address";
+			isValid = false;
+		} else {
+			newErrors.email = "";
+		}
+		
+		// Validate helpType
+		if (!formData.helpType.trim()) {
+			newErrors.helpType = "Service is required";
+			isValid = false;
+		} else {
+			newErrors.helpType = "";
+		}
+		
+		setErrors(newErrors);
+		return isValid;
+	}
 
 	const sendDatatoContact = async (form_type) => {
 		let formData2 = {
@@ -1141,6 +1150,9 @@ const BotResponse = ({ content, play0511, openPopup, name, email, syntaxStyle })
 			event_date: formData.event_date,
 			event_duration: formData.duration,
 			event_description: formData.message || formData.complexity || formData.coaching_goal,
+			message: formData.message,
+			phoneNumber: formData.phoneNumber,
+			helpType: formData.helpType,
 		}
 		await createContact(formData2);
 		// console.log(response);
@@ -1199,6 +1211,19 @@ const BotResponse = ({ content, play0511, openPopup, name, email, syntaxStyle })
 			setShowCoachingSuccess(true);
 			dispatch(setUser({
 				coachingFormsubmitted: true,
+			}))
+		}
+	}
+	
+	const handleSubmitAllForm = async (e) => {
+		e.preventDefault();
+		if (validateAllForm()) {
+			setIsSubmitting(true);
+			await sendDatatoContact('all_forms')
+			setIsSubmitting(false);
+			setShowAllFormSuccess(true);
+			dispatch(setUser({
+				// allFormsubmitted: true,
 			}))
 		}
 	}
@@ -1649,79 +1674,124 @@ const BotResponse = ({ content, play0511, openPopup, name, email, syntaxStyle })
 				)
 			}
 			
+			if (button.key.includes('all_form')) {
+				return (
+					<div key={button.key} className="bg-[#1C1C1F] border border-[#3434cd] rounded-2xl p-4 text-white relative overflow-hidden w-full space-y-3">
+						{showAllFormSuccess && (
+							<div className="inset-0 bg-[#1C1C1F] flex flex-col items-center justify-center py-4 px-4 z-10">
+								<div className="bg-green-500/20 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+									<IconCheck size={32} className="text-green-500" />
+								</div>
+								<h3 className="text-xl font-semibold mb-2">Thank You!</h3>
+								<p className="text-white/70 text-center mb-6">Your message has been sent successfully.</p>
+							</div>
+						)}
+						{!showAllFormSuccess && (
+							<>
+							<div className="space-y-1">
+								<label htmlFor="name" className="text-sm text-white/70 block mb-1">Your Name</label>
+								<input 
+									type="text" 
+									id="name" 
+									name="name"
+									value={formData.name}
+									onChange={handleChange}
+									placeholder="Name" 
+									className="w-full text-sm outline-none bg-[#1C1C1F] border-[#27272B] border px-3 py-2.5 rounded-lg hover:border-[#71A3EE] transition-colors" 
+								/>
+								{errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
+							</div>
+							<div className="space-y-1">
+								<label htmlFor="email" className="text-sm text-white/70 block mb-1">Your Email</label>
+								<input 
+									type="text" 
+									id="email" 
+									name="email"
+									value={formData.email}
+									onChange={handleChange}
+									placeholder="Email" 
+									className="w-full text-sm outline-none bg-[#1C1C1F] border-[#27272B] border px-3 py-2.5 rounded-lg hover:border-[#71A3EE] transition-colors" 
+								/>
+								{errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
+							</div>
+							<div className="space-y-1">
+								<label htmlFor="phoneNumber" className="text-sm text-white/70 block mb-1">Your Contact (Optional)</label>
+								<input 
+									type="text" 
+									id="phoneNumber" 
+									name="phoneNumber"
+									value={formData.phoneNumber}
+									onChange={handleChange}
+									placeholder="Contact No" 
+									className="w-full text-sm outline-none bg-[#1C1C1F] border-[#27272B] border px-3 py-2.5 rounded-lg hover:border-[#71A3EE] transition-colors" 
+								/>
+								{errors.phoneNumber && <p className="text-red-500 text-xs mt-1">{errors.phoneNumber}</p>}
+							</div>
+							
+							<div className="space-y-1">
+								<label htmlFor="helpType" className="text-sm text-white/70 block mb-1">
+									Service:
+								</label>
+								<div className="flex gap-2 flex-col">
+									{['Keynotes', 'Masterclasses', 'Coaching', 'Strategic Advisory'].map((option) => (
+										<label key={option} className="flex items-center space-x-2 cursor-pointer">
+											<input
+												type="radio"
+												name="helpType"
+												value={option.toLowerCase().replace(/ /g, '-')}
+												checked={formData.helpType === option.toLowerCase().replace(/ /g, '-')}
+												onChange={handleChange}
+												className="form-radio h-4 w-4 text-[#71A3EE] bg-[#1C1C1F] border-[#27272B] focus:ring-[#71A3EE]"
+											/>
+											<span className="text-sm text-white/80">{option}</span>
+										</label>
+									))}
+								</div>
+								{errors.helpType && <p className="text-red-500 text-xs mt-1">{errors.helpType}</p>}
+							</div>
+							
+							<div className="space-y-1">
+								<label htmlFor="coaching_goal" className="text-sm text-white/70 block mb-1">
+									Details (Optional)
+								</label>
+								<textarea
+									id="coaching_goal"
+									name="coaching_goal"
+									rows="3"
+									value={formData.coaching_goal}
+									onChange={handleChange}
+									placeholder="Your coaching goals or areas of focus..."
+									className="w-full text-sm text-white outline-none bg-[#1C1C1F] border-[#27272B] border px-3 py-2.5 rounded-lg hover:border-[#71A3EE] transition-colors"
+								></textarea>
+								{errors.coaching_goal && <p className="text-red-500 text-xs mt-1">{errors.coaching_goal}</p>}
+							</div>
+							<Button 
+								size="small" 
+								onClick={handleSubmitAllForm}
+								customclassName="!py-2 !px-4 !w-full"
+								disabled={isSubmitting}
+							>
+								{isSubmitting ? (
+									<div className="flex items-center gap-2 justify-center">
+										<svg className="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+											<circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+											<path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+										</svg>
+										Submitting...
+									</div>
+								) : "Submit"}
+							</Button>
+							</>
+						)}
+					</div>
+				)
+			}
+			
 			// console.log(button.key);
 			
 			return <></>
 		})}
-			
-			{/* <div key={button.key} className="bg-[#1C1C1F] border border-[#3434cd] rounded-2xl p-4 text-white relative overflow-hidden w-full space-y-3">
-				{showSuccess && (
-					<div className="inset-0 bg-[#1C1C1F] flex flex-col items-center justify-center py-4 px-4 z-10">
-						<div className="bg-green-500/20 w-16 h-16 rounded-full flex items-center justify-center mb-4">
-							<IconCheck size={32} className="text-green-500" />
-						</div>
-						<h3 className="text-xl font-semibold mb-2">Thank You!</h3>
-						<p className="text-white/70 text-center mb-6">Your message has been sent successfully.</p>
-					</div>
-				)}
-				{!showSuccess && (
-					<>
-					<div className="space-y-1">
-						<label htmlFor="name" className="text-sm text-white/70 block mb-1">Name</label>
-						<input 
-							type="text" 
-							id="name" 
-							value={formData.name}
-							onChange={handleChange}
-							placeholder="Your name" 
-							className="w-full text-sm outline-none bg-[#1C1C1F] border-[#27272B] border px-3 py-2.5 rounded-lg hover:border-[#71A3EE] transition-colors" 
-						/>
-						{errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
-					</div>
-					<div className="space-y-1">
-						<label htmlFor="email" className="text-sm text-white/70 block mb-1">Email</label>
-						<input 
-							type="email" 
-							id="email" 
-							value={formData.email}
-							onChange={handleChange}
-							placeholder="Your email address" 
-							className="w-full text-sm outline-none bg-[#1C1C1F] border border-[#27272B] px-3 py-2.5 rounded-lg focus:border-[#71A3EE] transition-colors" 
-						/>
-						{errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
-					</div>
-					<div className="space-y-1">
-						<label htmlFor="message" className="text-sm text-white/70 block mb-1">Message</label>
-						<textarea 
-							id="message" 
-							value={formData.message}
-							onChange={handleChange}
-							placeholder="Your message (required)" 
-							rows="3" 
-							className="w-full text-sm outline-none bg-[#1C1C1F] border border-[#27272B] px-3 py-2.5 rounded-lg resize-none focus:border-[#71A3EE] transition-colors" 
-						></textarea>
-						{errors.message && <p className="text-red-500 text-xs mt-1">{errors.message}</p>}
-					</div>
-					<Button 
-						size="small" 
-						onClick={handleSubmit}
-						customclassName="!py-2 !px-4 !w-full"
-						disabled={isSubmitting}
-					>
-						{isSubmitting ? (
-							<div className="flex items-center gap-2 justify-center">
-								<svg className="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-									<circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-									<path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-								</svg>
-								Submitting...
-							</div>
-						) : "Submit"}
-					</Button>
-					</>
-				)}
-			</div>
-		))} */}
+		
 		{activeButtons.mainButtons.map((button) => (
 			<Link key={button.key} to={button.path} prefetch="intent" onClick={() => play0511()}>
 			<Button 
