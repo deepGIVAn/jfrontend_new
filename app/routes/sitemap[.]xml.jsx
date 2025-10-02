@@ -11,218 +11,219 @@ export async function loader({ request }) {
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
             http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+<!-- created with Free Online Sitemap Generator www.xml-sitemaps.com -->
 <url>
-  <loc>${baseUrl}</loc>
+  <loc>https://jeromejoseph.com/</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>1.00</priority>
 </url>
 <url>
-  <loc>${baseUrl}/about</loc>
+  <loc>https://jeromejoseph.com/about</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
-  <loc>${baseUrl}/ai</loc>
+  <loc>https://jeromejoseph.com/ai</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
-  <loc>${baseUrl}/online-academy</loc>
+  <loc>https://jeromejoseph.com/online-academy</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
-  <loc>${baseUrl}/meeting-planners</loc>
+  <loc>https://jeromejoseph.com/meeting-planners</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
-  <loc>${baseUrl}/contact-us</loc>
+  <loc>https://jeromejoseph.com/contact-us</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
-  <loc>${baseUrl}/personal-brand-coaching</loc>
+  <loc>https://jeromejoseph.com/personal-brand-coaching</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
-  <loc>${baseUrl}/masterclasses</loc>
+  <loc>https://jeromejoseph.com/masterclasses</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
-  <loc>${baseUrl}/keynotes?keynote=keynote_culture_leadership</loc>
+  <loc>https://jeromejoseph.com/keynotes?keynote=keynote_culture_leadership</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
-  <loc>${baseUrl}/keynotes?keynote=keynote_brand_transformation</loc>
+  <loc>https://jeromejoseph.com/keynotes?keynote=keynote_brand_transformation</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
-  <loc>${baseUrl}/keynotes?keynote=keynote_ai_digital</loc>
+  <loc>https://jeromejoseph.com/keynotes?keynote=keynote_ai_digital</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
-  <loc>${baseUrl}/keynotes</loc>
+  <loc>https://jeromejoseph.com/keynotes</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
-  <loc>${baseUrl}/strategic-advisory</loc>
+  <loc>https://jeromejoseph.com/strategic-advisory</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
-  <loc>${baseUrl}/books</loc>
+  <loc>https://jeromejoseph.com/books</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
-  <loc>${baseUrl}/videos/</loc>
+  <loc>https://jeromejoseph.com/videos/</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
-  <loc>${baseUrl}/blogs</loc>
+  <loc>https://jeromejoseph.com/blogs</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
-  <loc>${baseUrl}/signin</loc>
+  <loc>https://jeromejoseph.com/signin</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.64</priority>
 </url>
 <url>
-  <loc>${baseUrl}/courses/the-linkedin-personal-branding-masterclass</loc>
+  <loc>https://jeromejoseph.com/courses/the-linkedin-personal-branding-masterclass</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.64</priority>
 </url>
 <url>
-  <loc>${baseUrl}/signin?return_path=%2Forder%2F685f88be1d3f0f3c7392dc99</loc>
+  <loc>https://jeromejoseph.com/signin?return_path=%2Forder%2F685f88be1d3f0f3c7392dc99</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.64</priority>
 </url>
 <url>
-  <loc>${baseUrl}/signin?return_path=%2Forder%2F685f88be1d3f0f3c7392dc9c</loc>
+  <loc>https://jeromejoseph.com/signin?return_path=%2Forder%2F685f88be1d3f0f3c7392dc9c</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.64</priority>
 </url>
 <url>
-  <loc>${baseUrl}/courses/global-brand-trends-mini-course</loc>
+  <loc>https://jeromejoseph.com/courses/global-brand-trends-mini-course</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.64</priority>
 </url>
 <url>
-  <loc>${baseUrl}/signin?return_path=%2Forder%2F685f88be1d3f0f3c7392dc9f</loc>
+  <loc>https://jeromejoseph.com/signin?return_path=%2Forder%2F685f88be1d3f0f3c7392dc9f</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.64</priority>
 </url>
 <url>
-  <loc>${baseUrl}/courses/brand-playbook-course</loc>
+  <loc>https://jeromejoseph.com/courses/brand-playbook-course</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.64</priority>
 </url>
 <url>
-  <loc>${baseUrl}/assets/Event_Planning_Checklist_2.pdf</loc>
+  <loc>https://jeromejoseph.com/assets/Event_Planning_Checklist_2.pdf</loc>
   <lastmod>2025-10-02T09:57:08+00:00</lastmod>
   <priority>0.64</priority>
 </url>
 <url>
-  <loc>${baseUrl}/assets/technical-requirements.pdf</loc>
+  <loc>https://jeromejoseph.com/assets/technical-requirements.pdf</loc>
   <lastmod>2025-10-02T09:57:08+00:00</lastmod>
   <priority>0.64</priority>
 </url>
 <url>
-  <loc>${baseUrl}/assets/strategic_advisory_brochure.pdf</loc>
+  <loc>https://jeromejoseph.com/assets/strategic_advisory_brochure.pdf</loc>
   <lastmod>2025-10-02T09:57:08+00:00</lastmod>
   <priority>0.64</priority>
 </url>
 <url>
-  <loc>${baseUrl}/assets/jerome_joseph_8p_brochure.pdf</loc>
+  <loc>https://jeromejoseph.com/assets/jerome_joseph_8p_brochure.pdf</loc>
   <lastmod>2025-10-02T09:57:08+00:00</lastmod>
   <priority>0.64</priority>
 </url>
 <url>
-  <loc>${baseUrl}/assets/keynote_brochure.pdf</loc>
+  <loc>https://jeromejoseph.com/assets/keynote_brochure.pdf</loc>
   <lastmod>2025-10-02T09:57:08+00:00</lastmod>
   <priority>0.64</priority>
 </url>
 <url>
-  <loc>${baseUrl}/assets/masterclass_brochure.pdf</loc>
+  <loc>https://jeromejoseph.com/assets/masterclass_brochure.pdf</loc>
   <lastmod>2025-10-02T09:57:08+00:00</lastmod>
   <priority>0.64</priority>
 </url>
 <url>
-  <loc>${baseUrl}/assets/personal_brand_coaching_brochure.pdf</loc>
+  <loc>https://jeromejoseph.com/assets/personal_brand_coaching_brochure.pdf</loc>
   <lastmod>2025-10-02T09:57:08+00:00</lastmod>
   <priority>0.64</priority>
 </url>
 <url>
-  <loc>${baseUrl}/contact-us?ref=contact-form</loc>
+  <loc>https://jeromejoseph.com/contact-us?ref=contact-form</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.64</priority>
 </url>
 <url>
-  <loc>${baseUrl}/signin?return_path=%2Forder%2F685f89aee7a09d831c3e02f1</loc>
+  <loc>https://jeromejoseph.com/signin?return_path=%2Forder%2F685f89aee7a09d831c3e02f1</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.64</priority>
 </url>
 <url>
-  <loc>${baseUrl}/blog/best-ai-keynote-speaker-and-trainer-in-singapore-dr-jerome-joseph</loc>
+  <loc>https://jeromejoseph.com/blog/best-ai-keynote-speaker-and-trainer-in-singapore-dr-jerome-joseph</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.64</priority>
 </url>
 <url>
-  <loc>${baseUrl}/blog/ai-keynote-speaker-in-singapore-inspiring-leaders-with-dr-jerome-joseph</loc>
+  <loc>https://jeromejoseph.com/blog/ai-keynote-speaker-in-singapore-inspiring-leaders-with-dr-jerome-joseph</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.64</priority>
 </url>
 <url>
-  <loc>${baseUrl}/blog/from-good-to-great-how-a-corporate-trainer-elevates-workplace-culture</loc>
+  <loc>https://jeromejoseph.com/blog/from-good-to-great-how-a-corporate-trainer-elevates-workplace-culture</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.64</priority>
 </url>
 <url>
-  <loc>${baseUrl}/blog/why-corporate-training-is-essential-in-a-hybrid-work-environment</loc>
+  <loc>https://jeromejoseph.com/blog/why-corporate-training-is-essential-in-a-hybrid-work-environment</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.64</priority>
 </url>
 <url>
-  <loc>${baseUrl}/blog/top-skills-every-corporate-trainer-helps-teams-develop</loc>
+  <loc>https://jeromejoseph.com/blog/top-skills-every-corporate-trainer-helps-teams-develop</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.64</priority>
 </url>
 <url>
-  <loc>${baseUrl}/blog/the-roi-of-investing-in-a-corporate-trainer-for-your-business</loc>
+  <loc>https://jeromejoseph.com/blog/the-roi-of-investing-in-a-corporate-trainer-for-your-business</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.64</priority>
 </url>
 <url>
-  <loc>${baseUrl}/blog/how-corporate-training-shapes-future-leaders-in-organizations</loc>
+  <loc>https://jeromejoseph.com/blog/how-corporate-training-shapes-future-leaders-in-organizations</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.64</priority>
 </url>
 <url>
-  <loc>${baseUrl}/blog/brand-storytelling-insights-from-leading-branding-keynote-speakers</loc>
+  <loc>https://jeromejoseph.com/blog/brand-storytelling-insights-from-leading-branding-keynote-speakers</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.64</priority>
 </url>
 <url>
-  <loc>${baseUrl}/blog/how-a-branding-keynote-speaker-inspires-teams-to-think-beyond-logos</loc>
+  <loc>https://jeromejoseph.com/blog/how-a-branding-keynote-speaker-inspires-teams-to-think-beyond-logos</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.64</priority>
 </url>
 <url>
-  <loc>${baseUrl}/forgot-password</loc>
+  <loc>https://jeromejoseph.com/forgot-password</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.51</priority>
 </url>
 <url>
-  <loc>${baseUrl}/signup</loc>
+  <loc>https://jeromejoseph.com/signup</loc>
   <lastmod>2025-10-02T13:30:22+00:00</lastmod>
   <priority>0.51</priority>
 </url>
