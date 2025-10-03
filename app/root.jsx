@@ -10,7 +10,7 @@ import {
 import LenisProvider from "./components/LenisProvider";
 import ReduxProvider from "./components/ReduxProvider";
 import APIInitializer from "./components/APIInitializer";
-import { generateOrganizationSchema, generatePersonSchema, generateWebsiteSchema } from "./utils/schema";
+import { generateFAQSchema, generateLocalBusinessSchema, generateReviewSchema } from "./utils/schema";
 import { Toaster } from "sonner";
 
 import "./tailwind.css";
@@ -34,9 +34,9 @@ import 'swiper/css/autoplay';
 
 export function Layout({ children }) {
 	const location = useLocation();
-	const personSchema = generatePersonSchema();
-	const organizationSchema = generateOrganizationSchema();
-	const websiteSchema = generateWebsiteSchema();
+	const personSchema = generateFAQSchema();
+	const organizationSchema = generateReviewSchema();
+	const websiteSchema = generateLocalBusinessSchema();
 
 	// Get the current host dynamically
 	const getCanonicalUrl = () => {
