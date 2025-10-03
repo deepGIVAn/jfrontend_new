@@ -367,9 +367,9 @@ export function generateLocalBusinessSchema() {
 		"description": "Dr. Jerome Joseph is a globally recognized AI Keynote Speaker in Singapore, Corporate Trainer, and Personal Branding Coach. He specializes in AI training, inspirational keynotes, leadership talks, and branding workshops.",
 		"address": {
 			"@type": "PostalAddress",
-			"streetAddress": "1 Raffles Place",
+			"streetAddress": "Pacific Tech Centre",
 			"addressLocality": "Singapore",
-			"postalCode": "048616",
+			"postalCode": "159303",
 			"addressCountry": "SG"
 		},
 		"geo": {
@@ -377,13 +377,13 @@ export function generateLocalBusinessSchema() {
 			"latitude": "1.2830",
 			"longitude": "103.8510"
 		},
-		"telephone": "+65-1234-5678",
+		"telephone": "+65-9271-6973",
 		"priceRange": "$$",
 		"openingHours": "Mo-Fr 09:00-18:00",
 		"sameAs": [
-			"https://www.linkedin.com/in/jeromejoseph",
-			"https://www.facebook.com/jeromejosephspeaks",
-			"https://www.instagram.com/jeromejoseph"
+			"https://www.linkedin.com/in/jeromebrandguru",
+			"https://www.facebook.com/jeromejoseph",
+			"https://www.instagram.com/jeromebrandguy",
 		],
 		"knowsAbout": [
 			"AI Keynote Speaker in Singapore",
