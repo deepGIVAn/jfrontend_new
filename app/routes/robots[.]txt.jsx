@@ -5,9 +5,13 @@ Disallow: /build/
 Disallow: /demo/
 Disallow: /fonts/
 Disallow: /web/
+Disallow: /404
+Disallow: /404.html
+Disallow: /page-not-found
+Disallow: /error
 Allow: /
 
-Sitemap: ${new URL("/sitemap.xml", request.url).href}`;
+Sitemap: https://jeromejoseph.com/sitemap.xml`;
 
 	return new Response(robotText, {
 		status: 200,
