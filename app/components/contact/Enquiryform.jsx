@@ -150,6 +150,22 @@ const Enquiryform = () => {
 		return isValid;
 	};
 
+	// Google Ads conversion tracking function
+	const gtagReportConversion = (url) => {
+		const callback = function () {
+			if (typeof(url) != 'undefined') {
+				window.location = url;
+			}
+		};
+		if (typeof window !== 'undefined' && window.gtag) {
+			window.gtag('event', 'conversion', {
+				'send_to': 'AW-1064080135/MN8eCLXuxakbEIemsvsD',
+				'event_callback': callback
+			});
+		}
+		return false;
+	};
+
 	// Handle form submission
 	const handleSubmit = async (e) => {
 		e.preventDefault();
@@ -171,6 +187,9 @@ const Enquiryform = () => {
 				});
 				setIsSubmitting(false);
 				setSubmitSuccess(true);
+			
+				// Trigger Google Ads conversion tracking
+				gtagReportConversion();
 			} else {
 				setIsSubmitting(false);
 			}
