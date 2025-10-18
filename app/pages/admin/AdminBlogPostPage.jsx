@@ -15,6 +15,9 @@ export default function AdminBlogPostPage({ blog = null }) {
 	const navigate = useNavigate();
 	const { user } = useRouteLoaderData("routes/admin");
 	const [title, setTitle] = useState(blog ? blog.title : "");
+	const [metaTitle, setMetaTitle] = useState(blog ? blog.metatitle : "");
+	const [metaDescription, setMetaDescription] = useState(blog ? blog.metadescription : "");
+	const [slug, setSlug] = useState(blog ? blog.slug : "");
 	const [category, setCategory] = useState(blog ? categories.find(cat => cat.value === blog.category)?.name : categories[0].name);
 	const [description, setDescription] = useState(blog ? blog.description : "");
 	const [image, setImage] = useState(blog ? blog.image : null);
@@ -60,6 +63,9 @@ const handleSubmit = async (e) => {
 	try {
 		const formData = {
 			'title': title,
+			'metatitle': metaTitle,
+			'metadescription': metaDescription,
+			'slug': slug,
 			'category': categories.find(cat => cat.name === category)?.value || null,
 			'description': description,
 			'content': content,
@@ -71,6 +77,9 @@ const handleSubmit = async (e) => {
 		console.log(response);
 		if (response.status == 200) {
 			setTitle("");
+			setMetaTitle("");
+			setMetaDescription("");
+			setSlug("");
 			setCategory(categories[0].name || "");
 			setDescription("");
 			handleContentChange("<p></p>");
@@ -112,9 +121,45 @@ const handleSubmit = async (e) => {
 				{formError}
 			</div>
 		)}
+		{/* Meta Title */}
+		<div>
+		<label className="block text-sm font-medium text-gray-700 mb-1">Meta Title</label>
+		<input
+		type="text"
+		value={metaTitle}
+		onChange={(e) => setMetaTitle(e.target.value)}
+		placeholder="Enter meta title for SEO"
+		className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
+		/>
+		</div>
+
+		{/* Meta Description */}
+		<div>
+		<label className="block text-sm font-medium text-gray-700 mb-1">Meta Description</label>
+		<textarea
+		value={metaDescription}
+		onChange={(e) => setMetaDescription(e.target.value)}
+		placeholder="Enter meta description for SEO"
+		rows={3}
+		className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors resize-none"
+		/>
+		</div>
+		
+		{/* Slug */}
+		<div>
+		<label className="block text-sm font-medium text-gray-700 mb-1">Slug</label>
+		<input
+		type="text"
+		value={slug}
+		onChange={(e) => setSlug(e.target.value)}
+		placeholder="Enter slug for the blog post"
+		className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
+		/>
+		</div>
+		
 		{/* Title */}
 		<div>
-		<label className="block text-sm font-medium text-gray-700 mb-1">Title</label>
+		<label className="block text-sm font-medium text-gray-700 mb-1">Blog Title</label>
 		<input
 		type="text"
 		value={title}
@@ -166,7 +211,7 @@ const handleSubmit = async (e) => {
 
 		{/* Description */}
 		<div>
-			<label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
+			<label className="block text-sm font-medium text-gray-700 mb-1">Blog Description</label>
 		<textarea
 		value={description}
 		onChange={(e) => setDescription(e.target.value)}
