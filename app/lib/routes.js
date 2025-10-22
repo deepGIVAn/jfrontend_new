@@ -35,5 +35,7 @@ export const Routespath = {
 	adminThoughtLeadership: "/admin/thought-leadership",
 	adminInspiration: "/admin/inspiration",
 	adminAssets: "/admin/assets",
-	adminToolkits: "/admin/toolkits"
+	adminToolkits: "/admin/toolkits",
+	adminTemplates: "/admin/templates",
+	adminAddTemplate: "/admin/templates-add-page",
 }
