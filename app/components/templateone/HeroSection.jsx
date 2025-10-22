@@ -243,8 +243,11 @@ export default function HeroSection({ page }) {
 	
 									<motion.div
 										variants={itemVariants}
+										className="flex gap-4"
 									>
 										<Link to={Routespath.contact}><Button text="Contact" size="large" /></Link>
+										<a href="tel:+6592716973" target='_blank' rel="noreferrer" className=""><Button text="+6592716973" size="large" /></a>
+										<a href={`mailto:jerome@jeromejoseph.com?subject=${encodeURIComponent(page?.heroTitle || '')}`} target='_blank' rel="noreferrer" className="text-[#8DC8FF]"><Button text="Email" size="large" /></a>
 									</motion.div>
 								</motion.div>
 								<motion.div
