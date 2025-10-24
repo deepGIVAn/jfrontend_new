@@ -7,7 +7,7 @@ import { useState, useRef, useEffect } from "react";
 import { IconPaperclip, IconCheck } from '@tabler/icons-react'
 import { useContactService } from '../../services/contactService'
 
-const Enquiryform = () => {
+const Enquiryform = ({ title = "Event enquiry form" }) => {
     const { createMeetingEnquiry } = useContactService();
     const recaptchaRef = useRef(null);
     const [ReCAPTCHA, setReCAPTCHA] = useState(null);
@@ -274,7 +274,7 @@ const Enquiryform = () => {
             <div className="max-w-6xl 2xl:max-w-[1440px] m-auto py-[40px] px-4 xl:px-0">
                 <div className="max-w-6xl 2xl:max-w-[1440px] m-auto">
                     <SectionTitle
-                        text="Event enquiry form"
+                        text={title}
                         className="uppercase text-white sf-inter-heading text-center text-3xl md:text-5xl font-bold mb-4"
                     />
                 </div>

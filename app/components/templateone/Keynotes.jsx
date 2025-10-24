@@ -21,8 +21,8 @@ export default function Keynotes({ page }) {
 
 	return (
 		<>
-			<div className='w-full bg-dark-100 text-white relative z-[5]' id='hero-section'>
-				<div className="max-w-6xl 2xl:max-w-[1440px] m-auto pt-[30px] pb-[20px] md:py-[20px] px-4 xl:px-0">
+			<div className='w-full bg-dark-100 text-white relative' id='hero-section'>
+				<div className="max-w-6xl 2xl:max-w-[1440px] m-auto pt-[30px] pb-[20px] md:py-[20px] px-4 xl:px-0 relative z-[5]">
 					<div className="max-w-5xl 2xl:max-w-6xl m-auto">
 						<SectionTitle
 							text={page.keynotesTitle || ''}
@@ -33,10 +33,10 @@ export default function Keynotes({ page }) {
 						</div>
 					</div>
 				</div>
-				<div className="py-0 pb-[60px] md:py-[1rem] overflow-x-hidden md:pb-[80px]">
+				<div className="py-0 pb-[60px] md:py-[1rem] overflow-x-hidden md:pb-[80px] relative z-[5]">
 					<div className="max-w-6xl 2xl:max-w-[1440px] m-auto px-4 xl:px-0">
 						<div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-x-4 gap-y-8">
-							{page.keynotes.map((item, index) => (
+							{page?.keynotes && page?.keynotes.map((item, index) => (
 								<div key={`keynote_card_${index}`} className="group">
 									<AnimatedBorderWrapper rayColor={item.color}>
 										<div className="bg-gradient-to-l from-[rgba(166,178,235,0.08)] to-[rgba(166,178,235,0.01)] overflow-hidden rounded-2xl h-full relative">

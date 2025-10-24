@@ -4,6 +4,7 @@ import Button from "../Button"
 import PopupOverlay from "../common/PopupOverlay"
 import { useState } from "react"
 import SectionTitleH4 from "../SectionTitleH4"
+import AnimatedTitle from "../AnimatedTitle"
 
 const JeromeInAction = () => {
 	const [isVideoPopupOpen, setIsVideoPopupOpen] = useState(false);
@@ -87,9 +88,49 @@ const JeromeInAction = () => {
 						</div>
 					</div>
 				</div>
-				<div className="flex justify-center flex-col items-center mt-7 md:mt-14">
-					<a href="https://www.youtube.com/playlist?list=PLZbtv29YLddIiVC3FHTP0qFFxk9N5An7h" rel="noreferrer" target="_blank"><Button text="See More Workshop and Keynote Videos" size="large"/></a>
+				<div className="mt-7 md:mt-14">
+					<AnimatedTitle
+						title="To See More Jerome in Action follow Dr Jerome Channels"
+						containerClass="!uppercase !text-white !sf-inter-heading !text-center !font-bold !text-md md:text-2xl !mb-4 !leading-none"
+					/>
 				</div>
+				<div className="flex gap-8 md:gap-16 justify-center mt-6 md:mt-8 items-center mb-6">
+						<a target="_blank" rel="noreferrer" href="https://www.tiktok.com/@drjeromejoseph">
+							<img
+								src="/svg/tiktok.svg"
+								alt="tiktok"
+								className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
+								style={{ minWidth: "34px", maxWidth: "34px", maxHeight: "34px", alignSelf: "center" }}
+							/>
+						</a>
+						<a  target="_blank" rel="noreferrer" href="https://www.youtube.com/jeromejoseph">
+							<img
+								src="/svg/youtube.svg"
+								alt="youtube"
+								className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
+								style={{ minWidth: "34px", maxWidth: "34px", maxHeight: "34px", alignSelf: "center" }}
+							/>
+						</a>
+						<a  target="_blank" rel="noreferrer" href="https://www.instagram.com/jeromebrandguy/">
+							<img
+								src="/svg/insta.svg"
+								alt="instagram"
+								className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
+								style={{ minWidth: "34px", maxWidth: "34px", maxHeight: "34px", alignSelf: "center" }}
+							/>
+						</a>
+						<a  target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/jeromebrandguru/">
+							<img
+								src="/svg/linkedin.svg"
+								alt="linkedin"
+								className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
+								style={{ minWidth: "34px", maxWidth: "34px", maxHeight: "34px", alignSelf: "center" }}
+							/>
+						</a>
+				</div>
+				{/* <div className="flex justify-center flex-col items-center mt-7 md:mt-14">
+					<a href="https://www.youtube.com/playlist?list=PLZbtv29YLddIiVC3FHTP0qFFxk9N5An7h" rel="noreferrer" target="_blank"><Button text="See More Workshop and Keynote Videos" size="large"/></a>
+				</div> */}
 
 			</div>
 			<PopupOverlay isOpen={isVideoPopupOpen} onClose={() => closeVideoPopup()} >

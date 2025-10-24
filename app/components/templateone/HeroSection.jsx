@@ -222,7 +222,7 @@ export default function HeroSection({ page }) {
 												scale: 0.9,
 												filter: "blur(10px)"
 											}}
-											className="uppercase heading-class sf-inter-heading text-start xl:text-center text-3xl md:text-5xl 2xl:text-6xl font-bold relative"
+											className="uppercase heading-class sf-inter-heading text-start text-3xl md:text-5xl 2xl:text-6xl font-bold relative"
 										>
 											{page?.heroTitle || ''}
 											<motion.div

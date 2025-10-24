@@ -7,6 +7,7 @@ import HeroSection from "../components/templateone/HeroSection";
 import JeromeInAction from "../components/templateone/JeromeInAction";
 import Keynotes from "../components/templateone/Keynotes";
 import MasterClasses from "../components/templateone/MasterClasses";
+import MeetAi from "../components/templateone/MeetAi";
 import StageImages from "../components/templateone/StageImages";
 import Testimonials from "../components/templateone/Testimonials";
 import WhyChoose from "../components/templateone/WhyChoose";
@@ -22,12 +23,13 @@ export default function TemplatePageOne({ testimonials, pageData, faqs }) {
 				<AboutKeyword page={pageData} />
 				<Keynotes page={pageData} />
 				<MasterClasses page={pageData} />
-				<Enquiryform />
 				<WhyChoose />
-				<StageImages />
+				<StageImages page={pageData} />
+				<MeetAi />
 				<JeromeInAction />
-				<Testimonials testimonials={testimonials} />
+				<Enquiryform title="Contact dr. jerome joseph" />
 				<Faqs faqs={faqs} />
+				<Testimonials testimonials={testimonials} />
 			</div>
 		</WebLayout>
 	)

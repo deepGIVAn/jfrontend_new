@@ -19,10 +19,10 @@ export default function MasterClasses({ page }) {
 		setIsPopupOpen(true);
 	}
 
-  return (
+	return (
 		<>
-			<div className='w-full bg-dark-100 text-white relative z-[4]' id='hero-section'>
-				<div className="max-w-6xl 2xl:max-w-[1440px] m-auto pt-[50px] pb-[20px] md:py-[20px] px-4 xl:px-0">
+			<div className='w-full bg-dark-100 text-white relative' id='hero-section'>
+				<div className="max-w-6xl 2xl:max-w-[1440px] m-auto pt-[50px] pb-[20px] md:py-[20px] px-4 xl:px-0 relative z-[5]">
 					<div className="max-w-5xl 2xl:max-w-6xl m-auto">
 						<SectionTitle
 							text={page.masterclassTitle || ''}
@@ -33,10 +33,10 @@ export default function MasterClasses({ page }) {
 						</div>
 					</div>
 				</div>
-				<div className="py-0 pb-[60px] md:py-[1rem] overflow-x-hidden md:pb-[70px]">
+				<div className="py-0 pb-[60px] md:py-[1rem] overflow-x-hidden md:pb-[50px] relative z-[5]">
 					<div className="max-w-6xl 2xl:max-w-[1440px] m-auto px-4 xl:px-0">
 						<div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-x-4 gap-y-8">
-							{page.masterclasses.map((item, index) => (
+							{page?.masterclasses && page?.masterclasses.map((item, index) => (
 								<div key={`keynote_card_${index}`} className="group">
 									<AnimatedBorderWrapper rayColor={item.color}>
 										<div className="bg-gradient-to-l from-[rgba(166,178,235,0.08)] to-[rgba(166,178,235,0.01)] overflow-hidden rounded-2xl h-full relative">
@@ -77,12 +77,45 @@ export default function MasterClasses({ page }) {
 								</div>
 							))}
 						</div>
+						
+						<div className="flex flex-col md:flex-row gap-8 md:gap-10 justify-center mt-10 md:mt-16 items-center">
+							<a href={`mailto:jerome@jeromejoseph.com?subject=${encodeURIComponent(page?.heroTitle || '')}`} target='_blank' rel="noreferrer">
+								<Button
+									size="largein"
+								>
+									<div className="flex gap-2 items-center">
+										<img src="/svg/mail.svg" alt="email" className="h-5"/>
+										jerome@jeromejoseph.com
+									</div>
+								</Button>
+							</a>
+							<a href={`tel:+6592716973`} target='_blank' rel="noreferrer">
+								<Button
+									size="largein"
+								>
+									<div className="flex gap-2 items-center">
+										<img src="/svg/call.svg" alt="call" className="h-5"/>
+										+65 9271 6973
+									</div>
+								</Button>
+							</a>
+							<a href={`https://web.whatsapp.com/send?phone=+6592716973&text=${encodeURIComponent(page?.heroTitle || '')}`} target="_blank" rel="noreferrer">
+								<Button
+									size="largein"
+								>
+									<div className="flex gap-2 items-center">
+										<img src="/svg/whatsapp.svg" alt="whatsapp" className="h-5"/>
+										Whatsapp
+									</div>
+								</Button>
+							</a>
+						</div>
 					</div>
 				</div>
 				
 				{/* Background Elements */}
-				<img src="/images/key_ellipse.png" alt="" className="absolute right-0 top-[-10rem] z-[1]" />
-				<img src="/images/choose_left.png" alt="" className="absolute left-0 top-[-5rem] z-[1]" />
+				{/* <img src="/images/key_ellipse.png" alt="" className="absolute right-0 top-[-10rem] z-[1]" /> */}
+				{/* <img src="/images/choose_left.png" alt="" className="absolute left-0 top-[-5rem] z-[1]" /> */}
 			</div>
 
 			{/* Popup */}
@@ -127,7 +160,7 @@ export default function MasterClasses({ page }) {
 				</div>
 			</PopupOverlay>
 		</>
-  )
+	)
 }
 
 const MasterClassesData = [
