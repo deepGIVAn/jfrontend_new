@@ -10,7 +10,7 @@ export default function AboutJerome({ page }) {
       className="w-full h-[110vh] md:h-[80vh] xl:h-[110vh] relative"
     >
       <img src="/images/global_background_t3bmkk.avif" alt="" className="w-full h-full object-cover absolute bottom-0 md:left-[-0.94rem]" />
-      <div className="max-w-6xl 2xl:max-w-[1440px] m-auto py-[150px] relative z-20 px-4 xl:px-0">
+      <div className="max-w-6xl 2xl:max-w-[1440px] m-auto pt-[40px] md:pt-[150px] pb-[50px] md:pb-[150px] relative z-20 px-4 xl:px-0">
         <div className="max-w-2xl m-auto">
           <SectionTitle
             text={page.aboutTitle || ''}

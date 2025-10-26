@@ -10,11 +10,11 @@ export default function MeetAi() {
 	
 	return (
 		<div className="w-full bg-dark-100 text-white relative">
-			<div className="max-w-6xl 2xl:max-w-[1440px] m-auto py-[40px] md:py-[50px] md:!pt-[0px] px-4 xl:px-0 md:flex md:flex-row-reverse gap-8 md:gap-0">
+			<div className="max-w-6xl 2xl:max-w-[1440px] m-auto pt-[20px] pb-[40px] md:pb-[50px] md:!pt-[0px] px-4 xl:px-0 md:flex md:flex-row-reverse gap-8 md:gap-0">
 				<div className="max-w-5xl 2xl:max-w-6xl m-auto">
 					<SectionTitle
 						text="MEET DR. JEROME'S AI TWIN"
-						className="uppercase text-white sf-inter-heading text-center text-xl md:text-3xl font-bold mb-3 md:mb-4"
+						className="uppercase text-white sf-inter-heading text-center text-3xl md:text-3xl font-bold mb-3 md:mb-4"
 					/>
 					{/* <AnimatedTitle
 						title="Ask questions. Get insights. Explore branding like never before."

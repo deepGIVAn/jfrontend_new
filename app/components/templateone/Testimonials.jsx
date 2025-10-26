@@ -134,7 +134,7 @@ const Testimonials = ({ testimonials }) => {
 
 	return (
 		<div className="bg-dark-100 text-white relative">
-			<div className="pt-[80px] !pb-[0px] relative z-10">
+			<div className="pt-[40px] md:pt-[80px] !pb-[0px] relative z-10">
 				<div className="max-w-4xl m-auto px-4 xl:px-0">
 					<SectionTitleH4
 						text="Testimonials"

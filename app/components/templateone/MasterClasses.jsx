@@ -22,7 +22,7 @@ export default function MasterClasses({ page }) {
 	return (
 		<>
 			<div className='w-full bg-dark-100 text-white relative' id='hero-section'>
-				<div className="max-w-6xl 2xl:max-w-[1440px] m-auto pt-[50px] pb-[20px] md:py-[20px] px-4 xl:px-0 relative z-[5]">
+				<div className="max-w-6xl 2xl:max-w-[1440px] m-auto pt-[20px] md:pt-[50px] pb-[20px] md:py-[20px] px-4 xl:px-0 relative z-[5]">
 					<div className="max-w-5xl 2xl:max-w-6xl m-auto">
 						<SectionTitle
 							text={page.masterclassTitle || ''}

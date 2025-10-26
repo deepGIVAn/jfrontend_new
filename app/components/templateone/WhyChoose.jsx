@@ -84,7 +84,7 @@ const Whychoose = ({discoverMore = true}) => {
       transition={{ duration: 0.1 }}
       className="bg-dark-100 text-white relative"
     >
-      <div className={`max-w-6xl 2xl:max-w-[1440px] m-auto ${discoverMore ? 'py-[60px] md:py-[80px]' : 'py-[40px]'} relative z-10`}>
+      <div className={`max-w-6xl 2xl:max-w-[1440px] m-auto ${discoverMore ? 'pt-[20px] pb-[60px] md:py-[80px]' : 'py-[40px]'} relative z-10`}>
         <div className="max-w-2xl m-auto px-4 xl:px-0">
           <SectionTitle
             text="WHY CHOOSE DR JEROME?"

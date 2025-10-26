@@ -4,7 +4,7 @@ import SectionTitle from "../SectionTitle"
 export default function AboutKeyword({ page }) {
   return (
     <div className='w-full bg-dark-100 text-white relative z-[50]' id='hero-section'>
-      <div className="max-w-6xl 2xl:max-w-[1440px] m-auto pt-[80px] pb-[20px] md:py-[80px] px-4 xl:px-0">
+      <div className="max-w-6xl 2xl:max-w-[1440px] m-auto pt-[40px] md:pt-[80px] pb-[20px] md:py-[80px] px-4 xl:px-0">
         <div className="max-w-5xl 2xl:max-w-6xl m-auto">
             <SectionTitle
               text={page.keywordsTitle || ''}

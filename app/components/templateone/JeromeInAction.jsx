@@ -19,7 +19,7 @@ const JeromeInAction = () => {
 
 	return (
 		<div className="w-full bg-dark-100 text-white relative">
-			<div className="max-w-6xl 2xl:max-w-[1440px] m-auto pt-[0px] md:pt-[40px] pb-[40px] md:pb-[40px] relative z-[10]">
+			<div className="max-w-6xl 2xl:max-w-[1440px] m-auto pt-[0px] md:pt-[40px] pb-[10px] md:pb-[40px] relative z-[10]">
 				<div className="max-w-5xl 2xl:max-w-6xl m-auto px-4 xl:px-0">
 					<SectionTitleH4
 						text="WATCH DR JEROME joseph IN ACTION"
