@@ -42,22 +42,10 @@ export default function LenisProvider({ children }) {
         smoothTouch: true,
         touchMultiplier: 2,
         infinite: false,
-        // Add these properties to fix scrolling issues
-        // wheelMultiplier: 1,
-        // normalizeWheel: true,
-        // lerp: 0.1,
       });
 
       lenisRef.current = lenis;
       setIsReady(true);
-
-      // Add scroll limit detection and reset
-      lenis.on('scroll', ({ scroll, limit }) => {
-        // If we're very close to the bottom but not quite there, push to the bottom
-        if (scroll > 0 && limit - scroll < 5 && limit - scroll > 0) {
-          lenis.scrollTo(limit);
-        }
-      });
 
       const raf = (time) => {
         lenis.raf(time);
@@ -73,16 +61,52 @@ export default function LenisProvider({ children }) {
       window.addEventListener('load', initLenis);
     }
 
-    // Add a resize event listener to recalculate heights
+    // Enhanced resize handler with debouncing
+    let resizeTimeout;
     const handleResize = () => {
-      if (lenisRef.current) {
-        lenisRef.current.resize();
-      }
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(() => {
+        if (lenisRef.current) {
+          lenisRef.current.resize();
+        }
+      }, 100);
     };
+
+    // MutationObserver to detect DOM changes (like when blog list changes)
+    const observer = new MutationObserver((mutations) => {
+      let shouldResize = false;
+      
+      mutations.forEach((mutation) => {
+        // Check if nodes were added/removed or if style attributes changed
+        if (mutation.type === 'childList' || 
+            (mutation.type === 'attributes' && mutation.attributeName === 'style')) {
+          shouldResize = true;
+        }
+      });
+
+      if (shouldResize && lenisRef.current) {
+        // Small delay to ensure DOM has settled
+        setTimeout(() => {
+          if (lenisRef.current) {
+            lenisRef.current.resize();
+          }
+        }, 50);
+      }
+    });
+
+    // Start observing the document body for changes
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['style', 'class']
+    });
 
     window.addEventListener('resize', handleResize);
 
     return () => {
+      clearTimeout(resizeTimeout);
+      observer.disconnect();
       if (rafRef.current) {
         cancelAnimationFrame(rafRef.current);
       }
