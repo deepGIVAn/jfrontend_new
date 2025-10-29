@@ -31,7 +31,7 @@ export async function loader({ params }) {
 		});
 		const data = await response.json();
 		blog = data?.data || null;
-		console.log(blog);
+		// console.log(blog);
 	} catch (error) {
 		console.log("Error fetching blogs:", error);
 	}
