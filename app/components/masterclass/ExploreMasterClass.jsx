@@ -413,9 +413,9 @@ const ExploreMasterClass = () => {
 									<div className="grid grid-cols-1 md:col-span-2 gap-3 xl:gap-4">
 										<div className="relative group">
 											<BorderWrapper>
-												<img src="/images/jerome_action_two.jpg" alt="" className="h-full w-full rounded-xl object-cover" />
+												<img src="/images/reels/tesla_car.jpg" alt="" className="h-full w-full rounded-lg md:rounded-xl object-cover" />
 												<div className="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] z-50">
-													<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-2 md:p-3  transition-all duration-300 ease-in-out opacity-0 transform group-hover:opacity-100 translate-y-2 group-hover:translate-y-0" onClick={()=>openVideoPopup('https://www.backend.jeromejoseph.com/uploads/reels/Crucial_Advice_from_Future_Self-Jerome_IN_Action_muwd5a.mp4')} >
+													<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-2 md:p-3  transition-all duration-300 ease-in-out opacity-0 transform group-hover:opacity-100 translate-y-2 group-hover:translate-y-0" onClick={()=>openPopup('/videos/tesla_car.mp4')} >
 														<IconPlayerPlayFilled className="text-black hidden md:block" size={20} />
 														<IconPlayerPlayFilled className="text-black block md:hidden" size={16}/>
 													</button>
@@ -424,9 +424,9 @@ const ExploreMasterClass = () => {
 										</div>
 										<div className="relative group">
 											<BorderWrapper>
-												<img src="/images/jerome_action_three.jpg" alt="" className="h-full w-full rounded-xl object-cover" />
+												<img src="/images/reels/future_self.jpg" alt="" className="h-full w-full rounded-lg md:rounded-xl object-cover" />
 												<div className="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] z-50">
-													<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-2 md:p-3  transition-all duration-300 ease-in-out opacity-0 transform group-hover:opacity-100 translate-y-2 group-hover:translate-y-0" onClick={()=>openVideoPopup('https://www.backend.jeromejoseph.com/uploads/reels/Round_One_Leaders_vs._Technology_-Jerome_IN_Action_uaolfx.mp4')} >
+													<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-2 md:p-3  transition-all duration-300 ease-in-out opacity-0 transform group-hover:opacity-100 translate-y-2 group-hover:translate-y-0" onClick={()=>openPopup('/videos/future_self.mp4')} >
 														<IconPlayerPlayFilled className="text-black hidden md:block" size={20} />
 														<IconPlayerPlayFilled className="text-black block md:hidden" size={16}/>
 													</button>
