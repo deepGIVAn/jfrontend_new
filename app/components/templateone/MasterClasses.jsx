@@ -3,10 +3,12 @@ import AnimatedBorderWrapper from "../common/AnimatedBorderWrapper";
 import Button from "../Button";
 import { useState } from "react";
 import PopupOverlay from "../common/PopupOverlay";
+import { useLenis } from "../LenisProvider";
 
 export default function MasterClasses({ page }) {
 	const [isPopupOpen, setIsPopupOpen] = useState(false);
 	const [popupData, setPopupData] = useState(null);
+	const lenis = useLenis();
 
 	const closePopup = () => {
 		setPopupData(null);
@@ -17,6 +19,13 @@ export default function MasterClasses({ page }) {
 		if (!keynoteData) return;
 		setPopupData(keynoteData);
 		setIsPopupOpen(true);
+	}
+
+	const gotoContact = () => {
+		const element = document.getElementById(`contact-form`);
+		if (element && lenis.current) {
+			lenis.current.scrollTo(element, { offset: -360, duration: 5.5 });
+		}
 	}
 
 	return (
@@ -89,16 +98,17 @@ export default function MasterClasses({ page }) {
 									</div>
 								</Button>
 							</a>
-							<a href={`tel:+6592716973`} target='_blank' rel="noreferrer">
-								<Button
-									size="largein"
-								>
-									<div className="flex gap-2 items-center">
-										<img src="/svg/call.svg" alt="call" className="h-5"/>
-										+65 9271 6973
-									</div>
-								</Button>
-							</a>
+							<Button
+								size="largein"
+								onClick={gotoContact}
+							>
+								<div className="flex gap-2 items-center">
+									<img src="/svg/call.svg" alt="call" className="h-5"/>
+									Contact
+								</div>
+							</Button>
+							{/* <a href={`tel:+6592716973`} target='_blank' rel="noreferrer">
+							</a> */}
 							<a href={`https://web.whatsapp.com/send?phone=+6592716973&text=${encodeURIComponent(page?.heroTitle || '')}`} target="_blank" rel="noreferrer">
 								<Button
 									size="largein"

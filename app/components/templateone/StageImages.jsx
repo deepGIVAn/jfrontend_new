@@ -1,8 +1,18 @@
 import Button from "../Button";
+import { useLenis } from "../LenisProvider";
 import SectionTitle from "../SectionTitle";
 import { motion } from "framer-motion"
 
 export default function StageImages({ page }) {
+	const lenis = useLenis();
+
+	const gotoContact = () => {
+		const element = document.getElementById(`contact-form`);
+		if (element && lenis.current) {
+			lenis.current.scrollTo(element, { offset: -360, duration: 5.5 });
+		}
+	}
+	
 	return (
 		<div className='w-full bg-dark-100 text-white relative z-[50]' id='hero-section'>
 			<div className="max-w-6xl 2xl:max-w-[1440px] m-auto pt-[20px] md:pt-[80px] pb-[20px] md:py-[40px] px-4 xl:px-0">
@@ -31,16 +41,17 @@ export default function StageImages({ page }) {
 						</div>
 					</Button>
 				</a>
-				<a href={`tel:+6592716973`} target='_blank' rel="noreferrer">
-					<Button
-						size="largein"
-					>
-						<div className="flex gap-2 items-center">
-							<img src="/svg/call.svg" alt="call" className="h-5"/>
-							+65 9271 6973
-						</div>
-					</Button>
-				</a>
+				<Button
+					size="largein"
+					onClick={gotoContact}
+				>
+					<div className="flex gap-2 items-center">
+						<img src="/svg/call.svg" alt="call" className="h-5"/>
+						Contact
+					</div>
+				</Button>
+				{/* <a href={`tel:+6592716973`} target='_blank' rel="noreferrer">
+				</a> */}
 				<a href={`https://web.whatsapp.com/send?phone=+6592716973&text=${encodeURIComponent(page?.heroTitle || '')}`} target="_blank" rel="noreferrer">
 					<Button
 						size="largein"

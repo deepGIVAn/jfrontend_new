@@ -173,6 +173,15 @@ export default function HeroSection({ page }) {
 			}
 		};
 		
+		const lenis = useLenis();
+		
+		const gotoContact = () => {
+			const element = document.getElementById(`contact-form`);
+			if (element && lenis.current) {
+				lenis.current.scrollTo(element, { offset: -360, duration: 5.5 });
+			}
+		}
+		
 		return (
 			<div className="min-h-[100vh] relative bg-[#090B10]">
 				<div className="w-full h-full overflow-hidden">
@@ -245,7 +254,9 @@ export default function HeroSection({ page }) {
 										variants={itemVariants}
 										className="flex gap-4"
 									>
-										<Link to={Routespath.contact}><Button text="Contact" size="large" /></Link>
+										{/* <Link to={Routespath.contact}> */}
+										<Button text="Contact" size="large" onClick={gotoContact} />
+										{/* </Link> */}
 										<a href="tel:+6592716973" target='_blank' rel="noreferrer" className=""><Button text="+6592716973" size="large" /></a>
 										<a href={`mailto:jerome@jeromejoseph.com?subject=${encodeURIComponent(page?.heroTitle || '')}`} target='_blank' rel="noreferrer" className="text-[#8DC8FF]"><Button text="Email" size="large" /></a>
 									</motion.div>
