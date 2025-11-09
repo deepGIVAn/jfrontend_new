@@ -254,11 +254,9 @@ export default function HeroSection({ page }) {
 										variants={itemVariants}
 										className="flex gap-4"
 									>
-										{/* <Link to={Routespath.contact}> */}
-										<Button text="Contact" size="large" onClick={gotoContact} />
-										{/* </Link> */}
-										<a href="tel:+6592716973" target='_blank' rel="noreferrer" className=""><Button text="+6592716973" size="large" /></a>
-										<a href={`mailto:jerome@jeromejoseph.com?subject=${encodeURIComponent(page?.heroTitle || '')}`} target='_blank' rel="noreferrer" className="text-[#8DC8FF]"><Button text="Email" size="large" /></a>
+										<Button text="Schedule a Call" size="large" onClick={gotoContact} />
+										<a href={`https://web.whatsapp.com/send?phone=+6592716973&text=${encodeURIComponent(page?.heroTitle || '')}`} target='_blank' rel="noreferrer" className=""><Button text="WhatsApp Inquiry" size="large" /></a>
+										<a href={`mailto:jerome@jeromejoseph.com?subject=${encodeURIComponent(page?.heroTitle || '')}`} target='_blank' rel="noreferrer" className="text-[#8DC8FF]"><Button text="Email Us" size="large" /></a>
 									</motion.div>
 								</motion.div>
 								<motion.div

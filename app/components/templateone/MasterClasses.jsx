@@ -94,7 +94,7 @@ export default function MasterClasses({ page }) {
 								>
 									<div className="flex gap-2 items-center">
 										<img src="/svg/mail.svg" alt="email" className="h-5"/>
-										jerome@jeromejoseph.com
+										Email Us
 									</div>
 								</Button>
 							</a>
@@ -104,7 +104,7 @@ export default function MasterClasses({ page }) {
 							>
 								<div className="flex gap-2 items-center">
 									<img src="/svg/call.svg" alt="call" className="h-5"/>
-									Contact
+									Schedule a Call
 								</div>
 							</Button>
 							{/* <a href={`tel:+6592716973`} target='_blank' rel="noreferrer">
@@ -115,7 +115,7 @@ export default function MasterClasses({ page }) {
 								>
 									<div className="flex gap-2 items-center">
 										<img src="/svg/whatsapp.svg" alt="whatsapp" className="h-5"/>
-										Whatsapp
+										WhatsApp Inquiry
 									</div>
 								</Button>
 							</a>

@@ -1,9 +1,10 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import clsx from "clsx";
 import { IconTemplate, IconPlus, IconTrash } from "@tabler/icons-react";
 import { useNavigate, useRouteLoaderData } from "@remix-run/react";
 import { Routespath } from "../../lib/routes";
 import { useTemplateService } from "../../services/templateService";
+import { SimpleEditor } from "@/components/tiptap-templates/simple/simple-editor";
 
 export default function AdminTemplatesPostPage({ template = null }) {
   const isEdit = template && template._id ? true : false;
@@ -55,6 +56,10 @@ export default function AdminTemplatesPostPage({ template = null }) {
     if (!slug.trim()) return "Slug is required.";
     return "";
   };
+
+	const handleKeywordsParagraphChange = (html) => {
+		setKeywordsParagraph(html);
+	};
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -346,7 +351,7 @@ export default function AdminTemplatesPostPage({ template = null }) {
         <div className="border border-gray-200 rounded-lg p-6">
           <h3 className="text-lg font-semibold text-gray-900 mb-4">Jerome Keywords Section</h3>
           <div className="space-y-4">
-            <div>
+            {/* <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Keywords Title</label>
               <input
                 type="text"
@@ -355,16 +360,19 @@ export default function AdminTemplatesPostPage({ template = null }) {
                 placeholder="Enter keywords section title"
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
               />
-            </div>
+            </div> */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Keywords Paragraph</label>
-              <textarea
+              <label htmlFor="#" className="block text-sm font-medium text-gray-700 mb-1">Keywords Content</label>
+              <div className="border rounded-lg overflow-hidden">
+                <SimpleEditor content={keywordsParagraph} onContentChange={handleKeywordsParagraphChange} />
+              </div>
+              {/* <textarea
                 value={keywordsParagraph}
                 onChange={(e) => setKeywordsParagraph(e.target.value)}
                 placeholder="Enter keywords paragraph"
                 rows={4}
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors resize-none"
-              />
+              /> */}
             </div>
           </div>
         </div>

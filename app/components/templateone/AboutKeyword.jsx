@@ -15,13 +15,15 @@ export default function AboutKeyword({ page }) {
 		<div className='w-full bg-dark-100 text-white relative z-[50]' id='hero-section'>
 			<div className="max-w-6xl 2xl:max-w-[1440px] m-auto pt-[40px] md:pt-[80px] pb-[20px] md:py-[80px] px-4 xl:px-0">
 				<div className="max-w-5xl 2xl:max-w-6xl m-auto">
-						<SectionTitle
+						{/* <SectionTitle
 							text={page.keywordsTitle || ''}
 							className="uppercase text-white sf-inter-heading text-center text-3xl md:text-5xl font-bold mb-4"
 						/>
 						<div className="text-sm md:text-lg text-white/60 font-medium text-center mb-6 md:mb-10">
+							
 							{page.keywordsParagraph || ''}
-						</div>
+						</div> */}
+					<div className="keywords-content" dangerouslySetInnerHTML={{ __html: page.keywordsParagraph || '' }} />
 				</div>
 				<div className="flex flex-col md:flex-row gap-8 md:gap-10 justify-center mt-6 md:mt-8 items-center mb-6">
 					<a href={`mailto:jerome@jeromejoseph.com?subject=${encodeURIComponent(page?.heroTitle || '')}`} target='_blank' rel="noreferrer">
@@ -30,7 +32,7 @@ export default function AboutKeyword({ page }) {
 						>
 							<div className="flex gap-2 items-center">
 								<img src="/svg/mail.svg" alt="email" className="h-5"/>
-								jerome@jeromejoseph.com
+								Email Us
 							</div>
 						</Button>
 					</a>
@@ -40,7 +42,7 @@ export default function AboutKeyword({ page }) {
 					>
 						<div className="flex gap-2 items-center">
 							<img src="/svg/call.svg" alt="call" className="h-5"/>
-							Contact
+							Schedule a Call
 						</div>
 					</Button>
 					{/* <a href={`tel:+6592716973`} target='_blank' rel="noreferrer">
@@ -51,7 +53,7 @@ export default function AboutKeyword({ page }) {
 						>
 							<div className="flex gap-2 items-center">
 								<img src="/svg/whatsapp.svg" alt="whatsapp" className="h-5"/>
-								Whatsapp
+								WhatsApp Inquiry
 							</div>
 						</Button>
 					</a>
