@@ -28,14 +28,15 @@ export async function loader({ request }) {
 				const data2 = await response2.json();
 				const testimonials = data2?.data || [];
 				
-				const response = await fetch(`${API_URL}/courses/get-faqs/contact`, {
-					method: "GET",
-					headers: {
-						"Content-Type": "application/json",
-					},
-				});
-				const data1 = await response.json();
-				const faqs = data1?.data || [];
+				// const response = await fetch(`${API_URL}/courses/get-faqs/contact`, {
+				// 	method: "GET",
+				// 	headers: {
+				// 		"Content-Type": "application/json",
+				// 	},
+				// });
+				// const data1 = await response.json();
+				// const faqs = data1?.data || [];
+				const faqs = [];
 				
 				// If blog exists, return the blog data with proper meta
 				return Response.json(

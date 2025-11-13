@@ -51,15 +51,20 @@ export default function AdminTemplatesPostPage({ template = null }) {
   const [masterclassSubtitle, setMasterclassSubtitle] = useState(template?.masterclassSubtitle || "");
   const [masterclasses, setMasterclasses] = useState(template?.masterclasses || [{ imageUrl: "", title: "", subtitle: "", description: "" }]);
 
+  // FAQ states
+  const [faqTitle, setFaqTitle] = useState(template?.faqTitle || "");
+  const [faqSubtitle, setFaqSubtitle] = useState(template?.faqSubtitle || "");
+  const [faqs, setFaqs] = useState(template?.faqs || [{ question: "", answer: "" }]);
+
   const validateForm = () => {
     if (!title.trim()) return "Title is required.";
     if (!slug.trim()) return "Slug is required.";
     return "";
   };
 
-	const handleKeywordsParagraphChange = (html) => {
-		setKeywordsParagraph(html);
-	};
+    const handleKeywordsParagraphChange = (html) => {
+        setKeywordsParagraph(html);
+    };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -93,6 +98,8 @@ export default function AdminTemplatesPostPage({ template = null }) {
         'keynotesSubtitle': keynotesSubtitle,
         'masterclassTitle': masterclassTitle,
         'masterclassSubtitle': masterclassSubtitle,
+        'faqTitle': faqTitle,
+        'faqSubtitle': faqSubtitle,
         'page_id': isEdit ? template._id : null,
       };
 
@@ -114,6 +121,12 @@ export default function AdminTemplatesPostPage({ template = null }) {
         if (masterclass.image && masterclass.image instanceof File) {
           formData[`masterclass_images_${index}`] = masterclass.image;
         }
+      });
+
+      // Add FAQs data
+      faqs.forEach((faq, index) => {
+        formData[`faqs[${index}][question]`] = faq.question;
+        formData[`faqs[${index}][answer]`] = faq.answer;
       });
 
       const response = await createPage({data: formData, user});
@@ -165,6 +178,23 @@ export default function AdminTemplatesPostPage({ template = null }) {
       i === index ? { ...masterclass, [field]: value } : masterclass
     );
     setMasterclasses(updated);
+  };
+
+  const addFaq = () => {
+    setFaqs([...faqs, { question: "", answer: "" }]);
+  };
+
+  const removeFaq = (index) => {
+    if (faqs.length > 1) {
+      setFaqs(faqs.filter((_, i) => i !== index));
+    }
+  };
+
+  const updateFaq = (index, field, value) => {
+    const updated = faqs.map((faq, i) => 
+      i === index ? { ...faq, [field]: value } : faq
+    );
+    setFaqs(updated);
   };
 
   return (
@@ -570,6 +600,80 @@ export default function AdminTemplatesPostPage({ template = null }) {
                     value={masterclass.description}
                     onChange={(e) => updateMasterclass(index, 'description', e.target.value)}
                     placeholder="Enter masterclass description"
+                    rows={3}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors resize-none text-sm"
+                  />
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* FAQ Section */}
+        <div className="border border-gray-200 rounded-lg p-6">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-lg font-semibold text-gray-900">FAQ Section</h3>
+            <button
+              type="button"
+              onClick={addFaq}
+              className="flex items-center gap-1 px-3 py-1 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm"
+            >
+              <IconPlus size={16} /> Add FAQ
+            </button>
+          </div>
+          {/* <div className="space-y-4 mb-6">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">FAQ Title</label>
+              <input
+                type="text"
+                value={faqTitle}
+                onChange={(e) => setFaqTitle(e.target.value)}
+                placeholder="Enter FAQ section title"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">FAQ Subtitle</label>
+              <input
+                type="text"
+                value={faqSubtitle}
+                onChange={(e) => setFaqSubtitle(e.target.value)}
+                placeholder="Enter FAQ section subtitle"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
+              />
+            </div>
+          </div> */}
+          {faqs.map((faq, index) => (
+            <div key={index} className="border border-gray-200 rounded-lg p-4 mb-4">
+              <div className="flex items-center justify-between mb-3">
+                <h4 className="text-sm font-medium text-gray-700">FAQ {index + 1}</h4>
+                {faqs.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => removeFaq(index)}
+                    className="text-red-600 hover:text-red-800"
+                  >
+                    <IconTrash size={16} />
+                  </button>
+                )}
+              </div>
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-xs text-gray-600 mb-1">Question</label>
+                  <input
+                    type="text"
+                    value={faq.question}
+                    onChange={(e) => updateFaq(index, 'question', e.target.value)}
+                    placeholder="Enter FAQ question"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs text-gray-600 mb-1">Answer</label>
+                  <textarea
+                    value={faq.answer}
+                    onChange={(e) => updateFaq(index, 'answer', e.target.value)}
+                    placeholder="Enter FAQ answer"
                     rows={3}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors resize-none text-sm"
                   />

@@ -231,7 +231,7 @@ export default function HeroSection({ page }) {
 												scale: 0.9,
 												filter: "blur(10px)"
 											}}
-											className="uppercase heading-class sf-inter-heading text-start text-3xl md:text-5xl 2xl:text-6xl font-bold relative"
+											className="uppercase heading-class sf-inter-heading text-start text-3xl md:text-4xl 2xl:text-5xl font-bold relative"
 										>
 											{page?.heroTitle || ''}
 											<motion.div
@@ -245,7 +245,7 @@ export default function HeroSection({ page }) {
 	
 									<motion.div 
 										variants={itemVariants}
-										className="text-sm md:text-xl 2xl:text-2xl text-white/60 font-medium max-w-[500px]"
+										className="text-sm md:text-xl 2xl:text-2xl text-white/60 font-medium max-w-[62%]"
 									>
 										{page?.heroSubtitle || ''}
 									</motion.div>

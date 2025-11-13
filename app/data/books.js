@@ -173,24 +173,6 @@ export const BooksData = [
 			},
 		]
 	},
-	// {
-	// 	_id: "685f89afe7a09d831c3e0312",
-	// 	title: "Stand Out! 30 Principles to Grow your Personal Brand (e-book)",
-	// 	price: 5.00,
-	// 	soldOut: false,
-	// 	amazonLink: null,
-	// 	imgSrc: "/images/cover_stand_out_page_0001.jpg",
-	// 	description: [
-	// 		{
-	// 			type: "para",
-	// 			data: "Personal Branding is creating an asset out of who a person is and what they can do. A personal Brand is a strong personal identity based on a clear perception about what that person stands for and what sets them apart from others.",
-	// 		},
-	// 		{
-	// 			type: "para",
-	// 			data: "The 30 Principles you’ll find in this book will show you the best way to revolutionise your personal Brand, through basic points that are practical and comprehensive."
-	// 		}
-	// 	]
-	// },
 	{
 		_id: "685f89afe7a09d831c3e0317",
 		title: "Turn Me On: A Guide to Personal Branding",
@@ -285,24 +267,6 @@ export const BooksData = [
 			}
 		]
 	},
-	// {
-	// 	_id: "685f89b0e7a09d831c3e032c",
-	// 	title: "Get Aligned: 10 Principles to Grow Your Internal Brand",
-	// 	price: 5.00,
-	// 	soldOut: false,
-	// 	amazonLink: null,
-	// 	imgSrc: "/images/cover_get_aligned_page_0001.jpg",
-	// 	description: [
-	// 		{
-	// 			type: "para",
-	// 			data: "All about Internal Branding packed up in a comprehensive easy-to-read format, broken down to 10 fundamental principles that work. These principles provide the basics to build a successful Brand by aligning employee commitment to delivering the Brand promise of the organisation."
-	// 		},
-	// 		{
-	// 			type: "para",
-	// 			data: "Brands that want to be successful must tap into the full potential of their employees where they can activate their employees as powerful agents of change. For internal Branding to be successful, companies and organisations must begin with a strong Brand strategy that drives the Brand through operating principles in every area of the organisation. This book will provide you with key ideas that you can use to building your internal Brand and make it a permanent fixture in your organisation."
-	// 		}
-	// 	]
-	// },
 	{
 		_id: "djskaljdjk",
 		title: "Ultimate Personal Brand Checklist",
@@ -330,6 +294,74 @@ export const BooksData = [
 			{
 				type: "para",
 				data: "‘Ultimate Personal Brand Checklist’ is your compass, pointing the way to a brand that stands out in the digital age.",
+			}
+		]
+	},
+	{
+		_id: "djskaljdjka",
+		title: "The 30-Day AI Personal Brand Plan",
+		price: 0.00,
+		soldOut: false,
+		amazonLink: "https://www.amazon.sg/dp/B0FT8V3L5L?&tag=notionpcom-21",
+		imgSrc: "/images/ai_personal_brand_plan.jpg",
+		description: [
+			{
+				type: "para",
+				data: "Build Influence, Visibility & Authority — One Day at a Time"
+			},
+			{
+				type: "para",
+				data: "\"In a world where noise drowns out value, the future belongs to those who build their authority with speed, strategy—and AI. This book shows you how to do it in just 30 days.\""
+			},
+			{
+				type: "para",
+				data: "You don't need more time. You need a bold system."
+			},
+			{
+				type: "para",
+				data: "In today's noisy, hyper-competitive world, talent alone won't make you stand out."
+			},
+			{
+				type: "para",
+				data: "You need to be visible. Credible. Unforgettable."
+			},
+			{
+				type: "para",
+				data: "This is your 30-day playbook to build brand authority—powered by AI, driven by strategy."
+			},
+			{
+				type: "para",
+				data: "Each day gives you a proven action:"
+			},
+			{
+				type: "para",
+				data: "From dominating LinkedIn, crafting a magnetic signature offer, getting featured on stages and podcasts, to launching content that actually converts."
+			},
+			{
+				type: "para",
+				data: "Inside, you'll learn how to:"
+			},
+			{
+				type: "list",
+				data: [
+					"Position yourself as a trusted authority",
+					"Attract opportunities, clients, and career wins",
+					"Build influence—with real proof, not fluff",
+					"Create a personal brand that drives income and impact",
+					"Leverage AI, storytelling, and content to scale visibility fast"
+				]
+			},
+			{
+				type: "para",
+				data: "Dr. Jerome Joseph, ranked No. 2 in the world for branding (2020 & 2022), has helped thousands build personal brands in 40 countries. Now, he shares his proven system to help you stand out, build authority, and lead with impact."
+			},
+			{
+				type: "para",
+				data: "It's not about bragging. It's about branding."
+			},
+			{
+				type: "para",
+				data: "Your authority era starts now."
 			}
 		]
 	}

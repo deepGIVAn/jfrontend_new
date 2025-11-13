@@ -28,7 +28,7 @@ export default function TemplatePageOne({ testimonials, pageData, faqs }) {
 				<MeetAi />
 				<JeromeInAction />
 				<Enquiryform title="Contact dr. jerome joseph" />
-				<Faqs faqs={faqs} />
+				<Faqs faqs={faqs} page={pageData} />
 				<Testimonials testimonials={testimonials} />
 			</div>
 		</WebLayout>

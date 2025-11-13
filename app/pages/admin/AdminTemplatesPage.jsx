@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { IconSearch, IconEdit, IconPlus, IconTemplate } from "@tabler/icons-react";
+import { IconSearch, IconEdit, IconPlus, IconTemplate, IconCopy } from "@tabler/icons-react";
 import PopupOverlayWhite from "../../components/common/PopupOverlayWhite";
 import { format, parseISO } from "date-fns";
 import { Link, useRouteLoaderData } from "@remix-run/react";
@@ -17,29 +17,32 @@ export default function AdminTemplatesPage() {
 	const [isDeletePopupOpen, setIsDeletePopupOpen] = useState(false);
 	const [templateToDelete, setTemplateToDelete] = useState(null);
 
+	// Duplicate loading state
+	const [duplicatingId, setDuplicatingId] = useState(null);
+
 	const fetchTemplates = async () => {
 		try {
 			const response = await service.get("/blogs/pages", {
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": user?.token ? `Bearer ${user.token}` : ''
-        },
-      });
+		headers: {
+			"Content-Type": "application/json",
+			"Authorization": user?.token ? `Bearer ${user.token}` : ''
+		},
+		});
 			const data = response.data;
 			
-      if (data.success) {
-        setTemplates(data.data || []);
-      } else {
-        console.error("Failed to fetch templates:", data.message);
-        setTemplates([]);
-      }
+		if (data.success) {
+		setTemplates(data.data || []);
+		} else {
+		console.error("Failed to fetch templates:", data.message);
+		setTemplates([]);
+		}
 		} catch (error) {
-      console.error("Error fetching templates:", error);
-      setTemplates([]);
-    } finally {
-      templatesFetched.current = true;
-      setIsLoading(false);
-    }
+		console.error("Error fetching templates:", error);
+		setTemplates([]);
+	} finally {
+		templatesFetched.current = true;
+		setIsLoading(false);
+	}
 	};
 
 	useEffect(() => {
@@ -66,23 +69,52 @@ export default function AdminTemplatesPage() {
 			});
 			const data = response.data;
 			
-      if (data.success) {
-        setTemplates(prev => prev.filter(t => t._id !== templateToDelete._id));
-      } else {
-        alert(data.message || "Failed to delete page. Please try again.");
-      }
-    } catch (error) {
-      alert("Failed to delete page. Please try again.");
-    } finally {
-      setIsDeletePopupOpen(false);
-      setTemplateToDelete(null);
-    }
+		if (data.success) {
+		setTemplates(prev => prev.filter(t => t._id !== templateToDelete._id));
+		} else {
+		alert(data.message || "Failed to delete page. Please try again.");
+		}
+	} catch (error) {
+		alert("Failed to delete page. Please try again.");
+	} finally {
+		setIsDeletePopupOpen(false);
+		setTemplateToDelete(null);
+	}
 	};
 
 	// Cancel delete
 	const handleDeleteCancel = () => {
 		setIsDeletePopupOpen(false);
 		setTemplateToDelete(null);
+	};
+
+	// Duplicate page
+	const handleDuplicate = async (template) => {
+		setDuplicatingId(template._id);
+		try {
+			const response = await service.get(`/blogs/duplicate-page/${template._id}`, {
+				headers: {
+					"Content-Type": "application/json",
+					"Authorization": user?.token ? `Bearer ${user.token}` : ''
+				}
+			});
+			
+			const data = response.data;
+			
+			if (data.success) {
+				// Add the new template to the list
+				fetchTemplates();
+				// setTemplates(prev => [data.data, ...prev]);
+				alert("Page duplicated successfully!");
+			} else {
+				alert(data.message || "Failed to duplicate page. Please try again.");
+			}
+		} catch (error) {
+			console.error("Error duplicating page:", error);
+			alert("Failed to duplicate page. Please try again.");
+		} finally {
+			setDuplicatingId(null);
+		}
 	};
 
 	const filteredTemplates = templates.filter(template => {
@@ -153,39 +185,6 @@ export default function AdminTemplatesPage() {
 						<IconTemplate className="text-blue-500" size={24} />
 					</div>
 				</div>
-				{/* <div className="bg-white p-4 rounded-lg border border-gray-200">
-					<div className="flex items-center justify-between">
-						<div>
-							<p className="text-sm text-gray-600">Active Templates</p>
-							<p className="text-2xl font-bold text-gray-900">{templates.length}</p>
-						</div>
-						<div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
-							<div className="w-3 h-3 bg-green-500 rounded-full"></div>
-						</div>
-					</div>
-				</div>
-				<div className="bg-white p-4 rounded-lg border border-gray-200">
-					<div className="flex items-center justify-between">
-						<div>
-							<p className="text-sm text-gray-600">Sections Configured</p>
-							<p className="text-2xl font-bold text-gray-900">7</p>
-						</div>
-						<div className="w-6 h-6 bg-purple-100 rounded-full flex items-center justify-center">
-							<div className="w-3 h-3 bg-purple-500 rounded-full"></div>
-						</div>
-					</div>
-				</div>
-				<div className="bg-white p-4 rounded-lg border border-gray-200">
-					<div className="flex items-center justify-between">
-						<div>
-							<p className="text-sm text-gray-600">Last Updated</p>
-							<p className="text-sm font-bold text-gray-900">{templates.length > 0 ? formatDate(Math.max(...templates.map(t => new Date(t.updatedAt)))) : "N/A"}</p>
-						</div>
-						<div className="w-6 h-6 bg-orange-100 rounded-full flex items-center justify-center">
-							<div className="w-3 h-3 bg-orange-500 rounded-full"></div>
-						</div>
-					</div>
-				</div> */}
 			</div>
 
 			{isLoading ? (
@@ -228,6 +227,22 @@ export default function AdminTemplatesPage() {
 												>
 													<IconEdit size={14} /> Edit
 												</Link>
+												<button
+													onClick={() => handleDuplicate(template)}
+													disabled={duplicatingId === template._id}
+													className="inline-flex items-center gap-1 px-3 py-1 rounded-md bg-green-50 text-green-700 hover:bg-green-100 transition-colors text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+												>
+													{duplicatingId === template._id ? (
+														<>
+															<div className="w-3 h-3 border-2 border-green-700 border-t-transparent rounded-full animate-spin"></div>
+															Duplicating...
+														</>
+													) : (
+														<>
+															<IconCopy size={14} /> Duplicate
+														</>
+													)}
+												</button>
 												<button
 													onClick={() => openDeletePopup(template)}
 													className="inline-flex items-center gap-1 px-3 py-1 rounded-md bg-red-50 text-red-700 hover:bg-red-100 transition-colors text-sm"
