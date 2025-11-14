@@ -37,11 +37,17 @@ export default function Books({openPopup}) {
 						<div className="w-full md:flex-grow flex flex-col justify-between">
 						<button className="self-start mb-1 text-xs px-2 py-1 text-[#FF8C66] bg-[#FF8C66]/10 rounded-md border border-[#FF8C66]/20">🔥 Trending</button>
 						<h3 className="text-2xl font-medium mb-4">{BookItem.title}</h3>
-						<p className="text-md md:text-lg mb-4 font-semibold">${BookItem.price}</p>
+						{BookItem.price && 
+							<p className="text-md md:text-lg mb-4 font-semibold">${BookItem.price}</p>
+						}
 						<p className="text-md md:text-lg mb-6"><span className="opacity-60">Packed with powerful information and case studies, Internal is an very Branding: Building e...</span> <button type="button" onClick={()=>openPopup(BookItem)} className="cursor-pointer">Read more</button></p>
 						<div className="grid grid-cols-2 gap-4 md:gap-6">
 							<div className="w-full">
-								<Link  to={`/order/${BookItem._id}`} prefetch="intent"><Button text="Buy now" size="small" customclassName="w-full" /></Link>
+								{BookItem.price ? <>
+									<Link  to={`/order/${BookItem._id}`} prefetch="intent"><Button text="Buy now" size="small" customclassName="w-full" /></Link>
+								</>:<>
+									<Button text="Buy now" size="small" customclassName="w-full" onClick={()=>openPopup(BookItem)} />
+								</>}
 							</div>
 							<Button text="View detail" size="smallin" customclassName="w-full" onClick={()=>openPopup(BookItem)} />
 							{/* <div className="w-full">
