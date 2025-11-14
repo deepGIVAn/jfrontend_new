@@ -1,5 +1,73 @@
 export const BooksData = [
 	{
+		_id: "djskaljdjka",
+		title: "The 30-Day AI Personal Brand Plan",
+		price: 0.00,
+		soldOut: false,
+		amazonLink: "https://www.amazon.sg/dp/B0FT8V3L5L?&tag=notionpcom-21",
+		imgSrc: "/images/ai_personal_brand_plan.jpg",
+		description: [
+			{
+				type: "para",
+				data: "Build Influence, Visibility & Authority — One Day at a Time"
+			},
+			{
+				type: "para",
+				data: "\"In a world where noise drowns out value, the future belongs to those who build their authority with speed, strategy—and AI. This book shows you how to do it in just 30 days.\""
+			},
+			{
+				type: "para",
+				data: "You don't need more time. You need a bold system."
+			},
+			{
+				type: "para",
+				data: "In today's noisy, hyper-competitive world, talent alone won't make you stand out."
+			},
+			{
+				type: "para",
+				data: "You need to be visible. Credible. Unforgettable."
+			},
+			{
+				type: "para",
+				data: "This is your 30-day playbook to build brand authority—powered by AI, driven by strategy."
+			},
+			{
+				type: "para",
+				data: "Each day gives you a proven action:"
+			},
+			{
+				type: "para",
+				data: "From dominating LinkedIn, crafting a magnetic signature offer, getting featured on stages and podcasts, to launching content that actually converts."
+			},
+			{
+				type: "para",
+				data: "Inside, you'll learn how to:"
+			},
+			{
+				type: "list",
+				data: [
+					"Position yourself as a trusted authority",
+					"Attract opportunities, clients, and career wins",
+					"Build influence—with real proof, not fluff",
+					"Create a personal brand that drives income and impact",
+					"Leverage AI, storytelling, and content to scale visibility fast"
+				]
+			},
+			{
+				type: "para",
+				data: "Dr. Jerome Joseph, ranked No. 2 in the world for branding (2020 & 2022), has helped thousands build personal brands in 40 countries. Now, he shares his proven system to help you stand out, build authority, and lead with impact."
+			},
+			{
+				type: "para",
+				data: "It's not about bragging. It's about branding."
+			},
+			{
+				type: "para",
+				data: "Your authority era starts now."
+			}
+		]
+	},
+	{
 		_id: "685f89aee7a09d831c3e02f1",
 		title: "The Brand Playbook: 88 Game-Changing Strategies and Ideas To Win in the Marketplace",
 		price: 25.00,
@@ -297,72 +365,4 @@ export const BooksData = [
 			}
 		]
 	},
-	{
-		_id: "djskaljdjka",
-		title: "The 30-Day AI Personal Brand Plan",
-		price: 0.00,
-		soldOut: false,
-		amazonLink: "https://www.amazon.sg/dp/B0FT8V3L5L?&tag=notionpcom-21",
-		imgSrc: "/images/ai_personal_brand_plan.jpg",
-		description: [
-			{
-				type: "para",
-				data: "Build Influence, Visibility & Authority — One Day at a Time"
-			},
-			{
-				type: "para",
-				data: "\"In a world where noise drowns out value, the future belongs to those who build their authority with speed, strategy—and AI. This book shows you how to do it in just 30 days.\""
-			},
-			{
-				type: "para",
-				data: "You don't need more time. You need a bold system."
-			},
-			{
-				type: "para",
-				data: "In today's noisy, hyper-competitive world, talent alone won't make you stand out."
-			},
-			{
-				type: "para",
-				data: "You need to be visible. Credible. Unforgettable."
-			},
-			{
-				type: "para",
-				data: "This is your 30-day playbook to build brand authority—powered by AI, driven by strategy."
-			},
-			{
-				type: "para",
-				data: "Each day gives you a proven action:"
-			},
-			{
-				type: "para",
-				data: "From dominating LinkedIn, crafting a magnetic signature offer, getting featured on stages and podcasts, to launching content that actually converts."
-			},
-			{
-				type: "para",
-				data: "Inside, you'll learn how to:"
-			},
-			{
-				type: "list",
-				data: [
-					"Position yourself as a trusted authority",
-					"Attract opportunities, clients, and career wins",
-					"Build influence—with real proof, not fluff",
-					"Create a personal brand that drives income and impact",
-					"Leverage AI, storytelling, and content to scale visibility fast"
-				]
-			},
-			{
-				type: "para",
-				data: "Dr. Jerome Joseph, ranked No. 2 in the world for branding (2020 & 2022), has helped thousands build personal brands in 40 countries. Now, he shares his proven system to help you stand out, build authority, and lead with impact."
-			},
-			{
-				type: "para",
-				data: "It's not about bragging. It's about branding."
-			},
-			{
-				type: "para",
-				data: "Your authority era starts now."
-			}
-		]
-	}
 ]
