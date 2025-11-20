@@ -88,7 +88,7 @@ const Whychoose = ({discoverMore = true}) => {
         <div className="max-w-2xl m-auto px-4 xl:px-0">
           <SectionTitle
             text="WHY CHOOSE DR JEROME?"
-            className="uppercase text-white sf-inter-heading text-center text-3xl md:text-5xl font-bold pb-2"
+            className="uppercase text-white sf-inter-heading text-center text-2xl md:text-4xl font-bold pb-2"
           />
           <AnimatedTitle
             title="PROVEN RESULTS. GLOBAL IMPACT"

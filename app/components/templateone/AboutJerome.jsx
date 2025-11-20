@@ -14,7 +14,7 @@ export default function AboutJerome({ page }) {
         <div className="max-w-2xl m-auto">
           <SectionTitle
             text={page.aboutTitle || ''}
-            className="uppercase text-white sf-inter-heading text-center text-3xl md:text-5xl font-bold pb-2"
+            className="uppercase text-white sf-inter-heading text-center text-2xl md:text-4xl font-bold pb-2"
           />
           <AnimatedTitle
             title={page.aboutSubtitle || ''}

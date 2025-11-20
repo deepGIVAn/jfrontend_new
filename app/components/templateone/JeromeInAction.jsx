@@ -23,7 +23,7 @@ const JeromeInAction = () => {
 				<div className="max-w-5xl 2xl:max-w-6xl m-auto px-4 xl:px-0">
 					<SectionTitleH4
 						text="WATCH DR JEROME joseph IN ACTION"
-						className="uppercase text-white sf-inter-heading text-center text-3xl md:text-5xl font-bold mb-4"
+						className="uppercase text-white sf-inter-heading text-center text-2xl md:text-4xl font-bold mb-4"
 					/>
 					<div className="text-sm md:text-lg text-white/60 font-medium text-center mb-6 md:mb-10">
 						Experience the energy, expertise, and impact of Dr. Jerome Joseph live. Check out his Showreel to see him in action as he transforms brands, inspires teams, and delivers compelling insights that shape the future of branding.

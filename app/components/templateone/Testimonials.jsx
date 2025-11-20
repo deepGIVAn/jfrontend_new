@@ -138,7 +138,7 @@ const Testimonials = ({ testimonials }) => {
 				<div className="max-w-4xl m-auto px-4 xl:px-0">
 					<SectionTitleH4
 						text="Testimonials"
-						className="uppercase text-white sf-inter-heading text-center text-3xl md:text-5xl font-bold pb-2"
+						className="uppercase text-white sf-inter-heading text-center text-2xl md:text-4xl font-bold pb-2"
 					/>
 					<AnimatedTitle
 						title="trusted by brands & leaders worldwide"

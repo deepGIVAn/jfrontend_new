@@ -4,8 +4,8 @@ import { IconPlayerPlayFilled } from "@tabler/icons-react";
 import { motion } from "framer-motion";
 import PopupOverlay from "../common/PopupOverlay";
 import { useLenis } from "../LenisProvider";
-import { Link } from "@remix-run/react";
-import { Routespath } from "../../lib/routes";
+// import { Link } from "@remix-run/react";
+// import { Routespath } from "../../lib/routes";
 
 export default function HeroSection({ page }) {
 		const [currentIndex, setCurrentIndex] = useState(1);
@@ -231,7 +231,7 @@ export default function HeroSection({ page }) {
 												scale: 0.9,
 												filter: "blur(10px)"
 											}}
-											className="uppercase heading-class sf-inter-heading text-start text-3xl md:text-4xl 2xl:text-5xl font-bold relative"
+											className="uppercase heading-class sf-inter-heading text-start text-2xl md:text-3xl xl:text-4xl font-bold relative"
 										>
 											{page?.heroTitle || ''}
 											<motion.div
@@ -245,7 +245,7 @@ export default function HeroSection({ page }) {
 	
 									<motion.div 
 										variants={itemVariants}
-										className="text-sm md:text-xl 2xl:text-2xl text-white/60 font-medium max-w-[62%]"
+										className="text-sm md:text-lg 2xl:text-xl text-white/60 font-medium max-w-[62%]"
 									>
 										{page?.heroSubtitle || ''}
 									</motion.div>
@@ -277,7 +277,7 @@ export default function HeroSection({ page }) {
 									<motion.div
 										whileHover={{ scale: 1.02 }}
 										transition={{ duration: 0.5 }}
-										className="relative xl:w-auto md:mt-20 h-full md:w-[20rem] xl:h-[65vh] w-full md:max-h-[36em] rounded-3xl overflow-hidden z-50 xl:right-[-3.8rem] my-12 md:my-0"
+										className="relative xl:w-auto md:mt-20 h-full md:min-w-[20rem] xl:h-[65vh] w-full md:max-h-[36em] rounded-3xl overflow-hidden z-50 xl:right-[-3.8rem] my-12 md:my-0"
 									>
 										<video
 											ref={nextVdRef}

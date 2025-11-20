@@ -63,7 +63,7 @@ const Faqs = ({ faqs, page }) => {
 				<div className="max-w-5xl 2xl:max-w-6xl m-auto">
 					<SectionTitle
 							text="Frequently Asked Questions (FAQs)"
-							className="uppercase text-white sf-inter-heading text-center text-3xl md:text-5xl font-bold mb-4"
+							className="uppercase text-white sf-inter-heading text-center text-2xl md:text-4xl font-bold mb-4"
 					/>
 					<AnimatedTitle
 						title="Answers to Your Most Common Queries"

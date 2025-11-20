@@ -1,6 +1,6 @@
 import Button from "../Button"
 import { useLenis } from "../LenisProvider";
-import SectionTitle from "../SectionTitle"
+// import SectionTitle from "../SectionTitle"
 
 export default function AboutKeyword({ page }) {
 	const lenis = useLenis();
