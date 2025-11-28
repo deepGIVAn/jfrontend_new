@@ -193,6 +193,11 @@ const DetailSide = ({course_slug}) => {
 					The Brand Playbook<br/>Course
 				</>
 			)}
+			{courseIndex == 4 && (
+				<>
+					Sales Mastery<br/>E-Learning Module
+				</>
+			)}
 			</div>
 			{courseIndex == 1 && (
 				<>
@@ -206,6 +211,13 @@ const DetailSide = ({course_slug}) => {
 					<div className="text-sm md:text-xl text-white/60 font-normal max-w-[40rem]">
 						<p>Get Ready for your Brand to Perform!</p>
 						<p>Filled with 20 powerful strategies and ideas this year and beyond!</p>
+					</div>
+				</>
+			)}
+			{courseIndex == 4 && (
+				<>
+					<div className="text-sm md:text-xl text-white/60 font-normal max-w-[40rem]">
+						<p>Sales Mastery Blueprint: A Complete 360° System to Become a Top 1% Sales Performer</p>
 					</div>
 				</>
 			)}
@@ -256,6 +268,24 @@ const DetailSide = ({course_slug}) => {
 							</div>
 							</>
 						)}
+						{courseIndex == 4 && (
+							<>
+							<div className="mb-20">
+									<div className="flex justify-between items-center mb-6">
+										<h2 className="text-xl font-bold">Course Description</h2>
+									</div>
+								<p className="text-white/60 mb-4">
+									The Sales Mastery Blueprint is a complete, end-to-end system designed for anyone who wants to sell smarter, close faster, and build a powerful personal brand that attracts opportunities. Whether you&apos;re a beginner or an experienced professional, this course gives you a structured roadmap covering goal setting, lead generation, social selling, personal branding, negotiation, AIpowered sales, and long-term client loyalty.
+								</p>
+								<p className="text-white/60 mb-4">
+									Built with real-world strategies, proven frameworks, and step-by-step execution plans, this program doesn&apos;t just teach you theory, it transforms the way you sell.
+								</p>
+								<p className="text-white/60">
+									You&apos;ll walk away with a complete sales blueprint you can implement immediately to close more deals, build deeper client relationships, and position yourself as a top 1% performer in your industry.
+								</p>
+							</div>
+							</>
+						)}
 						{courseIndex == 1 && (
 							<>
 								<div className="mb-20">
@@ -294,6 +324,28 @@ const DetailSide = ({course_slug}) => {
 													<div className='flex flex-col gap-1'>
 														<span className='font-medium opacity-85 me-1'>{step.subject}: </span>
 														<span className='opacity-60'>{step.description}</span>
+													</div>
+												</li>
+											))}
+										</ul>
+								</div>
+							</>
+						)}
+						{courseIndex == 4 && (
+							<>
+								<div className="mb-20">
+										<div className="flex justify-between items-center mb-6">
+											<h2 className="text-xl font-bold">What You&apos;ll Learn</h2>
+										</div>
+										<ul>
+											{whatYoullLearn2.map((step, index) => (
+												<li key={`list_tick2_${index}`} className='text-md flex gap-3 mb-3'>
+													<div>
+														<div className='h-1.5 w-1.5 bg-white rounded-full mt-2'></div>
+													</div>
+													<div className='flex flex-col gap-1'>
+														<span className='font-medium opacity-85 me-1'>{step.subject}</span>
+														{/* <span className='opacity-60'>{step.description}</span> */}
 													</div>
 												</li>
 											))}
@@ -346,24 +398,66 @@ const DetailSide = ({course_slug}) => {
 								<div className="flex justify-between items-center mb-6">
 									<h2 className="text-xl font-bold">This course includes:</h2>
 								</div>
-								<ul className="flex flex-col gap-3 text-white/60">
-									<li className="flex gap-2 items-center">
-										<IconClockHour3 size={20} className="text-[#A6B2EB]" />
-										Lifetime access
-									</li>
-									<li className="flex gap-2 items-center">
-										<IconFileDescription size={20} className="text-[#A6B2EB]" />
-										Free exercises file & downloadable resources
-									</li>
-									<li className="flex gap-2 items-center">
-										<IconDeviceDesktop size={20} className="text-[#A6B2EB]" />
-										Access on mobile , tablet and TV
-									</li>
-									<li className="flex gap-2 items-center">
-										<IconBrandParsinta size={20} className="text-[#A6B2EB]" />
-										100% online course
-									</li>
-								</ul>
+								{(courseIndex == 1 || courseIndex == 2 || courseIndex == 3) && (
+									<ul className="flex flex-col gap-3 text-white/60">
+										<li className="flex gap-2 items-center">
+											<IconClockHour3 size={20} className="text-[#A6B2EB]" />
+											Lifetime access and future updates
+										</li>
+										<li className="flex gap-2 items-center">
+											<IconFileDescription size={20} className="text-[#A6B2EB]" />
+											Free exercises file & downloadable resources
+										</li>
+										<li className="flex gap-2 items-center">
+											<IconDeviceDesktop size={20} className="text-[#A6B2EB]" />
+											Access on mobile , tablet and TV
+										</li>
+										<li className="flex gap-2 items-center">
+											<IconBrandParsinta size={20} className="text-[#A6B2EB]" />
+											100% online course
+										</li>   
+									</ul>
+								)}
+								{courseIndex == 4 && (
+									<ul className="flex flex-col gap-3 text-white/60">
+										<li className="flex gap-2 items-center">
+											<IconCircleCheckFilled className={`h-4 mt-[5px] transition-transform duration-300`}/>
+											10 chapters and 38 structured, easy-to-follow in-depth video modules.
+										</li>
+										<li className="flex gap-2 items-center">
+											<IconCircleCheckFilled className={`h-4 mt-[5px] transition-transform duration-300`}/>
+											Downloadable PDF playbooks.
+										</li>
+										<li className="flex gap-2 items-center">
+											<IconCircleCheckFilled className={`h-4 mt-[5px] transition-transform duration-300`}/>
+											Ready-to-use templates & scripts.
+										</li>
+										<li className="flex gap-2 items-center">
+											<IconCircleCheckFilled className={`h-4 mt-[5px] transition-transform duration-300`}/>
+											Worksheets, checklists & action plans.
+										</li>
+										<li className="flex gap-2 items-center">
+											<IconCircleCheckFilled className={`h-4 mt-[5px] transition-transform duration-300`}/>
+											A complete 30-day sales mastery program.
+										</li>
+										<li className="flex gap-2 items-center">
+											<IconCircleCheckFilled className={`h-4 mt-[5px] transition-transform duration-300`}/>
+											Real-world examples, case studies & frameworks.
+										</li>
+										<li className="flex gap-2 items-center">
+											<IconCircleCheckFilled className={`h-4 mt-[5px] transition-transform duration-300`}/>
+											Lifetime access and future updates.
+										</li>
+										<li className="flex gap-2 items-center">
+											<IconCircleCheckFilled className={`h-4 mt-[5px] transition-transform duration-300`}/>
+											Mobile & desktop friendly learning.
+										</li>
+										<li className="flex gap-2 items-center">
+											<IconCircleCheckFilled className={`h-4 mt-[5px] transition-transform duration-300`}/>
+											Certificate of Completion.
+										</li>
+									</ul>
+								)}
 						</div>
 						<div>
 						{courseIndex == 1 && 
@@ -471,6 +565,41 @@ const DetailSide = ({course_slug}) => {
 								</div>
 							</>
 						}
+						{courseIndex == 4 &&
+							<>
+								<div className="flex justify-between items-center mb-6">
+									<h2 className="text-xl font-bold">Syllabus</h2>
+								</div>
+								<p className="text-white/60 mb-6">10 chapters • 42 lectures • 2h 44m total length</p>
+								<div>
+									{CoursesData4.map((item, i)=>(
+										<div key={`coursesdata_${i}`} className={`p-4 md:p-6 px-4 border-gray-700 border-b border-l border-r ${i == 0 ? 'border-t rounded-t-xl':''} ${i == CoursesData1.length - 1 ? 'rounded-b-xl':''}`}>
+											<button
+												onClick={()=>toggleAccordion(`coursesdata_${i}`)}
+												className="w-full text-left flex justify-between items-center"
+											>
+												<div className="flex gap-3">
+													<IconChevronDown className={`min-w-7 max-w-7 text-white transition-transform duration-300 ${openIndices.includes(`coursesdata_${i}`) ? "rotate-180" : "rotate-0"}`} />
+													<p className="font-semibold">{item.module}</p>
+												</div>
+												<p className="text-white/60 text-end min-w-[70px]">{item.time}</p>
+											</button>
+											<div
+												className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${openIndices.includes(`coursesdata_${i}`) ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+											>
+												<div className="overflow-hidden">
+													{item?.synopsis && (
+														<div 
+															dangerouslySetInnerHTML={{ __html: item.synopsis }}
+														/>
+													)}
+												</div>
+											</div>
+										</div>
+									))}
+								</div>
+							</>
+						}
 						</div>
 					</>
 				)}
@@ -536,6 +665,39 @@ const whatYoullLearn = [
 	{
 		subject: "Branding is not just External, it has to be Internal" ,
 		description: "Branding is proven to be a key strategy in winning in the marketplace. However it is not just what you do on the outside but also how you create a branded culture from within."
+	},
+]
+
+const whatYoullLearn2 = [
+	{
+		subject: "Set clear sales goals using frameworks that actually work.",
+	},
+	{
+		subject: "Build a personal brand that attracts inbound opportunities.",
+	},
+	{
+		subject: "Master visibility through content, social selling & offline systems.",
+	},
+	{
+		subject: "Create a complete lead generation engine with 20+ proven strategies.",
+	},
+	{
+		subject: "Close more deals using psychology, objection-handling & negotiation.",
+	},
+	{
+		subject: "Track key revenue metrics and build a data-driven sales system.",
+	},
+	{
+		subject: "Use AI tools to speed up content, scoring, forecasting & follow-ups.",
+	},
+	{
+		subject: "Build long-term client loyalty and increase customer lifetime value.",
+	},
+	{
+		subject: "Follow a structured 30-day action plan to implement everything.",
+	},
+	{
+		subject: "Become a more confident, consistent, high-performing sales professional.",
 	},
 ]
 
@@ -1150,5 +1312,58 @@ const CoursesData3 = [
 		module: "Conclusion: Your Branding Masterplan",
 		synopsis: "<p class='pt-2 px-2 text-white/60 text-sm'>We've covered 88 plays in this comprehensive branding playbook. Now it's time to integrate these strategies into your own customized branding masterplan. In this conclusion, we'll help you prioritize which plays make the most sense for your specific business context, audience, and resources. We provide a framework for implementation, measuring results, and continuously refining your approach. Remember that effective branding is not about applying every strategy, but rather selecting and executing the right plays that align with your unique brand vision and business objectives.</p>",
 		time: "3 min",
+	},
+]
+
+const CoursesData4 = [
+	{
+		module: "Chapter 1: Goal Setting and Sales Foundations",
+		synopsis: "<p class='pt-2 px-2 text-white/60 text-sm'>Most people struggle with sales not because they lack talent, but because their goals are unclear, unrealistic, or not backed by a real plan. In this chapter, you’ll learn how top performers set goals, plan their targets, and reverse engineer success. You’ll also build a simple, personalized sales blueprint that becomes your foundation for the entire course.</p>",
+		time: "20 min",
+	},
+	{
+		module: "Chapter 2: Personal Branding – Becoming a Sales Magnet",
+		synopsis: "<p class='pt-2 px-2 text-white/60 text-sm'>This chapter teaches you how to turn your personal brand into a powerful sales asset that attracts opportunities even when you’re not selling. You’ll learn how trust, authority, and visibility work in the modern market, and why customers buy you before they buy the product. By the end, you’ll have a clear brand identity and a repeatable system to maintain it.</p>",
+		time: "21 min",
+	},
+	{
+		module: "Chapter 3: Visibility Mastery – Becoming Unignorable",
+		synopsis: "<p class='pt-2 px-2 text-white/60 text-sm'>Attention is the most valuable currency in today’s world. Here, you’ll learn how to grab and hold attention using the C4 Visibility Framework and proven content strategies. Whether online or offline, you’ll understand how to make your presence felt, build recognition, and create consistent visibility that leads to inbound leads.</p>",
+		time: "17 min",
+	},
+	{
+		module: "Chapter 4: Turning Attention Into Predictable Leads",
+		synopsis: "<p class='pt-2 px-2 text-white/60 text-sm'>Visibility means nothing without conversion. This chapter gives you the tools, frameworks, and systems to convert attention into high-quality leads. You’ll learn 14 essentials of lead generation, 20 proven strategies, and the execution process needed to create a predictable, scalable lead flow.</p>",
+		time: "15 min",
+	},
+	{
+		module: "Chapter 5: Lead Management & Follow-Up Mastery",
+		synopsis: "<p class='pt-2 px-2 text-white/60 text-sm'>Most deals are lost not because of low intent, but because of poor follow-up or weak conversation skills. This chapter covers the psychology of closing, powerful frameworks, objection handling, and the mindset of high-performing closers. You’ll gain clarity on how to guide conversations that convert.</p>",
+		time: "16 min",
+	},
+	{
+		module: "Chapter 6: Advanced Salesmanship & Closing Frameworks",
+		synopsis: "<p class='pt-2 px-2 text-white/60 text-sm'>This chapter goes deeper into high-level closing skills and emotional intelligence in sales. You’ll learn advanced triggers, influence techniques, and refined objection-handling strategies. These modules help you master complex conversations and build confidence in handling any sales situation.</p>",
+		time: "28 min",
+	},
+	{
+		module: "Chapter 7: Revenue Management & Growth Systems",
+		synopsis: "<p class='pt-2 px-2 text-white/60 text-sm'>Beyond closing deals, true sales mastery comes from understanding revenue, data, and longterm growth mechanics. This chapter teaches you how revenue actually flows in a business, the key metrics leaders track, and how to analyze performance using the ACES Framework. You’ll also learn how to avoid costly mistakes and manage key accounts strategically.</p>",
+		time: "19 min",
+	},
+	{
+		module: "Chapter 8: Sales Automation & AI-Driven Selling",
+		synopsis: "<p class='pt-2 px-2 text-white/60 text-sm'>The future of sales is AI-assisted, and this chapter shows you exactly how to use it. From AI scoring and forecasting to automation tools and AI agents, you’ll discover how to speed up your workflow and increase your sales efficiency. These tools help you do more in less time, and sell smarter.</p>",
+		time: "23 min",
+	},
+	{
+		module: "Chapter 9: Long-Term Client Relationships & Future-Proofing",
+		synopsis: "<p class='pt-2 px-2 text-white/60 text-sm'>In the modern market, loyalty equals revenue. This chapter shows you how to build loyal clients who buy repeatedly, refer others, and stay long-term. You’ll learn how to enhance customer experience, increase lifetime value, and build a sales strategy that remains relevant and profitable for years.</p>",
+		time: "26 min",
+	},
+	{
+		module: "Chapter 10: The 30-Day Sales Mastery Action Plan",
+		synopsis: "<p class='pt-2 px-2 text-white/60 text-sm'>This chapter turns the entire course into a clear, step-by-step 30-day roadmap. You’ll have weekly breakdowns, actionable tasks, and daily routines that help you implement everything you’ve learned. It’s designed to transform your sales performance within one month.</p>",
+		time: "30 min",
 	},
 ]

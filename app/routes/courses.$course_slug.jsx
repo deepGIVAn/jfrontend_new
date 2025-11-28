@@ -6,7 +6,8 @@ import { redirect } from "@remix-run/node";
 const VALID_COURSES = [
 	"the-linkedin-personal-branding-masterclass",
 	"global-brand-trends-mini-course",
-	"brand-playbook-course"
+	"brand-playbook-course",
+	"sales-mastery-e-learning-module",
 ];
 
 export async function loader({ params }) {
