@@ -111,7 +111,7 @@ export default function BlogDetailPage({blog, blogs}) {
 			<div className="bg-dark-100 min-h-screen pt-24">
 				{/* Blog Header */}
 				<div className="max-w-5xl mx-auto px-4 md:px-8 pt-12 pb-8">
-					<h1 className="text-3xl md:text-5xl font-bold text-white leading-tight"
+					<h1 className="text-3xl md:text-[40px] font-bold text-white leading-tight md:leading-[48px]"
 						style={headingShadowSecondStyle}
 					>
 						{blog.title}

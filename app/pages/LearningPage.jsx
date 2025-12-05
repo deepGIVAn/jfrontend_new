@@ -224,7 +224,7 @@ export default function LearningPage({active_product, user}) {
 											<h4 className="font-medium text-base">{section.title}</h4>
 										</div>
 										<div className="flex items-center gap-1">
-											<span className="text-xs">{section.completedvideos} / {section.totalvideos}</span>
+											<span className="text-xs min-w-10 text-end">{section.completedvideos} / {section.totalvideos}</span>
 											<span className="flex items-center">
 												{expandedSections[section.id] ? (
 													<svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 transition-transform duration-500 ease-in-out" fill="none" viewBox="0 0 24 24" stroke="currentColor">
