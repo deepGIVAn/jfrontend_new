@@ -6,7 +6,7 @@ import SectionTitle from "../SectionTitle"
 const Resources = [
 	{
 		image: '/images/download6.png',
-		resource: '/assets/Speaker-Intro-2021.pptx',
+		resource: '/assets/Speaker_Introduction.pdf',
 		title: 'Speaker introduction',
 		description:'A tailored introduction for Dr. Jerome Joseph to use during your event.',
 	},

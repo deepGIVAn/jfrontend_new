@@ -839,7 +839,7 @@ const BotResponse = ({ content, play0511, openPopup, name, email, syntaxStyle })
 		{ key: '{masterclass_ai_future_work}', text: 'Masterclass AI Future Work', path: `${Routespath.masterclasses}?masterclass=masterclass_ai_digital&chat=open` },
 	],
 	downloadResources: [
-		{ key: '{pdf_speaker_introduction}', text: 'Speaker introduction - PDF', path: `/assets/Speaker-Intro-2021.pptx` },
+		{ key: '{pdf_speaker_introduction}', text: 'Speaker introduction - PDF', path: `/assets/Speaker_Introduction.pdf` },
 		{ key: '{pdf_strategic_advisory_brochure}', text: 'Strategic Advisory Brochure - pdf', path: `/assets/strategic_advisory_brochure.pdf` },
 		{ key: '{pdf_keynote_brochure}', text: 'Keynote Brochure - pdf', path: `/assets/keynote_brochure.pdf` },
 		{ key: '{pdf_masterclass_brochure}', text: 'Masterclass Brochure - pdf', path: `/assets/masterclass_brochure.pdf` },
