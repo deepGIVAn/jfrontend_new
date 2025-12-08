@@ -40,7 +40,7 @@ const AboutHeroSection = () => {
 							Transforming Brands, <br/>Inspiring Champions
 						</h1>
 						<div className="text-sm md:text-xl text-white/60 font-normal max-w-[60rem]">
-							Global Brand Expert | Hall of Fame Speaker | Author of 9 Bestsellers
+							Global Brand Expert | Hall of Fame Speaker | Author of 12 Bestsellers
 						</div>
 						<div>
 							<Link to={`${Routespath.contact}`} prefetch="intent">
