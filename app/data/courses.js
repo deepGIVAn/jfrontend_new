@@ -23,12 +23,12 @@ export const CourseListData = [
 		lessons: 90,
 		slug: "brand-playbook-course",
 	},
-	// {
-	// 	_id: "692932c5211b8c19d4aad8b7",
-	// 	price: 100.00,
-	// 	title: "Sales Mastery E-Learning Module",
-	// 	imgSrc: "/images/course_image_sales.png",
-	// 	lessons: 10,
-	// 	slug: "sales-mastery-e-learning-module",
-	// }
+	{
+		_id: "692932c5211b8c19d4aad8b7",
+		price: 100.00,
+		title: "Sales Mastery E-Learning Module",
+		imgSrc: "/images/course_image_sales.png",
+		lessons: 10,
+		slug: "sales-mastery-e-learning-module",
+	}
 ]
