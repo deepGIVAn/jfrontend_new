@@ -9,7 +9,7 @@ COPY package*.json ./
 
 # Install dependencies
 # RUN npm install && npm cache clean --force
-RUN npm ci --no-audit --no-fund && npm cache clean --force
+RUN npm ci --no-audit --no-fund --force --legacy-peer-deps && npm cache clean --force
 
 # Copy app source
 COPY . .
