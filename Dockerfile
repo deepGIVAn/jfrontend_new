@@ -14,7 +14,7 @@ RUN npm install && npm cache clean --force
 COPY . .
 
 # Build the application
-RUN NODE_OPTIONS="--max-old-space-size=1024" npm run build
+RUN npm run build
 
 # Production stage
 FROM node:20-alpine
