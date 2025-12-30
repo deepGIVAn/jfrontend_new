@@ -4,10 +4,12 @@ import clsx from "clsx"
 import { inputFloatingClasses, labelFloatingClasses, isValidEmail, isValidName } from "../../lib/utils"
 import SectionTitle from "../SectionTitle"
 import { useState, useRef, useEffect } from "react";
+import { useNavigate } from "@remix-run/react";
 import { IconPaperclip, IconCheck } from '@tabler/icons-react'
 import { useContactService } from '../../services/contactService'
 
 const Enquiryform = ({ title = "Event enquiry form" }) => {
+    const navigate = useNavigate();
     const { createMeetingEnquiry } = useContactService();
     const recaptchaRef = useRef(null);
     const [ReCAPTCHA, setReCAPTCHA] = useState(null);
@@ -262,6 +264,11 @@ const Enquiryform = ({ title = "Event enquiry form" }) => {
             
                 // Trigger Google Ads conversion tracking
                 gtagReportConversion();
+
+                // Redirect to thank you page
+                setTimeout(() => {
+                    navigate('/thank-you');
+                }, 1500);
             } else {
                 setIsSubmitting(false);
                 setSubmitError('Failed to submit form. Please try again.');

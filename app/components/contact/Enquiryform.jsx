@@ -2,12 +2,14 @@ import 'react-phone-number-input/style.css'
 import SectionTitle from "../SectionTitle"
 import PhoneInput from 'react-phone-number-input'
 import { useState, useRef, useEffect } from 'react'
+import { useNavigate } from "@remix-run/react"
 import clsx from 'clsx'
 import { inputFloatingClasses, labelFloatingClasses, isValidEmail, isValidName } from '../../lib/utils'
 import { IconPaperclip, IconCheck } from '@tabler/icons-react'
 import { useContactService } from '../../services/contactService'
 
 const Enquiryform = () => {
+    const navigate = useNavigate();
     const { createContact } = useContactService();
     const recaptchaRef = useRef(null);
     const [ReCAPTCHA, setReCAPTCHA] = useState(null);
@@ -251,6 +253,11 @@ const Enquiryform = () => {
             
                 // Trigger Google Ads conversion tracking
                 gtagReportConversion();
+
+                // Redirect to thank you page
+                setTimeout(() => {
+                    navigate('/thank-you');
+                }, 1500);
             } else {
                 setIsSubmitting(false);
                 setSubmitError('Failed to submit form. Please try again.');
