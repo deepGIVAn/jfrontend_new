@@ -91,6 +91,16 @@ export const ResizableImage = Node.create<ResizableImageOptions>({
           }
         },
       },
+      align: {
+        default: 'left',
+        parseHTML: element => element.getAttribute('data-align') || 'left',
+        renderHTML: attributes => {
+          return {
+            'data-align': attributes.align,
+            class: `align-${attributes.align}`,
+          }
+        },
+      },
     }
   },
 

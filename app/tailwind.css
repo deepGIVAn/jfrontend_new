@@ -97,8 +97,10 @@ body {
 }
 
 .no-scrollbar {
-	-ms-overflow-style: none;  /* Hide scrollbar for IE and Edge */
-	scrollbar-width: none;  /* Hide scrollbar for Firefox */
+	-ms-overflow-style: none;
+	/* Hide scrollbar for IE and Edge */
+	scrollbar-width: none;
+	/* Hide scrollbar for Firefox */
 }
 
 [draggable] {
@@ -179,9 +181,7 @@ body {
 }
 
 #hs-floating-underline-input-phone {
-	@apply outline-0 py-4 px-0 block w-full bg-transparent border-t-transparent border-b-[1.5px] border-x-transparent border-white/60 text-sm focus:border-t-transparent focus:border-x-transparent focus:border-white/90 focus:ring-0 disabled:opacity-50 disabled:pointer-events-none
-	autofill:pt-6
-	autofill:pb-2;
+	@apply outline-0 py-4 px-0 block w-full bg-transparent border-t-transparent border-b-[1.5px] border-x-transparent border-white/60 text-sm focus:border-t-transparent focus:border-x-transparent focus:border-white/90 focus:ring-0 disabled:opacity-50 disabled:pointer-events-none autofill:pt-6 autofill:pb-2;
 }
 
 #phone {
@@ -189,10 +189,11 @@ body {
 }
 
 input[type="date"]::-webkit-calendar-picker-indicator {
-  display: none;
+	display: none;
 }
+
 input[type="date"]::-moz-calendar-picker-indicator {
-  display: none;
+	display: none;
 }
 
 .PhoneInputCountrySelect {
@@ -257,8 +258,15 @@ input[type="date"]::-moz-calendar-picker-indicator {
 }
 
 @keyframes fadeInOut {
-	0%, 100% { opacity: 0.5; }
-	50% { opacity: 1; }
+
+	0%,
+	100% {
+		opacity: 0.5;
+	}
+
+	50% {
+		opacity: 1;
+	}
 }
 
 .animate-fade {
@@ -277,18 +285,20 @@ input[type="date"]::-moz-calendar-picker-indicator {
 
 /* Hide scrollbar for tab navigation */
 .hide-scrollbar::-webkit-scrollbar {
-  display: none;
+	display: none;
 }
 
 .hide-scrollbar {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
+	-ms-overflow-style: none;
+	/* IE and Edge */
+	scrollbar-width: none;
+	/* Firefox */
 }
 
 .card-item {
 	will-change: transform, opacity;
 	transition: transform 400ms cubic-bezier(0.4, 0, 0.2, 1),
-				opacity 400ms cubic-bezier(0.4, 0, 0.2, 1);
+		opacity 400ms cubic-bezier(0.4, 0, 0.2, 1);
 	transform: translateX(0);
 	opacity: 1;
 }
@@ -335,11 +345,15 @@ input[type="date"]::-moz-calendar-picker-indicator {
 }
 
 @keyframes stretch {
-	0%, 40%, 100% {
-	  transform: scaleY(0.8);
+
+	0%,
+	40%,
+	100% {
+		transform: scaleY(0.8);
 	}
+
 	20% {
-	  transform: scaleY(1.8);
+		transform: scaleY(1.8);
 	}
 }
 
@@ -364,219 +378,285 @@ input[type="date"]::-moz-calendar-picker-indicator {
 } */
 
 .blog-content {
-  /* Paragraphs */
-  p {
-	@apply text-white text-lg leading-relaxed mb-4;
-  }
-  /* Headings */
-  h1 {
-	@apply text-2xl md:text-[32px] font-bold text-white mb-6 mt-8;
-  }
-  h2 {
-	@apply text-xl md:text-[28px] font-semibold text-white mb-4 mt-8 leading-tight md:leading-[36px];
-  }
-  h3 {
-	@apply text-[19px] md:text-2xl font-semibold text-white mb-3 mt-6;
-  }
-  h4 {
-	@apply text-lg md:text-xl font-semibold text-white mb-2 mt-4;
-  }
-  h5 {
-	@apply text-base font-semibold text-white mb-2 mt-3;
-  }
-  h6 {
-	@apply text-sm font-semibold text-white mb-2 mt-2;
-  }
-  /* Lists */
-  ul {
-	@apply list-disc list-inside mb-2 pl-6 text-white;
-	padding-left: 1.5rem;
-  }
-  ol {
-	@apply list-decimal list-inside mb-2 pl-6 text-white;
-	padding-left: 1.5rem;
-  }
-  li {
-	@apply text-white leading-relaxed;
-	margin-bottom: 0.25rem;
-	margin-top: 0;
-	list-style-position: inside;
-  }
-  ul > li, ol > li {
-	@apply mt-0;
-  }
-  /* Remove margin from p inside li to avoid double spacing and empty bullets */
-  li > p {
-	@apply mb-0 inline;
-	display: inline;
-  }
-  /* Blockquotes */
-  blockquote {
-	@apply border-l-4 border-blue-400 bg-white/10 px-6 py-3 my-6 italic text-white rounded-r-lg;
-  }
-  /* Code blocks */
-  pre {
-	@apply bg-gray-800 text-white rounded-lg p-4 overflow-x-auto mb-4 text-sm;
-  }
-  code {
-	@apply bg-gray-700 text-pink-300 rounded px-1 py-0.5 font-mono text-sm;
-  }
-  pre code {
-	@apply bg-transparent text-white px-0 py-0;
-  }
-  /* Images */
-  img {
-	@apply max-w-full h-auto rounded-lg shadow mb-4 mt-2;
-	border: 1px solid #222;
-	background: #18181b;
-  }
-  /* Tables */
-  table {
-	@apply w-full border-collapse my-6 text-left text-white;
-  }
-  th, td {
-	@apply border border-gray-700 px-4 py-2;
-  }
-  th {
-	@apply bg-gray-800 font-semibold text-white;
-  }
-  tr:nth-child(even) {
-	@apply bg-gray-900;
-  }
-  /* Horizontal Rule */
-  hr {
-	@apply border-t-2 border-gray-700 my-8;
-  }
-  /* Links */
-  a {
-	@apply text-blue-400 hover:text-blue-300 transition-colors duration-200;
-  }
-  /* Strong & Emphasis */
-  strong {
-	@apply font-bold text-white;
-  }
-  em {
-	@apply italic text-white/90;
-  }
-  /* Inline Quotes */
-  q {
-	@apply italic text-white/70;
-  }
-  /* Figure & Figcaption */
-  figure {
-	@apply my-6;
-  }
-  figcaption {
-	@apply text-sm text-white/60 mt-2 text-center;
-  }
-  /* Remove bottom margin from last child */
-  > *:last-child {
-	@apply mb-0;
-  }
+
+	/* Paragraphs */
+	p {
+		@apply text-white text-lg leading-relaxed mb-4;
+	}
+
+	/* Headings */
+	h1 {
+		@apply text-2xl md:text-[32px] font-bold text-white mb-6 mt-8;
+	}
+
+	h2 {
+		@apply text-xl md:text-[28px] font-semibold text-white mb-4 mt-8 leading-tight md:leading-[36px];
+	}
+
+	h3 {
+		@apply text-[19px] md:text-2xl font-semibold text-white mb-3 mt-6;
+	}
+
+	h4 {
+		@apply text-lg md:text-xl font-semibold text-white mb-2 mt-4;
+	}
+
+	h5 {
+		@apply text-base font-semibold text-white mb-2 mt-3;
+	}
+
+	h6 {
+		@apply text-sm font-semibold text-white mb-2 mt-2;
+	}
+
+	/* Lists */
+	ul {
+		@apply list-disc list-inside mb-2 pl-6 text-white;
+		padding-left: 1.5rem;
+	}
+
+	ol {
+		@apply list-decimal list-inside mb-2 pl-6 text-white;
+		padding-left: 1.5rem;
+	}
+
+	li {
+		@apply text-white leading-relaxed;
+		margin-bottom: 0.25rem;
+		margin-top: 0;
+		list-style-position: inside;
+	}
+
+	ul>li,
+	ol>li {
+		@apply mt-0;
+	}
+
+	/* Remove margin from p inside li to avoid double spacing and empty bullets */
+	li>p {
+		@apply mb-0 inline;
+		display: inline;
+	}
+
+	/* Blockquotes */
+	blockquote {
+		@apply border-l-4 border-blue-400 bg-white/10 px-6 py-3 my-6 italic text-white rounded-r-lg;
+	}
+
+	/* Code blocks */
+	pre {
+		@apply bg-gray-800 text-white rounded-lg p-4 overflow-x-auto mb-4 text-sm;
+	}
+
+	code {
+		@apply bg-gray-700 text-pink-300 rounded px-1 py-0.5 font-mono text-sm;
+	}
+
+	pre code {
+		@apply bg-transparent text-white px-0 py-0;
+	}
+
+	/* Images */
+	img {
+		@apply max-w-full h-auto rounded-lg shadow mb-4 mt-2;
+		border: 1px solid #222;
+		background: #18181b;
+	}
+
+	.align-left {
+		@apply text-left;
+
+		img {
+			@apply ml-0 mr-auto;
+		}
+	}
+
+	.align-center {
+		@apply text-center;
+
+		img {
+			@apply mx-auto;
+		}
+	}
+
+	.align-right {
+		@apply text-right;
+
+		img {
+			@apply ml-auto mr-0;
+		}
+	}
+
+	/* Tables */
+	table {
+		@apply w-full border-collapse my-6 text-left text-white;
+	}
+
+	th,
+	td {
+		@apply border border-gray-700 px-4 py-2;
+	}
+
+	th {
+		@apply bg-gray-800 font-semibold text-white;
+	}
+
+	tr:nth-child(even) {
+		@apply bg-gray-900;
+	}
+
+	/* Horizontal Rule */
+	hr {
+		@apply border-t-2 border-gray-700 my-8;
+	}
+
+	/* Links */
+	a {
+		@apply text-blue-400 hover:text-blue-300 transition-colors duration-200;
+	}
+
+	/* Strong & Emphasis */
+	strong {
+		@apply font-bold text-white;
+	}
+
+	em {
+		@apply italic text-white/90;
+	}
+
+	/* Inline Quotes */
+	q {
+		@apply italic text-white/70;
+	}
+
+	/* Figure & Figcaption */
+	figure {
+		@apply my-6;
+	}
+
+	figcaption {
+		@apply text-sm text-white/60 mt-2 text-center;
+	}
+
+	/* Remove bottom margin from last child */
+	>*:last-child {
+		@apply mb-0;
+	}
 }
 
 .markdown-content {
-  /* Base styling to prevent overrides */
-  color: inherit;
-  font-size: inherit;
-  line-height: inherit;
-  
-  /* Preserve spacing and ensure consistent rendering */
-  p {
-    @apply mb-2;
-    color: inherit;
-  }
-  
-  /* Headings with proper hierarchy */
-  h1 {
-    @apply text-lg font-bold mb-3 mt-4 text-white;
-  }
-  h2 {
-    @apply text-base font-semibold mb-2 mt-3 text-white;
-  }
-  h3 {
-    @apply text-sm font-medium mb-2 mt-2 text-white;
-  }
-  h4, h5, h6 {
-    @apply text-sm font-medium mb-1 mt-2 text-gray-200;
-  }
-  
-  /* Lists with proper spacing */
-  ul {
-    @apply list-disc ml-4 mb-2 space-y-1;
-    color: inherit;
-  }
-  ol {
-    @apply list-decimal ml-4 mb-2 space-y-1;
-    color: inherit;
-  }
-  li {
-    @apply mb-0.5;
-    color: inherit;
-  }
-  
-  /* Emphasis elements */
-  strong {
-    @apply font-semibold text-white;
-  }
-  em {
-    @apply italic text-gray-200;
-  }
-  
-  /* Code styling */
-  code {
-    @apply bg-gray-800 text-gray-100 px-1 py-0.5 rounded text-xs;
-  }
-  
-  /* Blockquotes */
-  blockquote {
-    @apply border-l-4 border-blue-400 pl-4 italic my-2 text-gray-300 bg-gray-800/30 py-2 rounded-r;
-  }
-  
-  /* Links */
-  a {
-    @apply text-blue-400 hover:text-blue-300 underline hover:no-underline transition-colors;
-  }
-  
-  /* Tables */
-  table {
-    @apply w-full border-collapse my-2 text-sm;
-    color: inherit;
-  }
-  th, td {
-    @apply border border-gray-600 px-2 py-1 text-xs;
-    color: inherit;
-  }
-  th {
-    @apply bg-gray-800 font-medium;
-  }
-  
-  /* Preserve custom elements and attributes */
-  > * {
-    color: inherit;
-  }
-  
-  /* Remove bottom margin from last element */
-  > *:last-child {
-    @apply mb-0;
-  }
+	/* Base styling to prevent overrides */
+	color: inherit;
+	font-size: inherit;
+	line-height: inherit;
+
+	/* Preserve spacing and ensure consistent rendering */
+	p {
+		@apply mb-2;
+		color: inherit;
+	}
+
+	/* Headings with proper hierarchy */
+	h1 {
+		@apply text-lg font-bold mb-3 mt-4 text-white;
+	}
+
+	h2 {
+		@apply text-base font-semibold mb-2 mt-3 text-white;
+	}
+
+	h3 {
+		@apply text-sm font-medium mb-2 mt-2 text-white;
+	}
+
+	h4,
+	h5,
+	h6 {
+		@apply text-sm font-medium mb-1 mt-2 text-gray-200;
+	}
+
+	/* Lists with proper spacing */
+	ul {
+		@apply list-disc ml-4 mb-2 space-y-1;
+		color: inherit;
+	}
+
+	ol {
+		@apply list-decimal ml-4 mb-2 space-y-1;
+		color: inherit;
+	}
+
+	li {
+		@apply mb-0.5;
+		color: inherit;
+	}
+
+	/* Emphasis elements */
+	strong {
+		@apply font-semibold text-white;
+	}
+
+	em {
+		@apply italic text-gray-200;
+	}
+
+	/* Code styling */
+	code {
+		@apply bg-gray-800 text-gray-100 px-1 py-0.5 rounded text-xs;
+	}
+
+	/* Blockquotes */
+	blockquote {
+		@apply border-l-4 border-blue-400 pl-4 italic my-2 text-gray-300 bg-gray-800/30 py-2 rounded-r;
+	}
+
+	/* Links */
+	a {
+		@apply text-blue-400 hover:text-blue-300 underline hover:no-underline transition-colors;
+	}
+
+	/* Tables */
+	table {
+		@apply w-full border-collapse my-2 text-sm;
+		color: inherit;
+	}
+
+	th,
+	td {
+		@apply border border-gray-600 px-2 py-1 text-xs;
+		color: inherit;
+	}
+
+	th {
+		@apply bg-gray-800 font-medium;
+	}
+
+	/* Preserve custom elements and attributes */
+	>* {
+		color: inherit;
+	}
+
+	/* Remove bottom margin from last element */
+	>*:last-child {
+		@apply mb-0;
+	}
 }
 
 .keywords-content {
 	h2 {
 		@apply heading-class uppercase text-white sf-inter-heading text-center text-2xl md:text-4xl font-bold mb-4;
 		text-shadow: 0px -3.8px 33px rgba(255, 255, 255, 0.2),
-		0px -0.8px 18px rgba(255, 90, 0, 0.05),
-		0px 0.8px 18px rgba(0, 87, 255, 0.05);
+			0px -0.8px 18px rgba(255, 90, 0, 0.05),
+			0px 0.8px 18px rgba(0, 87, 255, 0.05);
 	}
-	
+
 	h3 {
 		@apply heading-class uppercase text-white sf-inter-heading text-center text-xl md:text-3xl font-bold mb-4;
 		text-shadow: 0px -3.8px 33px rgba(255, 255, 255, 0.2),
-		0px -0.8px 18px rgba(255, 90, 0, 0.05),
-		0px 0.8px 18px rgba(0, 87, 255, 0.05);
+			0px -0.8px 18px rgba(255, 90, 0, 0.05),
+			0px 0.8px 18px rgba(0, 87, 255, 0.05);
 	}
-	
+
 	p {
 		@apply text-sm md:text-lg text-white/60 font-medium text-center mb-8 md:mb-14;
 	}
@@ -585,20 +665,25 @@ input[type="date"]::-moz-calendar-picker-indicator {
 	ul {
 		@apply list-disc ml-4 mb-2 space-y-1;
 		color: inherit;
+
 		p {
 			@apply mb-0 text-white/60 text-start;
 		}
 	}
+
 	ol {
 		@apply list-decimal ml-4 mb-2 space-y-1;
 		color: inherit;
+
 		p {
 			@apply mb-0 text-white/60 text-start;
 		}
 	}
+
 	li {
 		@apply mb-0.5;
 		color: inherit;
+
 		p {
 			@apply mb-0 text-white/60 text-start;
 		}

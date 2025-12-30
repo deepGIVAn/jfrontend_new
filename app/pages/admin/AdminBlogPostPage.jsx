@@ -51,7 +51,7 @@ export default function AdminBlogPostPage({ blog = null }) {
 	};
 
 const handleSubmit = async (e) => {
-	e.preventDefault();
+	if (e) e.preventDefault();
 	setFormError("");
 	setSuccessMessage("");
 	const error = validateForm();
@@ -108,7 +108,7 @@ const handleSubmit = async (e) => {
 			{istoEdit ? "Update and republish this blog post." : "Create and publish a new blog post for your site."}
 			</p>
 
-	<form onSubmit={handleSubmit} className="space-y-6" noValidate>
+	<form className="space-y-6" noValidate>
 		{/* Success Message */}
 		{successMessage && (
 			<div className="bg-green-100 border border-green-400 text-green-700 text-sm px-4 py-2 rounded mb-2">
@@ -266,7 +266,8 @@ const handleSubmit = async (e) => {
 		{/* Submit Button */}
 		<div className="pt-4">
 			<button
-			type="submit"
+			type="button"
+			onClick={handleSubmit}
 			className={clsx(
 				"w-full py-3 px-6 font-semibold rounded-lg shadow transition-colors text-md flex items-center justify-center gap-2",
 				isSubmitting ? "bg-blue-300 cursor-not-allowed" : "bg-blue-500 hover:bg-blue-700 text-white"

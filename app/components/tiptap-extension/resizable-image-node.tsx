@@ -185,8 +185,14 @@ export const ResizableImageNode: React.FC<NodeViewProps> = ({
     setEditWidth('')
   }, [])
 
+  const setAlign = useCallback((alignment: 'left' | 'center' | 'right') => {
+    updateAttributes({ align: alignment })
+  }, [updateAttributes])
+
   return (
-    <NodeViewWrapper className={`resizable-image-wrapper ${selected ? 'selected' : ''}`}>
+    <NodeViewWrapper 
+      className={`resizable-image-wrapper ${selected ? 'selected' : ''} align-${node.attrs.align || 'left'}`}
+    >
       <div className="resizable-image-container">
         <img
           ref={imageRef}
@@ -211,7 +217,43 @@ export const ResizableImageNode: React.FC<NodeViewProps> = ({
             ))}
             
             <div className="image-toolbar">
+              <div className="align-buttons">
+                <button 
+                  type="button"
+                  className={`toolbar-btn ${node.attrs.align === 'left' ? 'active' : ''}`}
+                  onClick={() => setAlign('left')}
+                  title="Align Left"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M21 6H3M15 12H3M17 18H3" />
+                  </svg>
+                </button>
+                <button 
+                  type="button"
+                  className={`toolbar-btn ${node.attrs.align === 'center' ? 'active' : ''}`}
+                  onClick={() => setAlign('center')}
+                  title="Align Center"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M18 6H6M21 12H3M18 18H6" />
+                  </svg>
+                </button>
+                <button 
+                  type="button"
+                  className={`toolbar-btn ${node.attrs.align === 'right' ? 'active' : ''}`}
+                  onClick={() => setAlign('right')}
+                  title="Align Right"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M21 6H3M21 12H9M21 18H7" />
+                  </svg>
+                </button>
+              </div>
+
+              <div className="toolbar-separator" />
+
               <button 
+                type="button"
                 className="reset-size-btn"
                 onClick={resetSize}
                 title="Reset to original size"
@@ -225,6 +267,7 @@ export const ResizableImageNode: React.FC<NodeViewProps> = ({
               {!isEditingDimensions ? (
                 <>
                   <button 
+                    type="button"
                     className="edit-dimensions-btn"
                     onClick={startEditingDimensions}
                     title="Edit dimensions"
@@ -260,6 +303,7 @@ export const ResizableImageNode: React.FC<NodeViewProps> = ({
                       : height || '---'}
                   </span>
                   <button 
+                    type="button"
                     className="apply-btn"
                     onClick={applyDimensions}
                     title="Apply dimensions"
