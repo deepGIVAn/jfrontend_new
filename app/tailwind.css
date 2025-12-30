@@ -458,31 +458,19 @@ input[type="date"]::-moz-calendar-picker-indicator {
 
 	/* Images */
 	img {
-		@apply max-w-full h-auto rounded-lg shadow mb-4 mt-2;
+		@apply max-w-full h-auto rounded-lg shadow mb-4 mt-2 block;
 		border: 1px solid #222;
 		background: #18181b;
-	}
 
-	.align-left {
-		@apply text-left;
-
-		img {
+		&.align-left {
 			@apply ml-0 mr-auto;
 		}
-	}
 
-	.align-center {
-		@apply text-center;
-
-		img {
+		&.align-center {
 			@apply mx-auto;
 		}
-	}
 
-	.align-right {
-		@apply text-right;
-
-		img {
+		&.align-right {
 			@apply ml-auto mr-0;
 		}
 	}

@@ -155,7 +155,7 @@ export default function BlogDetailPage({blog, blogs}) {
 
 				<div className="max-w-5xl mx-auto">
 					{/* Blog Content */}
-					<div className="max-w-4xl px-4 md:px-8 pb-24 text-white blog-content">
+					<div className="px-4 md:px-8 pb-24 text-white blog-content">
 						<div dangerouslySetInnerHTML={{ __html: blog?.content }} />
 						{/* {blog.content.map((section, index) => (
 							<div key={index} className="mb-8">
