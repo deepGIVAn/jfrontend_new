@@ -256,7 +256,7 @@ export default function HeroSection({ page }) {
 									>
 										<Button text="Schedule a Call" size="large" onClick={gotoContact} />
 										<a href={`https://web.whatsapp.com/send?phone=+6592716973&text=${encodeURIComponent(page?.heroTitle || '')}`} target='_blank' rel="noreferrer" className=""><Button text="WhatsApp Inquiry" size="large" /></a>
-										<a href={`mailto:jerome@jeromejoseph.com?subject=${encodeURIComponent(page?.heroTitle || '')}`} target='_blank' rel="noreferrer" className="text-[#8DC8FF]"><Button text="Email Us" size="large" /></a>
+										<a href={`https://mail.google.com/mail/?view=cm&fs=1&to=jerome@jeromejoseph.com&su=${encodeURIComponent(page?.heroTitle || '')}`} target='_blank' rel="noreferrer" className="text-[#8DC8FF]"><Button text="Email Us" size="large" /></a>
 									</motion.div>
 								</motion.div>
 								<motion.div
