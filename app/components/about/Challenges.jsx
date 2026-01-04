@@ -144,6 +144,7 @@ const Challenges = () => {
                   key={index}
                   src={challenge.image}
                   alt={challenge.title}
+                  title={challenge.title}
                   className="challenge-image absolute inset-0 w-full h-full object-contain"
                   style={{ 
                     opacity: index === 0 ? 1 : 0,
@@ -154,6 +155,7 @@ const Challenges = () => {
               ))}
             </div>
           </div>
+
 
           {/* Right Column - Table Structure */}
           <div className="md:w-[40%] w-[100%]">
