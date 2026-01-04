@@ -51,7 +51,7 @@ export default function OurCourses() {
 						</div>
 						</div>
 						<div className="w-full md:w-2/5 md:flex-shrink-0 flex justify-center items-center py-4">
-							<img src={Course.imgSrc} alt="" className="h-[175px] md:h-[260px] m-auto rounded-xl" />
+							<img src={Course.imgSrc} alt={Course.title} title={Course.title} className="h-[175px] md:h-[260px] m-auto rounded-xl" />
 						</div>
 					</div>
 				</div>
