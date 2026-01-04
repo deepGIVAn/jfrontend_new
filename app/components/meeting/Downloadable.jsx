@@ -58,7 +58,7 @@ const Downloadable = () => {
 					{Resources.map((item, index)=>(
 						<div className="relative overflow-hidden rounded-2xl md:rounded-3xl" key={`res_${index}`}>
 						<div className="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-80"></div>
-						<img src={item.image} alt="" className="w-full h-full object-cover" />
+						<img src={item.image} alt={item.title} title={item.title} className="w-full h-full object-cover" />
 						<div className="absolute p-6 top-0 right-0">
 							{item.resource ?
 								<>
