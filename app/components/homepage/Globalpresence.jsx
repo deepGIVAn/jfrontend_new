@@ -187,8 +187,8 @@ const Globalpresence = () => {
           <div className="relative w-full" ref={mapRef}>
             <img
               src="/svg/Vector.avif"
-              alt="Jerome Joseph Global Presence - Speaking Engagements"
-              title="Jerome Joseph Global Presence - Speaking Engagements"
+              alt="Dr Jerome Joseph Global Speaking Presence - 40 Countries Live, 60 Virtually"
+              title="Dr Jerome Joseph Global Speaking Presence - 40 Countries Live, 60 Virtually"
               className="w-full"
             />
 
@@ -391,7 +391,7 @@ const Globalpresence = () => {
           </div>
         </div>
       </div>
-      <img src="/images/global_right.avif" alt="Global Keynote Speaker Asia" title="Global Keynote Speaker Asia" className="absolute right-0 -top-1 z-0" />
+      <img src="/images/global_right.avif" alt="Dr Jerome Joseph - Global Keynote Speaker Singapore and Asia" title="Dr Jerome Joseph - Global Keynote Speaker Singapore and Asia" className="absolute right-0 -top-1 z-0" />
       <div className="absolute left-[-80rem] top-[-60rem] w-full z-0">
         <div className="relative w-[2457.377px] h-[1377.571px] rotate-[16.489deg] flex-shrink-0 opacity-10">
         </div>

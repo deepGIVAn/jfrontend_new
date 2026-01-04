@@ -32,7 +32,7 @@ const JeromeInAction = () => {
 				<div className="pt-[1rem] md:pt-[2rem] px-4 xl:px-0">
 					<div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
 						<BorderWrapper>
-							<img src="/images/jerome_action_one.jpg" alt="Dr Jerome Joseph Showreel - Keynote Speaker Singapore" title="Dr Jerome Joseph Showreel - Keynote Speaker Singapore" className="h-full w-full rounded-lg md:rounded-xl object-cover" />
+							<img src="/images/jerome_action_one.jpg" alt="Dr Jerome Joseph Showreel - #2 Global Brand Guru and Hall of Fame Speaker" title="Dr Jerome Joseph Showreel - #2 Global Brand Guru and Hall of Fame Speaker" className="h-full w-full rounded-lg md:rounded-xl object-cover" />
 							<div className="absolute top-[50%] left-[50%] transform translate-x-[-50%] translate-y-[-50%]">
 								<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-4 md:p-5" onClick={()=>openPopup('https://www.backend.jeromejoseph.com/uploads/reels/DR._JEROME_JOSEPH_SHOWREEL_20231_f8igp4.mp4')} >
 									<IconPlayerPlayFilled className="text-black hidden md:block" size={24} />
@@ -43,7 +43,7 @@ const JeromeInAction = () => {
 						<div className="grid grid-cols-2 gap-4 md:gap-8">
 							<div className="relative group">
 								<BorderWrapper>
-									<img src="/images/reels/tesla_car.jpg" alt="Jerome Joseph - AI Strategy Insights" title="Jerome Joseph - AI Strategy Insights" className="h-full w-full rounded-lg md:rounded-xl object-cover" />
+									<img src="/images/reels/tesla_car.jpg" alt="Dr Jerome Joseph - AI Strategy and Digital Branding Insights" title="Dr Jerome Joseph - AI Strategy and Digital Branding Insights" className="h-full w-full rounded-lg md:rounded-xl object-cover" />
 									<div className="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] z-50">
 										<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-2 md:p-3  transition-all duration-300 ease-in-out opacity-0 transform group-hover:opacity-100 translate-y-2 group-hover:translate-y-0" onClick={()=>openPopup('/videos/tesla_car.mp4')} >
 											<IconPlayerPlayFilled className="text-black hidden md:block" size={20} />
@@ -54,7 +54,7 @@ const JeromeInAction = () => {
 							</div>
 							<div className="relative group">
 								<BorderWrapper>
-									<img src="/images/reels/future_self.jpg" alt="Jerome Joseph - Personal Branding Workshop" title="Jerome Joseph - Personal Branding Workshop" className="h-full w-full rounded-lg md:rounded-xl object-cover" />
+									<img src="/images/reels/future_self.jpg" alt="Dr Jerome Joseph - Personal Branding Coaching and Workshops" title="Dr Jerome Joseph - Personal Branding Coaching and Workshops" className="h-full w-full rounded-lg md:rounded-xl object-cover" />
 									<div className="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] z-50">
 										<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-2 md:p-3  transition-all duration-300 ease-in-out opacity-0 transform group-hover:opacity-100 translate-y-2 group-hover:translate-y-0" onClick={()=>openPopup('/videos/future_self.mp4')} >
 											<IconPlayerPlayFilled className="text-black hidden md:block" size={20} />
@@ -65,7 +65,7 @@ const JeromeInAction = () => {
 							</div>
 							<div className="relative group">
 								<BorderWrapper>
-									<img src="/images/reels/disney_story.jpg" alt="Jerome Joseph - Storytelling and Branding" title="Jerome Joseph - Storytelling and Branding" className="h-full w-full rounded-lg md:rounded-xl object-cover" />
+									<img src="/images/reels/disney_story.jpg" alt="Dr Jerome Joseph - Master Storytelling and Brand Strategy" title="Dr Jerome Joseph - Master Storytelling and Brand Strategy" className="h-full w-full rounded-lg md:rounded-xl object-cover" />
 									<div className="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] z-50">
 										<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-2 md:p-3  transition-all duration-300 ease-in-out opacity-0 transform group-hover:opacity-100 translate-y-2 group-hover:translate-y-0" onClick={()=>openPopup('/videos/disney_story.mp4')} >
 											<IconPlayerPlayFilled className="text-black hidden md:block" size={20} />
@@ -76,7 +76,7 @@ const JeromeInAction = () => {
 							</div>
 							<div className="relative group">
 								<BorderWrapper>
-									<img src="/images/reels/chatgpt_wife.jpg" alt="Jerome Joseph - AI Innovation Speaker" title="Jerome Joseph - AI Innovation Speaker" className="h-full w-full rounded-lg md:rounded-xl object-cover" />
+									<img src="/images/reels/chatgpt_wife.jpg" alt="Dr Jerome Joseph - Leading AI Innovation and Branding Speaker" title="Dr Jerome Joseph - Leading AI Innovation and Branding Speaker" className="h-full w-full rounded-lg md:rounded-xl object-cover" />
 									<div className="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] z-50">
 										<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-2 md:p-3  transition-all duration-300 ease-in-out opacity-0 transform group-hover:opacity-100 translate-y-2 group-hover:translate-y-0" onClick={()=>openPopup('/videos/chatgpt_wife.mp4')} >
 											<IconPlayerPlayFilled className="text-black hidden md:block" size={20} />

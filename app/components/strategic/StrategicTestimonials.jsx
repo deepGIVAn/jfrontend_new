@@ -168,7 +168,7 @@ const StrategicTestimonials = ({ testimonials }) => {
           </a>
         </div>
       </div>
-      <img src="/images/ecc.avif" alt="Strategic Advisory Testimonials Decor" title="Strategic Advisory Testimonials Decor" className="absolute -top-96 left-0 -z-1" />
+      <img src="/images/ecc.avif" alt="Dr Jerome Joseph Strategic Advisory - Client Testimonials and Success Stories" title="Dr Jerome Joseph Strategic Advisory - Client Testimonials and Success Stories" className="absolute -top-96 left-0 -z-1" />
     </div>
   );
 };

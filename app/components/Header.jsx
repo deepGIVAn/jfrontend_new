@@ -172,8 +172,8 @@ export default function Header({user, profile, setProfile}) {
                 <img 
                   className="w-[120px] lg:w-[144px] transition-all duration-500 ease-in-out" 
                   src={isLogoHovered ? "/images/logo_glow.png" : "/images/logo.avif"} 
-                  alt="Jerome Joseph - Global Keynote Speaker in Singapore" 
-                  title="Jerome Joseph - Global Keynote Speaker in Singapore" 
+                  alt="Dr Jerome Joseph - Global Brand Guru and Hall of Fame Speaker" 
+                  title="Dr Jerome Joseph - Global Brand Guru and Hall of Fame Speaker" 
                 />
               </Link>
             </div>
@@ -648,22 +648,22 @@ const navItems = [
 const knowledgeHubItems = [
   {
     title:"Books",
-    icon: <img src="/svg/books.svg" alt="Books Icon" title="Books Icon" className="w-10 h-10" />,
+    icon: <img src="/svg/books.svg" alt="Dr Jerome Joseph Branding Books" title="Dr Jerome Joseph Branding Books" className="w-10 h-10" />,
     link: Routespath.books
   },
   {
     title:"Blogs",
-    icon: <img src="/svg/masterclass.svg" alt="Blogs Icon" title="Blogs Icon" className="w-10 h-10" />,
+    icon: <img src="/svg/masterclass.svg" alt="Dr Jerome Joseph Branding Blogs" title="Dr Jerome Joseph Branding Blogs" className="w-10 h-10" />,
     link: Routespath.blogs
   },
   {
     title:"Podcasts",
-    icon: <img src="/svg/lsicon_microphone-filled.svg" alt="Podcasts Icon" title="Podcasts Icon" className="w-10 h-10" />,
+    icon: <img src="/svg/lsicon_microphone-filled.svg" alt="Dr Jerome Joseph Podcasts" title="Dr Jerome Joseph Podcasts" className="w-10 h-10" />,
     link: Routespath.podcasts
   },
   {
     title:"Videos",
-    icon: <img src="/svg/vlogs.svg" alt="Videos Icon" title="Videos Icon" className="w-10 h-10" />,
+    icon: <img src="/svg/vlogs.svg" alt="Dr Jerome Joseph Branding Videos" title="Dr Jerome Joseph Branding Videos" className="w-10 h-10" />,
     link: Routespath.vlogs
   },
 ]
@@ -671,22 +671,22 @@ const knowledgeHubItems = [
 const expertiseItems = [
   {
     title:"Keynotes",
-    icon: <img src="/svg/lsicon_microphone-filled.svg" alt="Keynotes Icon" title="Keynotes Icon" className="w-10 h-10" />,
+    icon: <img src="/svg/lsicon_microphone-filled.svg" alt="Dr Jerome Joseph Keynote Speaking" title="Dr Jerome Joseph Keynote Speaking" className="w-10 h-10" />,
     link:Routespath.keynotes
   },
   {
     title:"Masterclasses",
-    icon: <img src="/svg/masterclass.svg" alt="Masterclasses Icon" title="Masterclasses Icon" className="w-10 h-10" />,
+    icon: <img src="/svg/masterclass.svg" alt="Dr Jerome Joseph Masterclasses" title="Dr Jerome Joseph Masterclasses" className="w-10 h-10" />,
     link:Routespath.masterclasses
   },
   {
     title:"Personal brand coaching",
-    icon: <img src="/svg/personal_brand.svg" alt="Personal Brand Coaching Icon" title="Personal Brand Coaching Icon" className="w-10 h-10" />,
+    icon: <img src="/svg/personal_brand.svg" alt="Dr Jerome Joseph Personal Brand Coaching" title="Dr Jerome Joseph Personal Brand Coaching" className="w-10 h-10" />,
     link:Routespath.personalbrandcoaching
   },
   {
     title:"Strategic advisory",
-    icon: <img src="/svg/strategic_advisory.svg" alt="Strategic Advisory Icon" title="Strategic Advisory Icon" className="w-10 h-10" />,
+    icon: <img src="/svg/strategic_advisory.svg" alt="Dr Jerome Joseph Strategic Advisory" title="Dr Jerome Joseph Strategic Advisory" className="w-10 h-10" />,
     link:Routespath.strategicadvisory
   },
 ]

@@ -10,25 +10,25 @@ const Features = [
   {
     title: "Global Expertise",
     description: "30 years working with over 1,000 brands in 40 countries.",
-    icon: <img src="/svg/vaadin_globe.svg" alt="Global Corporate Trainer Singapore" title="Global Corporate Trainer Singapore" className="w-18" />,
+    icon: <img src="/svg/vaadin_globe.svg" alt="Dr Jerome Joseph - Global Corporate Branding Trainer Singapore" title="Dr Jerome Joseph - Global Corporate Branding Trainer Singapore" className="w-18" />,
   },
   {
     title: "Thought Leadership",
     description:
       "Author of 12 best-selling books shaping the future of branding.",
-    icon: <img src="/svg/books.svg" alt="Best Selling Author Branding" title="Best Selling Author Branding" className="w-22 h-22" />,
+    icon: <img src="/svg/books.svg" alt="Dr Jerome Joseph - Best Selling Author on Branding and Leadership" title="Dr Jerome Joseph - Best Selling Author on Branding and Leadership" className="w-22 h-22" />,
   },
   {
     title: "Dynamic Speaker",
     description:
       "Captivating audiences with compelling stories and actionable insights.",
-    icon: <img src="/svg/lsicon_microphone-filled.svg" alt="Conference Keynote Speaker Singapore" title="Conference Keynote Speaker Singapore" className="w-18" />,
+    icon: <img src="/svg/lsicon_microphone-filled.svg" alt="Dr Jerome Joseph - Expert Conference Keynote Speaker Singapore" title="Dr Jerome Joseph - Expert Conference Keynote Speaker Singapore" className="w-18" />,
   },
   {
     title: "AI Innovator",
     description:
       "Pioneering AI-driven solutions in branding, sales, and marketing.",
-    icon: <img src="/svg/ri_speak-ai-fill.svg" alt="AI Innovation Speaker Singapore" title="AI Innovation Speaker Singapore" className="w-18" />,
+    icon: <img src="/svg/ri_speak-ai-fill.svg" alt="Dr Jerome Joseph - AI Innovation and Digital Branding Speaker" title="Dr Jerome Joseph - AI Innovation and Digital Branding Speaker" className="w-18" />,
   },
   {
     title: "Real Transformation",
@@ -36,8 +36,8 @@ const Features = [
     icon: (
       <img
         src="/svg/fluent_people-team-32-filled.svg"
-        alt="Motivational and Inspirational Speakers"
-        title="Motivational and Inspirational Speakers"
+        alt="Dr Jerome Joseph - Motivational and Inspirational Corporate Speaker"
+        title="Dr Jerome Joseph - Motivational and Inspirational Corporate Speaker"
       className="w-18" />
     ),
   },
@@ -47,8 +47,8 @@ const Features = [
     icon: (
       <img
         src="/svg/material-symbols_award-star-rounded.svg"
-        alt="Famous Keynote Speaker Singapore"
-        title="Famous Keynote Speaker Singapore"
+        alt="Dr Jerome Joseph - Hall of Fame Famous Keynote Speaker Singapore"
+        title="Dr Jerome Joseph - Hall of Fame Famous Keynote Speaker Singapore"
       className="w-18" />
     ),
   },
@@ -59,8 +59,8 @@ const Features = [
     icon: (
       <img
         src="/svg/fluent_arrow-growth-20-filled.svg"
-        alt="Top Corporate Trainers in Singapore"
-        title="Top Corporate Trainers in Singapore"
+        alt="Dr Jerome Joseph - Top Corporate Branding Trainer in Singapore"
+        title="Dr Jerome Joseph - Top Corporate Branding Trainer in Singapore"
       className="w-18" />
     ),
   },
@@ -71,8 +71,8 @@ const Features = [
     icon: (
       <img
         src="/svg/streamline_graduation-cap-solid.svg"
-        alt="Leadership Speaker Malaysia"
-        title="Leadership Speaker Malaysia"
+        alt="Dr Jerome Joseph - Global Leadership Speaker Singapore and Malaysia"
+        title="Dr Jerome Joseph - Global Leadership Speaker Singapore and Malaysia"
       className="w-18" />
     ),
   },
@@ -117,8 +117,8 @@ const Whychoose = ({discoverMore = true}) => {
           </div>
         }
       </div>
-      <img src="/images/star_1.png" alt="Decorative Star" title="Decorative Star" className="absolute z-0 right-0 top-[40%]" />
-      <img src="/images/star_2.png" alt="Decorative Star" title="Decorative Star" className="absolute z-0 left-0 top-[10%]" />
+      <img src="/images/star_1.png" alt="Dr Jerome Joseph Branding Decor Star" title="Dr Jerome Joseph Branding Decor Star" className="absolute z-0 right-0 top-[40%]" />
+      <img src="/images/star_2.png" alt="Dr Jerome Joseph Branding Decor Star" title="Dr Jerome Joseph Branding Decor Star" className="absolute z-0 left-0 top-[10%]" />
     </motion.div>
   );
 };

@@ -11,7 +11,7 @@ const AboutHeroSection = () => {
 
 	return (
 		<div className="h-[100vh] w-full bg-dark-100 relative !overflow-hidden">
-			<img src="/svg/about_svg.svg" alt="Jerome Joseph About Page Decor" title="Jerome Joseph About Page Decor" className="absolute !z-10 w-[120vh] hidden md:block" />
+			<img src="/svg/about_svg.svg" alt="Dr Jerome Joseph - About Global Brand Guru and Keynote Speaker" title="Dr Jerome Joseph - About Global Brand Guru and Keynote Speaker" className="absolute !z-10 w-[120vh] hidden md:block" />
 			<img src="/svg/about1.svg" alt="" className="absolute !z-20 top-[9vh] w-[20%] hidden md:block"  />
 			<img src="/svg/about2.svg" alt="" className="absolute !z-20 w-[15%] hidden md:block" />
 			<img src="/svg/about_vector1.svg" alt="" className="absolute !z-20 w-[30%] hidden md:block" />
@@ -19,8 +19,8 @@ const AboutHeroSection = () => {
 
 			<div className="absolute !z-0 !top-0 !right-0 max-h-[90vh] w-auto">
 				<div className="relative">
-					<img src="/images/about_herobackground_vetcso.avif" alt="Dr Jerome Joseph - Best Corporate Trainer Singapore" title="Dr Jerome Joseph - Best Corporate Trainer Singapore"  className="min-h-[90vh] max-h-[100vh] relative w-full object-cover hidden md:block" />
-					<img src="/images/about_hero_mobile_uyd3hz.avif" alt="Dr Jerome Joseph - Best Corporate Trainer Singapore" title="Dr Jerome Joseph - Best Corporate Trainer Singapore" className="min-h-[90vh] max-h-[100vh] relative w-full object-cover md:hidden" />
+					<img src="/images/about_herobackground_vetcso.avif" alt="Dr Jerome Joseph - Top Global Brand Consultant and Keynote Speaker" title="Dr Jerome Joseph - Top Global Brand Consultant and Keynote Speaker"  className="min-h-[90vh] max-h-[100vh] relative w-full object-cover hidden md:block" />
+					<img src="/images/about_hero_mobile_uyd3hz.avif" alt="Dr Jerome Joseph - Top Global Brand Consultant and Keynote Speaker" title="Dr Jerome Joseph - Top Global Brand Consultant and Keynote Speaker" className="min-h-[90vh] max-h-[100vh] relative w-full object-cover md:hidden" />
 					{/* <AdvancedImage cldImg={about_hero} loading="lazy" className="min-h-[90vh] max-h-[100vh] relative w-full object-cover hidden md:block" /> */}
 					{/* <AdvancedImage cldImg={about_hero_mobile} loading="lazy" className="min-h-[90vh] max-h-[100vh] relative w-full object-cover md:hidden" /> */}
 					<div className="absolute inset-0 bg-gradient-to-t z-10 from-dark-100 via-transparent to-transparent block md:hidden"></div>
@@ -29,8 +29,8 @@ const AboutHeroSection = () => {
 
 			{/* <AdvancedImage cldImg={about_hero} loading="lazy" className="absolute !z-0 !top-0 !right-0 max-h-[100vh]" /> */}
 
-			<img src="/svg/about_left_down.svg" alt="Jerome Joseph Brand Legacy" title="Jerome Joseph Brand Legacy" className="absolute !z-20 left-0 bottom-0 w-[90%] translate-y-[40%]" />
-			<img src="/svg/about_right_down.svg" alt="Jerome Joseph Global Impact" title="Jerome Joseph Global Impact" className="absolute !z-20 right-0 xl:right-[-20rem] 2xl:right-[-20rem] bottom-0 w-[92%] h-auto translate-y-[48%]" />
+			<img src="/svg/about_left_down.svg" alt="Dr Jerome Joseph Branding Legacy and Global Success" title="Dr Jerome Joseph Branding Legacy and Global Success" className="absolute !z-20 left-0 bottom-0 w-[90%] translate-y-[40%]" />
+			<img src="/svg/about_right_down.svg" alt="Dr Jerome Joseph - Impacting 1.2 Million Lives Worldwide" title="Dr Jerome Joseph - Impacting 1.2 Million Lives Worldwide" className="absolute !z-20 right-0 xl:right-[-20rem] 2xl:right-[-20rem] bottom-0 w-[92%] h-auto translate-y-[48%]" />
 			<div className="relative !z-30 max-w-6xl 2xl:max-w-[1440px] m-auto text-white h-screen">
 				<div className="flex justify-between items-end md:items-center h-screen px-4 xl:px-0">
 					<div className="flex flex-col gap-[16px] md:gap-8 mb-12 md:mb-0">

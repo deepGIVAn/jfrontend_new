@@ -169,7 +169,8 @@ const AIAvatar = () => {
           >
             <img 
               src="/images/phone_mockupa.png"
-              alt="Phone frame" 
+              alt="Dr Jerome Joseph AI Avatar Interface on Smartphone" 
+              title="Dr Jerome Joseph AI Avatar Interface on Smartphone" 
               className="w-full h-full object-contain"
               // loading="lazy"
             />

@@ -189,7 +189,7 @@ export default function BrandBluePrint() {
 				<div className="opacity-60 mb-8 md:mb-10 text-sm md:text-lg text-center md:text-start">Fill in the form below and get instant access to the eBook.</div>
 			</div>
 			<div className="flex justify-end items-center px-4 xl:px-0">
-				<img src="/images/BrandBluePrint.avif" alt="Free Personal Brand Blueprint Template by Dr Jerome Joseph" title="Free Personal Brand Blueprint Template by Dr Jerome Joseph" className="rounded-2xl max-w-sm w-full" />
+				<img src="/images/BrandBluePrint.avif" alt="Free Personal Brand Blueprint Template - Strategic Advisory with Dr Jerome Joseph" title="Free Personal Brand Blueprint Template - Strategic Advisory with Dr Jerome Joseph" className="rounded-2xl max-w-sm w-full" />
 			</div>
 		</div>
 		<div className="flex justify-center max-w-6xl 2xl:max-w-[1440px] m-auto pb-[0px] px-4 xl:px-0">
@@ -278,7 +278,7 @@ export default function BrandBluePrint() {
 					</Button>
 				</div>
 				<div className="hidden md:flex justify-end items-center">
-					<img src="/images/BrandBluePrint.avif" alt="Free Personal Brand Blueprint Template by Dr Jerome Joseph" title="Free Personal Brand Blueprint Template by Dr Jerome Joseph" className="rounded-2xl max-w-sm w-full" />
+					<img src="/images/BrandBluePrint.avif" alt="Free Personal Brand Blueprint Template - Strategic Advisory with Dr Jerome Joseph" title="Free Personal Brand Blueprint Template - Strategic Advisory with Dr Jerome Joseph" className="rounded-2xl max-w-sm w-full" />
 				</div>
 			</div>
 		</PopupOverlay>
