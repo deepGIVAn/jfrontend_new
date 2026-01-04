@@ -1,6 +1,6 @@
 import React from 'react';
 
-export default function VideoCard({ mutedOnHover = true, thumbUrl=null, videoUrl=null }) {
+export default function VideoCard({ mutedOnHover = true, thumbUrl=null, videoUrl=null, alt="Video Thumbnail", title="" }) {
 	const playerRef = React.useRef(null);
 	const [isHovered, setIsHovered] = React.useState(false);
 	const [videoLoaded, setVideoLoaded] = React.useState(false);
@@ -99,7 +99,8 @@ export default function VideoCard({ mutedOnHover = true, thumbUrl=null, videoUrl
 			{/* Thumbnail Image */}
 			<img
 				src={thumbUrl}
-				alt="Thumbnail"
+				alt={alt}
+				title={title || alt}
 				className={`w-full h-full z-20 relative rounded-xl object-cover transition-opacity duration-300 ${
 					isHovered && videoLoaded ? 'opacity-0' : 'opacity-100'
 				}`}

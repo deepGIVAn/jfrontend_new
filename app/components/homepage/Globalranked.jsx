@@ -19,7 +19,12 @@ const Globalranked = () => {
       //   backgroundPosition: "center",
       // }}
     >
-      <img src="/images/global_background_t3bmkk.avif" alt="" className="w-full h-full object-cover absolute bottom-0 md:left-[-0.94rem]" />
+      <img 
+        src="/images/global_background_t3bmkk.avif" 
+        alt="Global Brand Thought Leader - Jerome Joseph" 
+        title="Global Brand Thought Leader - Jerome Joseph"
+        className="w-full h-full object-cover absolute bottom-0 md:left-[-0.94rem]" 
+      />
       <div className="max-w-6xl 2xl:max-w-[1440px] m-auto py-[150px] relative z-20 px-4 xl:px-0">
         <div className="max-w-2xl m-auto">
           <SectionTitle
@@ -41,7 +46,12 @@ const Globalranked = () => {
           </div>
         </div>
       </div>
-      <img src="/images/global_ranked_btm.svg" alt="" className="absolute bottom-0 left-0 w-full !h-[160px]" />
+      <img 
+        src="/images/global_ranked_btm.svg" 
+        alt="Jerome Joseph Global Ranking" 
+        title="Jerome Joseph Global Ranking"
+        className="absolute bottom-0 left-0 w-full !h-[160px]" 
+      />
       <div className="absolute top-[-5%] rounded-t-[100%] w-full h-[135px] bg-dark-200 shadow-[0_0_100px_100px_rgba(0,0,0,0.2)] shadow-[#0A0B11] blur-lg opacity-99"></div>
       <div className="absolute bottom-[-1%] w-full h-[60px] bg-dark-200 shadow-[0_0_25px_2px_rgba(0,0,0,0.2)] shadow-[#0A0B11] blur-lg opacity-99"></div>
     </div>

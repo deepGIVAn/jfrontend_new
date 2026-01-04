@@ -16,6 +16,8 @@ const BusinessImages = [
 		id: 'Business_Online_Academy2_p2zavi',
 		type: "video",
 		link: `${Routespath.onlineacademy}`,
+		alt: "Business Online Academy Branding Course",
+		title: "Business Online Academy Branding Course"
 	},
 	{
 		image: "/images/excellence4.avif",
@@ -24,6 +26,8 @@ const BusinessImages = [
 		id: 'Prasonal_Brand_Coaching_zszckv',
 		type: "video",
 		link: `${Routespath.personalbrandcoaching}`,
+		alt: "Personal Branding Coaching Singapore",
+		title: "Personal Branding Coaching Singapore"
 	},
 	{
 		image: "/images/excellence4.avif",
@@ -32,6 +36,8 @@ const BusinessImages = [
 		id: 'Brand_Purpose_and_Leadership_ct4k3e',
 		type: "video",
 		link: `${Routespath.masterclasses}`,
+		alt: "Brand Purpose and Leadership Workshop",
+		title: "Brand Purpose and Leadership Workshop"
 	},
 	{
 		image: "/images/excellence5.avif",
@@ -39,7 +45,9 @@ const BusinessImages = [
 		videoUrl: "https://www.backend.jeromejoseph.com/uploads/reels/Untitled_design_2_gotfr3_jv6ipu.mp4",
 		id: "Untitled_design_2_gotfr3",
 		type: "video",
-		link: `${Routespath.keynotes}?keynote=keynote_culture_leadership`
+		link: `${Routespath.keynotes}?keynote=keynote_culture_leadership`,
+		alt: "Keynote Speaker Leadership Culture",
+		title: "Keynote Speaker Leadership Culture"
 	},
 	{
 		image: "/images/excellence6.avif",
@@ -47,7 +55,9 @@ const BusinessImages = [
 		videoUrl: "https://www.backend.jeromejoseph.com/uploads/reels/Brand_Transformation_Power_pkni1q.mp4",
 		type: "video",
 		id: "Brand_Transformation_Power_pkni1q",
-		link: `${Routespath.keynotes}?keynote=keynote_brand_transformation`
+		link: `${Routespath.keynotes}?keynote=keynote_brand_transformation`,
+		alt: "Brand Transformation Strategy Session",
+		title: "Brand Transformation Strategy Session"
 	},
 	{
 		image: "/images/excellence6.avif",
@@ -55,7 +65,9 @@ const BusinessImages = [
 		videoUrl: "https://www.backend.jeromejoseph.com/uploads/reels/download_2_etlv14.mp4",
 		type: "video",
 		id: "download_2_etlv14",
-		link: `${Routespath.keynotes}?keynote=keynote_ai_digital`
+		link: `${Routespath.keynotes}?keynote=keynote_ai_digital`,
+		alt: "AI and Digital Branding Masterclass",
+		title: "AI and Digital Branding Masterclass"
 	},
 ];
 
@@ -275,7 +287,8 @@ export default function BusinessExcellence() {
 										{data?.type == 'image' ?
 											<img
 												src={data.image}
-												alt=""
+												alt={data.alt}
+												title={data.title}
 												className="rounded-xl aspect-[5/7] w-full"
 												style={{
 													// transformStyle: 'preserve-3d',
@@ -293,7 +306,7 @@ export default function BusinessExcellence() {
 												}}
 											/>
 										:
-											<VideoCard thumbUrl={data?.thumbUrl} videoUrl={data?.videoUrl} />
+											<VideoCard thumbUrl={data?.thumbUrl} videoUrl={data?.videoUrl} alt={data.alt} title={data.title} />
 											// <SwiperCard it={data} muted={true} />
 										}
 									</div>

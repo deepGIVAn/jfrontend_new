@@ -21,7 +21,8 @@ export default function AIAvatarSecond() {
       >
         <img
           src={`${FRONTEND_URL}/images/jerome_animation.avif`}
-          alt="hero"
+          alt="AI Motivational Speaker Singapore Jerome Joseph AI Twin"
+          title="AI Motivational Speaker Singapore Jerome Joseph AI Twin"
           // height={720}
           width={1400}
           className="mx-auto rounded-2xl object-cover h-full object-left-top"

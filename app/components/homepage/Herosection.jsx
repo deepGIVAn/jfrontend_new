@@ -14,7 +14,6 @@ import { useLenis } from "../LenisProvider";
 export default function Herosection() {
 		const [currentIndex, setCurrentIndex] = useState(1);
 		const [isVideoPopupOpen, setIsVideoPopupOpen] = useState(false);
-		const [hasUserInteracted, setHasUserInteracted] = useState(false);
 		const [canUnmute, setCanUnmute] = useState(false);
 		const nextVdRef = useRef(null);
 		const popupVideoRef = useRef(null);
@@ -38,7 +37,6 @@ export default function Herosection() {
 		// Add user interaction detection
 		useEffect(() => {
 			const handleUserInteraction = () => {
-				setHasUserInteracted(true);
 				setCanUnmute(true);
 				// Remove listeners after first interaction
 				document.removeEventListener('click', handleUserInteraction);
@@ -215,7 +213,8 @@ export default function Herosection() {
 						>
 							<img
 								src={hero_img}
-								alt="Jerome Joseph"
+								alt="Jerome Joseph - AI Keynote Speaker Singapore"
+								title="Jerome Joseph - AI Keynote Speaker Singapore"
 								className="absolute inset-0 w-full min-h-screen object-cover z-0"
 							/>
 						</motion.div>
@@ -392,7 +391,8 @@ export default function Herosection() {
 					animate={{ opacity: 1, y: 1 }}
 					transition={{ duration: 1.2, ease: "easeOut", delay: 0.6 }}
 					src="/svg/home_hero_btm.svg"
-					alt=""
+					alt="Jerome Joseph Brand Shaping"
+					title="Jerome Joseph Brand Shaping"
 					className="absolute bottom-[-1rem] left-0 w-full z-10"
 				/>
 	

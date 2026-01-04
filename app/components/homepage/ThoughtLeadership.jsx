@@ -301,7 +301,7 @@ const CardItem = ({item, index, activeButton, openPopup}) => {
 				<div className={`w-full h-full p-4 md:p-8 md:pb-7 flex flex-col justify-between gap-4 ${item.imgSrc == 'images/courseimg.jpeg' ? 'opacity-0' : '' }`}>
 					<div>
 						<div className="flex justify-center">
-							<div className='h-[140px] md:h-[240px] flex items-center'><img src={item.imgSrc} alt={item.title} className='object-contain max-h-full w-full rounded-md' /></div>
+							<div className='h-[140px] md:h-[240px] flex items-center'><img src={item.imgSrc} alt={item.title} title={item.title} className='object-contain max-h-full w-full rounded-md' /></div>
 						</div>
 						<p className="text-white/90 mt-6 md:mt-12 font-semibold text-sm md:text-lg text-left">
 							{item.title}
