@@ -138,7 +138,7 @@ export default function SpeechVoice({SetingChats, audioBoard}) {
 		return (
 				<div className="">
 						<div className="bg-[#1C1C1F] rounded-2xl shadow-2xl flex flex-col justify-center items-center pb-4">
-								<img src="/svg/bot_audio_icon.svg" alt="" className="w-28" />
+								<img src="/svg/bot_audio_icon.svg" alt="CARA AI Voice Interaction Icon" title="CARA AI Voice Interaction Icon" className="w-28" />
 								<p className="text-[0.66rem] mb-6 px-2 text-center">
 										{voiceMessage || 'Hello, is there anything that I can help with?'}
 								</p>
@@ -153,8 +153,8 @@ export default function SpeechVoice({SetingChats, audioBoard}) {
 										// disabled={!recognitionRef.current}
 								>
 										{isListening ? 
-												<img src="/svg/microphone-black.svg" alt="Listening" /> :
-												<img src="/svg/microphone.svg" alt="Microphone" />
+												<img src="/svg/microphone-black.svg" alt="CARA AI listening for voice input" title="CARA AI listening for voice input" /> :
+												<img src="/svg/microphone.svg" alt="Click to talk to CARA AI" title="Click to talk to CARA AI" />
 										}
 								</button>
 						</div>

@@ -450,7 +450,7 @@ const Main = () => {
 								<div className="h-full w-full relative">
 									{/* first screen */}
 									<div className="p-4 absolute top-0 left-0 h-full w-screen md:w-full md:h-full flex justify-center items-center">
-										<img src="/svg/chat_splash_screen.svg" alt="" className="animate-fade" />
+										<img src="/svg/chat_splash_screen.svg" alt="CARA AI - Dr Jerome Joseph Brand Assistant Splash" title="CARA AI - Dr Jerome Joseph Brand Assistant Splash" className="animate-fade" />
 									</div>
 									{/* Second Screen - Slides Left */}
 										{showSecondScreen && (
@@ -463,7 +463,7 @@ const Main = () => {
 											>
 												<div className="relative h-[90vh] md:h-full z-0">
 													<div className="flex justify-between flex-row items-center mb-4">
-														<div className="flex items-center gap-3"><img src="/svg/chat.svg" alt="" className='w-8' /><span className="chat-gradient-text font-semibold">{" "}CARA</span></div>
+														<div className="flex items-center gap-3"><img src="/svg/chat.svg" alt="CARA AI Icon - Strategic Advisory" title="CARA AI Icon - Strategic Advisory" className='w-8' /><span className="chat-gradient-text font-semibold">{" "}CARA</span></div>
 														<button className="rounded-full bg-white text-black p-2 block md:hidden" onClick={() => chatWindowAction(false)} >
 															<IconX className="leading-none text-sm h-5 w-5" />
 														</button>
@@ -508,7 +508,7 @@ const Main = () => {
 											>
 												<div className="relative h-[90vh] md:h-full z-[1]">
 													<div className="flex justify-between flex-row items-center mb-4">
-														<div className="flex items-center gap-3"><img src="/svg/chat.svg" alt="" className='w-8' /><span className="chat-gradient-text font-semibold">{" "}CARA</span></div>
+														<div className="flex items-center gap-3"><img src="/svg/chat.svg" alt="CARA AI Icon - Strategic Advisory" title="CARA AI Icon - Strategic Advisory" className='w-8' /><span className="chat-gradient-text font-semibold">{" "}CARA</span></div>
 														<div className="flex gap-3 md:gap-0">
 															<Button onClick={()=>initializeNewChat()} text="New Chat" size="small" customclassName="!py-2 !px-4" />
 															{/* <button  onClick={()=>initializeNewChat()} className="rounded-full text-xs text-black font-semibold bg-white py-2 px-4">
@@ -544,7 +544,7 @@ const Main = () => {
 																					>
 																					</div>
 																					<div className="!bg-white text-black border border-[#27272B] rounded-xl py-3 2xl:py-3 px-3 2xl:px-3 text-start flex flex-row items-center gap-2  relative z-10">
-																						<img src={`${item.icon}`} alt="" className="w-6 group-hover:scale-105" />
+																						<img src={`${item.icon}`} alt={`CARA AI Assistant - ${item.question}`} title={`CARA AI Assistant - ${item.question}`} className="w-6 group-hover:scale-105" />
 																						<span className="text-[0.7rem] group-hover:scale-[1.008]">{item.question}</span>
 																					</div>
 																				</button>
@@ -566,7 +566,7 @@ const Main = () => {
 																			} else {
 																				return (
 																					<div key={`chat_${index}`} className="flex gap-1 flex-row items-start chat-response-container" >
-																						<img src="/svg/chat.svg" alt="" className="w-6" />
+																						<img src="/svg/chat.svg" alt="CARA AI Response" title="CARA AI Response" className="w-6" />
 																						<div className="p-[1px] rounded-[15.5px] rounded-tl-[5.5px]  max-w-[86%]" style={{
 																							background:'linear-gradient(225deg, #EBF8FC 0%, #7FB8EF 30%, #5142F1 58%, #1D1D29 100%)'
 																						}}>
@@ -581,7 +581,7 @@ const Main = () => {
 																		{assistResponse && response.length == 0 &&
 																			<>
 																				<div className="flex gap-1 flex-row items-start">
-																					<img src="/svg/chat.svg" alt="" className="w-6 me-1" />
+																					<img src="/svg/chat.svg" alt="CARA AI is typing" title="CARA AI is typing" className="w-6 me-1" />
 																					<div className="flex items-center justify-center h-6 space-x-1.5">
 																						<div className="dot dot-1 w-1.5 h-3 rounded-full"
 																							style={{
@@ -605,7 +605,7 @@ const Main = () => {
 																		{assistResponse && response.length != 0 &&
 																			<>
 																				<div className="flex gap-1 flex-row items-start chat-response-container" >
-																					<img src="/svg/chat.svg" alt="" className="w-6" />
+																					<img src="/svg/chat.svg" alt="CARA AI Response" title="CARA AI Response" className="w-6" />
 																					<div className="p-[1px] rounded-[15.5px] rounded-tl-[5.5px]  max-w-[86%]" style={{
 																						background:'linear-gradient(225deg, #EBF8FC 0%, #7FB8EF 30%, #5142F1 58%, #1D1D29 100%)'
 																					}}>
@@ -636,10 +636,10 @@ const Main = () => {
 																	disabled={assistResponse}
 																/>
 																<button className={`rounded-full !bg-white border border-white h-[45.1px] w-[45.1px] min-h-[45.1px] min-w-[45.1px] disabled:opacity-60 disabled:cursor-not-allowed ${message == '' ? 'flex' :'hidden'} justify-center items-center`} onClick={()=>setAudioBoard((prev)=>!prev)} disabled={assistResponse} >
-																	<img src="/svg/microphone-black.svg" alt="" className="" />
+																	<img src="/svg/microphone-black.svg" alt="Voice-to-Text with CARA AI" title="Voice-to-Text with CARA AI" className="" />
 																</button>
 																<button onClick={()=>sendMessage()} className={`rounded-full bg-[#ffffff] border border-[#ffffff] h-[45.1px] w-[45.1px] disabled:opacity-60 disabled:cursor-not-allowed min-h-[45.1px] min-w-[45.1px] ${message != '' ? 'flex' :'hidden'} flex justify-center items-center`} disabled={assistResponse}>
-																	<img src="/svg/send-3.svg" alt="" className="" />
+																	<img src="/svg/send-3.svg" alt="Send message to CARA AI" title="Send message to CARA AI" className="" />
 																</button>
 														</div>
 													</div>
@@ -715,7 +715,7 @@ const Main = () => {
 								}}
 								>
 								<div className="max-w-[29rem] text-sm bg-dark-100 rounded-[15px] rounded-br-none p-4 flex gap-3 items-start">
-									<img src="/svg/chat.svg" alt="" className='w-6' />
+									<img src="/svg/chat.svg" alt="CARA AI Notification" title="CARA AI Notification" className='w-6' />
 									<div>
 										{notificationMessage}
 									</div>
@@ -751,7 +751,7 @@ const Main = () => {
 								flex-shrink-0 rounded-[5px] custom-gradient"
 									style={{background: 'linear-gradient(215deg, #3B4F75 12.73%, #1B253E 40.36%, #101012 64.91%)'}}
 								>
-									<img src="/svg/chat.svg" alt="" className='w-6 2xl:w-7' />
+									<img src="/svg/chat.svg" alt="CARA AI - Talk to Dr Jerome Joseph AI Assistant" title="CARA AI - Talk to Dr Jerome Joseph AI Assistant" className='w-6 2xl:w-7' />
 								<div className='bg-gradient-to-b from-[#ECF9FD] from-[12.87%] to-[#516DB1] to-[86.63%] bg-clip-text text-transparent text-md 2xl:!text-xl font-bold'>
 									CARA AI
 								</div>
@@ -761,7 +761,7 @@ const Main = () => {
 				</div>
 			</div>
 			<PopupOverlay isOpen={isPopupOpen} onClose={() => closePopup()}>
-				<img src={popupData.path} alt="" className='max-w-7xl h-auto' />
+				<img src={popupData.path} alt="Dr Jerome Joseph Brand Resource Preview" title="Dr Jerome Joseph Brand Resource Preview" className='max-w-7xl h-auto' />
 			</PopupOverlay>
 		</>
 	)
