@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 const HelpSteps = [
   {
     title:"Branding",
-    icon: <img src="/svg/strategic_advisory.svg" className="h-10 md:h-16" alt="Branding" />,
+    icon: <img src="/svg/strategic_advisory.svg" className="h-10 md:h-16" alt="Branding Strategy Advisory" title="Branding Strategy Advisory" />,
     steps: [
       "Strategies to craft a differentiated, purpose-driven brand.",
       "Tools for enhancing brand equity and market positioning.",
@@ -14,7 +14,7 @@ const HelpSteps = [
   },
   {
     title:"Internal Branding",
-    icon: <img src="/svg/vaadin_globe.svg" className="h-10 md:h-16"  alt="Branding" />,
+    icon: <img src="/svg/vaadin_globe.svg" className="h-10 md:h-16"  alt="Internal Branding and Global Presence" title="Internal Branding and Global Presence" />,
     steps: [
       "Creating a unified team of brand champions.",
       "Aligning leadership and culture with brand aspirations.",
@@ -23,7 +23,7 @@ const HelpSteps = [
   },
   {
     title:"Leadership and Culture Transformation",
-    icon: <img src="/svg/books.svg" className="h-10 md:h-16"  alt="Branding" />,
+    icon: <img src="/svg/books.svg" className="h-10 md:h-16"  alt="Leadership and Culture Transformation Books" title="Leadership and Culture Transformation Books" />,
     steps: [
       "Leading with purpose and creating a branded leadership style.",
       "Fostering collaboration and innovation within your organization.",
@@ -32,7 +32,7 @@ const HelpSteps = [
   },
   {
     title:"Sales",
-    icon: <img src="/svg/fluent_people-team-32-filled.svg" className="h-10 md:h-16"  alt="Sales" />,
+    icon: <img src="/svg/fluent_people-team-32-filled.svg" className="h-10 md:h-16"  alt="Sales Growth and Team Training" title="Sales Growth and Team Training" />,
     steps: [
       "Proven strategies to drive client acquisition and business growth.",
       "Tools to improve conversion, build trust, and shorten the sales cycle.",
@@ -41,7 +41,7 @@ const HelpSteps = [
   },
   {
     title:"Personal Branding",
-    icon: <img src="/svg/fluent-person-filled.svg" className="h-10 md:h-16"  alt="Branding" />,
+    icon: <img src="/svg/fluent-person-filled.svg" className="h-10 md:h-16"  alt="Personal Branding Coaching Singapore" title="Personal Branding Coaching Singapore" />,
     steps: [
       "Steps to establish trust, authority, and influence.",
       "Techniques for building a standout personal brand online and offline.",
@@ -50,7 +50,7 @@ const HelpSteps = [
   },
   {
     title:"AI and Digital Branding",
-    icon: <img src="/svg/ri_speak-ai-fill.svg" className="h-10 md:h-16"  alt="Branding" />,
+    icon: <img src="/svg/ri_speak-ai-fill.svg" className="h-10 md:h-16"  alt="AI and Digital Branding Insights" title="AI and Digital Branding Insights" />,
     steps: [
       "Leveraging AI to boost branding, marketing, and sales.",
       "Integrating AI tools for efficiency and impact.",

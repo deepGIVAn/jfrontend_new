@@ -30,7 +30,7 @@ const InteractSteps = [
 const Interact = () => {
   return (
     <div className="w-full bg-dark-100 text-white relative">
-      <img src="/images/ai_interact_left.png" alt="" className="absolute z-[5] -top-80" />
+      <img src="/images/ai_interact_left.png" alt="AI Interaction Guide - Jerome Joseph" title="AI Interaction Guide - Jerome Joseph" className="absolute z-[5] -top-80" />
       <div className="max-w-6xl 2xl:max-w-[1440px] m-auto pb-[40px] md:pb-[70px] relative z-10 px-4 xl:px-0">
         <div className="max-w-5xl 2xl:max-w-6xl m-auto">
             <SectionTitle
@@ -56,12 +56,14 @@ const Interact = () => {
                     <img
                       src="/svg/arrow_down.svg"
                       className="absolute bottom-0 left-[50%] -translate-x-1/2 block md:hidden h-6 translate-y-1/2"
-                      alt=""
+                      alt="Interaction Step Arrow"
+                      title="Interaction Step Arrow"
                     />
                     <img
                       src="/images/ai_interact_vector.png"
                       className="absolute top-0 left-[100%] hidden md:block"
-                      alt=""
+                      alt="Interaction Process Flow"
+                      title="Interaction Process Flow"
                     />
                   </>
                 )}
