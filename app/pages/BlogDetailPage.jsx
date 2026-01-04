@@ -3,64 +3,12 @@ import WebLayout from "../layouts/WebLayout";
 import { useEffect, useRef, useState } from "react";
 import { headingShadowSecondStyle } from "../lib/utils";
 import { Swiper, SwiperSlide } from 'swiper/react';
-// import {  Autoplay } from 'swiper/modules';
 import { BlogCard } from "../components/blogs/AllBlogs";
 import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
 import { Routespath } from "../lib/routes";
 
 export default function BlogDetailPage({blog, blogs}) {
 	const RelatedPosts = blogs || [];
-	// const { "*": blogId } = useParams();
-	// const [blog, setBlog] = useState(null);
-
-	// In a real application, you would fetch the blog data based on the ID
-	// useEffect(() => {
-	//   // Mock data for the blog post
-	//   const blogData = {
-	//     id: blogId,
-	//     title: "5 POWERFUL TIPS TO IMPACT YOUR INTERNAL BRAND STRATEGY",
-	//     image: "/images/blog_detail_image.png",
-	//     content: [
-	//       {
-	//         type: "heading",
-	//         text: "Imagine the Horror. You have spent money to align your employees to your brand by getting them to sit through a induction session on the company brand but you see no progress?"
-	//       },
-	//       {
-	//         type: "paragraph",
-	//         text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est a, mattis tellus. Sed dignissim, metus nec fringilla accumsan, risus sem sollicitudin lacus, ut interdum tellus elit sed risus. Maecenas eget condimentum velit, sit amet feugiat lectus. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Praesent auctor purus luctus enim egestas, ac scelerisque ante pulvinar. Donec ut rhoncus ex. Suspendisse ac rhoncus ac, lobortis nisi. eu tempor urna. Curabitur vel bibendum lorem. Morbi convallis convallis diam sit amet lacinia. Aliquam in elementum tellus."
-	//       },
-	//       {
-	//         type: "paragraph",
-	//         text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est a, mattis tellus. Sed dignissim, metus nec fringilla accumsan, risus sem sollicitudin lacus, ut interdum tellus elit sed risus. Maecenas eget condimentum velit, sit amet feugiat lectus. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Praesent auctor purus luctus enim egestas, ac scelerisque ante pulvinar. Donec ut rhoncus ex. Suspendisse ac rhoncus ac, lobortis nisi. eu tempor urna. Curabitur vel bibendum lorem. Morbi convallis convallis diam sit amet lacinia. Aliquam in elementum tellus."
-	//       },
-	//       {
-	//         type: "heading",
-	//         text: "Internal Branding is NOT ONLY about education or explanation of the Brand."
-	//       },
-	//       {
-	//         type: "paragraph",
-	//         text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est a, mattis tellus. Sed dignissim, metus nec fringilla accumsan, risus sem sollicitudin lacus, ut interdum tellus elit sed risus. Maecenas eget condimentum velit, sit amet feugiat lectus. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos."
-	//       },
-	//       {
-	//         type: "paragraph",
-	//         text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est a, mattis tellus. Sed dignissim, metus nec fringilla accumsan, risus sem sollicitudin lacus, ut interdum tellus elit sed risus. Maecenas eget condimentum velit, sit amet feugiat lectus. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos."
-	//       },
-	//       {
-	//         type: "heading",
-	//         text: "Step 1: What do you really want? Activate and  awaken your hunger"
-	//       },
-	//       {
-	//         type: "paragraph",
-	//         text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est a, mattis tellus. Sed dignissim, metus nec fringilla accumsan, risus sem sollicitudin lacus, ut interdum tellus elit sed risus. Maecenas eget condimentum velit, sit amet feugiat lectus. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos."
-	//       },
-	//     ],
-	//     date: "March 15, 2024",
-	//     author: "Dr. Jerome Joseph",
-	//     category: "Internal Branding"
-	//   };
-
-	//   setBlog(blogData);
-	// }, [blogId]);
 
 	const swiperRef = useRef(null);
 	const [isBeginning, setIsBeginning] = useState(true);
@@ -123,19 +71,19 @@ export default function BlogDetailPage({blog, blogs}) {
 							onClick={shareOnFacebook}
 							className="w-10 h-10 p-3  rounded-full bg-white/10 flex items-center justify-center hover:bg-opacity-80 transition-all"
 						>
-							<img src="/svg/facebook.svg" alt="Share on Facebook" className="w-4 h-4" />
+							<img src="/svg/facebook.svg" alt="Share on Facebook" title="Share on Facebook" className="w-4 h-4" />
 						</button>
 						<button
 							onClick={shareOnTwitter}
 							className="w-10 h-10 p-3 rounded-full bg-white/10 flex items-center justify-center hover:bg-opacity-80 transition-all"
 						>
-							<img src="/svg/twitter.svg" alt="Share on Twitter" className="w-4 h-4" />
+							<img src="/svg/twitter.svg" alt="Share on Twitter" title="Share on Twitter" className="w-4 h-4" />
 						</button>
 						<button
 							onClick={shareOnLinkedIn}
 							className="w-10 h-10 p-3 rounded-full bg-white/10 flex items-center justify-center hover:bg-opacity-80 transition-all"
 						>
-							<img src="/svg/linkedin.svg" alt="Share on LinkedIn" className="w-4 h-4" />
+							<img src="/svg/linkedin.svg" alt="Share on LinkedIn" title="Share on LinkedIn" className="w-4 h-4" />
 						</button>
 					</div>
 				</div>
@@ -147,6 +95,7 @@ export default function BlogDetailPage({blog, blogs}) {
 							<img
 								src={blog.imageUrl}
 								alt={blog.title}
+								title={blog.title}
 								className="w-full h-full object-cover"
 							/>
 						</div>
@@ -157,32 +106,6 @@ export default function BlogDetailPage({blog, blogs}) {
 					{/* Blog Content */}
 					<div className="px-4 md:px-8 pb-24 text-white blog-content">
 						<div dangerouslySetInnerHTML={{ __html: blog?.content }} />
-						{/* {blog.content.map((section, index) => (
-							<div key={index} className="mb-8">
-								{section.type === 'heading' ? (
-									<h2 className="text-2xl md:text-3xl font-semibold text-white mb-4">
-										{section.text}
-									</h2>
-								) : (
-									<p className="text-white/80 text-lg leading-relaxed">
-										{section.text}
-									</p>
-								)}
-							</div>
-						))} */}
-						{/* Author and Date */}
-						{/* <div className="mt-12 pt-8 border-t border-white/20">
-							<div className="flex flex-col md:flex-row justify-between items-start md:items-center">
-								<div>
-									<p className="text-white/60 text-sm">Written by</p>
-									<p className="text-white font-medium">{blog.author?.name}</p>
-								</div>
-								<div className="mt-4 md:mt-0">
-									<p className="text-white/60 text-sm">Published on</p>
-									<p className="text-white">{blog.createdAt}</p>
-								</div>
-							</div>
-						</div> */}
 						{/* Back to Blogs */}
 						<div className="mt-12">
 							<Link
