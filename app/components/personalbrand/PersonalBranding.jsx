@@ -107,7 +107,7 @@ const PersonalBranding = () => {
 										}}>{index+1}</span>
 										</div>
 										<div className='flex flex-row gap-2 md:gap-3 items-center mb-4 md:mb-8 ms-0 md:ms-3 mt-1 md:mt-2'>
-											<img src={`${item.icon}`} alt="" className='h-10 ' />
+											<img src={`${item.icon}`} alt={item.title} title={item.title} className='h-10 ' />
 											<div className='text-xl font-semibold'>{item.title}</div>
 										</div>
 										<div className='text-xs md:text-sm text-white/60'>{item.description}</div>

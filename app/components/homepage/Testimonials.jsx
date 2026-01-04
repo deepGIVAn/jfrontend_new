@@ -99,7 +99,7 @@ const VerticalMarquee = ({ isReversed = false, className, ELEMENTS }) => {
 				))}
 			</div>
 		),
-		[]
+		[ELEMENTS, className]
 	);
 
 	return (

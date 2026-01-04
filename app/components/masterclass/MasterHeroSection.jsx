@@ -12,13 +12,13 @@ const MasterHeroSection = () => {
 	<div className="bg-dark-100 h-screen relative">
 		<div className="absolute !z-0 !top-0 !right-0 max-h-[90vh] w-auto">
 			<div className="relative">
-				<img src="/images/meeting_hero_section_gceqtu.avif" alt="lazy" className="min-h-[90vh] max-h-[97vh] relative object-cover xl:right-[-10rem] hidden md:block" />
-				<img src="/images/masterclass_hero_mobile_oxyxfw.avif" alt="lazy" className="min-h-[90vh] max-h-[97vh] relative object-cover xl:right-[-10rem] md:hidden" />
+				<img src="/images/meeting_hero_section_gceqtu.avif" alt="Jerome Joseph - AI and Branding Masterclasses Singapore" title="Jerome Joseph - AI and Branding Masterclasses Singapore" className="min-h-[90vh] max-h-[97vh] relative object-cover xl:right-[-10rem] hidden md:block" />
+				<img src="/images/masterclass_hero_mobile_oxyxfw.avif" alt="Jerome Joseph - AI and Branding Masterclasses Singapore" title="Jerome Joseph - AI and Branding Masterclasses Singapore" className="min-h-[90vh] max-h-[97vh] relative object-cover xl:right-[-10rem] md:hidden" />
 				<div className="absolute inset-0 bg-gradient-to-t z-10 from-dark-100 to-transparent md:hidden"></div>
 				<div className="absolute inset-0 bg-gradient-to-r z-10 from-dark-100 to-transparent hidden md:block"></div>
 			</div>
 		</div>
-		<img src="/images/meeting_right_bottom.svg" alt="hey" className="absolute right-0 z-0 bottom-[2vh] translate-y-[50%]" />
+		<img src="/images/meeting_right_bottom.svg" alt="Masterclass Decor" title="Masterclass Decor" className="absolute right-0 z-0 bottom-[2vh] translate-y-[50%]" />
 		<div className="relative !z-30 max-w-6xl 2xl:max-w-[1440px] m-auto text-white h-screen">
 			<div className="flex justify-between items-end md:items-center h-screen px-4 xl:px-0">
 					<div className="flex flex-col gap-[16px] md:gap-8 mb-12 md:mb-0">

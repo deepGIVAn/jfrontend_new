@@ -96,7 +96,7 @@ const VerticalMarquee = ({ isReversed = false, className, ELEMENTS }) => {
         ))}
       </div>
     ),
-    []
+    [ELEMENTS, className]
   );
 
   return (
@@ -168,7 +168,7 @@ const StrategicTestimonials = ({ testimonials }) => {
           </a>
         </div>
       </div>
-      <img src="/images/ecc.avif" alt="ecc" className="absolute -top-96 left-0 -z-1" />
+      <img src="/images/ecc.avif" alt="Strategic Advisory Testimonials Decor" title="Strategic Advisory Testimonials Decor" className="absolute -top-96 left-0 -z-1" />
     </div>
   );
 };

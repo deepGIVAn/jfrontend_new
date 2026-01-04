@@ -46,7 +46,7 @@ const ToolKitCard = ({item}) => {
 		<div className="text-white w-full h-full p-[1.5px] pb-0 rounded-2xl bg-gradient-to-t from-[rgba(55,58,77,0.12)] to-[#86B6FF]/30">
 			<div className="rounded-2xl h-full p-4 md:p-6 bg-dark-100 bg-gradient-to-t from-[rgba(55,58,77,0.6)] to-dark-100 w-full">
 				<div className="w-full aspect-[343/224] rounded-xl md:rounded-2xl overflow-hidden mb-4 md:mb-6">
-					<img src={item.image} alt={item.title} className="w-full h-full object-cover" />
+					<img src={item.image} alt={item.title} title={item.title} className="w-full h-full object-cover" />
 				</div>
 				<p className="font-medium text-md md:text-xl mb-2">
 					{item.title}

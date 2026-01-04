@@ -33,17 +33,17 @@ export default function Resources() {
 
 const Resourcedata = [
 	{
-		icon: <img src="/svg/vaadin_globe.svg" className="h-10" alt="" />,
+		icon: <img src="/svg/vaadin_globe.svg" className="h-10" alt="Proven Expertise Icon" title="Proven Expertise Icon" />,
 		title: "Proven Expertise",
 		description: "Learn from a globally recognized brand and leadership strategist.",
 	},
 	{
-		icon: <img src="/svg/fluent-person-filled.svg" className="h-10" alt="" />,
+		icon: <img src="/svg/fluent-person-filled.svg" className="h-10" alt="Actionable Content Icon" title="Actionable Content Icon" />,
 		title: "Actionable Content",
 		description: "Access practical tools and strategies you can implement immediately.",
 	},
 	{
-		icon: <img src="/svg/star_horizon.svg" className="h-10" alt="" />,
+		icon: <img src="/svg/star_horizon.svg" className="h-10" alt="Tailored Resources Icon" title="Tailored Resources Icon" />,
 		title: "Tailored for You",
 		description: "Resources designed for professionals, teams, and leaders across industries.",
 	},

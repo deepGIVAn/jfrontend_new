@@ -6,11 +6,11 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import {  Autoplay, EffectFade } from 'swiper/modules';
 // import { Cloudinary } from "@cloudinary/url-gen";
 // import { AdvancedImage, AdvancedVideo, lazyload } from "@cloudinary/react";
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import useDeviceType from "../../lib/device";
 import { Link } from "@remix-run/react";
 import { Routespath } from "../../lib/routes";
-import { BlogsData } from "../../data/blogs";
+// import { BlogsData } from "../../data/blogs";
 import VideoCard from "../VideoCard";
 // import { formatTimeDifference } from "../vlogs/AllVideos";
 
@@ -200,7 +200,7 @@ const Inspiration = ({ blogs }) => {
 				setIsEnd(swiperRef.current?.isEnd || false);
 			}, 100);
 		}
-	}, [activeButton])
+	}, [activeButton, Blogs])
 
 	const handleTabChange = (newTab) => {
 		if (activeButton === newTab || isAnimating) return;

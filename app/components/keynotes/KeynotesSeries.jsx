@@ -67,13 +67,14 @@ const KeynotesSeries = () => {
 			{ threshold: 0.02 } // Trigger when 50% of the div is visible
 		);
 
-		if (targetRef.current) {
-			observer.observe(targetRef.current);
+		const currentTarget = targetRef.current;
+		if (currentTarget) {
+			observer.observe(currentTarget);
 		}
 
 		return () => {
-			if (targetRef.current) {
-			observer.unobserve(targetRef.current);
+			if (currentTarget) {
+				observer.unobserve(currentTarget);
 			}
 		};
 	}, []);
@@ -104,7 +105,7 @@ const KeynotesSeries = () => {
 				</div>
 		
 				<div className="py-[3rem] md:py-[5rem] flex items-center justify-center relative z-[18] overflow-hidden">
-					<img src="/images/key_transformation_main.png" alt="" className="relative right-[-2rem] xl:right-[-4rem]" />
+					<img src="/images/key_transformation_main.png" alt="The Brand Transformation Model - Dr Jerome Joseph" title="The Brand Transformation Model - Dr Jerome Joseph" className="relative right-[-2rem] xl:right-[-4rem]" />
 					<div className="absolute top-[16%] xl:top-[20%] left-[4%] xl:left-[10%] 2xl:left-[18%]">
 						<AnimatedBorderWrapper rayColor="#FF6C3B">
 							<button className="text-center bg-[radial-gradient(90.79%_92.39%_at_63.06%_110.8%,_#2C2F3D_0%,_#121319_100%)] py-2 xl:py-4 px-3 xl:px-10 rounded-sm md:rounded-2xl cursor-pointer" onClick={()=>(buttonClicked(1))} >
@@ -171,7 +172,7 @@ const KeynotesSeries = () => {
 					</div>
 				</div>
 				</div>
-				<img src="/images/key_ellipse.png" alt="" className="absolute right-0 top-[-10rem] z-[15]" />
+				<img src="/images/key_ellipse.png" alt="Keynote Decor" title="Keynote Decor" className="absolute right-0 top-[-10rem] z-[15]" />
 			</div>
 
 			<div className="w-full bg-dark-100 text-white relative">
@@ -192,7 +193,7 @@ const KeynotesSeries = () => {
 								<button key={`masterbutton_${index}`} onClick={()=>(buttonClicked(index))} >
 									<AnimatedBorderWrapper rayColor={item.color} show={index==activeButton ? true : false} gradientStrength={90}>
 										<div className="bg-gradient-to-l from-[rgba(166,178,235,0.08)] to-[rgba(166,178,235,0.01)] overflow-hidden rounded-2xl py-4 px-8 h-[5rem] flex gap-6 items-center">
-											<img src={item.icon} alt="" className="w-8" />
+											<img src={item.icon} alt={item.title} title={item.title} className="w-8" />
 											<div className={`${index==activeButton ? "text-white" : "text-white/60"} text-start text-md font-semibold max-w-[11.5rem]`}>{item.title}</div>
 										</div>
 									</AnimatedBorderWrapper>
@@ -208,8 +209,8 @@ const KeynotesSeries = () => {
 									<div className="grid grid-cols-1 lg:grid-cols-2 gap-6 p-4 xl:p-8 relative overflow-hidden">
 											{index == 0 && (
 												<>
-													<img src="/images/keynotes/key_d_1_svb3rp.png" alt="" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
-													<img src="/images/keynotes/key_m_1_xcx5qb.png" alt="" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/keynotes/key_d_1_svb3rp.png" alt="Brand Transformation Keynote Series" title="Brand Transformation Keynote Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/keynotes/key_m_1_xcx5qb.png" alt="Brand Transformation Keynote Series" title="Brand Transformation Keynote Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 												</>
 												// <div className="absolute left-0 bottom-0 z-0 w-full h-full">
 												// 	<img src="/images/2151904311a.jpg" alt="" className="absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
@@ -222,38 +223,38 @@ const KeynotesSeries = () => {
 											)}
 											{index == 1 && (
 												<>
-													<img src="/images/keynotes/key_d_2_c83u72.png" alt="" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
-													<img src="/images/keynotes/key_m_2_e6aqhu.png" alt="" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/keynotes/key_d_2_c83u72.png" alt="Personal Branding Keynote Series" title="Personal Branding Keynote Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/keynotes/key_m_2_e6aqhu.png" alt="Personal Branding Keynote Series" title="Personal Branding Keynote Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 												</>
 											)}
 											{index == 2 && (
 												<>
-													<img src="/images/keynotes/key_d_3_vav9ou.png" alt="" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
-													<img src="/images/keynotes/key_m_3_xkhoje.png" alt="" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/keynotes/key_d_3_vav9ou.png" alt="Culture and Leadership Transformation Keynote Series" title="Culture and Leadership Transformation Keynote Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/keynotes/key_m_3_xkhoje.png" alt="Culture and Leadership Transformation Keynote Series" title="Culture and Leadership Transformation Keynote Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 												</>
 											)}
 											{index == 3 && (
 												<>
-													<img src="/images/keynotes/key_d_4_jqrhzy.png" alt="" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
-													<img src="/images/keynotes/key_m_4_dtq7u7.png" alt="" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/keynotes/key_d_4_jqrhzy.png" alt="Customer Experience Keynote Series" title="Customer Experience Keynote Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/keynotes/key_m_4_dtq7u7.png" alt="Customer Experience Keynote Series" title="Customer Experience Keynote Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 												</>
 											)}
 											{index == 4 && (
 												<>
-													<img src="/images/keynotes/key_d_5_kntghi.png" alt="" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
-													<img src="/images/keynotes/key_m_5_aznqya.png" alt="" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/keynotes/key_d_5_kntghi.png" alt="Sales Keynote Series" title="Sales Keynote Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/keynotes/key_m_5_aznqya.png" alt="Sales Keynote Series" title="Sales Keynote Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 												</>
 											)}
 											{index == 5 && (
 												<>
-													<img src="/images/keynotes/key_d_6_kotqcr.png" alt="" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
-													<img src="/images/keynotes/key_m_6_tcucvy.png" alt="" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/keynotes/key_d_6_kotqcr.png" alt="AI and Digital Keynote Series" title="AI and Digital Keynote Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/keynotes/key_m_6_tcucvy.png" alt="AI and Digital Keynote Series" title="AI and Digital Keynote Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 												</>
 											)}
 											{index == 6 && (
 												<>
-													<img src="/images/keynotes/key_d_7_geavj8.png" alt="" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
-													<img src="/images/keynotes/key_m_7_zpgnek.png" alt="" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/keynotes/key_d_7_geavj8.png" alt="Motivation Keynote Series" title="Motivation Keynote Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/keynotes/key_m_7_zpgnek.png" alt="Motivation Keynote Series" title="Motivation Keynote Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 												</>
 											)}
 											<div className="relative z-10">
@@ -405,7 +406,7 @@ const KeynotesSeries = () => {
 							<div className="grid grid-cols-1 md:grid-cols-5 gap-3 xl:gap-4">
 								<div className="md:col-span-3">
 									<BorderWrapper>
-										<img src="/images/jerome_action_one.jpg" alt="" className="h-full w-full rounded-xl object-cover" />
+										<img src="/images/jerome_action_one.jpg" alt="Dr Jerome Joseph Showreel - Keynote Speaker Singapore" title="Dr Jerome Joseph Showreel - Keynote Speaker Singapore" className="h-full w-full rounded-xl object-cover" />
 										<div className="absolute top-[50%] left-[50%] transform translate-x-[-50%] translate-y-[-50%]">
 										<button className="rounded-full bg-white p-3.5 hover:bg-[#f1f1f1]" onClick={()=>openVideoPopup('https://www.backend.jeromejoseph.com/uploads/reels/DR._JEROME_JOSEPH_SHOWREEL_20231_f8igp4.mp4')} >
 											<IconPlayerPlayFilled className="text-black" size={20}/>
@@ -416,7 +417,7 @@ const KeynotesSeries = () => {
 								<div className="grid grid-cols-1 md:col-span-2 gap-3 xl:gap-4">
 									<div className="relative group">
 										<BorderWrapper>
-											<img src="/images/reels/tesla_car.jpg" alt="" className="h-full w-full rounded-xl object-cover" />
+											<img src="/images/reels/tesla_car.jpg" alt="Jerome Joseph - AI Strategy Insights" title="Jerome Joseph - AI Strategy Insights" className="h-full w-full rounded-xl object-cover" />
 											<div className="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] z-50">
 												<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-2 md:p-3  transition-all duration-300 ease-in-out opacity-0 transform group-hover:opacity-100 translate-y-2 group-hover:translate-y-0" onClick={()=>openVideoPopup('/videos/tesla_car.mp4')} >
 													<IconPlayerPlayFilled className="text-black hidden md:block" size={20} />
@@ -427,7 +428,7 @@ const KeynotesSeries = () => {
 									</div>
 									<div className="relative group">
 										<BorderWrapper>
-											<img src="/images/reels/future_self.jpg" alt="" className="h-full w-full rounded-xl object-cover" />
+											<img src="/images/reels/future_self.jpg" alt="Jerome Joseph - Personal Branding Workshop" title="Jerome Joseph - Personal Branding Workshop" className="h-full w-full rounded-xl object-cover" />
 											<div className="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] z-50">
 												<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-2 md:p-3  transition-all duration-300 ease-in-out opacity-0 transform group-hover:opacity-100 translate-y-2 group-hover:translate-y-0" onClick={()=>openVideoPopup('/videos/future_self.mp4')} >
 													<IconPlayerPlayFilled className="text-black hidden md:block" size={20} />
@@ -453,13 +454,15 @@ const KeynotesSeries = () => {
 								className="h-full w-full object-contain"
 								// preload="metadata"
 								// crossOrigin="anonymous"
-							/>
+							>
+								<track kind="captions" />
+							</video>
 						</div>
 					</div>
 			</PopupOverlay>
 			
-				<img src="/images/choose_left.png" alt="" className="absolute left-0 top-[-10rem] z-[17]" />
-				<img src="/images/choose_right.png" alt="" className="absolute right-0 top-0" />
+				<img src="/images/choose_left.png" alt="Keynote Decor" title="Keynote Decor" className="absolute left-0 top-[-10rem] z-[17]" />
+				<img src="/images/choose_right.png" alt="Keynote Decor" title="Keynote Decor" className="absolute right-0 top-0" />
 				<div className={`${isVisible ? "hidden" : "hidden md:block"} sticky bottom-0 w-full z-50`}>
 					<div className="m-auto w-fit py-6 max-w-[1300px] overflow-visible px-6 rounded-full relative">
 						<div className="flex justify-center flex-wrap relative z-20 gap-4">
@@ -472,7 +475,7 @@ const KeynotesSeries = () => {
 									<button onClick={()=>(buttonClicked(index))} className="p-[0px] pb-0 mb-0">
 										<AnimatedBorderWrapper rayColor={item.color} show={index==activeButton ? true : false} gradientStrength={90}>
 											<div className="bg-gradient-to-l from-[rgba(166,178,235,0.08)] to-[rgba(166,178,235,0.01)] overflow-hidden rounded-xl py-2 px-4 h-[3.8rem] flex gap-3 items-center group">
-												<img src={item.icon} alt="" className={`w-6 ${index==activeButton ? 'block' : 'hidden'}  group-hover:block`} />
+												<img src={item.icon} alt={item.title} title={item.title} className={`w-6 ${index==activeButton ? 'block' : 'hidden'}  group-hover:block`} />
 												<div className={`${index==activeButton ? "text-white" : "text-white/60"} group-hover:text-white ${index==activeButton ? 'text-start' : 'text-center'}  group-hover:text-start text-xs font-semibold max-w-[8.5rem]`}>{item.title}</div>
 											</div>
 										</AnimatedBorderWrapper>

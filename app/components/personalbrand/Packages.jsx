@@ -100,24 +100,30 @@ const Packages = () => {
 									<div className='rounded-2xl border bg-gradient-to-r from-[rgba(166,178,235,0.06)] to-[rgba(166,178,235,0.01)] py-5 px-4 h-full relative overflow-hidden'
 										style={{borderColor:`${item.color}`}}
 									>
-										<img src={`${item.backimg}`} alt="" className='absolute top-0 left-0 w-full h-full object-cover' />
+										<img src={`${item.backimg}`} alt={item.title} title={item.title} className='absolute top-0 left-0 w-full h-full object-cover' />
 										<div className='relative z-[2] h-full w-full py-[0rem] flex justify-between flex-col gap-1'>
 											<div>
-												<img src={`${item.icon}`} alt="" className='h-10 mb-5' />
+												<img src={`${item.icon}`} alt={item.title} title={item.title} className='h-10 mb-5' />
 												<div className='opacity-60 text-sm font-medium mb-1'>{item.intro}</div>
 												<div className='text-xl font-semibold mb-4'>{item.title}</div>
 												<div className='text-sm opacity-60'>{item.description}</div>
 												<div className='py-4 pb-0'>
 													<ul>
 														{item.list.map((step, i) => (
-															<li key={`list_tick_${i}`} className={`text-md flex gap-3 cursor-pointer mb-3`} onClick={() => toggleAccordion(`${index}_${i}`)} >
-																<div>
-																	<IconCircleChevronDownFilled  className={`h-4 mt-[1px] transition-transform duration-300 ${openIndices.includes(`${index}_${i}`) ? "rotate-180" : "rotate-0"}`}/>
-																</div>
-																<div className={`text-sm transition-all duration-500 ease-in-out overflow-hidden ${openIndices.includes(`${index}_${i}`) ? "max-h-[500px]" : "max-h-6 line-clamp-1"}`}>
-																	<span className='font-medium opacity-85 me-1'>{step.subject}</span>
-																	<span className='opacity-60'>{step.description}</span>
-																</div>
+															<li key={`list_tick_${i}`} className="mb-3">
+																<button 
+																	className="text-md flex gap-3 cursor-pointer w-full text-left" 
+																	onClick={() => toggleAccordion(`${index}_${i}`)}
+																	aria-expanded={openIndices.includes(`${index}_${i}`)}
+																>
+																	<div>
+																		<IconCircleChevronDownFilled  className={`h-4 mt-[1px] transition-transform duration-300 ${openIndices.includes(`${index}_${i}`) ? "rotate-180" : "rotate-0"}`}/>
+																	</div>
+																	<div className={`text-sm transition-all duration-500 ease-in-out overflow-hidden ${openIndices.includes(`${index}_${i}`) ? "max-h-[500px]" : "max-h-6 line-clamp-1"}`}>
+																		<span className='font-medium opacity-85 me-1'>{step.subject}</span>
+																		<span className='opacity-60'>{step.description}</span>
+																	</div>
+																</button>
 															</li>
 														))}
 													</ul>
@@ -148,8 +154,8 @@ const Packages = () => {
 					</a>
 				</div>
 			</div>
-			<img src="/images/package_ellipse_right.png" alt="" className="absolute right-0 top-[-20rem] z-[1]"/>
-			<img src="/images/package_ellipse_left.png" alt="" className="absolute left-0 top-0 z-[1]"/>
+			<img src="/images/package_ellipse_right.png" alt="Personal Brand Package Decor" title="Personal Brand Package Decor" className="absolute right-0 top-[-20rem] z-[1]"/>
+			<img src="/images/package_ellipse_left.png" alt="Personal Brand Package Decor" title="Personal Brand Package Decor" className="absolute left-0 top-0 z-[1]"/>
 		</div>
 	)
 }

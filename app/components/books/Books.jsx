@@ -58,7 +58,7 @@ export default function Books({openPopup}) {
 						</div>
 						</div>
 						<div className="w-full md:w-2/5 md:flex-shrink-0 flex justify-center items-center py-4">
-							<img src={BookItem.imgSrc} alt={BookItem.title} className="h-[175px] md:h-[260px] m-auto" />
+							<img src={BookItem.imgSrc} alt={BookItem.title} title={BookItem.title} className="h-[175px] md:h-[260px] m-auto" />
 						</div>
 					</div>
 				</div>

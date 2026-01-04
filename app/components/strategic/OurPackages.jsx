@@ -185,7 +185,7 @@ const OurPackages = () => {
 									<div className={`bg-dark-100 rounded-2xl border bg-gradient-to-l from-[rgba(166,178,235,0.06)] via-transparent to-[rgba(166,178,235,0.01)] py-4 md:py-8 px-4 md:px-6 h-full`}
 										style={{borderColor:`${item.color}`}}
 									>
-										<img src={`${item.icon}`} alt="" className='h-10 opacity-90 mb-4' />
+										<img src={`${item.icon}`} alt={item.title} title={item.title} className='h-10 opacity-90 mb-4' />
 										<div className='opacity-60 text-md font-medium'>{item.duration}</div>
 										<div className='text-xl font-semibold mb-6'>{item.title}</div>
 										<div className='text-md font-semibold mb-1'>Objective</div>
@@ -226,7 +226,7 @@ const OurPackages = () => {
 					</a>
 				</div>
 			</div>
-			<img src="/images/strat_package_left.svg" alt="" className='absolute left-0 top-[-10rem]' />
+			<img src="/images/strat_package_left.svg" alt="Strategic Advisory Package Decor" title="Strategic Advisory Package Decor" className='absolute left-0 top-[-10rem]' />
 		</div>
 	)
 }

@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import SectionTitle from "../SectionTitle";
-import { IconPlayerPlay, IconPlayerPause, IconPlayerSkipBack, IconPlayerSkipForward, IconVolume, IconX, IconPlayerTrackNext, IconPlayerTrackPrev, IconPlayerPlayFilled, IconPlayerPauseFilled, IconVolumeOff } from "@tabler/icons-react";
+import { IconPlayerSkipBack, IconPlayerSkipForward, IconVolume, IconX, IconPlayerTrackNext, IconPlayerTrackPrev, IconPlayerPlayFilled, IconPlayerPauseFilled, IconVolumeOff } from "@tabler/icons-react";
 
 export default function PodCastPlayList({ playFirstPodcast, setPlayFirstPodcast }) {
 	return (
@@ -286,6 +286,7 @@ function PodcastPage({ playFirstPodcast, setPlayFirstPodcast }) {
 								<img 
 									src="/images/brand_playbook.jpg" 
 									alt={currentEpisode.title}
+									title={currentEpisode.title}
 									className="w-12 h-12 rounded object-cover" 
 								/>
 								<div className="truncate">
@@ -369,6 +370,7 @@ function EpisodeCard({
 					<img 
 						src={thumbnailPath} 
 						alt={title} 
+						title={title}
 						className="w-full h-full object-cover rounded-lg"
 					/>
 					{(isPlaying || isLoading) && (

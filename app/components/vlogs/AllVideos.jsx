@@ -191,6 +191,7 @@ const ReelsCard = ({item, openPopup}) => {
 				<img 
 					src={item.thumbnail || "https://via.placeholder.com/300x533/374155/ffffff?text=No+Thumbnail"} 
 					alt={item.name || "Reel"} 
+					title={item.name || "Reel"} 
 					className="w-full h-auto rounded-2xl aspect-[9/16] object-cover" 
 				/>
 				<div className="absolute top-[50%] left-[50%] transform translate-x-[-50%] translate-y-[-50%]">
