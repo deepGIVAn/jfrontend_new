@@ -294,8 +294,8 @@ const Enquiryform = () => {
                         <a href="tel:+6562887812" target='_blank' rel="noreferrer" className="">+65 6288 7812</a>
                     </div>
                     <div className="mb-7">
-                        <a href="https://web.whatsapp.com/send?phone=+6592716973&text=Hello!" target='_blank' rel="noreferrer" className='hidden md:block hover:opacity-100 transition-all duration-300 ease-in-out relative hover:top-[-3px]'><img src="/images/whatsapp.svg" alt="" className="h-11 w-auto"/></a>
-                        <a href="whatsapp://send?phone=+6592716973&text=Hello!" target='_blank' rel="noreferrer" className='md:hidden'><img src="/images/whatsapp.svg" alt="" className="h-11 w-auto"/></a>
+                        <a href="https://web.whatsapp.com/send?phone=+6592716973&text=Hello!" target='_blank' rel="noreferrer" className='hidden md:block hover:opacity-100 transition-all duration-300 ease-in-out relative hover:top-[-3px]'><img src="/images/whatsapp.svg" alt="Chat with Dr Jerome Joseph on WhatsApp" title="Chat with Dr Jerome Joseph on WhatsApp" className="h-11 w-auto"/></a>
+                        <a href="whatsapp://send?phone=+6592716973&text=Hello!" target='_blank' rel="noreferrer" className='md:hidden'><img src="/images/whatsapp.svg" alt="Chat with Dr Jerome Joseph on WhatsApp" title="Chat with Dr Jerome Joseph on WhatsApp" className="h-11 w-auto"/></a>
                     </div>
                     <div className="max-w-sm">
                         {/* <div className="mb-4">Stay connected and updated on the latest insights and events:</div> */}
@@ -304,7 +304,8 @@ const Enquiryform = () => {
                         <a  target="_blank" rel="noreferrer" href="https://www.instagram.com/jeromebrandguy/">
                         <img
                             src="/svg/insta.svg"
-                            alt="instagram"
+                            alt="Dr Jerome Joseph Instagram"
+                            title="Follow Dr Jerome Joseph on Instagram"
                             className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
                             style={{ width: "24px", height: "24px" }}
                         />
@@ -312,7 +313,8 @@ const Enquiryform = () => {
                         <a target="_blank" rel="noreferrer" href="https://www.tiktok.com/@drjeromejoseph">
                         <img
                             src="/svg/tiktok.svg"
-                            alt="tiktok"
+                            alt="Dr Jerome Joseph TikTok"
+                            title="Follow Dr Jerome Joseph on TikTok"
                             className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
                             style={{ width: "24px", height: "24px" }}
                         />
@@ -320,7 +322,8 @@ const Enquiryform = () => {
                         <a  target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/jeromebrandguru/">
                         <img
                             src="/svg/linkedin.svg"
-                            alt="linkedin"
+                            alt="Dr Jerome Joseph LinkedIn"
+                            title="Follow Dr Jerome Joseph on LinkedIn"
                             className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
                             style={{ width: "24px", height: "24px" }}
                         />
@@ -328,7 +331,8 @@ const Enquiryform = () => {
                         <a target="_blank" rel="noreferrer" href="https://www.facebook.com/jeromejoseph">
                         <img
                             src="/svg/facebook.svg"
-                            alt="facebook"
+                            alt="Dr Jerome Joseph Facebook"
+                            title="Follow Dr Jerome Joseph on Facebook"
                             className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
                             style={{ width: "24px", height: "24px" }}
                         />
@@ -336,7 +340,8 @@ const Enquiryform = () => {
                         <a target="_blank" rel="noreferrer" href="https://www.youtube.com/jeromejoseph">
                         <img
                             src="/svg/youtube.svg"
-                            alt="youtube"
+                            alt="Dr Jerome Joseph YouTube"
+                            title="Subscribe to Dr Jerome Joseph on YouTube"
                             className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
                             style={{ width: "24px", height: "24px" }}
                         />
@@ -536,7 +541,7 @@ const Enquiryform = () => {
                         <a href="tel:+6562887812" target='_blank' rel="noreferrer" className="">+65 6288 7812</a>
                     </div>
                     <div className="mb-5">
-                        <a href="whatsapp://send?phone=+6592716973&text=Hello!" target='_blank' rel="noreferrer" className='md:hidden'><img src="/images/whatsapp.svg" alt="" className="h-11 w-auto"/></a>
+                        <a href="whatsapp://send?phone=+6592716973&text=Hello!" target='_blank' rel="noreferrer" className='md:hidden'><img src="/images/whatsapp.svg" alt="Chat with Dr Jerome Joseph on WhatsApp" title="Chat with Dr Jerome Joseph on WhatsApp" className="h-11 w-auto"/></a>
                     </div>
                     <div className="max-w-sm">
                         <div className="mb-4 text-white font-semibold">Follow Dr. Jerome Joseph on his social channels for powerful insights, strategies, and inspiration.</div>
@@ -545,7 +550,8 @@ const Enquiryform = () => {
                         <a  target="_blank" rel="noreferrer" href="https://www.instagram.com/jeromebrandguy/">
                         <img
                                 src="/svg/insta.svg"
-                                alt="instagram"
+                                alt="Dr Jerome Joseph Instagram"
+                                title="Follow Dr Jerome Joseph on Instagram"
                                 className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
                                 style={{ width: "24px", height: "24px" }}
                             />
@@ -553,7 +559,8 @@ const Enquiryform = () => {
                         <a target="_blank" rel="noreferrer" href="https://www.tiktok.com/@drjeromejoseph">
                         <img
                                 src="/svg/tiktok.svg"
-                                alt="tiktok"
+                                alt="Dr Jerome Joseph TikTok"
+                                title="Follow Dr Jerome Joseph on TikTok"
                                 className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
                                 style={{ width: "24px", height: "24px" }}
                             />
@@ -561,7 +568,8 @@ const Enquiryform = () => {
                         <a  target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/jeromebrandguru/">
                         <img
                             src="/svg/linkedin.svg"
-                            alt="linkedin"
+                            alt="Dr Jerome Joseph LinkedIn"
+                            title="Follow Dr Jerome Joseph on LinkedIn"
                             className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
                             style={{ width: "24px", height: "24px" }}
                         />
@@ -569,7 +577,8 @@ const Enquiryform = () => {
                         <a target="_blank" rel="noreferrer" href="https://www.facebook.com/jeromejoseph">
                         <img
                             src="/svg/facebook.svg"
-                            alt="facebook"
+                            alt="Dr Jerome Joseph Facebook"
+                            title="Follow Dr Jerome Joseph on Facebook"
                             className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
                             style={{ width: "24px", height: "24px" }}
                         />
@@ -577,7 +586,8 @@ const Enquiryform = () => {
                         <a target="_blank" rel="noreferrer" href="https://www.youtube.com/jeromejoseph">
                         <img
                             src="/svg/youtube.svg"
-                            alt="youtube"
+                            alt="Dr Jerome Joseph YouTube"
+                            title="Subscribe to Dr Jerome Joseph on YouTube"
                             className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
                             style={{ width: "24px", height: "24px" }}
                         />

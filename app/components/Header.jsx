@@ -15,7 +15,7 @@ export default function Header({user, profile, setProfile}) {
   const [activeIndex, setActiveIndex] = useState(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
-  const [isNotificationOpen, setIsNotificationOpen] = useState(false);
+  // const [isNotificationOpen, setIsNotificationOpen] = useState(false);
   const [isLogoHovered, setIsLogoHovered] = useState(false);
   const profileMenuRef = useRef(null);
   let timeoutId = null;
@@ -172,7 +172,8 @@ export default function Header({user, profile, setProfile}) {
                 <img 
                   className="w-[120px] lg:w-[144px] transition-all duration-500 ease-in-out" 
                   src={isLogoHovered ? "/images/logo_glow.png" : "/images/logo.avif"} 
-                  alt="Dr. Jerome Joseph" 
+                  alt="Jerome Joseph - Global Keynote Speaker in Singapore" 
+                  title="Jerome Joseph - Global Keynote Speaker in Singapore" 
                 />
               </Link>
             </div>
@@ -312,7 +313,8 @@ export default function Header({user, profile, setProfile}) {
                       {profileData?.profilePhoto ? (
                         <img
                           src={`${profileData?.profilePhoto}`}
-                          alt="Profile"
+                          alt="User Profile"
+                          title="User Profile"
                           referrerPolicy="no-referrer"
                           className="rounded-full h-8 w-8 object-cover border border-gray-200"
                         />
@@ -488,7 +490,8 @@ export default function Header({user, profile, setProfile}) {
                       <a target="_blank" rel="noreferrer" href="https://www.instagram.com/jeromebrandguy/">
                         <img
                             src="/svg/insta.svg"
-                            alt="instagram"
+                            alt="Dr Jerome Joseph Instagram"
+                            title="Follow Dr Jerome Joseph on Instagram"
                             className="opacity-80"
                             style={{ width: "24px", height: "24px" }}
                         />
@@ -496,7 +499,8 @@ export default function Header({user, profile, setProfile}) {
                       <a target="_blank" rel="noreferrer" href="https://www.tiktok.com/@drjeromejoseph">
                         <img
                           src="/svg/tiktok.svg"
-                          alt="tiktok"
+                          alt="Dr Jerome Joseph TikTok"
+                          title="Follow Dr Jerome Joseph on TikTok"
                           className="opacity-80"
                           style={{ width: "24px", height: "24px" }}
                         />
@@ -504,7 +508,8 @@ export default function Header({user, profile, setProfile}) {
                       <a target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/jeromebrandguru/">
                         <img
                           src="/svg/linkedin.svg"
-                          alt="linkedin"
+                          alt="Dr Jerome Joseph LinkedIn"
+                          title="Follow Dr Jerome Joseph on LinkedIn"
                           className="opacity-80"
                           style={{ width: "24px", height: "24px" }}
                         />
@@ -512,7 +517,8 @@ export default function Header({user, profile, setProfile}) {
                       <a target="_blank" rel="noreferrer" href="https://www.facebook.com/jeromejoseph">
                         <img
                           src="/svg/facebook.svg"
-                          alt="facebook"
+                          alt="Dr Jerome Joseph Facebook"
+                          title="Follow Dr Jerome Joseph on Facebook"
                           className="opacity-80"
                           style={{ width: "24px", height: "24px" }}
                         />
@@ -541,7 +547,8 @@ export default function Header({user, profile, setProfile}) {
                       {profileData?.profilePhoto ? (
                         <img
                           src={`${profileData?.profilePhoto}`}
-                          alt="Profile"
+                          alt="User Profile"
+                          title="User Profile"
                           referrerPolicy="no-referrer"
                           className="rounded-full h-12 w-12 object-cover border border-gray-200"
                         />
@@ -598,7 +605,7 @@ export default function Header({user, profile, setProfile}) {
           </div>
 
           <div className="absolute bottom-0 right-0 z-10 w-full h-full">
-            <img src="/svg/mobile_menu.svg" className="w-full h-full" alt="menu" />
+            <img src="/svg/mobile_menu.svg" className="w-full h-full" alt="Mobile Menu Background" title="Mobile Menu Background" />
           </div>
         </motion.div>
       )}
@@ -641,22 +648,22 @@ const navItems = [
 const knowledgeHubItems = [
   {
     title:"Books",
-    icon: <img src="/svg/books.svg" alt="books" className="w-10 h-10" />,
+    icon: <img src="/svg/books.svg" alt="Books Icon" title="Books Icon" className="w-10 h-10" />,
     link: Routespath.books
   },
   {
     title:"Blogs",
-    icon: <img src="/svg/masterclass.svg" alt="books" className="w-10 h-10" />,
+    icon: <img src="/svg/masterclass.svg" alt="Blogs Icon" title="Blogs Icon" className="w-10 h-10" />,
     link: Routespath.blogs
   },
   {
     title:"Podcasts",
-    icon: <img src="/svg/lsicon_microphone-filled.svg" alt="books" className="w-10 h-10" />,
+    icon: <img src="/svg/lsicon_microphone-filled.svg" alt="Podcasts Icon" title="Podcasts Icon" className="w-10 h-10" />,
     link: Routespath.podcasts
   },
   {
     title:"Videos",
-    icon: <img src="/svg/vlogs.svg" alt="books" className="w-10 h-10" />,
+    icon: <img src="/svg/vlogs.svg" alt="Videos Icon" title="Videos Icon" className="w-10 h-10" />,
     link: Routespath.vlogs
   },
 ]
@@ -664,22 +671,22 @@ const knowledgeHubItems = [
 const expertiseItems = [
   {
     title:"Keynotes",
-    icon: <img src="/svg/lsicon_microphone-filled.svg" alt="books" className="w-10 h-10" />,
+    icon: <img src="/svg/lsicon_microphone-filled.svg" alt="Keynotes Icon" title="Keynotes Icon" className="w-10 h-10" />,
     link:Routespath.keynotes
   },
   {
     title:"Masterclasses",
-    icon: <img src="/svg/masterclass.svg" alt="books" className="w-10 h-10" />,
+    icon: <img src="/svg/masterclass.svg" alt="Masterclasses Icon" title="Masterclasses Icon" className="w-10 h-10" />,
     link:Routespath.masterclasses
   },
   {
     title:"Personal brand coaching",
-    icon: <img src="/svg/personal_brand.svg" alt="books" className="w-10 h-10" />,
+    icon: <img src="/svg/personal_brand.svg" alt="Personal Brand Coaching Icon" title="Personal Brand Coaching Icon" className="w-10 h-10" />,
     link:Routespath.personalbrandcoaching
   },
   {
     title:"Strategic advisory",
-    icon: <img src="/svg/strategic_advisory.svg" alt="books" className="w-10 h-10" />,
+    icon: <img src="/svg/strategic_advisory.svg" alt="Strategic Advisory Icon" title="Strategic Advisory Icon" className="w-10 h-10" />,
     link:Routespath.strategicadvisory
   },
 ]

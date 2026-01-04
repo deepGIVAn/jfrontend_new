@@ -7,9 +7,9 @@ import SectionTitle from "../SectionTitle"
 const Consultancy = ({gotoContactForm}) => {
   return (
     <div className="bg-dark-100 relative text-white">
-        <img src="/images/contact_schedule.avif" alt="" className="h-[34rem] w-full object-cover" />
-        <img src="/images/consult_top.svg" alt="" className="absolute top-0 translate-y-[-50%] right-0" />
-        <img src="/images/consult_bottom.svg" alt="" className="absolute bottom-0 translate-y-[50%] right-0" />
+        <img src="/images/contact_schedule.avif" alt="Schedule a Consultation with Dr Jerome Joseph" title="Schedule a Consultation with Dr Jerome Joseph" className="h-[34rem] w-full object-cover" />
+        <img src="/images/consult_top.svg" alt="Consultancy Decor Top" title="Consultancy Decor Top" className="absolute top-0 translate-y-[-50%] right-0" />
+        <img src="/images/consult_bottom.svg" alt="Consultancy Decor Bottom" title="Consultancy Decor Bottom" className="absolute bottom-0 translate-y-[50%] right-0" />
         <div className="absolute left-0 text-white top-0 w-full h-full px-4 xl:px-0">
             <div className="max-w-6xl 2xl:max-w-[1440px] m-auto h-full flex items-start md:items-center">
                 <div className="max-w-2xl text-center flex justify-center flex-col items-center md:justify-start md:text-start md:items-start">

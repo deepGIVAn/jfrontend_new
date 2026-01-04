@@ -12,9 +12,9 @@ const ContactHeroSection = () => {
         <div className='bg-dark-100 h-screen relative'>
         {/* <AdvancedImage cldImg={mobile_hero} loading="lazy" className="absolute !z-0 !top-0 !right-0 h-[90vh] object-cover md:hidden" />
         <AdvancedImage cldImg={key_hero} loading="lazy" className="absolute !z-0 !top-0 !right-0 h-[90vh] object-cover opacity-80 hidden md:block" /> */}
-        <img src={"/images/contact_hero_mobile_buwxwr.avif"} alt="lazy" className="absolute !z-0 !top-0 !right-0 h-[90vh] object-cover md:hidden" />
-        <img src={"/images/keyhero_psssob.avif"} alt="lazy" className="absolute !z-0 !top-0 !right-0 h-[90vh] object-cover opacity-80 hidden md:block" />
-        <img src="/images/contact_hero_left.svg" className='absolute right-0 bottom-0 z-10 md:translate-y-[44%]' alt="" />
+        <img src={"/images/contact_hero_mobile_buwxwr.avif"} alt="Dr Jerome Joseph - Contact Dr Jerome Joseph" title="Dr Jerome Joseph - Contact Dr Jerome Joseph" className="absolute !z-0 !top-0 !right-0 h-[90vh] object-cover md:hidden" />
+        <img src={"/images/keyhero_psssob.avif"} alt="Jerome Joseph - Contact Jerome Joseph" title="Jerome Joseph - Contact Jerome Joseph" className="absolute !z-0 !top-0 !right-0 h-[90vh] object-cover opacity-80 hidden md:block" />
+        <img src="/images/contact_hero_left.svg" alt="Contact Hero Decor" title="Contact Hero Decor" className='absolute right-0 bottom-0 z-10 md:translate-y-[44%]' />
         {/* <AdvancedImage cldImg={keyheroleft} className='absolute right-0 bottom-0 z-10 translate-y-[44%]' /> */}
         <div className="relative !z-30 max-w-6xl 2xl:max-w-[1440px] m-auto text-white h-screen">
           <div className="flex justify-between items-end md:items-center h-screen">
