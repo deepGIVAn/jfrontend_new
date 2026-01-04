@@ -13,6 +13,7 @@ import useDeviceType from "../lib/device";
 import WavingBot from "../components/WavingBot";
 import AIAvatarSecond from "../components/homepage/AIAvatarSecond";
 import { AVATAR_URL } from "../env";
+// import Faqs from "../components/homepage/Faqs";
 
 export default function Homepage({ blogs , testimonials }) {
   const { isDesktop } =  useDeviceType();
@@ -43,6 +44,7 @@ export default function Homepage({ blogs , testimonials }) {
         } */}
         <ThoughtLeadership />
         <Inspiration blogs={blogs} />
+        {/* <Faqs /> */}
         <Testimonials testimonials={testimonials} />
       </div>
     </WebLayout>
