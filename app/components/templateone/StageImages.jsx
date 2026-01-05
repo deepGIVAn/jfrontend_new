@@ -26,7 +26,7 @@ export default function StageImages({ page }) {
 						</div>
 				</div>
 			</div>
-			<img src="/images/about_brand.png" alt="" className="absolute right-0 -top-52" />
+			<img src="/images/about_brand.png" alt="Inspirational AI Keynote Speakers Singapore" title="Inspirational AI Keynote Speakers Singapore" className="absolute right-0 -top-52" />
 			<div className="py-0 md:py-[1rem] overflow-x-hidden">
 				<Marquee />
 			</div>
@@ -36,7 +36,7 @@ export default function StageImages({ page }) {
 						size="largein"
 					>
 						<div className="flex gap-2 items-center">
-							<img src="/svg/mail.svg" alt="email" className="h-5"/>
+							<img src="/svg/mail.svg" alt="Contact for Corporate Trainer Singapore" title="Contact for Corporate Trainer Singapore" className="h-5"/>
 							Email Us
 						</div>
 					</Button>
@@ -46,7 +46,7 @@ export default function StageImages({ page }) {
 					onClick={gotoContact}
 				>
 					<div className="flex gap-2 items-center">
-						<img src="/svg/call.svg" alt="call" className="h-5"/>
+						<img src="/svg/call.svg" alt="Schedule Keynote Speaker Singapore" title="Schedule Keynote Speaker Singapore" className="h-5"/>
 						Schedule a Call
 					</div>
 				</Button>
@@ -57,7 +57,7 @@ export default function StageImages({ page }) {
 						size="largein"
 					>
 						<div className="flex gap-2 items-center">
-							<img src="/svg/whatsapp.svg" alt="whatsapp" className="h-5"/>
+							<img src="/svg/whatsapp.svg" alt="WhatsApp Inquiry for AI courses for beginners" title="WhatsApp Inquiry for AI courses for beginners" className="h-5"/>
 							WhatsApp Inquiry
 						</div>
 					</Button>
@@ -81,17 +81,29 @@ const Marquee = () => {
 		"/images/stage/ai-keynote-speaker-trust-branding-leadership-singapore.avif",
 	]
 	
+  const regionalKeywords = [
+    "Corporate Trainer Malaysia",
+    "AI Keynote speaker in Dubai",
+    "Leadership speaker Vietnam",
+    "Global keynote speaker India",
+    "AI Innovation Speaker Middle East",
+    "AI Trainer in Asia",
+    "Best AI Keynote Speaker for Events in Singapore",
+    "Famous Keynote Speaker Malaysia",
+    "Personal branding speaker Dubai",
+    "Top corporate trainers in Asia"
+  ];
   return (
     <div>
       <div className="flex">
         <motion.div initial={{x:0}} animate={{x:"-100%"}} transition={{duration:30, repeat:Infinity, ease:"linear"}} className="flex flex-shrink-0">
           {upperMarquee.map((image, index) => (
-            <img src={image} className="h-72 w-64 object-cover mx-2 rounded-xl" alt="" key={index} />
+            <img src={image} className="h-72 w-64 object-cover mx-2 rounded-xl" alt={regionalKeywords[index % regionalKeywords.length]} title={regionalKeywords[index % regionalKeywords.length]} key={index} />
           ))}
         </motion.div>
         <motion.div initial={{x:0}} animate={{x:"-100%"}} transition={{duration:30, repeat:Infinity, ease:"linear"}} className="flex flex-shrink-0">
           {upperMarquee.map((image, index) => (
-            <img src={image} className="h-72 w-64 object-cover mx-2 rounded-xl" alt="" key={index} />
+            <img src={image} className="h-72 w-64 object-cover mx-2 rounded-xl" alt={regionalKeywords[index % regionalKeywords.length]} title={regionalKeywords[index % regionalKeywords.length]} key={index} />
           ))}
         </motion.div>
       </div>

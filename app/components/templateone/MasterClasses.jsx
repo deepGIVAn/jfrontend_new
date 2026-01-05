@@ -53,7 +53,8 @@ export default function MasterClasses({ page }) {
 											<div className="">
 												<img 
 													src={item.imageUrl} 
-													alt={item.title}
+													alt={`${item.title} - AI Training Programs Singapore`}
+													title={`${item.title} - AI Training Programs Singapore`}
 													className="w-full h-44 object-cover hover:scale-105 transition-transform duration-500 ease-in-out"
 												/>
 												{/* <div className="absolute inset-0 bg-gradient-to-t from-[#0A0B11] via-transparent to-transparent"></div> */}
@@ -93,7 +94,7 @@ export default function MasterClasses({ page }) {
 									size="largein"
 								>
 									<div className="flex gap-2 items-center">
-										<img src="/svg/mail.svg" alt="email" className="h-5"/>
+										<img src="/svg/mail.svg" alt="Contact AI Speaker Trainer Programs" title="Contact AI Speaker Trainer Programs" className="h-5"/>
 										Email Us
 									</div>
 								</Button>
@@ -103,7 +104,7 @@ export default function MasterClasses({ page }) {
 								onClick={gotoContact}
 							>
 								<div className="flex gap-2 items-center">
-									<img src="/svg/call.svg" alt="call" className="h-5"/>
+									<img src="/svg/call.svg" alt="Schedule AI Leadership Training Singapore" title="Schedule AI Leadership Training Singapore" className="h-5"/>
 									Schedule a Call
 								</div>
 							</Button>
@@ -114,7 +115,7 @@ export default function MasterClasses({ page }) {
 									size="largein"
 								>
 									<div className="flex gap-2 items-center">
-										<img src="/svg/whatsapp.svg" alt="whatsapp" className="h-5"/>
+										<img src="/svg/whatsapp.svg" alt="WhatsApp for AI Marketing course Singapore" title="WhatsApp for AI Marketing course Singapore" className="h-5"/>
 										WhatsApp Inquiry
 									</div>
 								</Button>

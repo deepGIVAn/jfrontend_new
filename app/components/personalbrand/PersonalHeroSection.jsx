@@ -9,21 +9,21 @@ const PersonalHeroSection = () => {
 
   return (
   <div className="bg-dark-100 h-screen relative">
-    <img src="/svg/about_svg.svg" alt="Personal Brand Coaching Decor" title="Personal Brand Coaching Decor" className="absolute !z-10 w-[120vh] hidden xl:block" />
-    <img src="/svg/about1.svg" alt="Personal Brand Coaching Decor" title="Personal Brand Coaching Decor" className="absolute !z-20 top-[9vh] w-[20%] hidden md:block"  />
-    <img src="/svg/about2.svg" alt="Personal Brand Coaching Decor" title="Personal Brand Coaching Decor" className="absolute !z-20 w-[15%] hidden md:block" />
-    <img src="/svg/about_vector1.svg" alt="Personal Brand Coaching Decor" title="Personal Brand Coaching Decor" className="absolute !z-20 w-[30%] hidden md:block" />
-    <img src="/svg/about_vector2.svg" alt="Personal Brand Coaching Decor" title="Personal Brand Coaching Decor" className="absolute !z-20 top-[9vh] w-[40%] hidden md:block" />
+    <img src="/svg/about_svg.svg" alt="Personal Branding Coaching & Brand Management Course Singapore" title="Personal Branding Coaching & Brand Management Course Singapore" className="absolute !z-10 w-[120vh] hidden xl:block" />
+    <img src="/svg/about1.svg" alt="Best Keynote Speaker for Personal Branding" title="Best Keynote Speaker for Personal Branding" className="absolute !z-20 top-[9vh] w-[20%] hidden md:block"  />
+    <img src="/svg/about2.svg" alt="Personal Brand Training Singapore" title="Personal Brand Training Singapore" className="absolute !z-20 w-[15%] hidden md:block" />
+    <img src="/svg/about_vector1.svg" alt="Keynote Speaker Personal Branding" title="Keynote Speaker Personal Branding" className="absolute !z-20 w-[30%] hidden md:block" />
+    <img src="/svg/about_vector2.svg" alt="Personal Branding Speaker Singapore" title="Personal Branding Speaker Singapore" className="absolute !z-20 top-[9vh] w-[40%] hidden md:block" />
 
     <div className="absolute !z-0 !top-0 !right-0 max-h-[90vh] w-auto">
       <div className="relative">
-        <img src="/images/3_zazyam.avif" alt="Jerome Joseph - Personal Branding Coach Singapore" title="Jerome Joseph - Personal Branding Coach Singapore" className="min-h-[90vh] xl:min-h-[40vh] max-h-[97vh] relative w-full object-cover xl:right-[-10rem] hidden md:block" />
-        <img src="/images/personal_branding_mobile_y2nbjz.avif" alt="Jerome Joseph - Personal Branding Coach Singapore" title="Jerome Joseph - Personal Branding Coach Singapore" className="min-h-[90vh] xl:min-h-[40vh] max-h-[97vh] relative w-full object-cover xl:right-[-10rem] md:hidden" />
+        <img src="/images/3_zazyam.avif" alt="Jerome Joseph - Personal Branding Coach Singapore & Branding Courses Online" title="Jerome Joseph - Personal Branding Coach Singapore & Branding Courses Online" className="min-h-[90vh] xl:min-h-[40vh] max-h-[97vh] relative w-full object-cover xl:right-[-10rem] hidden md:block" />
+        <img src="/images/personal_branding_mobile_y2nbjz.avif" alt="Jerome Joseph - Personal Brand Coaching Singapore" title="Jerome Joseph - Personal Brand Coaching Singapore" className="min-h-[90vh] xl:min-h-[40vh] max-h-[97vh] relative w-full object-cover xl:right-[-10rem] md:hidden" />
         <div className="absolute inset-0 bg-gradient-to-r z-10 from-dark-100 to-transparent hidden md:block"></div>
       </div>
     </div>
-    <img src="/svg/about_left_down.svg" alt="Personal Brand Coaching Decor" title="Personal Brand Coaching Decor" className="absolute !z-20 left-0 bottom-0 w-[90%] translate-y-[40%]" />
-    <img src="/images/meeting_right_bottom.svg" alt="Personal Brand Coaching Decor" title="Personal Brand Coaching Decor" className="absolute right-0 z-0 bottom-[2vh] translate-y-[50%]" />
+    <img src="/svg/about_left_down.svg" alt="AI in Branding Singapore" title="AI in Branding Singapore" className="absolute !z-20 left-0 bottom-0 w-[90%] translate-y-[40%]" />
+    <img src="/images/meeting_right_bottom.svg" alt="Personal Branding Coaching Singapore" title="Personal Branding Coaching Singapore" className="absolute right-0 z-0 bottom-[2vh] translate-y-[50%]" />
     <div className="relative !z-30 max-w-6xl 2xl:max-w-[1440px] m-auto text-white h-screen">
           <div className="flex justify-between items-end md:items-center h-screen px-4 xl:px-0">
               <div className="flex flex-col gap-[16px] md:gap-8 mb-12 md:mb-0">

@@ -193,7 +193,8 @@ export default function HeroSection({ page }) {
 						>
 							<img
 								src={hero_img}
-								alt="Jerome Joseph"
+								alt="Jerome Joseph - Global Keynote Speaker & Corporate Trainer Singapore"
+								title="Jerome Joseph - Global Keynote Speaker & Corporate Trainer Singapore"
 								className="absolute inset-0 w-full min-h-screen object-cover z-0"
 							/>
 						</motion.div>
@@ -358,7 +359,8 @@ export default function HeroSection({ page }) {
 					animate={{ opacity: 1, y: 1 }}
 					transition={{ duration: 1.2, ease: "easeOut", delay: 0.6 }}
 					src="/svg/home_hero_btm.svg"
-					alt=""
+					alt="Best AI Motivational Speaker for Events Singapore"
+					title="Best AI Motivational Speaker for Events Singapore"
 					className="absolute bottom-[-1rem] left-0 w-full z-10"
 				/>
 	

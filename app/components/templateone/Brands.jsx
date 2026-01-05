@@ -16,7 +16,7 @@ const Brands = ({ page }) => {
             </div>
         </div>
       </div>
-      <img src="/images/about_brand.png" alt="" className="absolute right-0 -top-52" />
+      <img src="/images/about_brand.png" alt="Trusted by Global Brands - Corporate Training for AI Singapore" title="Trusted by Global Brands - Corporate Training for AI Singapore" className="absolute right-0 -top-52" />
       <div className="py-0 pb-[60px] md:py-[1rem] overflow-x-hidden md:pb-[0px] opacity-60">
         <Marquee />
       </div>
@@ -128,7 +128,7 @@ const Marquee = () => {
       <div className="flex">
         <motion.div initial={{x:0}} animate={{x:"-100%"}} transition={{duration:120, repeat:Infinity, ease:"linear"}} className="flex flex-shrink-0">
           {upperMarquee.map((image, index) => (
-            <img src={image} className="h-10 md:h-16 w-auto mx-4 md:mx-16" alt="" key={index} />
+            <img src={image} className="h-10 md:h-16 w-auto mx-4 md:mx-16" alt="Global Brand logo - Keynote Speaker Singapore" title="Global Brand logo - Keynote Speaker Singapore" key={index} />
           ))}
         </motion.div>
         <motion.div initial={{x:0}} animate={{x:"-100%"}} transition={{duration:120, repeat:Infinity, ease:"linear"}} className="flex flex-shrink-0">
@@ -140,7 +140,7 @@ const Marquee = () => {
       <div className="flex mt-6 md:mt-12">
         <motion.div initial={{x:"-100%"}} animate={{x:0}} transition={{duration:120, repeat:Infinity, ease:"linear"}} className="flex flex-shrink-0">
           {lowerMarquee.map((image, index) => (
-            <img src={image} className="h-10 md:h-16 w-auto mx-4 md:mx-16" alt="" key={index} />
+            <img src={image} className="h-10 md:h-16 w-auto mx-4 md:mx-16" alt="Global Brand logo - Keynote Speaker Singapore" title="Global Brand logo - Keynote Speaker Singapore" key={index} />
           ))}
         </motion.div>
         <motion.div initial={{x:"-100%"}} animate={{x:0}} transition={{duration:120, repeat:Infinity, ease:"linear"}} className="flex flex-shrink-0">
