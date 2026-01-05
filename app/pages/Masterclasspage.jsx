@@ -19,28 +19,28 @@ const Masterclasspage = () => {
     setTimeout(()=>{
       let target = "masterclass_0";
       switch (masterclass) {
-        case "masterclass_brand_transformation":
+        case "masterclass-brand-transformation":
           target = "masterclass_0";
           break;
-        case "masterclass_motivation":
+        case "masterclass-motivation":
           target = "masterclass_7";
           break;
-        case "masterclass_ai_digital":
+        case "masterclass-ai-digital":
           target = "masterclass_1";
           break;
-        case "masterclass_culture_transfer":
+        case "masterclass-culture-transfer":
           target = "masterclass_3";
           break;
-        case "masterclass_leadership":
+        case "masterclass-leadership":
           target = "masterclass_4";
           break;
-        case "masterclass_personal_branding":
+        case "masterclass-personal-branding":
           target = "masterclass_5";
           break;
-        case "masterclass_sales":
+        case "masterclass-sales":
           target = "masterclass_2";
           break;
-        case "masterclass_customer_experience":
+        case "masterclass-customer-experience":
           target = "masterclass_6";
           break;
         default:

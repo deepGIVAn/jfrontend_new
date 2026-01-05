@@ -55,17 +55,17 @@ export async function loader({ request }) {
   <priority>0.80</priority>
 </url>
 <url>
-  <loc>https://jeromejoseph.com/keynotes?keynote=keynote_culture_leadership</loc>
+  <loc>https://jeromejoseph.com/keynotes?keynote=keynote-culture-leadership</loc>
   <lastmod>2025-12-17T11:57:36+00:00</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
-  <loc>https://jeromejoseph.com/keynotes?keynote=keynote_brand_transformation</loc>
+  <loc>https://jeromejoseph.com/keynotes?keynote=keynote-brand-transformation</loc>
   <lastmod>2025-12-17T11:57:36+00:00</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
-  <loc>https://jeromejoseph.com/keynotes?keynote=keynote_ai_digital</loc>
+  <loc>https://jeromejoseph.com/keynotes?keynote=keynote-ai-digital</loc>
   <lastmod>2025-12-17T11:57:36+00:00</lastmod>
   <priority>0.80</priority>
 </url>

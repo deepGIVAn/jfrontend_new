@@ -18,25 +18,25 @@ const Keynotespage = () => {
     setTimeout(() => {
       let target = "keynote_0";
       switch (keynote) {
-        case "keynote_brand_transformation":
+        case "keynote-brand-transformation":
           target = "keynote_0";
           break;
-        case "keynote_personal_branding":
+        case "keynote-personal-branding":
           target = "keynote_1";
           break;
-        case "keynote_culture_leadership":
+        case "keynote-culture-leadership":
           target = "keynote_2";
           break;
-        case "keynote_customer_exp":
+        case "keynote-customer-exp":
           target = "keynote_3";
           break;
-        case "keynote_sales_growth":
+        case "keynote-sales-growth":
           target = "keynote_4";
           break;
-        case "keynote_ai_digital":
+        case "keynote-ai-digital":
           target = "keynote_5";
           break;
-        case "keynote_motivation_series":
+        case "keynote-motivation-series":
           target = "keynote_6";
           break;
         default:

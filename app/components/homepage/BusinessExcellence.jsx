@@ -45,7 +45,7 @@ const BusinessImages = [
 		videoUrl: "https://www.backend.jeromejoseph.com/uploads/reels/Untitled_design_2_gotfr3_jv6ipu.mp4",
 		id: "Untitled_design_2_gotfr3",
 		type: "video",
-		link: `${Routespath.keynotes}?keynote=keynote_culture_leadership`,
+		link: `${Routespath.keynotes}?keynote=keynote-culture-leadership`,
 		alt: "Dr Jerome Joseph Keynote Speaker Leadership Culture - Global Keynote Speaker",
 		title: "Dr Jerome Joseph Keynote Speaker Leadership Culture - Global Keynote Speaker"
 	},
@@ -55,7 +55,7 @@ const BusinessImages = [
 		videoUrl: "https://www.backend.jeromejoseph.com/uploads/reels/Brand_Transformation_Power_pkni1q.mp4",
 		type: "video",
 		id: "Brand_Transformation_Power_pkni1q",
-		link: `${Routespath.keynotes}?keynote=keynote_brand_transformation`,
+		link: `${Routespath.keynotes}?keynote=keynote-brand-transformation`,
 		alt: "Dr Jerome Joseph Brand Transformation Strategy Session - Strategic Advisory",
 		title: "Dr Jerome Joseph Brand Transformation Strategy Session - Strategic Advisory"
 	},
@@ -65,7 +65,7 @@ const BusinessImages = [
 		videoUrl: "https://www.backend.jeromejoseph.com/uploads/reels/download_2_etlv14.mp4",
 		type: "video",
 		id: "download_2_etlv14",
-		link: `${Routespath.keynotes}?keynote=keynote_ai_digital`,
+		link: `${Routespath.keynotes}?keynote=keynote-ai-digital`,
 		alt: "Dr Jerome Joseph AI and Digital Branding Masterclass - AI Keynote Speaker",
 		title: "Dr Jerome Joseph AI and Digital Branding Masterclass - AI Keynote Speaker"
 	},
