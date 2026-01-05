@@ -10,25 +10,25 @@ const Features = [
   {
     title: "Global Expertise",
     description: "30 years working with over 1,000 brands in 40 countries.",
-    icon: <img src="/svg/vaadin_globe.svg" alt="Global Expertise" className="w-18" />,
+    icon: <img src="/svg/vaadin_globe.svg" alt="Global Keynote Speaker Singapore Expertise" title="Global Keynote Speaker Singapore Expertise" className="w-18" />,
   },
   {
     title: "Thought Leadership",
     description:
       "Author of 12 best-selling books shaping the future of branding.",
-    icon: <img src="/svg/books.svg" alt="Thought Leadership" className="w-22 h-22" />,
+    icon: <img src="/svg/books.svg" alt="Branding Management Course Thought Leadership" title="Branding Management Course Thought Leadership" className="w-22 h-22" />,
   },
   {
     title: "Dynamic Speaker",
     description:
       "Captivating audiences with compelling stories and actionable insights.",
-    icon: <img src="/svg/lsicon_microphone-filled.svg" alt="Dynamic Speaker" className="w-18" />,
+    icon: <img src="/svg/lsicon_microphone-filled.svg" alt="Inspirational Speakers Singapore" title="Inspirational Speakers Singapore" className="w-18" />,
   },
   {
     title: "AI Innovator",
     description:
       "Pioneering AI-driven solutions in branding, sales, and marketing.",
-    icon: <img src="/svg/ri_speak-ai-fill.svg" alt="AI Innovator" className="w-18" />,
+    icon: <img src="/svg/ri_speak-ai-fill.svg" alt="AI Innovation Speaker Singapore" title="AI Innovation Speaker Singapore" className="w-18" />,
   },
   {
     title: "Real Transformation",
@@ -36,7 +36,8 @@ const Features = [
     icon: (
       <img
         src="/svg/fluent_people-team-32-filled.svg"
-        alt="Real Transformation"
+        alt="Corporate Training for AI Singapore Transformation"
+        title="Corporate Training for AI Singapore Transformation"
       className="w-18" />
     ),
   },
@@ -46,7 +47,8 @@ const Features = [
     icon: (
       <img
         src="/svg/material-symbols_award-star-rounded.svg"
-        alt="Hall of Fame Speaker"
+        alt="Famous Keynote Speaker Singapore Hall of Fame"
+        title="Famous Keynote Speaker Singapore Hall of Fame"
       className="w-18" />
     ),
   },
@@ -57,7 +59,8 @@ const Features = [
     icon: (
       <img
         src="/svg/fluent_arrow-growth-20-filled.svg"
-        alt="CEO-Level Insights"
+        alt="Corporate Trainer Asia Strategy"
+        title="Corporate Trainer Asia Strategy"
       className="w-18" />
     ),
   },
@@ -68,7 +71,8 @@ const Features = [
     icon: (
       <img
         src="/svg/streamline_graduation-cap-solid.svg"
-        alt="Academic Excellence"
+        alt="Learn AI Online Singapore Academic Excellence"
+        title="Learn AI Online Singapore Academic Excellence"
       className="w-18" />
     ),
   },
@@ -113,8 +117,8 @@ const Whychoose = ({discoverMore = true}) => {
           </div>
         }
       </div>
-      <img src="/images/star_1.png" alt="stardjksal" className="absolute z-0 right-0 top-[40%]" />
-      <img src="/images/star_2.png" alt="stardjksal" className="absolute z-0 left-0 top-[10%]" />
+      <img src="/images/star_1.png" alt="Keynote speaker personal branding decorative star" title="Keynote speaker personal branding decorative star" className="absolute z-0 right-0 top-[40%]" />
+      <img src="/images/star_2.png" alt="Personal brand training decorative star" title="Personal brand training decorative star" className="absolute z-0 left-0 top-[10%]" />
     </motion.div>
   );
 };

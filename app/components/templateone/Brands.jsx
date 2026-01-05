@@ -123,29 +123,47 @@ const Marquee = () => {
     "/images/5_m.png",
   ]
 
+  const logoKeywords = [
+    "Corporate trainer Singapore logo",
+    "AI courses for beginners logo",
+    "Keynote Speaker Singapore logo",
+    "AI training Singapore logo",
+    "AI Marketing course logo",
+    "Best keynote speakers logo",
+    "Brand management course logo",
+    "Conference keynote speaker logo",
+    "Marketing Keynote Speaker logo",
+    "Personal branding coaching logo",
+    "Best corporate trainer logo",
+    "Branding courses online logo",
+    "Inspirational speakers logo",
+    "AI Innovation Speaker Singapore logo",
+    "AI Keynote Speaker Singapore logo"
+  ];
+
   return (
     <div>
       <div className="flex">
         <motion.div initial={{x:0}} animate={{x:"-100%"}} transition={{duration:120, repeat:Infinity, ease:"linear"}} className="flex flex-shrink-0">
           {upperMarquee.map((image, index) => (
-            <img src={image} className="h-10 md:h-16 w-auto mx-4 md:mx-16" alt="Global Brand logo - Keynote Speaker Singapore" title="Global Brand logo - Keynote Speaker Singapore" key={index} />
+            <img src={image} className="h-10 md:h-16 w-auto mx-4 md:mx-16" alt={logoKeywords[index % logoKeywords.length]} title={logoKeywords[index % logoKeywords.length]} key={index} />
           ))}
         </motion.div>
         <motion.div initial={{x:0}} animate={{x:"-100%"}} transition={{duration:120, repeat:Infinity, ease:"linear"}} className="flex flex-shrink-0">
           {upperMarquee.map((image, index) => (
-            <img src={image} className="h-10 md:h-16 w-auto mx-4 md:mx-16" alt="" key={index} />
+            <img src={image} className="h-10 md:h-16 w-auto mx-4 md:mx-16" alt={logoKeywords[index % logoKeywords.length]} title={logoKeywords[index % logoKeywords.length]} key={index} />
           ))}
         </motion.div>
       </div>
       <div className="flex mt-6 md:mt-12">
         <motion.div initial={{x:"-100%"}} animate={{x:0}} transition={{duration:120, repeat:Infinity, ease:"linear"}} className="flex flex-shrink-0">
           {lowerMarquee.map((image, index) => (
-            <img src={image} className="h-10 md:h-16 w-auto mx-4 md:mx-16" alt="Global Brand logo - Keynote Speaker Singapore" title="Global Brand logo - Keynote Speaker Singapore" key={index} />
+            <img src={image} className="h-10 md:h-16 w-auto mx-4 md:mx-16" alt={logoKeywords[(index + 5) % logoKeywords.length]} title={logoKeywords[(index + 5) % logoKeywords.length]} key={index} />
           ))}
         </motion.div>
         <motion.div initial={{x:"-100%"}} animate={{x:0}} transition={{duration:120, repeat:Infinity, ease:"linear"}} className="flex flex-shrink-0">
           {lowerMarquee.map((image, index) => (
-            <img src={image} className="h-10 md:h-16 w-auto mx-4 md:mx-16" alt="" key={index} />
+            <img src={image} className="h-10 md:h-16 w-auto mx-4 md:mx-16" alt={logoKeywords[(index + 5) % logoKeywords.length]} title={logoKeywords[(index + 5) % logoKeywords.length]} key={index} />
           ))}
         </motion.div>
       </div>
