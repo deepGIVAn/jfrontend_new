@@ -105,7 +105,12 @@ export default function BlogDetailPage({blog, blogs}) {
 				<div className="max-w-5xl mx-auto">
 					{/* Blog Content */}
 					<div className="px-4 md:px-8 pb-24 text-white blog-content">
-						<div dangerouslySetInnerHTML={{ __html: blog?.content }} />
+						<div 
+							className="blog-content-wrapper" 
+							dangerouslySetInnerHTML={{ 
+								__html: blog?.content?.replace(/<table/g, '<div class="overflow-x-auto mb-6 rounded-xl border border-white/10"><table').replace(/<\/table>/g, '</table></div>') 
+							}} 
+						/>
 						{/* Back to Blogs */}
 						<div className="mt-12">
 							<Link
