@@ -436,6 +436,76 @@ export default function AdminTemplatesPostPage({ template = null }) {
           </div>
         </div>
 
+        {/* Dynamic Sections */}
+        <div className="border border-gray-200 rounded-lg p-6">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-lg font-semibold text-gray-900">Dynamic Page Sections</h3>
+            <button
+              type="button"
+              onClick={addSection}
+              className="flex items-center gap-1 px-3 py-1 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm"
+            >
+              <IconPlus size={16} /> Add Section
+            </button>
+          </div>
+          <p className="text-xs text-gray-500 mb-4">Add multiple sections that alternate between image-left and image-right layouts.</p>
+          
+          {sections.map((section, index) => (
+            <div key={index} className="border border-gray-200 rounded-lg p-4 mb-4">
+              <div className="flex items-center justify-between mb-3">
+                <h4 className="text-sm font-medium text-gray-700 font-bold">Section {index + 1} ({index % 2 === 0 ? "Image Left" : "Image Right"})</h4>
+                {sections.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => removeSection(index)}
+                    className="text-red-600 hover:text-red-800"
+                  >
+                    <IconTrash size={16} />
+                  </button>
+                )}
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="md:col-span-2">
+                  <label className="block text-xs text-gray-600 mb-1">Heading</label>
+                  <input
+                    type="text"
+                    value={section.title}
+                    onChange={(e) => updateSection(index, 'title', e.target.value)}
+                    placeholder="Enter section heading"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm"
+                  />
+                </div>
+                <div className="md:col-span-2">
+                  <label className="block text-xs text-gray-600 mb-1">Description</label>
+                  <div className="border rounded-lg overflow-hidden">
+                    <SimpleEditor 
+                      content={section.description} 
+                      onContentChange={(html) => updateSection(index, 'description', html)} 
+                    />
+                  </div>
+                </div>
+                <div className="md:col-span-2">
+                  <label className="block text-xs text-gray-600 mb-1">Image</label>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => updateSection(index, 'image', e.target.files[0])}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm"
+                  />
+                  {section.image && (
+                    <p className="text-xs text-gray-500 mt-1">
+                      {section.image instanceof File ? section.image.name : 'Current image'}
+                    </p>
+                  )}
+                  {section.imageUrl && !section.image && (
+                    <img src={section.imageUrl} alt="Section" className="mt-2 w-32 h-20 object-cover rounded" />
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
         {/* Keynotes Section */}
         <div className="border border-gray-200 rounded-lg p-6">
           <div className="flex items-center justify-between mb-4">
@@ -650,28 +720,6 @@ export default function AdminTemplatesPostPage({ template = null }) {
               <IconPlus size={16} /> Add FAQ
             </button>
           </div>
-          {/* <div className="space-y-4 mb-6">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">FAQ Title</label>
-              <input
-                type="text"
-                value={faqTitle}
-                onChange={(e) => setFaqTitle(e.target.value)}
-                placeholder="Enter FAQ section title"
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">FAQ Subtitle</label>
-              <input
-                type="text"
-                value={faqSubtitle}
-                onChange={(e) => setFaqSubtitle(e.target.value)}
-                placeholder="Enter FAQ section subtitle"
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
-              />
-            </div>
-          </div> */}
           {faqs.map((faq, index) => (
             <div key={index} className="border border-gray-200 rounded-lg p-4 mb-4">
               <div className="flex items-center justify-between mb-3">
@@ -706,77 +754,6 @@ export default function AdminTemplatesPostPage({ template = null }) {
                     rows={3}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors resize-none text-sm"
                   />
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Dynamic Sections */}
-        <div className="border border-gray-200 rounded-lg p-6">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold text-gray-900">Dynamic Page Sections</h3>
-            <button
-              type="button"
-              onClick={addSection}
-              className="flex items-center gap-1 px-3 py-1 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm"
-            >
-              <IconPlus size={16} /> Add Section
-            </button>
-          </div>
-          <p className="text-xs text-gray-500 mb-4">Add multiple sections that alternate between image-left and image-right layouts.</p>
-          
-          {sections.map((section, index) => (
-            <div key={index} className="border border-gray-200 rounded-lg p-4 mb-4">
-              <div className="flex items-center justify-between mb-3">
-                <h4 className="text-sm font-medium text-gray-700 font-bold">Section {index + 1} ({index % 2 === 0 ? "Image Left" : "Image Right"})</h4>
-                {sections.length > 1 && (
-                  <button
-                    type="button"
-                    onClick={() => removeSection(index)}
-                    className="text-red-600 hover:text-red-800"
-                  >
-                    <IconTrash size={16} />
-                  </button>
-                )}
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="md:col-span-2">
-                  <label className="block text-xs text-gray-600 mb-1">Heading</label>
-                  <input
-                    type="text"
-                    value={section.title}
-                    onChange={(e) => updateSection(index, 'title', e.target.value)}
-                    placeholder="Enter section heading"
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm"
-                  />
-                </div>
-                <div className="md:col-span-2">
-                  <label className="block text-xs text-gray-600 mb-1">Description</label>
-                  <textarea
-                    value={section.description}
-                    onChange={(e) => updateSection(index, 'description', e.target.value)}
-                    placeholder="Enter section description"
-                    rows={4}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors resize-none text-sm"
-                  />
-                </div>
-                <div className="md:col-span-2">
-                  <label className="block text-xs text-gray-600 mb-1">Image</label>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => updateSection(index, 'image', e.target.files[0])}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm"
-                  />
-                  {section.image && (
-                    <p className="text-xs text-gray-500 mt-1">
-                      {section.image instanceof File ? section.image.name : 'Current image'}
-                    </p>
-                  )}
-                  {section.imageUrl && !section.image && (
-                    <img src={section.imageUrl} alt="Section" className="mt-2 w-32 h-20 object-cover rounded" />
-                  )}
                 </div>
               </div>
             </div>

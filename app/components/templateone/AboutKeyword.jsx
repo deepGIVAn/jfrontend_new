@@ -86,7 +86,7 @@ export default function AboutKeyword({ page }) {
 											</div>
 
 											<div 
-												className="text-white/80 text-md leading-normal sf-inter-paragraph"
+												className="text-white/80 section-content text-md leading-normal sf-inter-paragraph"
 												dangerouslySetInnerHTML={{ __html: section.description || '' }}
 											/>
 
