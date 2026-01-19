@@ -11,7 +11,7 @@ export default function AboutJerome({ page }) {
     >
       <img src="/images/global_background_t3bmkk.avif" alt="Dr. Jerome Joseph - Top AI Keynote Speaker & Motivational Speaker Singapore" title="Dr. Jerome Joseph - Top AI Keynote Speaker & Motivational Speaker Singapore" className="w-full h-full object-cover absolute bottom-0" />
       <div className="max-w-6xl 2xl:max-w-[1440px] m-auto pt-[40px] md:pt-[150px] pb-[50px] md:pb-[150px] relative z-20 px-4 xl:px-0">
-        <div className="max-w-2xl m-auto">
+        <div className="max-w-4xl m-auto">
           <SectionTitle
             text={page.aboutTitle || ''}
             className="uppercase text-white sf-inter-heading text-center text-2xl md:text-4xl font-bold pb-2"

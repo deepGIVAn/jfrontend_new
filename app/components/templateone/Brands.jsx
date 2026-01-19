@@ -17,7 +17,7 @@ const Brands = ({ page }) => {
         </div>
       </div>
       <img src="/images/about_brand.png" alt="Trusted by Global Brands - Corporate Training for AI Singapore" title="Trusted by Global Brands - Corporate Training for AI Singapore" className="absolute right-0 -top-52" />
-      <div className="py-0 pb-[60px] md:py-[1rem] overflow-x-hidden md:pb-[0px] opacity-60">
+      <div className="py-0 pb-[40px] md:pb-[80px] md:pt-[1rem] overflow-x-hidden opacity-60">
         <Marquee />
       </div>
     </div>

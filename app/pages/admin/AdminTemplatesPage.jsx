@@ -11,6 +11,10 @@ export default function AdminTemplatesPage() {
 	const templatesFetched = useRef(false);
 	const [isLoading, setIsLoading] = useState(true);
 	const [searchQuery, setSearchQuery] = useState("");
+	const [page, setPage] = useState(1);
+	const [limit] = useState(10);
+	const [totalPages, setTotalPages] = useState(1);
+	const [totalItems, setTotalItems] = useState(0);
 	const { user } = useRouteLoaderData("routes/admin");
 
 	// Popup state for delete confirmation
@@ -20,36 +24,42 @@ export default function AdminTemplatesPage() {
 	// Duplicate loading state
 	const [duplicatingId, setDuplicatingId] = useState(null);
 
-	const fetchTemplates = async () => {
+	const fetchTemplates = async (currentPage = page, search = searchQuery) => {
+		setIsLoading(true);
 		try {
-			const response = await service.get("/blogs/pages", {
-		headers: {
-			"Content-Type": "application/json",
-			"Authorization": user?.token ? `Bearer ${user.token}` : ''
-		},
-		});
+			const response = await service.get(`/blogs/pages?page=${currentPage}&limit=${limit}&search=${search}`, {
+				headers: {
+					"Content-Type": "application/json",
+					"Authorization": user?.token ? `Bearer ${user.token}` : ''
+				},
+			});
 			const data = response.data;
 			
-		if (data.success) {
-		setTemplates(data.data || []);
-		} else {
-		console.error("Failed to fetch templates:", data.message);
-		setTemplates([]);
-		}
+			if (data.success) {
+				setTemplates(data.data || []);
+				setTotalPages(data.pagination?.pages || 1);
+				setTotalItems(data.pagination?.total || 0);
+				setPage(data.pagination?.page || 1);
+			} else {
+				console.error("Failed to fetch templates:", data.message);
+				setTemplates([]);
+			}
 		} catch (error) {
-		console.error("Error fetching templates:", error);
-		setTemplates([]);
-	} finally {
-		templatesFetched.current = true;
-		setIsLoading(false);
-	}
+			console.error("Error fetching templates:", error);
+			setTemplates([]);
+		} finally {
+			templatesFetched.current = true;
+			setIsLoading(false);
+		}
 	};
 
 	useEffect(() => {
-		if (!templatesFetched.current) {
-			fetchTemplates();
-		}
-	}, []);
+		const debounceTimer = setTimeout(() => {
+			fetchTemplates(1, searchQuery);
+		}, 500);
+
+		return () => clearTimeout(debounceTimer);
+	}, [searchQuery]);
 
 	// Open delete confirmation popup
 	const openDeletePopup = (template) => {
@@ -117,16 +127,6 @@ export default function AdminTemplatesPage() {
 		}
 	};
 
-	const filteredTemplates = templates.filter(template => {
-		if (!searchQuery) return true;
-		const query = searchQuery.toLowerCase();
-		return (
-			template.title?.toLowerCase().includes(query) ||
-			template.metatitle?.toLowerCase().includes(query) ||
-			template.heroTitle?.toLowerCase().includes(query)
-		);
-	});
-
 	const formatDate = (dateString) => {
 		if (!dateString) return "N/A";
 		try {
@@ -139,6 +139,12 @@ export default function AdminTemplatesPage() {
 
 	const getTemplatePreview = (template) => {
 		return template.metatitle || template.heroTitle || template.title || "Website Template";
+	};
+
+	const handlePageChange = (newPage) => {
+		if (newPage >= 1 && newPage <= totalPages) {
+			fetchTemplates(newPage);
+		}
 	};
 
 	return (
@@ -180,7 +186,7 @@ export default function AdminTemplatesPage() {
 					<div className="flex items-center justify-between">
 						<div>
 							<p className="text-sm text-gray-600">Total Pages</p>
-							<p className="text-2xl font-bold text-gray-900">{Array.isArray(templates) ? templates.length : 0}</p>
+							<p className="text-2xl font-bold text-gray-900">{totalItems}</p>
 						</div>
 						<IconTemplate className="text-blue-500" size={24} />
 					</div>
@@ -205,20 +211,20 @@ export default function AdminTemplatesPage() {
 							<thead className="bg-gray-50 border-b border-gray-200">
 								<tr>
 									<th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Title</th>
+									<th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Slug</th>
 									<th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Preview</th>
 									<th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Created</th>
-									<th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Updated</th>
 									<th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
 								</tr>
 							</thead>
 							<tbody className="bg-white divide-y divide-gray-200">
-								{filteredTemplates.length > 0 ? (
-									filteredTemplates.map((template, idx) => (
+								{templates.length > 0 ? (
+									templates.map((template, idx) => (
 										<tr key={template._id || idx} className="hover:bg-gray-50 transition-colors">
 											<td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 max-w-xs truncate">{template.title}</td>
+											<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-600 max-w-[150px] truncate">{template.slug || 'N/A'}</td>
 											<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700 max-w-xs truncate">{getTemplatePreview(template)}</td>
 											<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{formatDate(template.createdAt)}</td>
-											<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{formatDate(template.updatedAt)}</td>
 											<td className="px-6 py-4 whitespace-nowrap flex gap-2">
 												<Link
 													to={`/admin/templates-edit/${template?._id}`}
@@ -272,6 +278,44 @@ export default function AdminTemplatesPage() {
 								)}
 							</tbody>
 						</table>
+					</div>
+
+					{/* Pagination UI */}
+					<div className="bg-gray-50 px-6 py-4 border-t border-gray-200 flex items-center justify-between">
+						<div className="text-sm text-gray-600">
+							Showing <span className="font-semibold">{totalItems === 0 ? 0 : (page - 1) * limit + 1}</span> to <span className="font-semibold">{Math.min(page * limit, totalItems)}</span> of <span className="font-semibold">{totalItems}</span> pages
+						</div>
+						<div className="flex gap-2">
+							<button
+								onClick={() => handlePageChange(page - 1)}
+								disabled={page === 1}
+								className="px-3 py-1 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+							>
+								Previous
+							</button>
+							<div className="flex gap-1 overflow-x-auto max-w-[200px] md:max-w-xs">
+								{[...Array(totalPages)].map((_, i) => (
+									<button
+										key={i + 1}
+										onClick={() => handlePageChange(i + 1)}
+										className={`px-3 py-1 border rounded-md text-sm font-medium transition-colors whitespace-nowrap ${
+											page === i + 1
+												? "bg-blue-600 border-blue-600 text-white"
+												: "bg-white border-gray-300 text-gray-700 hover:bg-gray-50"
+										}`}
+									>
+										{i + 1}
+									</button>
+								))}
+							</div>
+							<button
+								onClick={() => handlePageChange(page + 1)}
+								disabled={page === totalPages || totalPages === 0}
+								className="px-3 py-1 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+							>
+								Next
+							</button>
+						</div>
 					</div>
 				</div>
 			)}

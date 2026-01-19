@@ -1,6 +1,7 @@
 import Button from "../Button"
 import { useLenis } from "../LenisProvider";
-// import SectionTitle from "../SectionTitle"
+import { motion } from "framer-motion";
+import SectionTitle from "../SectionTitle";
 
 export default function AboutKeyword({ page }) {
 	const lenis = useLenis();
@@ -10,20 +11,92 @@ export default function AboutKeyword({ page }) {
 			lenis.current.scrollTo(element, { offset: -360, duration: 5.5 });
 		}
 	}
+
+	const containerVariants = {
+		hidden: { opacity: 0 },
+		visible: {
+			opacity: 1,
+			transition: {
+				staggerChildren: 0.2,
+			},
+		},
+	};
+
+	const itemVariants = {
+		hidden: { opacity: 0, y: 30 },
+		visible: { 
+			opacity: 1, 
+			y: 0,
+			transition: { duration: 0.8, ease: "easeOut" }
+		},
+	};
 	
 	return (
 		<div className='w-full bg-dark-100 text-white relative z-[50]' id='hero-section'>
-			<div className="max-w-6xl 2xl:max-w-[1440px] m-auto pt-[40px] md:pt-[80px] pb-[20px] md:py-[80px] px-4 xl:px-0">
+			<div className="max-w-7xl 2xl:max-w-[1440px] m-auto pt-[40px] md:pt-[40px] pb-[20px] md:py-[40px] px-4 xl:px-0">
 				<div className="max-w-5xl 2xl:max-w-6xl m-auto">
-						{/* <SectionTitle
-							text={page.keywordsTitle || ''}
-							className="uppercase text-white sf-inter-heading text-center text-3xl md:text-5xl font-bold mb-4"
-						/>
-						<div className="text-sm md:text-lg text-white/60 font-medium text-center mb-6 md:mb-10">
-							
-							{page.keywordsParagraph || ''}
-						</div> */}
 					<div className="keywords-content" dangerouslySetInnerHTML={{ __html: page.keywordsParagraph || '' }} />
+				</div>
+				<div>
+					{page.sections && page.sections.length > 0 && (
+						<div className="mb-16 md:mb-24 space-y-28 md:space-y-24">
+							{page.sections.map((section, index) => {
+								const isImageLeft = index % 2 === 0;
+								
+								return (
+									<motion.div
+										key={index}
+										variants={containerVariants}
+										initial="hidden"
+										whileInView="visible"
+										viewport={{ once: true, margin: "-100px" }}
+										className={`flex flex-col md:flex-row items-center gap-10 md:gap-16 ${
+											!isImageLeft ? 'md:flex-row-reverse' : ''
+										}`}
+									>
+										{/* Image Column */}
+										<motion.div 
+											variants={itemVariants}
+											className="w-full md:w-1/2 relative group"
+										>
+											<div className="absolute -inset-2 bg-gradient-to-r from-blue-600/10 to-purple-600/10 rounded-[1.5rem] blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+											
+											<div className="relative rounded-[1rem] md:rounded-[1.5rem] overflow-hidden border border-white/10 shadow-xl z-10">
+												<motion.img
+													whileHover={{ scale: 1.05 }}
+													transition={{ duration: 0.8 }}
+													src={section.imageUrl || "/images/placeholder.jpg"}
+													alt={section.title}
+													className="w-full aspect-video object-cover"
+												/>
+											</div>
+										</motion.div>
+
+										{/* Content Column */}
+										<motion.div 
+											variants={itemVariants}
+											className="w-full md:w-1/2 space-y-4 md:space-y-6"
+										>
+											<div>
+												<SectionTitle
+													text={section.title}
+													className="uppercase text-white sf-inter-heading text-xl md:text-3xl font-bold pb-2"
+												/>
+												{/* <div className="h-0.5 w-12 bg-blue-500 rounded-full"></div> */}
+											</div>
+
+											<div 
+												className="text-white/80 text-md leading-normal sf-inter-paragraph"
+												dangerouslySetInnerHTML={{ __html: section.description || '' }}
+											/>
+
+										</motion.div>
+									</motion.div>
+								);
+							})}
+						</div>
+					)}
+
 				</div>
 				<div className="flex flex-col md:flex-row gap-8 md:gap-10 justify-center mt-6 md:mt-8 items-center mb-6">
 					<a href={`mailto:jerome@jeromejoseph.com?subject=${encodeURIComponent(page?.heroTitle || '')}`} target='_blank' rel="noreferrer">

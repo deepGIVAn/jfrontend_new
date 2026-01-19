@@ -19,12 +19,13 @@ export default function TemplatePageOne({ testimonials, pageData, faqs }) {
 			<div>
 				<HeroSection page={pageData} />
 				<Brands page={pageData} />
-				<AboutJerome page={pageData} />
-				<AboutKeyword page={pageData} />
 				<Keynotes page={pageData} />
 				<MasterClasses page={pageData} />
+				<AboutJerome page={pageData} />
 				<WhyChoose />
-				<StageImages page={pageData} />
+				{/* rectangular boxes */}
+				<AboutKeyword page={pageData} />
+				<StageImages page={pageData} /> 
 				<MeetAi />
 				<JeromeInAction />
 				<Enquiryform title="Contact dr. jerome joseph" />
