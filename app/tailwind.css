@@ -366,7 +366,13 @@ input[type="date"]::-moz-calendar-picker-indicator {
 
 }
 
-.section-content {}
+.section-content {
+
+	/* Paragraphs */
+	p {
+		@apply mb-4;
+	}
+}
 
 .blog-content,
 .section-content {

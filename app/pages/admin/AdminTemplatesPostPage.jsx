@@ -8,7 +8,7 @@ import { SimpleEditor } from "@/components/tiptap-templates/simple/simple-editor
 
 export default function AdminTemplatesPostPage({ template = null }) {
   const isEdit = template && template._id ? true : false;
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
   const { user } = useRouteLoaderData("routes/admin");
   const { createPage } = useTemplateService();
   
@@ -145,9 +145,9 @@ export default function AdminTemplatesPostPage({ template = null }) {
 
       if (response.status == 200) {
         setSuccessMessage("Page has been created successfully!");
-        setTimeout(() => {
-          navigate(Routespath.adminTemplates);
-        }, 1500);
+        // setTimeout(() => {
+        //   navigate(Routespath.adminTemplates);
+        // }, 1500);
       } else {
         setFormError(response?.response?.data?.message || "Failed to create page. Please try again.");
       }
