@@ -366,6 +366,8 @@ input[type="date"]::-moz-calendar-picker-indicator {
 
 }
 
+.section-content {}
+
 .blog-content,
 .section-content {
 
@@ -651,6 +653,7 @@ input[type="date"]::-moz-calendar-picker-indicator {
 		@apply text-sm md:text-lg text-white/60 font-medium text-center mb-8 md:mb-14;
 	}
 
+
 	/* Lists with proper spacing */
 	ul {
 		@apply list-disc ml-4 mb-2 space-y-1;
@@ -679,4 +682,8 @@ input[type="date"]::-moz-calendar-picker-indicator {
 		}
 	}
 
+}
+
+.section-content a {
+	@apply overflow-hidden bg-white border border-white text-black py-3 2xl:py-4 px-5 2xl:px-7 rounded-full font-semibold text-xs 2xl:text-[14px] transition-all duration-100 hover:text-white hover:bg-dark-100/30 hover:backdrop-blur-md hover:border-white/15 disabled:opacity-50 disabled:cursor-not-allowed inline-block no-underline mt-4;
 }
