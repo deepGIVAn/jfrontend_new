@@ -277,7 +277,7 @@ const Enquiryform = ({ title = "Event enquiry form" }) => {
     };
 
     return (
-        <div className="text-white bg-dark-100 relative">
+        <div className="text-white bg-dark-100 relative" id="enquiry-form">
             <div className="max-w-6xl 2xl:max-w-[1440px] m-auto py-[40px] px-4 xl:px-0">
                 <div className="max-w-6xl 2xl:max-w-[1440px] m-auto">
                     <SectionTitle

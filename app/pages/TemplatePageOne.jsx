@@ -11,12 +11,14 @@ import MeetAi from "../components/templateone/MeetAi";
 import StageImages from "../components/templateone/StageImages";
 import Testimonials from "../components/templateone/Testimonials";
 import WhyChoose from "../components/templateone/WhyChoose";
+import FloatingCTA from "../components/templateone/FloatingCTA";
 import WebLayout from "../layouts/WebLayout";
 
 export default function TemplatePageOne({ testimonials, pageData, faqs }) {
 	return (
 		<WebLayout animate={true} bot={true}>
 			<div>
+				<FloatingCTA />
 				<HeroSection page={pageData} />
 				<Brands page={pageData} />
 				<Keynotes page={pageData} />
