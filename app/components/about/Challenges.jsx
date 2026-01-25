@@ -140,18 +140,18 @@ const Challenges = () => {
           <div className="sticky top-[20vh] w-[60%] h-[420px] 2xl:h-[520px] max-h-[78vh] aspect-video object-cover pr-16 hidden md:block">
             <div className="relative w-full h-full rounded-3xl overflow-hidden">
               {challenges.map((challenge, index) => (
-                <img
-                  key={index}
-                  src={challenge.image}
-                  alt={challenge.title}
-                  title={challenge.title}
-                  className="challenge-image absolute inset-0 w-full h-full object-contain"
-                  style={{ 
-                    opacity: index === 0 ? 1 : 0,
-                    transform: index === 0 ? 'scale(1)' : 'scale(1.1)',
-                    transition: 'all 0.8s cubic-bezier(0.16, 1, 0.3, 1)',
-                  }}
-                />
+                  <img
+                    key={index}
+                    src={challenge.image}
+                    alt={`${challenge.title} - AI Speaker Trainer Programs Singapore`}
+                    title={challenge.title}
+                    className="challenge-image absolute inset-0 w-full h-full object-contain"
+                    style={{ 
+                      opacity: index === 0 ? 1 : 0,
+                      transform: index === 0 ? 'scale(1)' : 'scale(1.1)',
+                      transition: 'all 0.8s cubic-bezier(0.16, 1, 0.3, 1)',
+                    }}
+                  />
               ))}
             </div>
           </div>

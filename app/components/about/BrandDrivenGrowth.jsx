@@ -24,12 +24,12 @@ const GrowthModelPartOne = [
   },
   {
     title:"AI",
-    icon: <img src="/svg/ri_speak-ai-fill.svg" className="h-10 md:h-14" alt="AI in Branding & Marketing" title="AI in Branding & Marketing" />,
+    icon: <img src="/svg/ri_speak-ai-fill.svg" className="h-10 md:h-14" alt="Generative AI Keynote speakers Singapore" title="Generative AI Keynote speakers Singapore" />,
     description: "AI is a driver for brand growth and influencing and impacting the way to lead, sell, brand, market and engage.",
   },
   {
     title:"Personal Branding",
-    icon: <img src="/svg/fluent_people-team-32-filled.svg" className="h-10 md:h-14" alt="Personal Branding Coaching" title="Personal Branding Coaching" />,
+    icon: <img src="/svg/fluent_people-team-32-filled.svg" className="h-10 md:h-14" alt="Personal branding speaker and coach" title="Personal branding speaker and coach" />,
     description: "Empowering individuals to strengthen their personal brands, fueling engagement, loyalty, and professional growth.",
   },
   {
@@ -154,8 +154,8 @@ const BrandDrivenGrowth = () => {
         </div>
       </div>
       {/* <img src="/svg/brand_growth_left.svg" alt="" className="absolute left-0 bottom-[-10rem] z-[10]" /> */}
-      <img src="/images/brand_driven_right.png" alt="Decor" title="Decor" className="absolute right-0 -top-[10rem] z-[5]" />
-      <img src="/images/brand_driven_left.png" alt="Decor" title="Decor" className="absolute left-0 top-[30rem]" />
+      <img src="/images/brand_driven_right.png" alt="Keynote speaker personal branding and corporate trainer" title="Keynote speaker personal branding and corporate trainer" className="absolute right-0 -top-[10rem] z-[5]" />
+      <img src="/images/brand_driven_left.png" alt="Keynote speaker AI and Innovation Singapore" title="Keynote speaker AI and Innovation Singapore" className="absolute left-0 top-[30rem]" />
     </motion.div>
   )
 }

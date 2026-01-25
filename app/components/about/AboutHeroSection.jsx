@@ -12,10 +12,10 @@ const AboutHeroSection = () => {
 	return (
 		<div className="h-[100vh] w-full bg-dark-100 relative !overflow-hidden">
 			<img src="/svg/about_svg.svg" alt="Dr Jerome Joseph - About Global Brand Guru and Keynote Speaker" title="Dr Jerome Joseph - About Global Brand Guru and Keynote Speaker" className="absolute !z-10 w-[120vh] hidden md:block" />
-			<img src="/svg/about1.svg" alt="" className="absolute !z-20 top-[9vh] w-[20%] hidden md:block"  />
-			<img src="/svg/about2.svg" alt="" className="absolute !z-20 w-[15%] hidden md:block" />
-			<img src="/svg/about_vector1.svg" alt="" className="absolute !z-20 w-[30%] hidden md:block" />
-			<img src="/svg/about_vector2.svg" alt="" className="absolute !z-20 top-[9vh] w-[40%] hidden md:block" />
+			<img src="/svg/about1.svg" alt="AI Speaker Trainer Programs Singapore" title="AI Speaker Trainer Programs Singapore" className="absolute !z-20 top-[9vh] w-[20%] hidden md:block"  />
+			<img src="/svg/about2.svg" alt="AI Keynote speaker Singapore and Branding Expert" title="AI Keynote speaker Singapore and Branding Expert" className="absolute !z-20 w-[15%] hidden md:block" />
+			<img src="/svg/about_vector1.svg" alt="Keynote Speaker Asia - Dr Jerome Joseph" title="Keynote Speaker Asia - Dr Jerome Joseph" className="absolute !z-20 w-[30%] hidden md:block" />
+			<img src="/svg/about_vector2.svg" alt="Personal branding keynote and AI Innovation" title="Personal branding keynote and AI Innovation" className="absolute !z-20 top-[9vh] w-[40%] hidden md:block" />
 
 			<div className="absolute !z-0 !top-0 !right-0 max-h-[90vh] w-auto">
 				<div className="relative">

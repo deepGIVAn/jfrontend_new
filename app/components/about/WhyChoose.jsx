@@ -20,7 +20,7 @@ const WhyChoose = () => {
           <div className="flex flex-col md:flex-row mb-2.5 gap-2.5">
             <div className="md:col-span-6 md:!row-span-1 ">
               <AnimatedBorderWrapper>
-                <img src="/images/about_why_choose1.avif" alt="Global Impact - Keynote Speaker Singapore Jerome Joseph" title="Global Impact - Keynote Speaker Singapore Jerome Joseph" className="w-full max-w-[716px] object-cover h-full aspect-square md:aspect-auto" />
+                <img src="/images/about_why_choose1.avif" alt="Global Impact - Keynote speaker asia and branding singapore" title="Global Impact - Keynote speaker asia and branding singapore" className="w-full max-w-[716px] object-cover h-full aspect-square md:aspect-auto" />
                 <div className="absolute w-full h-full top-0 left-0 p-4 md:p-6 md:pe-24">
                   <div className="text-md md:!text-xl font-semibold mb-2">Global Impact</div>
                   <div className="opacity-60 text-xs md:text-sm">With a footprint in 40 countries and impacting over 1.2 Million people, Dr. Jerome has influenced diverse markets, adapting branding principles that resonate globally and drive results.</div>
@@ -30,7 +30,7 @@ const WhyChoose = () => {
 
             <div className="relative md:col-span-4 row-span-1">
               <AnimatedBorderWrapper rayColor="#607FC3">
-                  <img src="/images/about_why_choose2.jpg" alt="High-Engagement Speaking Style - Jerome Joseph in Action" title="High-Engagement Speaking Style - Jerome Joseph in Action" className="w-full object-cover h-full aspect-square md:aspect-auto" />
+                  <img src="/images/about_why_choose2.jpg" alt="High-Engagement Speaking Style - AI Motivational Speaker vietnam" title="High-Engagement Speaking Style - AI Motivational Speaker vietnam" className="w-full object-cover h-full aspect-square md:aspect-auto" />
                   <div className="absolute w-full h-full top-0 left-0 p-4 md:p-6 z-10">
                     <div className="text-md md:!text-xl font-semibold mb-2">High-Engagement Speaking Style</div>
                     <div className="opacity-60 text-xs md:text-sm">Known for his infectious energy and interactive approach, Dr. Jerome&apos;s sessions are transformative, balancing insightful content with memorable storytelling that keeps audiences engaged and inspired.</div>
@@ -42,7 +42,7 @@ const WhyChoose = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
             <AnimatedBorderWrapper rayColor="#6E0112">
             <div className="relative p-0 overflow-hidden rounded-2xl bg-gradient-to-r from-[#A6B2EB]/20 to-[#A6B2EB]/10">
-              <img src="/images/about_why_choose3.jpg" alt="Thought Leadership - Ranked #2 Global Brand Guru" title="Thought Leadership - Ranked #2 Global Brand Guru" className="w-full object-cover h-full aspect-square md:aspect-auto" />
+              <img src="/images/about_why_choose3.jpg" alt="Thought Leadership - AI Keynote speaker in India and Branding Guru" title="Thought Leadership - AI Keynote speaker in India and Branding Guru" className="w-full object-cover h-full aspect-square md:aspect-auto" />
               <div className="absolute w-full h-full top-0 left-0 p-4 md:p-6 md:pe-24">
                 <div className="text-md md:!text-xl font-semibold mb-2">Thought Leadership</div>
                 <div className="opacity-60 text-xs md:text-sm">Ranked Number 2 in the World in 2022 and recognized among the top branding experts worldwide, Dr. Jerome&apos;s contributions to strategy, culture, and personal branding are widely acclaimed in both corporate and entrepreneurial circles.</div>
@@ -51,7 +51,7 @@ const WhyChoose = () => {
             </AnimatedBorderWrapper>
             <AnimatedBorderWrapper rayColor="#5AC4FB">
               <div className="p-0 relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#A6B2EB]/4 to-[#A6B2EB]/10">
-                <img src="/images/about_why_choose4.avif" alt="Real-Life Experience - Former CEO Brand Consultant" title="Real-Life Experience - Former CEO Brand Consultant" className="w-full object-cover h-full aspect-square md:aspect-auto" />
+                <img src="/images/about_why_choose4.avif" alt="Real-Life Experience - Best AI Keynote Speaker for Events Malaysia" title="Real-Life Experience - Best AI Keynote Speaker for Events Malaysia" className="w-full object-cover h-full aspect-square md:aspect-auto" />
                 <div className="absolute w-full h-full top-0 left-0 p-4 md:p-6 md:pe-24">
                   <div className="text-md md:!text-xl font-medium mb-2">Real-Life Experience</div>
                   <div className="opacity-60 text-xs md:text-sm max-w-sm">As a former CEO of Public Listed Consultancy, he brings practical, hands-on insights into brand growth, internal culture, and leadership transformation, speaking from a place of experience that truly resonates.</div>
@@ -61,7 +61,7 @@ const WhyChoose = () => {
           </div>
         </div>
       </div>
-      <img src="/images/choose_left.png" alt="Decor" title="Decor" className="absolute left-0 top-[-10rem] " />
+      <img src="/images/choose_left.png" alt="Accolades - Best AI Keynote Speaker for Events in Middle east" title="Accolades - Best AI Keynote Speaker for Events in Middle east" className="absolute left-0 top-[-10rem]" />
       <img src="/images/choose_right.png" alt="Decor" title="Decor" className="absolute right-0 top-0" />
     </div>
   )
