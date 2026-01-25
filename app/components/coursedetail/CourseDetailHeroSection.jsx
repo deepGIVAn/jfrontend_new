@@ -175,7 +175,7 @@ const DetailSide = ({course_slug}) => {
 
 	return <div>
 		<div className="flex flex-col gap-[16px] md:gap-8 mb-24">
-			<div className="uppercase heading-class sf-inter-heading text-3xl md:text-5xl font-bold leading-none md:leading-[56px]"
+			<h1 className="uppercase heading-class sf-inter-heading text-3xl md:text-5xl font-bold leading-none md:leading-[56px]"
 				style={headingShadowSecondStyle}
 			>
 			{courseIndex == 1 && (
@@ -198,7 +198,7 @@ const DetailSide = ({course_slug}) => {
 					Sales Mastery<br/>E-Learning Module
 				</>
 			)}
-			</div>
+			</h1>
 			{courseIndex == 1 && (
 				<>
 					<div className="text-sm md:text-xl text-white/60 font-normal max-w-[40rem]">

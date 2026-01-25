@@ -8,11 +8,11 @@ export default function VlogHeroSection() {
       <div className="relative !z-30 max-w-6xl 2xl:max-w-[1440px] m-auto text-white h-screen">
         <div className="flex lg:flex-row flex-col-reverse justify-between items-end md:items-center h-screen">
           <div className="flex flex-col gap-[16px] md:gap-8 px-4 xl:px-0 mb-12 lg:mb-0">
-            <div className="uppercase heading-class sf-inter-heading text-3xl md:text-5xl font-bold leading-none md:leading-[56px]"
+            <h1 className="uppercase heading-class sf-inter-heading text-3xl md:text-5xl font-bold leading-none md:leading-[56px]"
               style={headingShadowSecondStyle}
             >
               Brand Talk: Video <br/>Series
-            </div>
+            </h1>
             <div className="text-sm md:text-xl text-white/60 font-normal max-w-[35rem]">
               Dr. Jerome Joseph&apos;s vlogs offer a dynamic and insightful window into the world of branding and customer experience. Through these video series, Dr. Joseph shares his vast global experiences, providing practical branding strategies.
             </div>
