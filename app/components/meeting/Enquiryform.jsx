@@ -4,12 +4,13 @@ import clsx from "clsx"
 import { inputFloatingClasses, labelFloatingClasses, isValidEmail, isValidName } from "../../lib/utils"
 import SectionTitle from "../SectionTitle"
 import { useState, useRef, useEffect } from "react";
-import { useNavigate } from "@remix-run/react";
+import { useLocation, useNavigate } from "@remix-run/react";
 import { IconPaperclip, IconCheck } from '@tabler/icons-react'
 import { useContactService } from '../../services/contactService'
 
 const Enquiryform = ({ title = "Event enquiry form" }) => {
     const navigate = useNavigate();
+    const location = useLocation();
     const { createMeetingEnquiry } = useContactService();
     const recaptchaRef = useRef(null);
     const [ReCAPTCHA, setReCAPTCHA] = useState(null);
@@ -267,7 +268,7 @@ const Enquiryform = ({ title = "Event enquiry form" }) => {
 
                 // Redirect to thank you page
                 setTimeout(() => {
-                    navigate('/thank-you');
+                    navigate(`/thank-you?path=${location.pathname}`);
                 }, 1500);
             } else {
                 setIsSubmitting(false);

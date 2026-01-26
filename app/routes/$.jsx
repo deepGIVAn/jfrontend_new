@@ -6,9 +6,20 @@ import TemplatePageOne from "../pages/TemplatePageOne";
 export async function loader({ request }) {
 	const url = new URL(request.url);
 	const pathname = url.pathname;
+
+	// Normalize pathname: replace multiple slashes with a single slash
+	const normalizedPathname = pathname.replace(/\/+/g, '/');
+	if (normalizedPathname !== pathname) {
+		return new Response(null, {
+			status: 301,
+			headers: {
+				Location: normalizedPathname + url.search,
+			},
+		});
+	}
 	
 	// Extract potential slug from pathname (e.g., /some-blog-post -> some-blog-post)
-	const slug = pathname.startsWith('/') ? pathname.slice(1) : pathname;
+	const slug = pathname.replace(/^\/+/, '');
 	
 	// Check if this could be a blog page
 	if (slug) {
@@ -65,7 +76,10 @@ export async function loader({ request }) {
 export default function NotFound() {
 	const data = useLoaderData();
 
-	// If it's a blog page, render blog template instead
+	if (!data) {
+		return <NotFoundPage />;
+	}
+
 	if (data.type === 'blog') {
 		return <TemplatePageOne pageData={data.blogData} testimonials={data.testimonials} faqs={data.faqs} />;
 	}
@@ -74,19 +88,14 @@ export default function NotFound() {
 }
 
 export function meta({ data }) {
-	// If it's a blog page, return blog-specific meta
 	if (data?.type === 'blog' && data?.blogData) {
 		return [
 			{ title: data.blogData.metatitle || "Jerome Joseph - Global Keynote Speaker in Singapore" },
 			{ name: "description", content: data.blogData.metadescription || "Jerome Joseph is a known corporate trainer and a professional global keynote speaker in Singapore, who has helped Brands to deliver outstanding performance." },
 			{ name: "keywords", content: data.blogData.metakeywords || "Jerome Joseph, Keynote Speaker Singapore, Corporate Trainer, Professional Speaker, Motivational Speaker, Business Consultant" },
-			// { property: "og:title", content: data.blogData.title },
-			// { property: "og:description", content: data.blogData.description || data.blogData.excerpt },
-			// { property: "og:type", content: "article" },
 		];
 	}
 
-	// Default 404 meta
 	return [
 		{ title: "404 - Page Not Found" },
 		{ name: "description", content: "The page you were looking for was not found." },

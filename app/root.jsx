@@ -50,6 +50,8 @@ export function Layout({ children }) {
 	};
 
 	const canonicalUrl = getCanonicalUrl();
+	const searchParams = new URLSearchParams(location.search);
+	const isSalesTraining = location.pathname.includes('/sales-training') || searchParams.get('path') === 'sales-training';
 
 	return (
 		<html lang="en">
@@ -69,9 +71,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 					}}
 				/>
 				{/* End Google Tag Manager */}
-
 				{/* Google Tag Manager for Sales Training */}
-				{(location.pathname === '/sales-training' || location.pathname === '/sales-training/') && (
+				{isSalesTraining && (
 					<script
 						dangerouslySetInnerHTML={{
 							__html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -83,6 +84,25 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 					/>
 				)}
 				{/* End Google Tag Manager for Sales Training */}
+
+				{/* Google tag (gtag.js) for Sales Training */}
+				{isSalesTraining && (
+					<>
+						<script async src="https://www.googletagmanager.com/gtag/js?id=G-65J5EZ7BNH"></script>
+						<script
+							dangerouslySetInnerHTML={{
+								__html: `
+									window.dataLayer = window.dataLayer || [];
+									function gtag(){dataLayer.push(arguments);}
+									gtag('js', new Date());
+									gtag('config', 'G-65J5EZ7BNH');
+								`,
+							}}
+						/>
+					</>
+				)}
+				{/* End Google tag (gtag.js) for Sales Training */}
+
 
 				<link rel="canonical" href={canonicalUrl} />
 
@@ -159,7 +179,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 				{/* End Google Tag Manager (noscript) */}
 
 				{/* Google Tag Manager (noscript) for Sales Training */}
-				{(location.pathname === '/sales-training' || location.pathname === '/sales-training/') && (
+				{isSalesTraining && (
 					<noscript>
 						<iframe 
 							src="https://www.googletagmanager.com/ns.html?id=GTM-K25F8XCS"

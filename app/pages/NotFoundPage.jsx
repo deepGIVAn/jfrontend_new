@@ -21,7 +21,7 @@ export default function NotFoundPage() {
 													Oops! Page Not Found
 											</h2>
 											<p className="text-white/60 text-lg mb-1">
-													The page you're looking for doesn't exist.
+													The page you&apos;re looking for doesn&apos;t exist.
 											</p>
 											<p className="text-white/60">
 													It might have been moved, deleted, or you entered the wrong URL.
