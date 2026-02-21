@@ -1,0 +1,51 @@
+# Dr. Jerome Joseph - Personal Branding & Strategic Advisory
+
+This is the comprehensive documentation for Dr. Jerome Joseph's official website, designed to provide context for LLMs and AI agents. Dr. Jerome Joseph is a global authority on internal branding, personal branding, and brand strategy.
+
+## Core Content
+- **Home**: Main hub for Dr. Jerome Joseph's services and thought leadership.
+- **Personal Branding**: Insights and coaching on building a powerful personal brand.
+- **Keynotes**: Global speaking engagements on branding, strategy, and leadership.
+- **Masterclasses**: Intensive training sessions for executives and teams.
+- **Strategic Advisory**: Consulting services for brands and organizational leadership.
+- **Online Academy**: Digital learning platform featuring courses on LinkedIn branding, global trends, and sales mastery.
+- **Thought Leadership**: Blogs and articles on branding, AI in business, and global market trends.
+- **Books**: Publications authored by Dr. Jerome Joseph on branding and strategy.
+
+## Key Services
+- **Coaching**: One-on-one personal brand coaching for leaders.
+- **Speaking**: High-impact keynote speeches for conferences and corporate events.
+- **Training**: Corporate workshops and masterclasses.
+- **Advisory**: Long-term strategic brand consulting.
+
+## Primary Routes
+- Home: [https://jeromejoseph.com/](https://jeromejoseph.com/)
+- About: [https://jeromejoseph.com/about](https://jeromejoseph.com/about)
+- AI & Branding: [https://jeromejoseph.com/ai](https://jeromejoseph.com/ai)
+- Keynotes: [https://jeromejoseph.com/keynotes](https://jeromejoseph.com/keynotes)
+- Masterclasses: [https://jeromejoseph.com/masterclasses](https://jeromejoseph.com/masterclasses)
+- Personal Brand Coaching: [https://jeromejoseph.com/personal-brand-coaching](https://jeromejoseph.com/personal-brand-coaching)
+- Strategic Advisory: [https://jeromejoseph.com/strategic-advisory](https://jeromejoseph.com/strategic-advisory)
+- Online Academy: [https://jeromejoseph.com/online-academy](https://jeromejoseph.com/online-academy)
+- Meeting Planners: [https://jeromejoseph.com/meeting-planners](https://jeromejoseph.com/meeting-planners)
+- Blogs: [https://jeromejoseph.com/blogs](https://jeromejoseph.com/blogs)
+- Videos: [https://jeromejoseph.com/videos](https://jeromejoseph.com/videos)
+- Books: [https://jeromejoseph.com/books](https://jeromejoseph.com/books)
+- Contact: [https://jeromejoseph.com/contact-us](https://jeromejoseph.com/contact-us)
+
+## Featured Courses
+- [LinkedIn Personal Branding Masterclass](https://jeromejoseph.com/courses/the-linkedin-personal-branding-masterclass)
+- [Global Brand Trends Mini-Course](https://jeromejoseph.com/courses/global-brand-trends-mini-course)
+- [Brand Playbook Course](https://jeromejoseph.com/courses/brand-playbook-course)
+- [Sales Mastery E-Learning Module](https://jeromejoseph.com/courses/sales-mastery-e-learning-module)
+
+## Tech Stack
+- **Framework**: Remix (React) with Vite
+- **Styling**: Tailwind CSS for responsive and modern UI.
+- **Animations**: GSAP (GreenSock Animation Platform) and Framer Motion for smooth transitions.
+- **State Management**: Redux Toolkit for complex application state.
+- **Rich Text**: Tiptap editor for managing content.
+- **Deployment**: Managed through Nginx with SSL via Certbot.
+
+---
+*For more information, please visit the official website or contact Dr. Jerome Joseph's team.*
