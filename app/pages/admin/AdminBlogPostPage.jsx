@@ -1,7 +1,7 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { BlogCategories } from "../../utils/utils";
 import clsx from "clsx";
-import { IconUpload, IconFileText, IconCategory, IconEdit, IconPhoto, IconChevronDown } from "@tabler/icons-react";
+import { IconUpload, IconFileText, IconCategory, IconChevronDown, IconPlus, IconTrash, IconVideo, IconLayoutColumns } from "@tabler/icons-react";
 import { SimpleEditor } from "@/components/tiptap-templates/simple/simple-editor";
 import { useBlogService } from "../../services/blogService";
 import { useNavigate, useRouteLoaderData } from "@remix-run/react";
@@ -25,6 +25,10 @@ export default function AdminBlogPostPage({ blog = null }) {
 	const [imagePreview, setImagePreview] = useState(blog ? blog.imageUrl : null);
 	const [isCategoryDropdownOpen, setIsCategoryDropdownOpen] = useState(false);
 	const [content, setContent] = useState(blog ? blog.content : "");
+	const [videoUrl, setVideoUrl] = useState(blog ? blog.videoUrl : "");
+	const [content2, setContent2] = useState(blog ? blog.content2 : "");
+	const [content3, setContent3] = useState(blog ? blog.content3 : "");
+	const [sections, setSections] = useState(blog?.sections || [{ title: "", description: "", imageUrl: "" }]);
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const [formError, setFormError] = useState("");
 	const [successMessage, setSuccessMessage] = useState("");
@@ -50,6 +54,31 @@ export default function AdminBlogPostPage({ blog = null }) {
 		setContent(html);
 	};
 
+	const handleContent2Change = (html) => {
+		setContent2(html);
+	};
+
+	const handleContent3Change = (html) => {
+		setContent3(html);
+	};
+
+	const addSection = () => {
+		setSections([...sections, { title: "", description: "", imageUrl: "" }]);
+	};
+
+	const removeSection = (index) => {
+		if (sections.length > 1) {
+			setSections(sections.filter((_, i) => i !== index));
+		}
+	};
+
+	const updateSection = (index, field, value) => {
+		const updated = sections.map((section, i) => 
+			i === index ? { ...section, [field]: value } : section
+		);
+		setSections(updated);
+	};
+
 const handleSubmit = async (e) => {
 	if (e) e.preventDefault();
 	setFormError("");
@@ -69,9 +98,21 @@ const handleSubmit = async (e) => {
 			'category': categories.find(cat => cat.name === category)?.value || null,
 			'description': description,
 			'content': content,
+			'videoUrl': videoUrl,
+			'content2': content2,
+			'content3': content3,
 			'image': image,
 			'blog_id': istoEdit ? blog._id : null,
 		};
+
+		// Add Dynamic Sections data
+		sections.forEach((section, index) => {
+			formData[`sections[${index}][title]`] = section.title;
+			formData[`sections[${index}][description]`] = section.description;
+			if (section.image && section.image instanceof File) {
+				formData[`section_images_${index}`] = section.image;
+			}
+		});
 		const response = await createBlog({data: formData, user});
 		// Optionally reset form or show success message here
 		console.log(response);
@@ -83,6 +124,10 @@ const handleSubmit = async (e) => {
 			setCategory(categories[0].name || "");
 			setDescription("");
 			handleContentChange("<p></p>");
+			handleContent2Change("<p></p>");
+			handleContent3Change("<p></p>");
+			setVideoUrl("");
+			setSections([{ title: "", description: "", imageUrl: "" }]);
 			setImage(null);
 			setImagePreview(null);
 			setIsCategoryDropdownOpen(false);
@@ -123,8 +168,9 @@ const handleSubmit = async (e) => {
 		)}
 		{/* Meta Title */}
 		<div>
-		<label className="block text-sm font-medium text-gray-700 mb-1">Meta Title</label>
+		<label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="metatitle">Meta Title</label>
 		<input
+		id="metatitle"
 		type="text"
 		value={metaTitle}
 		onChange={(e) => setMetaTitle(e.target.value)}
@@ -135,8 +181,9 @@ const handleSubmit = async (e) => {
 
 		{/* Meta Description */}
 		<div>
-		<label className="block text-sm font-medium text-gray-700 mb-1">Meta Description</label>
+		<label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="metadescription">Meta Description</label>
 		<textarea
+		id="metadescription"
 		value={metaDescription}
 		onChange={(e) => setMetaDescription(e.target.value)}
 		placeholder="Enter meta description for SEO"
@@ -147,8 +194,9 @@ const handleSubmit = async (e) => {
 		
 		{/* Slug */}
 		<div>
-		<label className="block text-sm font-medium text-gray-700 mb-1">Slug</label>
+		<label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="slug">Slug</label>
 		<input
+		id="slug"
 		type="text"
 		value={slug}
 		onChange={(e) => setSlug(e.target.value)}
@@ -159,8 +207,9 @@ const handleSubmit = async (e) => {
 		
 		{/* Title */}
 		<div>
-		<label className="block text-sm font-medium text-gray-700 mb-1">Blog Title</label>
+		<label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="title">Blog Title</label>
 		<input
+		id="title"
 		type="text"
 		value={title}
 		onChange={(e) => setTitle(e.target.value)}
@@ -175,8 +224,9 @@ const handleSubmit = async (e) => {
 
 		{/* Category */}
 		<div className="relative">
-		<label className="block text-sm font-medium text-gray-700 mb-1">Category</label>
+		<label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="category-btn">Category</label>
 		<button
+		id="category-btn"
 		type="button"
 		className={clsx(
 			"w-full flex items-center justify-between px-4 py-2 border rounded-lg bg-white hover:bg-gray-50 transition-colors",
@@ -211,8 +261,9 @@ const handleSubmit = async (e) => {
 
 		{/* Description */}
 		<div>
-			<label className="block text-sm font-medium text-gray-700 mb-1">Blog Description</label>
+			<label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="description">Blog Description</label>
 		<textarea
+		id="description"
 		value={description}
 		onChange={(e) => setDescription(e.target.value)}
 		placeholder="Short description for the blog post"
@@ -236,9 +287,138 @@ const handleSubmit = async (e) => {
 		</div>
 		</div>
 
+		{/* Video Section */}
+		<div className="border border-gray-200 rounded-lg p-6 bg-gray-50/50">
+			<h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+				<IconVideo size={20} className="text-red-500" />
+				Video Section
+			</h3>
+			<div>
+				<label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="videoUrl">Youtube URL</label>
+				<input
+					id="videoUrl"
+					type="url"
+					value={videoUrl}
+					onChange={(e) => setVideoUrl(e.target.value)}
+					placeholder="Enter Youtube video URL"
+					className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
+				/>
+			</div>
+		</div>
+
+		{/* Blog Content2 Section */}
+		<div>
+			<label className="block text-sm font-medium text-gray-700 mb-1">Blog Content 2</label>
+			<div className="border border-gray-300 rounded-lg overflow-hidden bg-white">
+				<SimpleEditor content={content2} onContentChange={handleContent2Change} />
+			</div>
+		</div>
+
+		{/* Dynamic Sections */}
+		<div className="border border-gray-200 rounded-lg p-6 bg-gray-50/50">
+			<div className="flex items-center justify-between mb-4">
+				<h3 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+					<IconLayoutColumns size={20} className="text-green-500" />
+					Dynamic Blog Sections
+				</h3>
+				<button
+					type="button"
+					onClick={addSection}
+					className="flex items-center gap-1 px-3 py-1 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm shadow-sm"
+				>
+					<IconPlus size={16} /> Add Section
+				</button>
+			</div>
+			<p className="text-xs text-gray-500 mb-4 italic">Add multiple sections that alternate between image-left and image-right layouts.</p>
+			
+			<div className="space-y-6">
+				{sections.map((section, index) => (
+					<div key={index} className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm relative group transition-all hover:border-blue-200 hover:shadow-md">
+						<div className="flex items-center justify-between mb-4 border-b border-gray-100 pb-3">
+							<h4 className="text-sm font-bold text-gray-700">Section {index + 1} ({index % 2 === 0 ? "Image Left" : "Image Right"})</h4>
+							{sections.length > 1 && (
+								<button
+									type="button"
+									onClick={() => removeSection(index)}
+									className="text-gray-400 hover:text-red-600 transition-colors p-1 rounded-full hover:bg-red-50"
+									title="Remove Section"
+								>
+									<IconTrash size={18} />
+								</button>
+							)}
+						</div>
+						<div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+							<div className="md:col-span-2">
+								<label className="block text-xs font-semibold text-gray-600 mb-1 uppercase tracking-wider" htmlFor={`section-heading-${index}`}>Heading</label>
+								<input
+									id={`section-heading-${index}`}
+									type="text"
+									value={section.title}
+									onChange={(e) => updateSection(index, 'title', e.target.value)}
+									placeholder="Enter section heading"
+									className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm"
+								/>
+							</div>
+							<div className="md:col-span-2">
+								<label className="block text-xs font-semibold text-gray-600 mb-1 uppercase tracking-wider" htmlFor={`section-desc-${index}`}>Description</label>
+								<textarea
+									id={`section-desc-${index}`}
+									value={section.description}
+									onChange={(e) => updateSection(index, 'description', e.target.value)}
+									placeholder="Enter section description"
+									rows={4}
+									className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors resize-none text-sm"
+								/>
+							</div>
+							<div className="md:col-span-2">
+								<label className="block text-xs font-semibold text-gray-600 mb-1 uppercase tracking-wider" htmlFor={`section-image-${index}`}>Image Assets</label>
+								<div className="flex flex-col sm:flex-row items-start gap-4">
+									<label className="relative flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-gray-50 to-gray-100 text-gray-700 rounded-lg cursor-pointer hover:from-blue-50 hover:to-blue-100 border border-dashed border-gray-300 hover:border-blue-400 transition-all duration-200 group/upload flex-1">
+										<IconUpload size={18} className="group-hover/upload:scale-110 transition-transform text-blue-500" />
+										<span className="text-sm font-medium">Select Image</span>
+										<input
+											id={`section-image-${index}`}
+											type="file"
+											accept="image/*"
+											className="absolute inset-0 opacity-0 cursor-pointer"
+											onChange={(e) => updateSection(index, 'image', e.target.files[0])}
+										/>
+									</label>
+
+									{(section.image || section.imageUrl) && (
+										<div className="w-24 h-16 rounded-lg overflow-hidden border border-gray-200 bg-gray-50 flex-shrink-0 relative group/img">
+											<img 
+												src={section.image instanceof File ? URL.createObjectURL(section.image) : section.imageUrl} 
+												alt="Section Preview" 
+												className="object-cover w-full h-full transition-transform duration-200 group-hover/img:scale-110" 
+											/>
+											<div className="absolute inset-0 bg-black/20 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center">
+												<span className="text-[10px] text-white font-bold bg-black/40 px-1.5 py-0.5 rounded uppercase">Preview</span>
+											</div>
+										</div>
+									)}
+								</div>
+								{section.image instanceof File && (
+									<p className="text-[10px] text-blue-600 mt-1 font-medium italic">Selected: {section.image.name}</p>
+								)}
+							</div>
+						</div>
+					</div>
+				))}
+			</div>
+		</div>
+
+		{/* Blog Content3 Section */}
+		<div>
+			<label className="block text-sm font-medium text-gray-700 mb-1">Blog Content 3</label>
+			<div className="border border-gray-300 rounded-lg overflow-hidden bg-white">
+				<SimpleEditor content={content3} onContentChange={handleContent3Change} />
+			</div>
+		</div>
+
 		{/* Image Upload */}
 		<div>
-		<label className="block text-sm font-medium text-gray-700 mb-1">Blog Image</label>
+		<label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="blog-image-upload">Blog Image</label>
 		<div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
 			<label className={clsx(
 				"relative flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-100 to-blue-50 text-blue-700 rounded-xl cursor-pointer hover:from-blue-200 hover:to-blue-100 border-2 border-dashed shadow-sm transition-all duration-200 group",
@@ -247,6 +427,7 @@ const handleSubmit = async (e) => {
 				<IconUpload size={22} className="group-hover:scale-110 transition-transform" />
 				<span className="font-medium text-md">Upload Image</span>
 				<input
+					id="blog-image-upload"
 					type="file"
 					accept="image/*"
 					className="absolute inset-0 opacity-0 cursor-pointer"

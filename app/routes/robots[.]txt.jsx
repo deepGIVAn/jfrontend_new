@@ -10,8 +10,10 @@ Disallow: /404.html
 Disallow: /page-not-found
 Disallow: /error
 Allow: /
+Allow: /llms.txt
 
-Sitemap: https://jeromejoseph.com/sitemap.xml`;
+Sitemap: https://jeromejoseph.com/sitemap.xml
+llms: https://jeromejoseph.com/llms.txt`;
 
 	return new Response(robotText, {
 		status: 200,

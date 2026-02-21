@@ -103,24 +103,109 @@ export default function BlogDetailPage({blog, blogs}) {
 				</div>
 
 				<div className="max-w-5xl mx-auto">
-					{/* Blog Content */}
-					<div className="px-4 md:px-8 pb-24 text-white blog-content">
+					{/* Blog Content Section 1 */}
+					<div className="px-4 md:px-8 pb-12 text-white blog-content">
 						<div 
 							className="blog-content-wrapper" 
 							dangerouslySetInnerHTML={{ 
-								__html: blog?.content?.replace(/<table/g, '<div class="overflow-x-auto mb-6 rounded-xl border border-white/10"><table').replace(/<\/table>/g, '</table></div>') 
+								__html: blog?.content?.replace(/<table/g, '<div class="overflow-x-auto mb-6"><table class="!my-2"') .replace(/<\/table>/g, '</table></div>') 
 							}} 
 						/>
-						{/* Back to Blogs */}
-						<div className="mt-12">
+					</div>
+
+					{/* Video Section */}
+					{blog?.videoUrl && (
+						<div className="px-4 md:px-8 mb-16">
+							<div className="w-full aspect-video rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black/50">
+								{blog.videoUrl.includes('youtube.com') || blog.videoUrl.includes('youtu.be') ? (
+									<iframe
+										width="100%"
+										height="100%"
+										src={`https://www.youtube.com/embed/${((url) => {
+											const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
+											const match = url.match(regExp);
+											return (match && match[2].length === 11) ? match[2] : null;
+										})(blog.videoUrl)}`}
+										title="YouTube video player"
+										frameBorder="0"
+										allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+										allowFullScreen
+									></iframe>
+								) : (
+									<video src={blog.videoUrl} controls className="w-full h-full object-cover">
+										<track kind="captions" />
+									</video>
+								)}
+							</div>
+						</div>
+					)}
+
+					{/* Blog Content Section 2 */}
+					{blog?.content2 && (
+						<div className="px-4 md:px-8 pb-12 text-white blog-content">
+							<div 
+								className="blog-content-wrapper" 
+								dangerouslySetInnerHTML={{ 
+									__html: blog.content2.replace(/<table/g, '<div class="overflow-x-auto mb-6"><table class="!my-2"') .replace(/<\/table>/g, '</table></div>') 
+								}} 
+							/>
+						</div>
+					)}
+
+					{/* Dynamic Sections */}
+					{blog?.sections && blog.sections.length > 0 && (
+						<div className="px-4 md:px-8 space-y-24 mb-24">
+							{blog.sections.map((section, index) => (
+								<div key={index} className={`flex flex-col ${index % 2 !== 0 ? 'md:flex-row-reverse' : 'md:flex-row'} items-center gap-8 md:gap-16`}>
+									<div className="flex-1 w-full">
+										{section.imageUrl && (
+											<div className="rounded-2xl overflow-hidden shadow-xl border border-white/10 group aspect-4/3">
+												<img 
+													src={section.imageUrl} 
+													alt={section.title} 
+													className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+												/>
+											</div>
+										)}
+									</div>
+									<div className="flex-1 w-full">
+										<h2 className="text-2xl md:text-3xl font-bold text-white mb-6 leading-tight" style={headingShadowSecondStyle}>
+											{section.title}
+										</h2>
+										<div className="text-gray-300 text-lg leading-relaxed section-content" 
+											dangerouslySetInnerHTML={{ __html: section.description }}
+										/>
+									</div>
+								</div>
+							))}
+						</div>
+					)}
+
+					{/* Blog Content Section 3 */}
+					{blog?.content3 && (
+						<div className="px-4 md:px-8 pb-12 text-white blog-content">
+							<div 
+								className="blog-content-wrapper" 
+								dangerouslySetInnerHTML={{ 
+									__html: blog.content3.replace(/<table/g, '<div class="overflow-x-auto mb-6"><table class="!my-2"') .replace(/<\/table>/g, '</table></div>') 
+								}} 
+							/>
+						</div>
+					)}
+
+					{/* Back to Blogs */}
+					<div className="px-4 md:px-8 pb-24">
+						<div className="mt-8 border-t border-white/10 pt-12">
 							<Link
 								to={Routespath.blogs}
-								className="inline-flex items-center text-white hover:text-blue-400 transition-colors"
+								className="inline-flex items-center text-white hover:text-blue-400 transition-colors group"
 							>
-								<svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
-									<path fillRule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clipRule="evenodd" />
-								</svg>
-								Back to all blogs
+								<div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center mr-4 group-hover:bg-blue-500/20 transition-all">
+									<svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+										<path fillRule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clipRule="evenodd" />
+									</svg>
+								</div>
+								<span className="text-lg font-medium">Back to all blogs</span>
 							</Link>
 						</div>
 					</div>
