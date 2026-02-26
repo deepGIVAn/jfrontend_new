@@ -58,7 +58,7 @@ export default function BlogDetailPage({blog, blogs}) {
 		<WebLayout>
 			<div className="bg-dark-100 min-h-screen pt-24">
 				{/* Blog Header */}
-				<div className="max-w-5xl mx-auto px-4 md:px-8 pt-12 pb-8">
+				<div className="max-w-6xl 2xl:max-w-[1440px] mx-auto px-4 md:px-8 pt-12 pb-8">
 					<h1 className="text-3xl md:text-[40px] font-bold text-white leading-tight md:leading-[48px]"
 						style={headingShadowSecondStyle}
 					>
@@ -90,7 +90,7 @@ export default function BlogDetailPage({blog, blogs}) {
 
 				{/* Hero Image */}
 				<div className="w-full">
-					<div className="max-w-5xl mx-auto px-4 md:px-8">
+					<div className="max-w-6xl 2xl:max-w-[1440px] mx-auto px-4 md:px-8">
 						<div className="w-full aspect-video rounded-xl overflow-hidden mb-12">
 							<img
 								src={blog.imageUrl}
@@ -102,7 +102,7 @@ export default function BlogDetailPage({blog, blogs}) {
 					</div>
 				</div>
 
-				<div className="max-w-5xl mx-auto">
+				<div className="max-w-6xl 2xl:max-w-[1440px] mx-auto">
 					{/* Blog Content Section 1 */}
 					<div className="px-4 md:px-8 pb-12 text-white blog-content">
 						<div 
@@ -116,26 +116,31 @@ export default function BlogDetailPage({blog, blogs}) {
 					{/* Video Section */}
 					{blog?.videoUrl && (
 						<div className="px-4 md:px-8 mb-16">
-							<div className="w-full aspect-video rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black/50">
-								{blog.videoUrl.includes('youtube.com') || blog.videoUrl.includes('youtu.be') ? (
-									<iframe
-										width="100%"
-										height="100%"
-										src={`https://www.youtube.com/embed/${((url) => {
-											const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
-											const match = url.match(regExp);
-											return (match && match[2].length === 11) ? match[2] : null;
-										})(blog.videoUrl)}`}
-										title="YouTube video player"
-										frameBorder="0"
-										allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-										allowFullScreen
-									></iframe>
-								) : (
-									<video src={blog.videoUrl} controls className="w-full h-full object-cover">
-										<track kind="captions" />
-									</video>
-								)}
+							<div className="bg-white/10 p-6 md:p-8 rounded-2xl shadow-sm">
+								<h4 className="text-white text-center text-sm md:text-lg font-semibold tracking-[0.3em] mb-6 uppercase sf-inter-heading">
+									WATCH VIDEO NOW
+								</h4>
+								<div className="w-full aspect-video rounded-xl overflow-hidden shadow-xl bg-black">
+									{blog.videoUrl.includes('youtube.com') || blog.videoUrl.includes('youtu.be') ? (
+										<iframe
+											width="100%"
+											height="100%"
+											src={`https://www.youtube.com/embed/${((url) => {
+												const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
+												const match = url.match(regExp);
+												return (match && match[2].length === 11) ? match[2] : null;
+											})(blog.videoUrl)}`}
+											title="YouTube video player"
+											frameBorder="0"
+											allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+											allowFullScreen
+										></iframe>
+									) : (
+										<video src={blog.videoUrl} controls className="w-full h-full object-cover">
+											<track kind="captions" />
+										</video>
+									)}
+								</div>
 							</div>
 						</div>
 					)}
