@@ -58,7 +58,7 @@ export default function BlogDetailPage({blog, blogs}) {
 		<WebLayout>
 			<div className="bg-dark-100 min-h-screen pt-24">
 				{/* Blog Header */}
-				<div className="max-w-6xl 2xl:max-w-[1440px] mx-auto px-4 md:px-8 pt-12 pb-8">
+				<div className="max-w-5xl mx-auto px-4 md:px-8 pt-12 pb-8">
 					<h1 className="text-3xl md:text-[40px] font-bold text-white leading-tight md:leading-[48px]"
 						style={headingShadowSecondStyle}
 					>
@@ -90,7 +90,7 @@ export default function BlogDetailPage({blog, blogs}) {
 
 				{/* Hero Image */}
 				<div className="w-full">
-					<div className="max-w-6xl 2xl:max-w-[1440px] mx-auto px-4 md:px-8">
+					<div className="max-w-5xl mx-auto px-4 md:px-8">
 						<div className="w-full aspect-video rounded-xl overflow-hidden mb-12">
 							<img
 								src={blog.imageUrl}
@@ -102,7 +102,7 @@ export default function BlogDetailPage({blog, blogs}) {
 					</div>
 				</div>
 
-				<div className="max-w-6xl 2xl:max-w-[1440px] mx-auto">
+				<div className="max-w-5xl mx-auto">
 					{/* Blog Content Section 1 */}
 					<div className="px-4 md:px-8 pb-12 text-white blog-content">
 						<div 
@@ -161,10 +161,10 @@ export default function BlogDetailPage({blog, blogs}) {
 					{blog?.sections && blog.sections.length > 0 && (
 						<div className="px-4 md:px-8 space-y-24 mb-24">
 							{blog.sections.map((section, index) => (
-								<div key={index} className={`flex flex-col ${index % 2 !== 0 ? 'md:flex-row-reverse' : 'md:flex-row'} items-center gap-8 md:gap-16`}>
-									<div className="flex-1 w-full">
+								<div key={index} className={`flex flex-col ${index % 2 !== 0 ? 'md:flex-row-reverse' : 'md:flex-row'} items-center gap-8 md:gap-12`}>
+									<div className="flex-1 max-w-[35%]">
 										{section.imageUrl && (
-											<div className="rounded-2xl overflow-hidden shadow-xl border border-white/10 group aspect-4/3">
+											<div className="rounded-2xl overflow-hidden shadow-xl border border-white/10 group">
 												<img 
 													src={section.imageUrl} 
 													alt={section.title} 
