@@ -376,7 +376,9 @@ input[type="date"]::-moz-calendar-picker-indicator {
 
 .blog-content,
 .section-content {
-
+	p {
+		@apply text-[#D1D5DB];
+	}
 
 	/* Headings */
 	h1 {
@@ -388,11 +390,11 @@ input[type="date"]::-moz-calendar-picker-indicator {
 	}
 
 	h3 {
-		@apply text-[19px] md:text-2xl font-semibold text-white mb-3 mt-6;
+		@apply text-[19px] md:text-2xl font-semibold text-[#D1D5DB] mb-3 mt-6;
 	}
 
 	h4 {
-		@apply text-lg md:text-xl font-semibold text-white mb-2 mt-4;
+		@apply text-lg md:text-xl font-semibold text-[#D1D5DB] mb-2 mt-4;
 	}
 
 	h5 {
