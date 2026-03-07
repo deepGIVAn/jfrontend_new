@@ -1,0 +1,47 @@
+.spacer-node-wrapper {
+  margin: 0.5rem 0;
+  user-select: none;
+  cursor: pointer;
+
+  &.ProseMirror-selectednode {
+    .spacer-node {
+      border-color: var(--tt-brand-color, #3b82f6);
+      background-color: var(--tt-brand-color-alpha, rgba(59, 130, 246, 0.05));
+    }
+  }
+}
+
+.spacer-node {
+  height: 30px;
+  width: 100%;
+  border: 1px dashed var(--tt-border-color, #e2e8f0);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: var(--tt-gray-light-400);
+    .dark & {
+      border-color: var(--tt-gray-dark-400);
+    }
+  }
+}
+
+.spacer-node-label {
+  font-size: 10px;
+  color: var(--tt-gray-light-400);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+  pointer-events: none;
+
+  .dark & {
+    color: var(--tt-gray-dark-400);
+  }
+}
+
+/* Hide label and border in production/readonly if needed, 
+   but for now we want it visible to show where the gap is */

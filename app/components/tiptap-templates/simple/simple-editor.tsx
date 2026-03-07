@@ -21,6 +21,7 @@ import { Link } from "@/components/tiptap-extension/link-extension"
 import { Selection } from "@/components/tiptap-extension/selection-extension"
 import { TrailingNode } from "@/components/tiptap-extension/trailing-node-extension"
 import { ResizableImage } from "@/components/tiptap-extension/resizable-image-extension"
+import { SpacerNode } from "@/components/tiptap-node/spacer-node/spacer-node-extension"
 
 // --- UI Primitives ---
 import { Button } from "@/components/tiptap-ui-primitive/button"
@@ -60,6 +61,7 @@ import { MarkButton } from "@/components/tiptap-ui/mark-button"
 import { TextAlignButton } from "@/components/tiptap-ui/text-align-button"
 import { UndoRedoButton } from "@/components/tiptap-ui/undo-redo-button"
 import { TableDropdownMenu } from "@/components/tiptap-ui/table-dropdown-menu"
+import { SpacerButton } from "@/components/tiptap-ui/spacer-button"
 
 // --- Icons ---
 import { ArrowLeftIcon } from "@/components/tiptap-icons/arrow-left-icon"
@@ -146,6 +148,7 @@ const MainToolbarContent = ({
 
       <ToolbarGroup>
         <ImageUploadButton text="Add" />
+        <SpacerButton />
       </ToolbarGroup>
 
       <Spacer />
@@ -243,6 +246,7 @@ export function SimpleEditor({ content = "", onContentChange }: SimpleEditorProp
       }),
       TrailingNode,
       Link.configure({ openOnClick: false }),
+      SpacerNode,
     ],
     // Placeholder.configure({
     //   placeholder: "Type something...",

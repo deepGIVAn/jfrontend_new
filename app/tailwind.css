@@ -547,6 +547,13 @@ input[type="date"]::-moz-calendar-picker-indicator {
 	>*:last-child {
 		@apply mb-0;
 	}
+
+	/* Spacer Component */
+	div[data-type="spacer"] {
+		height: 30px !important;
+		display: block !important;
+		width: 100% !important;
+	}
 }
 
 .markdown-content {
