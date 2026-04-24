@@ -3,8 +3,8 @@
 import { Link } from "@remix-run/react";
 import AnimatedTitle from "../AnimatedTitle";
 import Button from "../Button";
+import SectionTitle from "../SectionTitle";
 import { CourseListData } from "../../data/courses";
-import SectionTitleH3 from "../SectionTitleH3";
 
 const Course = CourseListData[0];
 
@@ -14,7 +14,7 @@ export default function OurCourses() {
 			<div className="max-w-6xl 2xl:max-w-[1440px] m-auto px-4 2xl:px-0 pt-[40px]">
 				<div className="max-w-5xl 2xl:max-w-6xl m-auto">
 					<div className="max-w-4xl mx-auto">
-						<SectionTitleH3
+						<SectionTitle
 							text="Our courses"
 							className="uppercase text-white sf-inter-heading text-center text-3xl md:text-5xl font-bold mb-4"
 						/>

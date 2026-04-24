@@ -9,27 +9,39 @@ export const meta = () => {
 	];
 };
 
-export async function loader() {
+export async function loader({ request }) {
+	const url = new URL(request.url);
+	const page = parseInt(url.searchParams.get('page')) || 1;
+	const search = url.searchParams.get('search') || '';
+	const categories = url.searchParams.get('categories') || '';
+
 	let blogs = [];
+	let pagination = { total: 0, page: 1, limit: 9, pages: 1 };
 
 	try {
-		const response = await fetch(`${API_URL}/blogs/getall`, {
+		const params = new URLSearchParams({ page, limit: 9 });
+		if (search) {
+			params.set('search', search);
+		} else if (categories) {
+			// map selected categories to regex OR pattern — backend searches category field with $regex
+			params.set('search', categories.split(',').join('|'));
+		}
+		const response = await fetch(`${API_URL}/blogs/getall?${params.toString()}`, {
 			method: "GET",
-			headers: {
-				"Content-Type": "application/json",
-			},
+			headers: { "Content-Type": "application/json" },
 		});
 		const data = await response.json();
 		blogs = data?.data || [];
+		if (data?.pagination) pagination = data.pagination;
 	} catch (error) {
 		console.log("Error fetching blogs:", error);
 	}
 
-	return { blogs };
+	return { blogs, pagination };
 }
 
 export default function Blogspage() {
-	const { blogs } = useLoaderData();
+	const { blogs, pagination } = useLoaderData();
 
-	return <BlogPage blogs={blogs} />;
+	return <BlogPage blogs={blogs} pagination={pagination} />;
 }

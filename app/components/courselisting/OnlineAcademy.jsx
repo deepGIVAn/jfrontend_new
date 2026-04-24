@@ -1,4 +1,4 @@
-import SectionTitleH1 from "../SectionTitleH1";
+import SectionTitle from "../SectionTitle";
 
 // import React from 'react'
 export default function OnlineAcademy() {
@@ -7,7 +7,7 @@ export default function OnlineAcademy() {
       <div className="max-w-6xl 2xl:max-w-[1440px] m-auto pt-[40px] px-4 xl:px-0">
         <div className="max-w-5xl 2xl:max-w-6xl m-auto">
           <div className="max-w-4xl mx-auto">
-            <SectionTitleH1
+            <SectionTitle
               text="Welcome to Dr. Jerome Joseph's Online Academy"
               className="uppercase text-white sf-inter-heading text-center text-3xl md:text-5xl font-bold mb-4"
             />

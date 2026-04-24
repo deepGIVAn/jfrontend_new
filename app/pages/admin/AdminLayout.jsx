@@ -23,9 +23,19 @@ const sidebarItemsAdmin = [
 		]
 	},
 	{label: "Faqs", icon: <IconMessageQuestion size={18} />, type: "link" , to: Routespath.adminFaqs },
-	{label: 'Blogs', icon: <IconBrandBlogger size={18} />, type: 'link' , to: Routespath.adminBlogs },
+	{label: 'Blogs', icon: <IconBrandBlogger size={18} />, type: 'dropdown',
+		dropdown: [
+			{ label: 'Jerome Blogs', to: Routespath.adminBlogs },
+			{ label: 'GBA Blogs', to: Routespath.adminGBABlogs },
+		]
+	},
 	{label: 'Testimonials', icon: <IconMessageChatbot size={18} />, type: 'link' , to: Routespath.adminTestimonials },
-	{label: 'Enquiries', icon: <IconMail size={18} />, type: 'link' , to: Routespath.adminEnquiries },
+	{label: 'Enquiries', icon: <IconMail size={18} />, type: 'dropdown',
+		dropdown: [
+			{ label: 'Jerome Enquiries', to: Routespath.adminEnquiries },
+			{ label: 'GBA Enquiries', to: Routespath.adminGbaEnquiries },
+		]
+	},
 	{label: 'Users', icon: <IconUsers size={18} />, type: 'link' , to: Routespath.adminUsers },
 	{label: 'Sales', icon: <IconShoppingBag size={18} />, type: 'dropdown',
 		dropdown: [
@@ -45,7 +55,12 @@ const sidebarItemsAdmin = [
 
 const sidebarItemsSeo = [
 	{label: "Faqs", icon: <IconMessageQuestion size={18} />, type: "link" , to: Routespath.adminFaqs },
-	{label: 'Blogs', icon: <IconBrandBlogger size={18} />, type: 'link' , to: Routespath.adminBlogs },
+	{label: 'Blogs', icon: <IconBrandBlogger size={18} />, type: 'dropdown',
+		dropdown: [
+			{ label: 'Jerome Blogs', to: Routespath.adminBlogs },
+			{ label: 'GBA Blogs', to: Routespath.adminGBABlogs },
+		]
+	},
 ]
 
 export default function AdminLayout({ user }) {

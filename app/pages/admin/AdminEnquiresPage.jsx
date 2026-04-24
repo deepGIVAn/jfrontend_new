@@ -15,6 +15,8 @@ export default function AdminEnquiresPage() {
 	const enquiryCaraAi = ['keynotes_form', 'masterclass_form', 'coaching_form', 'advisory_form'];
 	const enquiryFreeGifts = ['ultimate_brand_checklist', 'personal_brand_blueprint'];
 
+	const LIMIT = 10;
+
 	const [enquiries, setEnquiries] = useState([]);
 	const [isLoading, setIsLoading] = useState(true);
 	const { getAllEnquiries } = useContactService();
@@ -26,38 +28,40 @@ export default function AdminEnquiresPage() {
 	const [dateFilter, setDateFilter] = useState('all');
 	const [isDateFilterDropdownOpen, setIsDateFilterDropdownOpen] = useState(false);
 	const [exportLoading, setExportLoading] = useState(false);
+	const [currentPage, setCurrentPage] = useState(1);
+	const [paginationInfo, setPaginationInfo] = useState({ total: 0, totalPages: 0 });
 
 	useEffect(() => {
 		async function getEnq() {
 			setIsLoading(true);
 			try {
-				const response = await getAllEnquiries({user});
-				// console.log('API Response:', response); // Debug log
+				const response = await getAllEnquiries({ user, page: currentPage, limit: LIMIT });
 				if (response?.status === 200) {
-					// Ensure we're setting an array
 					const data = response?.data;
-					// console.log('Enquiries fetched from backend:', data.data);
 					if (data && Array.isArray(data?.data)) {
 						setEnquiries(data.data);
-						// Debug: Log all enquiry types to see what we're getting
-						// console.log('Enquiry types from backend:', data.data.map(enq => ({ id: enq._id, type: enq.type })));
+						if (data.pagination) {
+							setPaginationInfo(data.pagination);
+						}
 					} else {
-						setEnquiries([]); 
+						setEnquiries([]);
 					}
 				} else {
-					setEnquiries([]); // Fallback to empty array
+					setEnquiries([]);
 				}
 			} catch (error) {
 				console.error('Error fetching enquiries:', error);
-				setEnquiries([]); // Fallback to empty array
+				setEnquiries([]);
 			} finally {
 				setIsLoading(false);
 			}
 		}
-		if (enquiries.length == 0) {
-			getEnq();
-		}
-	}, [])
+		getEnq();
+	}, [currentPage]);
+
+	useEffect(() => {
+		setCurrentPage(1);
+	}, [filterType, dateFilter]);
 
 	// Filter options based on enquiry types
 	const filterOptions = [
@@ -172,6 +176,14 @@ export default function AdminEnquiresPage() {
 		
 		return typeMatch && dateMatch;
 	}) : [];
+
+	const getPageNumbers = () => {
+		const { totalPages } = paginationInfo;
+		if (totalPages <= 7) return Array.from({ length: totalPages }, (_, i) => i + 1);
+		if (currentPage <= 4) return [1, 2, 3, 4, 5, '...', totalPages];
+		if (currentPage >= totalPages - 3) return [1, '...', totalPages - 4, totalPages - 3, totalPages - 2, totalPages - 1, totalPages];
+		return [1, '...', currentPage - 1, currentPage, currentPage + 1, '...', totalPages];
+	};
 
 	const handleViewDetails = (enquiry) => {
 		setSelectedEnquiry(enquiry);
@@ -346,7 +358,7 @@ export default function AdminEnquiresPage() {
 					<div className="flex items-center justify-between">
 						<div>
 							<p className="text-sm text-gray-600">Total Enquiries</p>
-							<p className="text-2xl font-bold text-gray-900">{Array.isArray(enquiries) ? enquiries.length : 0}</p>
+							<p className="text-2xl font-bold text-gray-900">{paginationInfo.total || 0}</p>
 						</div>
 						<IconMail className="text-blue-500" size={24} />
 					</div>
@@ -479,6 +491,48 @@ export default function AdminEnquiresPage() {
 					</table>
 				</div>
 			</div>
+
+			{paginationInfo.totalPages > 1 && (
+				<div className="flex flex-col sm:flex-row items-center justify-between px-6 py-4 border-t border-gray-200 bg-white rounded-b-lg gap-3">
+					<p className="text-sm text-gray-700">
+						Showing <span className="font-medium">{((currentPage - 1) * LIMIT) + 1}</span>–<span className="font-medium">{Math.min(currentPage * LIMIT, paginationInfo.total)}</span> of <span className="font-medium">{paginationInfo.total}</span> results
+					</p>
+					<div className="flex items-center gap-1">
+						<button
+							onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+							disabled={currentPage === 1}
+							className="px-3 py-1.5 text-sm border border-gray-300 rounded-md disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors"
+						>
+							Previous
+						</button>
+						{getPageNumbers().map((pageNum, idx) => (
+							pageNum === '...' ? (
+								<span key={`ellipsis-${idx}`} className="px-2 text-gray-500 text-sm">...</span>
+							) : (
+								<button
+									key={pageNum}
+									onClick={() => setCurrentPage(pageNum)}
+									className={clsx(
+										"px-3 py-1.5 text-sm border rounded-md transition-colors",
+										currentPage === pageNum
+											? "bg-blue-600 text-white border-blue-600 font-medium"
+											: "border-gray-300 hover:bg-gray-50 text-gray-700"
+									)}
+								>
+									{pageNum}
+								</button>
+							)
+						))}
+						<button
+							onClick={() => setCurrentPage(p => Math.min(paginationInfo.totalPages, p + 1))}
+							disabled={currentPage === paginationInfo.totalPages}
+							className="px-3 py-1.5 text-sm border border-gray-300 rounded-md disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors"
+						>
+							Next
+						</button>
+					</div>
+				</div>
+			)}
 
 			{/* Popup Overlay for Details */}
 			<PopupOverlayWhite isOpen={isPopupOpen} onClose={() => setIsPopupOpen(false)} fullScreen={true}>

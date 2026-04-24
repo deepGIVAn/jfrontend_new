@@ -1,7 +1,7 @@
 import { Link } from "@remix-run/react";
 import Button from "../Button";
 import { Routespath } from "../../lib/routes";
-import SectionTitleH4 from "../SectionTitleH4";
+import SectionTitle from "../SectionTitle";
 
 export default function TakeNextSteps() {
 	return (
@@ -9,7 +9,7 @@ export default function TakeNextSteps() {
 			<div className="max-w-6xl 2xl:max-w-[1440px] m-auto md:pt-[60px] pt-[40px] pb-10 md:pb-0 px-4 xl:px-0">
 				<div className="max-w-5xl 2xl:max-w-6xl m-auto">
 					<div className="max-w-4xl mx-auto">
-						<SectionTitleH4
+						<SectionTitle
 							text="Take the next steps"
 							className="uppercase text-white sf-inter-heading text-center text-3xl md:text-5xl font-bold mb-4"
 						/>

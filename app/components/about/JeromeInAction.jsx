@@ -4,7 +4,7 @@ import BorderWrapper from "../common/BorderWrapper"
 import Button from "../Button"
 import PopupOverlay from "../common/PopupOverlay"
 import { useState } from "react"
-import SectionTitleH4 from "../SectionTitleH4"
+import SectionTitle from "../SectionTitle"
 
 const JeromeInAction = () => {
 	const [isVideoPopupOpen, setIsVideoPopupOpen] = useState(false);
@@ -21,7 +21,7 @@ const JeromeInAction = () => {
 		<div className="w-full bg-dark-100 text-white relative">
 			<div className="max-w-6xl 2xl:max-w-[1440px] m-auto pt-[0px] md:pt-[40px] pb-[40px] md:pb-[40px] ">
 				<div className="max-w-5xl 2xl:max-w-6xl m-auto px-4 xl:px-0">
-					<SectionTitleH4
+					<SectionTitle
 						text="WATCH DR JEROME joseph IN ACTION"
 						className="uppercase text-white sf-inter-heading text-center text-3xl md:text-5xl font-bold mb-4"
 					/>

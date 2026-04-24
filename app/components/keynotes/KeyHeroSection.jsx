@@ -31,11 +31,11 @@ const KeyHeroSection = () => {
       <div className="relative !z-30 max-w-6xl 2xl:max-w-[1440px] m-auto text-white h-screen">
         <div className="flex justify-between items-end md:items-center h-screen px-4 xl:px-0">
           <div className="flex flex-col gap-[16px] md:gap-8 mb-12 md:mb-0">
-            <h2 className="uppercase heading-class sf-inter-heading text-3xl md:text-5xl font-bold md:leading-[56px]"
+            <h1 className="uppercase heading-class sf-inter-heading text-3xl md:text-5xl font-bold md:leading-[56px]"
               style={headingShadowSecondStyle}
             >
               keynotes
-            </h2>
+            </h1>
             <div className="text-sm md:text-xl text-white/60 font-normal max-w-[40rem]">
               Inspiring, Engaging, and Transformative Insights to Shape Your Brand&apos;s Future
             </div>

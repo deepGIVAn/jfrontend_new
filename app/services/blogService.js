@@ -3,9 +3,31 @@ import httpservice from "../utils/httpservice";
 import { BlogsData } from "../data/blogs";
 
 export function useBlogService() {
-  const getAllBlogs = async () => {
+  const getAllBlogs = async (params = {}) => {
 		try {
-			const res = await httpservice.get(`/blogs/getall`);
+      const queryParams = new URLSearchParams();
+      if (params.page) queryParams.append("page", params.page);
+      if (params.limit) queryParams.append("limit", params.limit);
+      if (params.search) queryParams.append("search", params.search);
+      
+      const queryString = queryParams.toString() ? `?${queryParams.toString()}` : "";
+			const res = await httpservice.get(`/blogs/getall${queryString}`);
+			return res;
+		} catch (error) {
+			console.log(error);
+			return error;
+		}
+  };
+
+  const getAllGBABlogs = async (params = {}) => {
+		try {
+      const queryParams = new URLSearchParams();
+      if (params.page) queryParams.append("page", params.page);
+      if (params.limit) queryParams.append("limit", params.limit);
+      if (params.search) queryParams.append("search", params.search);
+      
+      const queryString = queryParams.toString() ? `?${queryParams.toString()}` : "";
+			const res = await httpservice.get(`/gbablogs/getall${queryString}`);
 			return res;
 		} catch (error) {
 			console.log(error);
@@ -29,6 +51,20 @@ export function useBlogService() {
     return { status: 404 };
   };
 
+  const createGbaBlog = async({data, user}) => {
+		try {
+			const res = await httpservice.post(`/gbablogs/create`, data, {
+				headers: {
+					"Content-Type" : "multipart/form-data",
+					"Authorization" : user?.token ? `Bearer ${user.token}` : ''
+				}
+			});
+			return res;
+		} catch (error) {
+			return error;
+		}
+  }
+
   const createBlog = async({data, user}) => {
 		try {
 			const res = await httpservice.post(`/blogs/create`, data, {
@@ -39,7 +75,6 @@ export function useBlogService() {
 			});
 			return res;
 		} catch (error) {
-			console.log(error);
 			return error;
 		}
   }
@@ -59,5 +94,19 @@ export function useBlogService() {
     }
   }
 
-  return { getAllBlogs, addBlog, updateBlog, createBlog, deleteBlog };
+  const deleteGBABlog = async ({data, user}) => {
+    try {
+      const res = await httpservice.delete(`/gbablogs/delete/${data.blogId}`, {
+				headers: {
+					"Authorization" : user?.token ? `Bearer ${user.token}` : ''
+				}
+			});
+      return res;
+    } catch (error) {
+      console.log(error);
+      return error;
+    }
+  }
+
+  return { getAllBlogs, getAllGBABlogs, addBlog, updateBlog, createBlog, deleteBlog, deleteGBABlog, createGbaBlog };
 }

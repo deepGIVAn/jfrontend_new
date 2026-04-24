@@ -43,9 +43,9 @@ export const useContactService = () => {
 		}
 	}
 
-	const getAllEnquiries = async({ user }) => {
+	const getAllEnquiries = async({ user, page = 1, limit = 10 }) => {
 		try {
-			const res = await httpservice.get('/contacts/get-all',{
+			const res = await httpservice.get(`/contacts/get-all?page=${page}&limit=${limit}`,{
 				headers: {
 					"Content-Type": "application/json",
 					"Authorization": user?.token ? `Bearer ${user.token}` : ''

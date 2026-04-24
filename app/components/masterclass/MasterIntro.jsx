@@ -14,7 +14,7 @@ const MasterIntro = () => {
   return (
     <div className="">
       <div className="max-w-6xl 2xl:max-w-[1440px] m-auto relative z-[20] px-4 xl:px-0">
-        <h1
+        <h2
           className="max-w-6xl m-auto heading-class text-center mb-20 uppercase text-2xl md:text-3xl 2xl:text-4xl sf-inter-heading font-bold text-white pt-2"
           style={{
             ...headingShadowSecondStyle,
@@ -25,7 +25,7 @@ const MasterIntro = () => {
           id="business_exellence_second"
         >
           Hands-on. High-impact. Designed for those who are serious about growth.
-        </h1>
+        </h2>
       </div>
       <div className="w-full relative md:h-[44rem]  bg-dark-100 overflow-hidden">
         <img src="/images/ai_intro.png" alt="Jerome Joseph - AI and Branding Masterclasses Singapore" title="Jerome Joseph - AI and Branding Masterclasses Singapore" className="absolute left-0 w-[52%] !max-w-[52%] xl:w-[46%]  z-0 md:h-[70%] xl:h-auto object-cover hidden md:block" />
