@@ -1,6 +1,6 @@
 import { useState } from "react";
 import clsx from "clsx";
-import { IconUpload, IconFileText, IconCategory, IconChevronDown, IconPlus, IconTrash, IconVideo, IconLayoutColumns } from "@tabler/icons-react";
+import { IconUpload, IconFileText, IconCategory, IconChevronDown, IconPlus, IconTrash, IconVideo, IconLayoutColumns, IconSpeakerphone } from "@tabler/icons-react";
 import { SimpleEditor } from "@/components/tiptap-templates/simple/simple-editor";
 import { useBlogService } from "../../services/blogService";
 import { useNavigate, useRouteLoaderData } from "@remix-run/react";
@@ -38,6 +38,14 @@ export default function AdminGBABlogPostPage({ blog = null }) {
 	const [videoUrl, setVideoUrl] = useState(blog ? blog.videoUrl : "");
 	const [content2, setContent2] = useState(blog ? blog.content2 : "");
 	const [content3, setContent3] = useState(blog ? blog.content3 : "");
+	
+	const [cta1Content, setCta1Content] = useState(blog ? blog.cta1_content : "");
+	const [cta1BtnTxt, setCta1BtnTxt] = useState(blog ? blog.cta1_btntxt : "");
+	const [cta1BtnLink, setCta1BtnLink] = useState(blog ? blog.cta1_btnlink : "");
+	
+	const [cta2Content, setCta2Content] = useState(blog ? blog.cta2_content : "");
+	const [cta2BtnTxt, setCta2BtnTxt] = useState(blog ? blog.cta2_btntxt : "");
+	const [cta2BtnLink, setCta2BtnLink] = useState(blog ? blog.cta2_btnlink : "");
 	const [sections, setSections] = useState(blog?.sections || [{ title: "", description: "", imageUrl: "" }]);
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const [formError, setFormError] = useState("");
@@ -111,6 +119,12 @@ const handleSubmit = async (e) => {
 			'videoUrl': videoUrl,
 			'content2': content2,
 			'content3': content3,
+			'cta1_content': cta1Content,
+			'cta1_btntxt': cta1BtnTxt,
+			'cta1_btnlink': cta1BtnLink,
+			'cta2_content': cta2Content,
+			'cta2_btntxt': cta2BtnTxt,
+			'cta2_btnlink': cta2BtnLink,
 			'image': image,
 			'blog_id': istoEdit ? blog._id : null,
 		};
@@ -137,6 +151,12 @@ const handleSubmit = async (e) => {
 			handleContent2Change("<p></p>");
 			handleContent3Change("<p></p>");
 			setVideoUrl("");
+			setCta1Content("");
+			setCta1BtnTxt("");
+			setCta1BtnLink("");
+			setCta2Content("");
+			setCta2BtnTxt("");
+			setCta2BtnLink("");
 			setSections([{ title: "", description: "", imageUrl: "" }]);
 			setImage(null);
 			setImagePreview(null);
@@ -297,6 +317,51 @@ const handleSubmit = async (e) => {
 		</div>
 		</div>
 
+		{/* CTA Banner 1 Section */}
+		<div className="border border-gray-200 rounded-lg p-6 bg-indigo-50/50">
+			<h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+				<IconSpeakerphone size={20} className="text-indigo-500" />
+				Banner Section 1
+			</h3>
+			<div className="space-y-4">
+				<div>
+					<label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="cta1Content">Banner Content</label>
+					<input
+						id="cta1Content"
+						type="text"
+						value={cta1Content}
+						onChange={(e) => setCta1Content(e.target.value)}
+						placeholder="E.g., Raise your standards to create long-lasting changes..."
+						className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
+					/>
+				</div>
+				<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+					<div>
+						<label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="cta1BtnTxt">Button Text</label>
+						<input
+							id="cta1BtnTxt"
+							type="text"
+							value={cta1BtnTxt}
+							onChange={(e) => setCta1BtnTxt(e.target.value)}
+							placeholder="E.g., Download book"
+							className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
+						/>
+					</div>
+					<div>
+						<label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="cta1BtnLink">Button Link</label>
+						<input
+							id="cta1BtnLink"
+							type="text"
+							value={cta1BtnLink}
+							onChange={(e) => setCta1BtnLink(e.target.value)}
+							placeholder="Enter button link (URL)"
+							className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
+						/>
+					</div>
+				</div>
+			</div>
+		</div>
+
 		{/* Video Section */}
 		<div className="border border-gray-200 rounded-lg p-6 bg-gray-50/50">
 			<h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
@@ -321,6 +386,51 @@ const handleSubmit = async (e) => {
 			<label className="block text-sm font-medium text-gray-700 mb-1">Blog Content 2</label>
 			<div className="border border-gray-300 rounded-lg overflow-hidden bg-white">
 				<SimpleEditor content={content2} onContentChange={handleContent2Change} />
+			</div>
+		</div>
+
+		{/* CTA Banner 2 Section */}
+		<div className="border border-gray-200 rounded-lg p-6 bg-indigo-50/50">
+			<h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+				<IconSpeakerphone size={20} className="text-indigo-500" />
+				Banner Section 2
+			</h3>
+			<div className="space-y-4">
+				<div>
+					<label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="cta2Content">Banner Content</label>
+					<input
+						id="cta2Content"
+						type="text"
+						value={cta2Content}
+						onChange={(e) => setCta2Content(e.target.value)}
+						placeholder="E.g., Ready to transform your life?"
+						className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
+					/>
+				</div>
+				<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+					<div>
+						<label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="cta2BtnTxt">Button Text</label>
+						<input
+							id="cta2BtnTxt"
+							type="text"
+							value={cta2BtnTxt}
+							onChange={(e) => setCta2BtnTxt(e.target.value)}
+							placeholder="E.g., Contact us"
+							className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
+						/>
+					</div>
+					<div>
+						<label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="cta2BtnLink">Button Link</label>
+						<input
+							id="cta2BtnLink"
+							type="text"
+							value={cta2BtnLink}
+							onChange={(e) => setCta2BtnLink(e.target.value)}
+							placeholder="Enter button link (URL)"
+							className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
+						/>
+					</div>
+				</div>
 			</div>
 		</div>
 
