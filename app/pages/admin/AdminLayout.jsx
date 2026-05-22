@@ -50,7 +50,12 @@ const sidebarItemsAdmin = [
 		]
 	},
 	{label: "Assets", icon: <IconFileText size={18} />, type: "link" , to: Routespath.adminAssets },
-	{label: "Templates", icon: <IconTemplate size={18} />, type: "link" , to: Routespath.adminTemplates },
+	{label: 'Templates', icon: <IconTemplate size={18} />, type: 'dropdown',
+		dropdown: [
+			{ label: 'Jerome Templates', to: Routespath.adminTemplates },
+			{ label: 'GBA Templates', to: Routespath.adminGBATemplates },
+		]
+	},
 ]
 
 const sidebarItemsSeo = [
