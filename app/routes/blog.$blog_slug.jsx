@@ -1,6 +1,7 @@
 import { API_URL } from "../env";
 import BlogDetailPage from "../pages/BlogDetailPage";
 import { useLoaderData } from "@remix-run/react";
+import StructuredDataScripts from "../components/common/StructuredDataScripts";
 
 export const meta = ({ data }) => {
 		const blog = data?.blog;
@@ -61,6 +62,11 @@ export default function BlogDetail() {
 
 	return (
 		<>
+			<StructuredDataScripts
+				articleSchema={blog?.articleSchema}
+				faqSchema={blog?.faqSchema}
+				howToSchema={blog?.howToSchema}
+			/>
 			<BlogDetailPage blog={blog} blogs={blogs} />
 		</>
 	)

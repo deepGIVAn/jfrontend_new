@@ -397,3 +397,29 @@ export function generateLocalBusinessSchema() {
 		]
 	};
 }
+
+/**
+ * Parse admin-pasted JSON-LD: raw JSON string or a full script tag wrapper.
+ * Returns a parsed object or null if empty/invalid.
+ */
+export function parseStructuredDataSchema(raw) {
+	if (!raw || typeof raw !== "string" || !raw.trim()) return null;
+
+	let content = raw.trim();
+	const typedScriptMatch = content.match(
+		/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/i
+	);
+	if (typedScriptMatch) {
+		content = typedScriptMatch[1].trim();
+	} else {
+		const genericScriptMatch = content.match(/<script[^>]*>([\s\S]*?)<\/script>/i);
+		if (genericScriptMatch) content = genericScriptMatch[1].trim();
+	}
+
+	try {
+		const parsed = JSON.parse(content);
+		return parsed && typeof parsed === "object" ? parsed : null;
+	} catch {
+		return null;
+	}
+}

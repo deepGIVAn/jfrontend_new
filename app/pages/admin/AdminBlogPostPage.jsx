@@ -29,6 +29,9 @@ export default function AdminBlogPostPage({ blog = null }) {
 	const [content2, setContent2] = useState(blog ? blog.content2 : "");
 	const [content3, setContent3] = useState(blog ? blog.content3 : "");
 	const [sections, setSections] = useState(blog?.sections || [{ title: "", description: "", imageUrl: "" }]);
+	const [articleSchema, setArticleSchema] = useState(blog?.articleSchema || "");
+	const [faqSchema, setFaqSchema] = useState(blog?.faqSchema || "");
+	const [howToSchema, setHowToSchema] = useState(blog?.howToSchema || "");
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const [formError, setFormError] = useState("");
 	const [successMessage, setSuccessMessage] = useState("");
@@ -101,6 +104,9 @@ const handleSubmit = async (e) => {
 			'videoUrl': videoUrl,
 			'content2': content2,
 			'content3': content3,
+			'articleSchema': articleSchema,
+			'faqSchema': faqSchema,
+			'howToSchema': howToSchema,
 			'image': image,
 			'blog_id': istoEdit ? blog._id : null,
 		};
@@ -128,6 +134,9 @@ const handleSubmit = async (e) => {
 			handleContent3Change("<p></p>");
 			setVideoUrl("");
 			setSections([{ title: "", description: "", imageUrl: "" }]);
+			setArticleSchema("");
+			setFaqSchema("");
+			setHowToSchema("");
 			setImage(null);
 			setImagePreview(null);
 			setIsCategoryDropdownOpen(false);
@@ -413,6 +422,49 @@ const handleSubmit = async (e) => {
 			<label className="block text-sm font-medium text-gray-700 mb-1">Blog Content 3</label>
 			<div className="border border-gray-300 rounded-lg overflow-hidden bg-white">
 				<SimpleEditor content={content3} onContentChange={handleContent3Change} />
+			</div>
+		</div>
+
+		{/* Structured Data (JSON-LD) */}
+		<div className="border border-gray-200 rounded-lg p-6">
+			<h3 className="text-lg font-semibold text-gray-900 mb-4">Structured Data (JSON-LD)</h3>
+			<p className="text-xs text-gray-500 mb-4">
+				Optional. Paste validated JSON-LD script content or inner JSON as a single string per field.
+			</p>
+			<div className="space-y-4">
+				<div>
+					<label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="articleSchema">Article Schema</label>
+					<textarea
+						id="articleSchema"
+						value={articleSchema}
+						onChange={(e) => setArticleSchema(e.target.value)}
+						placeholder="Paste article JSON-LD content"
+						rows={4}
+						className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors resize-none font-mono text-sm"
+					/>
+				</div>
+				<div>
+					<label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="faqSchema">FAQ Schema</label>
+					<textarea
+						id="faqSchema"
+						value={faqSchema}
+						onChange={(e) => setFaqSchema(e.target.value)}
+						placeholder="Paste FAQ JSON-LD content"
+						rows={4}
+						className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors resize-none font-mono text-sm"
+					/>
+				</div>
+				<div>
+					<label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="howToSchema">How-To Schema</label>
+					<textarea
+						id="howToSchema"
+						value={howToSchema}
+						onChange={(e) => setHowToSchema(e.target.value)}
+						placeholder="Paste how-to JSON-LD content"
+						rows={4}
+						className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors resize-none font-mono text-sm"
+					/>
+				</div>
 			</div>
 		</div>
 

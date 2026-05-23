@@ -59,6 +59,10 @@ export default function AdminTemplatesPostPage({ template = null }) {
   // Dynamic Sections states
   const [sections, setSections] = useState(template?.sections || [{ title: "", description: "", imageUrl: "" }]);
 
+  const [articleSchema, setArticleSchema] = useState(template?.articleSchema || "");
+  const [faqSchema, setFaqSchema] = useState(template?.faqSchema || "");
+  const [howToSchema, setHowToSchema] = useState(template?.howToSchema || "");
+
   const validateForm = () => {
     if (!title.trim()) return "Title is required.";
     if (!slug.trim()) return "Slug is required.";
@@ -103,6 +107,9 @@ export default function AdminTemplatesPostPage({ template = null }) {
         'masterclassSubtitle': masterclassSubtitle,
         'faqTitle': faqTitle,
         'faqSubtitle': faqSubtitle,
+        'articleSchema': articleSchema,
+        'faqSchema': faqSchema,
+        'howToSchema': howToSchema,
         'page_id': isEdit ? template._id : null,
       };
 
@@ -781,6 +788,42 @@ export default function AdminTemplatesPostPage({ template = null }) {
               </div>
             </div>
           ))}
+        </div>
+
+        <div className="border border-gray-200 rounded-lg p-6">
+          <h3 className="text-lg font-semibold text-gray-900 mb-4">Structured Data (JSON-LD)</h3>
+          <div className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Article Schema</label>
+              <textarea
+                value={articleSchema}
+                onChange={(e) => setArticleSchema(e.target.value)}
+                placeholder="Paste article JSON-LD content"
+                rows={4}
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors resize-none font-mono text-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">FAQ Schema</label>
+              <textarea
+                value={faqSchema}
+                onChange={(e) => setFaqSchema(e.target.value)}
+                placeholder="Paste FAQ JSON-LD content"
+                rows={4}
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors resize-none font-mono text-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">How-To Schema</label>
+              <textarea
+                value={howToSchema}
+                onChange={(e) => setHowToSchema(e.target.value)}
+                placeholder="Paste how-to JSON-LD content"
+                rows={4}
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors resize-none font-mono text-sm"
+              />
+            </div>
+          </div>
         </div>
 
         {/* Submit Button */}

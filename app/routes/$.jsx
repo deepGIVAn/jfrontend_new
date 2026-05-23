@@ -2,6 +2,7 @@ import { useLoaderData } from "@remix-run/react";
 import NotFoundPage from "../pages/NotFoundPage";
 import { API_URL } from "../env";
 import TemplatePageOne from "../pages/TemplatePageOne";
+import StructuredDataScripts from "../components/common/StructuredDataScripts";
 
 export async function loader({ request }) {
 	const url = new URL(request.url);
@@ -81,7 +82,16 @@ export default function NotFound() {
 	}
 
 	if (data.type === 'blog') {
-		return <TemplatePageOne pageData={data.blogData} testimonials={data.testimonials} faqs={data.faqs} />;
+		return (
+			<>
+				<StructuredDataScripts
+					articleSchema={data.blogData?.articleSchema}
+					faqSchema={data.blogData?.faqSchema}
+					howToSchema={data.blogData?.howToSchema}
+				/>
+				<TemplatePageOne pageData={data.blogData} testimonials={data.testimonials} faqs={data.faqs} />
+			</>
+		);
 	}
 
 	return <NotFoundPage url={data.url} />;
