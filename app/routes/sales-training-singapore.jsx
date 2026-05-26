@@ -58,13 +58,13 @@ export const meta = () => {
     { name: "keywords", content: "Sales Training Singapore, Sales Courses Singapore, Sales Training Program, Selling Skills Workshop, B2B Sales Training, Consulting Sales" },
     { property: "og:title", content: title },
     { property: "og:description", content: description },
-    { property: "og:image", content: "https://jeromejoseph.com/images/1a_obl8fe.avif" },
+    { property: "og:image", content: "https://jeromejoseph.com/images/og-image.png" },
     { property: "og:url", content: "https://jeromejoseph.com/sales-training-singapore" },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: description },
-    { name: "twitter:image", content: "https://jeromejoseph.com/images/1a_obl8fe.avif" },
+    { name: "twitter:image", content: "https://jeromejoseph.com/images/og-image.png" },
   ];
 };
 

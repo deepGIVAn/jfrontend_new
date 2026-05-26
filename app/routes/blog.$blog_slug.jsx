@@ -9,7 +9,7 @@ export const meta = ({ data }) => {
 	const description = blog?.metadescription || "Explore blogs by Dr. Jerome Joseph. Learn expert tips on branding, leadership, and business growth from Singapore's top keynote speaker.";
 	const ogImage = blog?.imageUrl 
 		? (blog.imageUrl.startsWith('http') ? blog.imageUrl : `https://jeromejoseph.com${blog.imageUrl}`) 
-		: "https://jeromejoseph.com/images/1a_obl8fe.avif";
+		: "https://jeromejoseph.com/images/og-image.png";
 	const canonical = `https://jeromejoseph.com/blog/${blog?.slug || ""}`;
 
 	return [

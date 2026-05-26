@@ -24,7 +24,7 @@ This is the most important schema on the entire site. It tells Google who Jerome
   "name": "Dr. Jerome Joseph",
   "alternateName": ["Jerome Joseph", "Dr Jerome Joseph", "The Brand Guru"],
   "url": "https://jeromejoseph.com",
-  "image": "https://jeromejoseph.com/images/1a_obl8fe.avif",
+  "image": "https://jeromejoseph.com/images/og-image.png",
   "description": "Dr. Jerome Joseph is a globally recognised keynote speaker, brand strategist, AI thought leader, corporate trainer and bestselling author based in Singapore. He is ranked No. 2 Global Brand Thought Leader by Global Gurus (2020 and 2022), inducted into the Speaker Hall of Fame by Asia Professional Speakers Singapore, and has delivered keynotes and masterclasses in over 40 countries to more than 1.2 million people.",
   "jobTitle": "Global Keynote Speaker, Brand Strategist & AI Thought Leader",
   "honorificPrefix": "Dr.",
@@ -510,12 +510,12 @@ export const meta: MetaFunction = () => {
     { name: "description", content: "AI keynote speaker in Singapore by Dr. Jerome Joseph..." },
     { property: "og:title", content: "AI Keynote Speaker Singapore | Dr. Jerome Joseph" },
     { property: "og:description", content: "AI keynote speaker in Singapore..." },
-    { property: "og:image", content: "https://jeromejoseph.com/images/1a_obl8fe.avif" },
+    { property: "og:image", content: "https://jeromejoseph.com/images/og-image.png" },
     { property: "og:url", content: "https://jeromejoseph.com/ai-keynote-speaker-singapore" },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:title", content: "AI Keynote Speaker Singapore | Dr. Jerome Joseph" },
-    { name: "twitter:image", content: "https://jeromejoseph.com/images/1a_obl8fe.avif" },
+    { name: "twitter:image", content: "https://jeromejoseph.com/images/og-image.png" },
   ];
 };
 ```
