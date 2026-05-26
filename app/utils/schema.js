@@ -3,46 +3,166 @@ export function generatePersonSchema() {
 		"@context": "https://schema.org",
 		"@type": "Person",
 		"name": "Dr. Jerome Joseph",
-		"jobTitle": "Branding Expert & Business Consultant",
-		"description": "Author of 12 best-selling books, branding expert with 30 years of experience working with over 1,000 brands in 40 countries. Specializes in AI-driven solutions in branding, sales, and marketing.",
+		"alternateName": ["Jerome Joseph", "Dr Jerome Joseph", "The Brand Guru"],
 		"url": "https://jeromejoseph.com",
-		"image": "https://jeromejoseph.com/images/jerome-joseph.jpg", // Update with actual image URL
+		"image": "https://jeromejoseph.com/images/1a_obl8fe.avif",
+		"description": "Dr. Jerome Joseph is a globally recognised keynote speaker, brand strategist, AI thought leader, corporate trainer and bestselling author based in Singapore. He is ranked No. 2 Global Brand Thought Leader by Global Gurus (2020 and 2022), inducted into the Speaker Hall of Fame by Asia Professional Speakers Singapore, and has delivered keynotes and masterclasses in over 40 countries to more than 1.2 million people.",
+		"jobTitle": "Global Keynote Speaker, Brand Strategist & AI Thought Leader",
+		"honorificPrefix": "Dr.",
+		"nationality": {
+			"@type": "Country",
+			"name": "Singapore"
+		},
+		"address": {
+			"@type": "PostalAddress",
+			"addressCountry": "SG",
+			"addressLocality": "Singapore"
+		},
 		"sameAs": [
-			// Add your social media profiles here
-			"https://linkedin.com/in/jeromejoseph",
-			"https://twitter.com/jeromejoseph"
+			"https://www.linkedin.com/in/jeromejoseph/",
+			"https://www.youtube.com/@DrJeromeJoseph",
+			"https://jeromejoseph.com"
 		],
 		"knowsAbout": [
-			"Branding",
-			"Marketing Strategy", 
+			"Personal Branding",
+			"Brand Strategy",
+			"AI in Business",
+			"Keynote Speaking",
+			"Corporate Training",
 			"Sales Training",
-			"Artificial Intelligence",
-			"Business Consulting",
 			"Leadership Development",
+			"Customer Experience",
+			"Internal Branding",
 			"Digital Marketing"
 		],
-		"hasOccupation": {
-			"@type": "Occupation",
-			"name": "Business Consultant",
-			"occupationLocation": {
-				"@type": "Place",
-				"name": "Global"
+		"hasCredential": [
+			{
+				"@type": "EducationalOccupationalCredential",
+				"credentialCategory": "Professional Designation",
+				"name": "Certified Speaking Professional (CSP)",
+				"recognizedBy": {
+					"@type": "Organization",
+					"name": "Professional Speakers Australia"
+				},
+				"dateCreated": "2014"
 			},
-			"skills": [
-				"Brand Strategy",
-				"AI Implementation",
-				"Sales Training",
-				"Digital Marketing",
-				"Leadership Coaching"
-			]
-		},
-		"alumniOf": {
-			"@type": "EducationalOrganization",
-			"name": "Doctoral Program" // Update with actual university
-		},
+			{
+				"@type": "EducationalOccupationalCredential",
+				"credentialCategory": "Professional Designation",
+				"name": "Global Speaking Fellow (GSF / CSPGlobal)",
+				"recognizedBy": {
+					"@type": "Organization",
+					"name": "Global Speakers Federation"
+				},
+				"dateCreated": "2015"
+			},
+			{
+				"@type": "EducationalOccupationalCredential",
+				"credentialCategory": "Professional Designation",
+				"name": "Practising Management Consultant (PMC)",
+				"recognizedBy": {
+					"@type": "Organization",
+					"name": "Singapore Business Advisors and Consultants Council (SBACC)"
+				},
+				"dateCreated": "2010"
+			}
+		],
 		"award": [
-			"12 Best-selling Books Author",
-			"Former CEO of Publicly-listed Agency"
+			"Speaker Hall of Fame Lifetime Achievement Award — Asia Professional Speakers Singapore (2022)",
+			"No. 2 Global Brand Thought Leader — Global Gurus (2020 and 2022)",
+			"Top 30 Global Gurus in Branding — Global Gurus (2018)",
+			"Best Personal Brand Award — Marketing Institute of Singapore (2017)",
+			"President's Award — Asia Professional Speakers Singapore (2017)",
+			"Best Speaker — 4th Annual Branding and Advertising Forum (2012)"
+		],
+		"affiliation": [
+			{
+				"@type": "Organization",
+				"name": "Global Brand Academy",
+				"url": "https://jeromejoseph.com"
+			},
+			{
+				"@type": "Organization",
+				"name": "Asia Professional Speakers Singapore",
+				"url": "https://www.asiaprofessionalspeakers.com"
+			}
+		],
+		"worksFor": {
+			"@type": "Organization",
+			"name": "Global Brand Academy",
+			"url": "https://jeromejoseph.com"
+		},
+		"author": [
+			{
+				"@type": "Book",
+				"name": "The 30-Day AI Personal Brand Plan: Build Influence, Visibility & Authority — One Day at a Time",
+				"datePublished": "2026",
+				"url": "https://jeromejoseph.com/books"
+			},
+			{
+				"@type": "Book",
+				"name": "The AI Customer Acquisition Playbook: How to Attract, Nurture & Convert Customers at Scale",
+				"datePublished": "2025",
+				"url": "https://jeromejoseph.com/books"
+			},
+			{
+				"@type": "Book",
+				"name": "Ultimate Personal Brand Checklist",
+				"datePublished": "2024",
+				"url": "https://jeromejoseph.com/books"
+			},
+			{
+				"@type": "Book",
+				"name": "The Brand Playbook: 88 Game-Changing Strategies and Ideas To Win in the Marketplace",
+				"datePublished": "2019",
+				"url": "https://jeromejoseph.com/books"
+			},
+			{
+				"@type": "Book",
+				"name": "Stand Out! 30 Principles to Grow Your Personal Brand",
+				"datePublished": "2015",
+				"url": "https://jeromejoseph.com/books"
+			},
+			{
+				"@type": "Book",
+				"name": "Get Aligned: 10 Principles to Grow Your Internal Brand",
+				"datePublished": "2015",
+				"url": "https://jeromejoseph.com/books"
+			},
+			{
+				"@type": "Book",
+				"name": "Internal Branding: Building / Growing Your Brand from Within",
+				"datePublished": "2012",
+				"url": "https://jeromejoseph.com/books"
+			},
+			{
+				"@type": "Book",
+				"name": "The Brand Theatre: Staging Extraordinary Branded Customer Experiences",
+				"datePublished": "2007",
+				"url": "https://jeromejoseph.com/books"
+			},
+			{
+				"@type": "Book",
+				"name": "Turn Me On: A Guide to Personal Branding",
+				"datePublished": "2007",
+				"url": "https://jeromejoseph.com/books"
+			}
+		],
+		"alumniOf": [
+			{
+				"@type": "Organization",
+				"name": "Edith Cowan University"
+			}
+		],
+		"memberOf": [
+			{
+				"@type": "Organization",
+				"name": "Global Speakers Federation"
+			},
+			{
+				"@type": "Organization",
+				"name": "Asia Professional Speakers Singapore"
+			}
 		]
 	};
 }
@@ -288,72 +408,7 @@ export function generateFAQSchema() {
 	};
 }
 
-// Generate review/product schema
-export function generateReviewSchema() {
-	return {
-		"@context": "https://schema.org",
-		"@type": "Product",
-		"name": "Dr. Jerome Joseph - AI Keynote Speaker in Singapore",
-		"image": "https://jeromejoseph.com/images/logo.png",
-		"description": "Dr. Jerome Joseph is a globally recognized AI Keynote Speaker, corporate trainer, and branding expert in Singapore. He delivers impactful keynotes on AI, personal branding, leadership, and innovation.",
-		"brand": {
-			"@type": "Person",
-			"name": "Dr. Jerome Joseph"
-		},
-		"aggregateRating": {
-			"@type": "AggregateRating",
-			"ratingValue": "4.9",
-			"reviewCount": "245"
-		},
-		"review": [
-			{
-				"@type": "Review",
-				"author": {
-					"@type": "Person",
-					"name": "Sarah Tan"
-				},
-				"datePublished": "2025-09-20",
-				"reviewBody": "Dr. Jerome Joseph delivered an outstanding keynote on AI in Branding. His energy, insights, and practical strategies inspired our entire leadership team. One of the best AI keynote speakers in Singapore!",
-				"name": "Inspirational AI Keynote Speaker",
-				"reviewRating": {
-					"@type": "Rating",
-					"ratingValue": "5",
-					"bestRating": "5"
-				}
-			},
-			{
-				"@type": "Review",
-				"author": {
-					"@type": "Person",
-					"name": "Michael Lee"
-				},
-				"datePublished": "2025-08-15",
-				"reviewBody": "We engaged Dr. Jerome Joseph for AI training in Singapore and the session exceeded expectations. The content was engaging, easy to apply, and tailored to our corporate needs. Highly recommend him for AI and branding training.",
-				"name": "AI Training Singapore Excellence",
-				"reviewRating": {
-					"@type": "Rating",
-					"ratingValue": "5",
-					"bestRating": "5"
-				}
-			},
-			{
-				"@type": "Review",
-				"author": {
-					"@type": "Person",
-					"name": "Priya Nair"
-				},
-				"datePublished": "2025-07-05",
-				"reviewBody": "Jerome's keynote on personal branding and leadership was powerful. His storytelling and real-world strategies make him one of the top motivational and inspirational speakers in Singapore.",
-				"name": "Powerful Keynote on Branding & Leadership",
-				"reviewRating": {
-					"@type": "Rating",
-					"ratingValue": "5",
-					"bestRating": "5"
-				}
-			}
-		]
-	};
-}
+
 
 // Generate local business schema
 export function generateLocalBusinessSchema() {

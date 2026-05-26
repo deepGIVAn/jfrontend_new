@@ -9,7 +9,7 @@ export const meta = () => {
 };
 
 export async function loader() {
-  return redirect(Routespath.blogs);
+  return redirect(Routespath.blogs, { status: 301 });
 }
 
 export default function Blogspage() {

@@ -3,9 +3,20 @@ import BlogPage from "../pages/BlogPage";
 import { API_URL } from "../env";
 
 export const meta = () => {
+	const title = "Blogs | Insights from Dr. Jerome Joseph on Branding & Success";
+	const description = "Explore blogs by Dr. Jerome Joseph. Learn expert tips on branding, leadership, and business growth from Singapore’s top keynote speaker.";
 	return [
-		{ title: "Blogs | Insights from Dr. Jerome Joseph on Branding & Success" },
-		{ name: "description", content: "Explore blogs by Dr. Jerome Joseph. Learn expert tips on branding, leadership, and business growth from Singapore’s top keynote speaker." },
+		{ title },
+		{ name: "description", content: description },
+		{ property: "og:title", content: title },
+		{ property: "og:description", content: description },
+		{ property: "og:image", content: "https://jeromejoseph.com/images/1a_obl8fe.avif" },
+		{ property: "og:url", content: "https://jeromejoseph.com/blogs" },
+		{ property: "og:type", content: "website" },
+		{ name: "twitter:card", content: "summary_large_image" },
+		{ name: "twitter:title", content: title },
+		{ name: "twitter:description", content: description },
+		{ name: "twitter:image", content: "https://jeromejoseph.com/images/1a_obl8fe.avif" },
 	];
 };
 

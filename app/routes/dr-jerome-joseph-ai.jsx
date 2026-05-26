@@ -9,7 +9,7 @@ export const meta = () => {
 };
 
 export async function loader() {
-	return redirect("/ai");
+	return redirect("/ai", { status: 301 });
 }
 
 export default function Ai() {

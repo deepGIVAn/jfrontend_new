@@ -7,7 +7,7 @@ export default function BookDescriptionPopup({book}) {
 		<div className="w-full max-w-4xl m-auto h-full text-white">
 			<div className="bg-[#0A0B11] rounded-lg xl:rounded-2xl py-5 xl:py-8 px-4 xl:px-8">
 				<div className="flex items-center justify-center mb-4">
-					<img src={book.imgSrc} alt="" className="h-full max-h-[12rem] xl:max-h-[16rem] rounded-lg" />
+					<img src={book.imgSrc} alt={book.title || "Book Cover"} className="h-full max-h-[12rem] xl:max-h-[16rem] rounded-lg" />
 				</div>
 				<div className="text-md xl:text-[1.25rem] font-semibold mb-1 xl:mb-1">{book?.title}</div>
 				{(book?.price != null && book?.price != 0) && (

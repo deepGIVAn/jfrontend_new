@@ -13,7 +13,7 @@ export const meta = () => {
 };
 
 export async function loader() {
-	return redirect("/keynotes");
+	return redirect("/keynotes", { status: 301 });
 }
 
 export default function Keynotes() {

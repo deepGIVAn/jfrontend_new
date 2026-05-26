@@ -10,7 +10,7 @@ export const meta = () => {
 };
 
 export async function loader() {
-	return redirect("/contact-us");
+	return redirect("/contact-us", { status: 301 });
 	// let faqs = [];
 
 	// try {

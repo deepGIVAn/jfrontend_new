@@ -11,7 +11,7 @@ export const meta = () => {
 };
 
 export async function loader() {
-	return redirect("/personal-brand-coaching");
+	return redirect("/personal-brand-coaching", { status: 301 });
 	// let testimonials = [];
 
 	// try {

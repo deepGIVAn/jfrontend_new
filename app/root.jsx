@@ -10,7 +10,7 @@ import {
 import LenisProvider from "./components/LenisProvider";
 import ReduxProvider from "./components/ReduxProvider";
 import APIInitializer from "./components/APIInitializer";
-import { generateFAQSchema, generateLocalBusinessSchema, generateReviewSchema } from "./utils/schema";
+import { generatePersonSchema, generateOrganizationSchema, generateWebsiteSchema } from "./utils/schema";
 import { Toaster } from "sonner";
 
 import "./tailwind.css";
@@ -34,9 +34,9 @@ import 'swiper/css/autoplay';
 
 export function Layout({ children }) {
 	const location = useLocation();
-	const personSchema = generateFAQSchema();
-	const organizationSchema = generateReviewSchema();
-	const websiteSchema = generateLocalBusinessSchema();
+	const personSchema = generatePersonSchema();
+	const organizationSchema = generateOrganizationSchema();
+	const websiteSchema = generateWebsiteSchema();
 
 	// Get the current host dynamically
 	const getCanonicalUrl = () => {
@@ -139,7 +139,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 				<link rel="canonical" href={canonicalUrl} />
 
-				<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+				{location.pathname.startsWith('/admin') ||
+				location.pathname.startsWith('/dashboard') ||
+				['/signin', '/signup', '/forgot-password', '/reset-password', '/thank-you', '/logout'].includes(location.pathname) ||
+				location.pathname.startsWith('/order/') ||
+				location.pathname.startsWith('/payment-') ||
+				location.pathname.startsWith('/read-book/') ||
+				location.pathname.startsWith('/learning/') ? (
+					<meta name="robots" content="noindex, nofollow" />
+				) : (
+					<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+				)}
 				<meta name="author" content="Dr. Jerome Joseph" />
 				<meta name="publisher" content="Dr. Jerome Joseph" />
 				

@@ -11,7 +11,7 @@ export const meta = () => {
 };
 
 export async function loader() {
-	return redirect("/strategic-advisory");
+	return redirect("/strategic-advisory", { status: 301 });
 	// let testimonials = [];
 
 	// try {

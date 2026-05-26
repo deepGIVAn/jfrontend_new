@@ -1,11 +1,23 @@
 import { useLoaderData } from "@remix-run/react";
 import Homepage from "../pages/Homepage";
 import { API_URL } from "../env";
+import { generatePersonSchema, generateLocalBusinessSchema } from "../utils/schema";
 
 export const meta = () => {
+  const title = "Jerome Joseph - Global Keynote Speaker in Singapore";
+  const description = "Jerome Joseph is a known corporate trainer and a professional global keynote speaker in Singapore, who has helped Brands to deliver outstanding performance.";
   return [
-    { title: "Jerome Joseph - Global Keynote Speaker in Singapore" },
-    { name: "description", content: "Jerome Joseph is a known corporate trainer and a professional global keynote speaker in Singapore, who has helped Brands to deliver outstanding performance." },
+    { title },
+    { name: "description", content: description },
+    { property: "og:title", content: title },
+    { property: "og:description", content: description },
+    { property: "og:image", content: "https://jeromejoseph.com/images/1a_obl8fe.avif" },
+    { property: "og:url", content: "https://jeromejoseph.com/" },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+    { name: "twitter:title", content: title },
+    { name: "twitter:description", content: description },
+    { name: "twitter:image", content: "https://jeromejoseph.com/images/1a_obl8fe.avif" },
   ];
 };
 
@@ -41,6 +53,14 @@ export default function Index() {
   const { blogs, testimonials } = useLoaderData();
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(generatePersonSchema()) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(generateLocalBusinessSchema()) }}
+      />
       <Homepage blogs={blogs} testimonials={testimonials} />
       {/* Home */}
     </>

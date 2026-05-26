@@ -18,7 +18,7 @@ const MasterBrand = () => {
         </div>
 
         <div className="py-[5rem] flex items-center justify-center relative z-[18]">
-          <img src="/images/key_transformation_main.png" alt="" className="ms-[4rem]" />
+          <img src="/images/key_transformation_main.png" alt="The Brand Transformation Model - Dr. Jerome Joseph Masterclass" title="The Brand Transformation Model - Dr. Jerome Joseph Masterclass" className="ms-[4rem]" />
           <div className="absolute top-[20%] left-[8%]">
             <AnimatedBorderWrapper rayColor="#FF6C3B">
               <div className="text-center bg-[radial-gradient(90.79%_92.39%_at_63.06%_110.8%,_#2C2F3D_0%,_#121319_100%)] py-4 px-10 rounded-2xl">

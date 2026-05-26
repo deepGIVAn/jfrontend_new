@@ -1,12 +1,23 @@
-// import React from 'react'
 import { useLoaderData } from "@remix-run/react";
 import Contactpage from "../pages/Contactpage";
 import { API_URL } from "../env";
+import { generateLocalBusinessSchema } from "../utils/schema";
 
 export const meta = () => {
+	const title = "Jerome Joseph - Contact Us - Best Keynote Speakers";
+	const description = "Book Jerome Joseph as one of the best keynote Speakers and Motivational Speakers about branding. Contact us at jerome@jeromejoseph.com or +65 9271 6973.";
 	return [
-		{ title: "Jerome Joseph - Contact Us - Best Keynote Speakers" },
-		{ name: "description", content: "Book Jerome Joseph as one of the best keynote Speakers and Motivational Speakers about branding. Contact us at jerome@jeromejoseph.com or +65 9271 6973." },
+		{ title },
+		{ name: "description", content: description },
+		{ property: "og:title", content: title },
+		{ property: "og:description", content: description },
+		{ property: "og:image", content: "https://jeromejoseph.com/images/1a_obl8fe.avif" },
+		{ property: "og:url", content: "https://jeromejoseph.com/contact-us" },
+		{ property: "og:type", content: "website" },
+		{ name: "twitter:card", content: "summary_large_image" },
+		{ name: "twitter:title", content: title },
+		{ name: "twitter:description", content: description },
+		{ name: "twitter:image", content: "https://jeromejoseph.com/images/1a_obl8fe.avif" },
 	];
 };
 
@@ -23,7 +34,7 @@ export async function loader() {
 		const data = await response.json();
 		faqs = data?.data || [];
 	} catch (error) {
-    console.log("Error fetching faqs:", error);
+		console.log("Error fetching faqs:", error);
 	}
 
 	return Response.json({ faqs: faqs });
@@ -33,6 +44,10 @@ export default function Contactus() {
 	const { faqs } = useLoaderData();
 	return (
 		<>
+			<script
+				type="application/ld+json"
+				dangerouslySetInnerHTML={{ __html: JSON.stringify(generateLocalBusinessSchema()) }}
+			/>
 			<Contactpage faqs={faqs} />
 		</>
 	)
