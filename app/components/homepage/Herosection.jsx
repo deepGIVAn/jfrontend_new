@@ -210,17 +210,21 @@ export default function Herosection() {
 							initial={{ opacity: 0 }}
 							animate={{ opacity: 1 }}
 							transition={{ duration: 1.2, ease: "easeOut" }}
+							className="absolute inset-0 w-full h-full z-0"
 						>
-							<img
-								src={hero_img}
-								alt="Jerome Joseph - AI Keynote Speaker Singapore"
-								title="Jerome Joseph - AI Keynote Speaker Singapore"
-								className="absolute inset-0 w-full min-h-screen object-cover z-0"
-							/>
+							<picture>
+								<source srcSet="/images/1a_obl8fe.avif" type="image/avif" />
+								<img
+									src="/images/1a_obl8fe.jpg"
+									alt="Jerome Joseph - AI Keynote Speaker Singapore"
+									title="Jerome Joseph - AI Keynote Speaker Singapore"
+									className="w-full h-full object-cover"
+								/>
+							</picture>
 						</motion.div>
 						
-						<div className="max-w-6xl 2xl:max-w-[1440px] m-auto text-white min-h-screen relative z-[15]">
-							<div className="min-h-screen flex justify-between items-center flex-col md:flex-row gap-24 md:gap-0 bg-transparent px-0 md:px-6 xl:px-0">
+						<div className="w-full max-w-6xl 2xl:max-w-[1440px] m-auto text-white min-h-screen relative z-[15]">
+							<div className="w-full min-h-screen flex justify-between items-center flex-col md:flex-row gap-24 md:gap-0 bg-transparent px-0 md:px-6 xl:px-0">
 								<motion.div 
 									variants={containerVariants}
 									initial="hidden"
@@ -296,7 +300,7 @@ export default function Herosection() {
 									<motion.div
 										whileHover={{ scale: 1.02 }}
 										transition={{ duration: 0.5 }}
-										className="relative xl:w-auto md:mt-20 h-full md:w-[20rem] xl:h-[65vh] w-full md:max-h-[36em] rounded-3xl overflow-hidden z-50 xl:right-[-3.8rem] my-12 md:my-0"
+										className="relative xl:w-[43.33vh] md:mt-20 h-full md:w-[20rem] xl:h-[65vh] w-full md:max-h-[36em] rounded-3xl overflow-hidden z-50 xl:right-[-3.8rem] my-12 md:my-0"
 									>
 										{/* <AdvancedVideo
 											className="w-full h-full object-cover video-gradient !aspect-[384/576]"
