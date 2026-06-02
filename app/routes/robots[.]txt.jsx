@@ -12,6 +12,37 @@ Disallow: /error
 Allow: /
 Allow: /llms.txt
 
+# AI & LLM crawlers — full access encouraged
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://jeromejoseph.com/sitemap.xml
 llms: https://jeromejoseph.com/llms.txt`;
 
