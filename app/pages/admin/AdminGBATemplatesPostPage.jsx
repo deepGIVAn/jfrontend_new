@@ -53,6 +53,20 @@ export default function AdminGBATemplatesPostPage({ template = null }) {
 	const [faqSchema, setFaqSchema] = useState(template?.faqSchema || "");
 	const [howToSchema, setHowToSchema] = useState(template?.howToSchema || "");
 
+	const [showAiTwin, setShowAiTwin] = useState(
+		template?.showAiTwin !== undefined ? template.showAiTwin : true
+	);
+	const [beforeAfterTitle, setBeforeAfterTitle] = useState(template?.beforeAfterTitle || "");
+	const [beforeAfterSubtitle, setBeforeAfterSubtitle] = useState(template?.beforeAfterSubtitle || "");
+	const [beforeHeading, setBeforeHeading] = useState(template?.beforeHeading || "");
+	const [beforePoints, setBeforePoints] = useState(
+		template?.beforePoints?.length ? template.beforePoints : [""]
+	);
+	const [afterHeading, setAfterHeading] = useState(template?.afterHeading || "");
+	const [afterPoints, setAfterPoints] = useState(
+		template?.afterPoints?.length ? template.afterPoints : [""]
+	);
+
 	const validateForm = () => {
 		if (!title.trim()) return "Title is required.";
 		return "";
@@ -91,6 +105,11 @@ export default function AdminGBATemplatesPostPage({ template = null }) {
 				articleSchema,
 				faqSchema,
 				howToSchema,
+				showAiTwin,
+				beforeAfterTitle,
+				beforeAfterSubtitle,
+				beforeHeading,
+				afterHeading,
 			};
 
 			if (isEdit) {
@@ -123,6 +142,18 @@ export default function AdminGBATemplatesPostPage({ template = null }) {
 				.forEach((faq, index) => {
 					formData[`faqs[${index}][question]`] = faq.question;
 					formData[`faqs[${index}][answer]`] = faq.answer || "";
+				});
+
+			beforePoints
+				.filter((pt) => pt?.trim())
+				.forEach((pt, index) => {
+					formData[`beforePoints[${index}]`] = pt;
+				});
+
+			afterPoints
+				.filter((pt) => pt?.trim())
+				.forEach((pt, index) => {
+					formData[`afterPoints[${index}]`] = pt;
 				});
 
 			const response = await createPage({
@@ -170,6 +201,22 @@ export default function AdminGBATemplatesPostPage({ template = null }) {
 	};
 	const updateSection = (index, field, value) => {
 		setSections(sections.map((s, i) => (i === index ? { ...s, [field]: value } : s)));
+	};
+
+	const addBeforePoint = () => setBeforePoints([...beforePoints, ""]);
+	const removeBeforePoint = (index) => {
+		if (beforePoints.length > 1) setBeforePoints(beforePoints.filter((_, i) => i !== index));
+	};
+	const updateBeforePoint = (index, value) => {
+		setBeforePoints(beforePoints.map((pt, i) => (i === index ? value : pt)));
+	};
+
+	const addAfterPoint = () => setAfterPoints([...afterPoints, ""]);
+	const removeAfterPoint = (index) => {
+		if (afterPoints.length > 1) setAfterPoints(afterPoints.filter((_, i) => i !== index));
+	};
+	const updateAfterPoint = (index, value) => {
+		setAfterPoints(afterPoints.map((pt, i) => (i === index ? value : pt)));
 	};
 
 	return (
@@ -441,6 +488,155 @@ export default function AdminGBATemplatesPostPage({ template = null }) {
 								rows={6}
 								className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors resize-none"
 							/>
+						</div>
+					</div>
+				</div>
+
+				<div className="border border-gray-200 rounded-lg p-6">
+					<h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center justify-between">
+						<span>AI Twin Section</span>
+						<label className="relative inline-flex items-center cursor-pointer">
+							<input
+								type="checkbox"
+								checked={showAiTwin}
+								onChange={(e) => setShowAiTwin(e.target.checked)}
+								className="sr-only peer"
+							/>
+							<div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+							<span className="ml-3 text-sm font-medium text-gray-700">
+								{showAiTwin ? "Enabled" : "Disabled"}
+							</span>
+						</label>
+					</h3>
+					<p className="text-xs text-gray-500">
+						Toggle to display or hide the AI Twin section on this GBA page.
+					</p>
+				</div>
+
+				<div className="border border-gray-200 rounded-lg p-6">
+					<h3 className="text-lg font-semibold text-gray-900 mb-4">Before vs. After Section</h3>
+					<div className="space-y-4">
+						<div>
+							<label className="block text-sm font-medium text-gray-700 mb-1">Section Title</label>
+							<input
+								type="text"
+								value={beforeAfterTitle}
+								onChange={(e) => setBeforeAfterTitle(e.target.value)}
+								placeholder="e.g. BEFORE TRAINING VS. AFTER TRAINING"
+								className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
+							/>
+						</div>
+						<div>
+							<label className="block text-sm font-medium text-gray-700 mb-1">Section Subtitle</label>
+							<textarea
+								value={beforeAfterSubtitle}
+								onChange={(e) => setBeforeAfterSubtitle(e.target.value)}
+								placeholder="Enter section description or subtitle"
+								rows={3}
+								className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors resize-none"
+							/>
+						</div>
+
+						<div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+							{/* Before Card */}
+							<div className="border border-gray-200 rounded-lg p-4 bg-gray-50">
+								<h4 className="text-sm font-semibold text-gray-900 mb-3">Card 1 (Before Card)</h4>
+								<div>
+									<label className="block text-xs text-gray-600 mb-1">Heading</label>
+									<input
+										type="text"
+										value={beforeHeading}
+										onChange={(e) => setBeforeHeading(e.target.value)}
+										placeholder="e.g. BEFORE TRAINING"
+										className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm mb-4"
+									/>
+								</div>
+								
+								<div>
+									<div className="flex items-center justify-between mb-2">
+										<label className="block text-xs text-gray-600 font-medium">Points</label>
+										<button
+											type="button"
+											onClick={addBeforePoint}
+											className="flex items-center gap-0.5 px-2 py-0.5 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors text-xs"
+										>
+											<IconPlus size={12} /> Add Point
+										</button>
+									</div>
+									<div className="space-y-2">
+										{beforePoints.map((pt, index) => (
+											<div key={index} className="flex items-center gap-2">
+												<input
+													type="text"
+													value={pt}
+													onChange={(e) => updateBeforePoint(index, e.target.value)}
+													placeholder={`Point ${index + 1}`}
+													className="flex-1 px-3 py-1.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm"
+												/>
+												{beforePoints.length > 1 && (
+													<button
+														type="button"
+														onClick={() => removeBeforePoint(index)}
+														className="text-red-600 hover:text-red-800"
+													>
+														<IconTrash size={16} />
+													</button>
+												)}
+											</div>
+										))}
+									</div>
+								</div>
+							</div>
+
+							{/* After Card */}
+							<div className="border border-gray-200 rounded-lg p-4 bg-gray-50">
+								<h4 className="text-sm font-semibold text-gray-900 mb-3">Card 2 (After Card)</h4>
+								<div>
+									<label className="block text-xs text-gray-600 mb-1">Heading</label>
+									<input
+										type="text"
+										value={afterHeading}
+										onChange={(e) => setAfterHeading(e.target.value)}
+										placeholder="e.g. AFTER TRAINING"
+										className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm mb-4"
+									/>
+								</div>
+								
+								<div>
+									<div className="flex items-center justify-between mb-2">
+										<label className="block text-xs text-gray-600 font-medium">Points</label>
+										<button
+											type="button"
+											onClick={addAfterPoint}
+											className="flex items-center gap-0.5 px-2 py-0.5 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors text-xs"
+										>
+											<IconPlus size={12} /> Add Point
+										</button>
+									</div>
+									<div className="space-y-2">
+										{afterPoints.map((pt, index) => (
+											<div key={index} className="flex items-center gap-2">
+												<input
+													type="text"
+													value={pt}
+													onChange={(e) => updateAfterPoint(index, e.target.value)}
+													placeholder={`Point ${index + 1}`}
+													className="flex-1 px-3 py-1.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm"
+												/>
+												{afterPoints.length > 1 && (
+													<button
+														type="button"
+														onClick={() => removeAfterPoint(index)}
+														className="text-red-600 hover:text-red-800"
+													>
+														<IconTrash size={16} />
+													</button>
+												)}
+											</div>
+										))}
+									</div>
+								</div>
+							</div>
 						</div>
 					</div>
 				</div>
