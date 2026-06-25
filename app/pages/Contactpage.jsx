@@ -4,6 +4,7 @@ import BrandBluePrint from "../components/contact/BrandBluePrint"
 // import Consultancy from "../components/contact/Consultancy"
 import ContactHeroSection from "../components/contact/ContactHeroSection"
 import Enquiryform from "../components/contact/Enquiryform"
+import MapSection from "../components/contact/MapSection"
 import Faq from "../components/contact/Faq"
 // import Whywork from "../components/contact/Whywork"
 import Whychoose from "../components/homepage/Whychoose"
@@ -28,6 +29,7 @@ const Contactpage = ({ faqs }) => {
 			<div className="bg-dark-100">
 				<ContactHeroSection />
 				<Enquiryform />
+				<MapSection />
 				{/* <Consultancy gotoContactForm={gotoContactForm} /> */}
 				<BrandBluePrint />
 				<Faq faqs={faqs} />
