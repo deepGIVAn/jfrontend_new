@@ -18,6 +18,27 @@ export async function loader({ request }) {
 			},
 		});
 	}
+
+	const cleanPath = normalizedPathname.toLowerCase().replace(/\/$/, '');
+	const redirects = {
+		'/index.php': '/',
+		'/about-jerome': '/about',
+		'/coaching': '/personal-brand-coaching',
+		'/motivational-speaker-malaysia': '/best-keynote-speaker-in-malaysia',
+		'/keynote-speakers-in-indonesia': '/ai-keynote-speaker-indonesia',
+		'/workshops': '/strategic-advisory',
+		'/how-ai-is-shaping-leadership-development-in-corporate-training': '/ai-training-for-corporates-singapore',
+		'/how-to-choose-the-best-keynote-speaker-that-fits-your-needs':'/how-to-choose-the-right-keynote-speaker',
+	};
+
+	if (redirects[cleanPath] !== undefined) {
+		return new Response(null, {
+			status: 301,
+			headers: {
+				Location: redirects[cleanPath] + url.search,
+			},
+		});
+	}
 	
 	// Extract potential slug from pathname (e.g., /some-blog-post -> some-blog-post)
 	const slug = pathname.replace(/^\/+/, '');
