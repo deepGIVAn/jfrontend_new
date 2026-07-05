@@ -84,25 +84,25 @@ export default function BlogDetailPage({blog, blogs}) {
 								/>
 							</div>
 
-							{/* Social Sharing (Circular Outlines) */}
-							<div className="flex gap-4 md:pb-4">
-								<button
-									onClick={shareOnTwitter}
-									className="w-9 md:w-12 h-9 md:h-12 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-black transition-all"
-								>
-									<IconBrandX className="w-5 h-5" />
-								</button>
+							{/* Social Sharing */}
+							<div className="flex space-x-3 md:pb-4">
 								<button
 									onClick={shareOnFacebook}
-									className="w-9 md:w-12 h-9 md:h-12 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-black transition-all"
+									className="w-10 h-10 p-3 rounded-full bg-white/10 flex items-center justify-center hover:bg-opacity-80 transition-all"
 								>
-									<IconBrandFacebook className="w-5 h-5" />
+									<img src="/svg/facebook.svg" alt="Share Dr Jerome Joseph Blog on Facebook" title="Share Dr Jerome Joseph Blog on Facebook" className="w-4 h-4" />
+								</button>
+								<button
+									onClick={shareOnTwitter}
+									className="w-10 h-10 p-3 rounded-full bg-white/10 flex items-center justify-center hover:bg-opacity-80 transition-all"
+								>
+									<img src="/svg/twitter.svg" alt="Share Dr Jerome Joseph Blog on Twitter" title="Share Dr Jerome Joseph Blog on Twitter" className="w-4 h-4" />
 								</button>
 								<button
 									onClick={shareOnLinkedIn}
-									className="w-9 md:w-12 h-9 md:h-12 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-black transition-all"
+									className="w-10 h-10 p-3 rounded-full bg-white/10 flex items-center justify-center hover:bg-opacity-80 transition-all"
 								>
-									<IconBrandLinkedin className="w-5 h-5" />
+									<img src="/svg/linkedin.svg" alt="Share Dr Jerome Joseph Blog on LinkedIn" title="Share Dr Jerome Joseph Blog on LinkedIn" className="w-4 h-4" />
 								</button>
 							</div>
 						</div>
