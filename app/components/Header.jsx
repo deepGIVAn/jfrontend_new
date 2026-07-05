@@ -10,6 +10,7 @@ import { useAuthService } from "../services/authService";
 
 export default function Header({user, profile, setProfile}) {
   const location = useLocation();
+  const isBlogDetailPage = location.pathname.startsWith("/blog/");
   const lenis = useLenis();
   const [hoverIndex, setHoverIndex] = useState(null);
   const [activeIndex, setActiveIndex] = useState(null);
@@ -160,7 +161,11 @@ export default function Header({user, profile, setProfile}) {
     <>
     <header className="fixed top-0 left-0 w-full z-[80]">
       <div className="max-w-7xl 2xl:max-w-[1600px] m-auto px-2 xl:px-0">
-        <div className="p-[12px] rounded-[68px] bg-dark-100/40 mt-[12px] xl:mt-[24px] border-[0.5px] border-white/10 backdrop-blur-[44px]">
+        <div className={`p-[12px] rounded-[68px] mt-[12px] xl:mt-[24px] border-[0.5px] border-white/10 ${
+          isBlogDetailPage 
+            ? "bg-dark-100 shadow-2xl" 
+            : "bg-dark-100/40 backdrop-blur-[44px]"
+        }`}>
           <div className="flex justify-between items-center">
             <div className="pl-[16px] xl:pl-[44px]">
               <Link 
@@ -390,7 +395,11 @@ export default function Header({user, profile, setProfile}) {
 
         <AnimatePresence>
           {(hoverIndex ==2 || hoverIndex == 3) && (
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: "easeInOut" }} exit={{ opacity: 0, y: 20 }} className="menu-container grid gap-6 grid-cols-4  mt-4 p-6 rounded-[28px] bg-dark-100/60 border-[0.5px] border-white/10 backdrop-blur-[44px]"
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: "easeInOut" }} exit={{ opacity: 0, y: 20 }} className={`menu-container grid gap-6 grid-cols-4 mt-4 p-6 rounded-[28px] border-[0.5px] border-white/10 ${
+              isBlogDetailPage 
+                ? "bg-dark-100 shadow-2xl" 
+                : "bg-dark-100/60 backdrop-blur-[44px]"
+            }`}
               onMouseEnter={() => {
                 clearTimeout(timeoutId);
               }}
