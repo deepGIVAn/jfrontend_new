@@ -1,4 +1,5 @@
 import { json } from "@remix-run/node";
+import { useLoaderData } from "@remix-run/react";
 import dns from "dns/promises";
 
 export async function loader() {
@@ -53,9 +54,22 @@ export async function loader() {
 		results.non_www_fetch_error = e.message;
 	}
 
+	console.log("=== SERVER DEBUG-API DIAGNOSTICS ===");
+	console.log(JSON.stringify(results, null, 2));
+	console.log("=====================================");
+
 	return json(results);
 }
 
 export default function DebugApi() {
-	return null;
+	const data = useLoaderData();
+	return (
+		<div style={{ padding: "20px", fontFamily: "monospace", backgroundColor: "#121212", color: "#e0e0e0", minHeight: "100vh" }}>
+			<h1 style={{ color: "#3b82f6", borderBottom: "1px solid #333", paddingBottom: "10px" }}>API Diagnostics</h1>
+			<pre style={{ backgroundColor: "#1e1e1e", padding: "15px", borderRadius: "5px", overflowX: "auto" }}>
+				{JSON.stringify(data, null, 2)}
+			</pre>
+		</div>
+	);
 }
+

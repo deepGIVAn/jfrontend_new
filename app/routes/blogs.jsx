@@ -37,15 +37,36 @@ export async function loader({ request }) {
 			// map selected categories to regex OR pattern — backend searches category field with $regex
 			params.set('search', categories.split(',').join('|'));
 		}
-		const response = await fetch(`${API_URL}/blogs/getall?${params.toString()}`, {
+		const fetchUrl = `${API_URL}/blogs/getall?${params.toString()}`;
+		console.log(`[Loader] Fetching blogs from: ${fetchUrl}`);
+
+		const response = await fetch(fetchUrl, {
 			method: "GET",
-			headers: { "Content-Type": "application/json" },
+			headers: { 
+				"Content-Type": "application/json",
+				"Accept": "application/json"
+			},
 		});
-		const data = await response.json();
+
+		if (!response.ok) {
+			const text = await response.text();
+			console.error(`[Loader] HTTP error fetching blogs! Status: ${response.status} ${response.statusText}. Response body:`, text.slice(0, 1000));
+			return { blogs: [], pagination };
+		}
+
+		const responseText = await response.text();
+		let data;
+		try {
+			data = JSON.parse(responseText);
+		} catch (parseError) {
+			console.error(`[Loader] JSON parse error fetching blogs! Status: ${response.status}. Response was not valid JSON. Response body snippet:`, responseText.slice(0, 1000));
+			throw parseError;
+		}
+
 		blogs = data?.data || [];
 		if (data?.pagination) pagination = data.pagination;
 	} catch (error) {
-		console.log("Error fetching blogs:", error);
+		console.error("[Loader] Error fetching blogs:", error);
 	}
 
 	return { blogs, pagination };
