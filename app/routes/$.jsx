@@ -29,6 +29,8 @@ export async function loader({ request }) {
 		'/workshops': '/strategic-advisory',
 		'/how-ai-is-shaping-leadership-development-in-corporate-training': '/ai-training-for-corporates-singapore',
 		'/how-to-choose-the-best-keynote-speaker-that-fits-your-needs':'/how-to-choose-the-right-keynote-speaker',
+		'/how-ai-is-changing-the-world-of-branding': '/blog/how-ai-is-changing-the-world-of-branding',
+		'/blog/personal-branding-coaching-for-entrepreneurs': '/blog/what-is-included-in-personal-branding-coaching'
 	};
 
 	if (redirects[cleanPath] !== undefined) {
