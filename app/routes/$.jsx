@@ -34,6 +34,7 @@ export async function loader({ request }) {
 		'/personal-branding-marketing-strategies-for-personal-development': '/blog/personal-branding-marketing-strategy',
 		'/motivational-speaker-singapore': '/sales-motivation-speaker-for-corporates',
 		'/the-future-of-keynote-speaking-in-asia-trends-and-insights': '/blog/the-future-of-keynote-speaking-in-asia-trends-and-insights',
+		'/keynote-speaker-guest-speaker-difference': '/blog/keynote-speaker-guest-speaker-difference',
 	};
 
 	if (redirects[cleanPath] !== undefined) {
