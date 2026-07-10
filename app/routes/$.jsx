@@ -30,7 +30,10 @@ export async function loader({ request }) {
 		'/how-ai-is-shaping-leadership-development-in-corporate-training': '/ai-training-for-corporates-singapore',
 		'/how-to-choose-the-best-keynote-speaker-that-fits-your-needs':'/how-to-choose-the-right-keynote-speaker',
 		'/how-ai-is-changing-the-world-of-branding': '/blog/how-ai-is-changing-the-world-of-branding',
-		'/blog/personal-branding-coaching-for-entrepreneurs': '/blog/what-is-included-in-personal-branding-coaching'
+		'/blog/personal-branding-coaching-for-entrepreneurs': '/blog/what-is-included-in-personal-branding-coaching',
+		'/personal-branding-marketing-strategies-for-personal-development': '/blog/personal-branding-marketing-strategy',
+		'/motivational-speaker-singapore': '/sales-motivation-speaker-for-corporates',
+		'/the-future-of-keynote-speaking-in-asia-trends-and-insights': '/blog/the-future-of-keynote-speaking-in-asia-trends-and-insights',
 	};
 
 	if (redirects[cleanPath] !== undefined) {
