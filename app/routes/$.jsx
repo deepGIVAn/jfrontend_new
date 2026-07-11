@@ -35,6 +35,7 @@ export async function loader({ request }) {
 		'/motivational-speaker-singapore': '/sales-motivation-speaker-for-corporates',
 		'/the-future-of-keynote-speaking-in-asia-trends-and-insights': '/blog/the-future-of-keynote-speaking-in-asia-trends-and-insights',
 		'/keynote-speaker-guest-speaker-difference': '/blog/keynote-speaker-guest-speaker-difference',
+		'/personal-branding-quotes-captions': '/blog/personal-branding-quotes-captions',
 	};
 
 	if (redirects[cleanPath] !== undefined) {
