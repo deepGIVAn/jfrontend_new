@@ -426,20 +426,29 @@ input[type="date"]::-moz-calendar-picker-indicator {
 
 	/* Tables */
 	table {
-		@apply w-full border-collapse my-6 md:my-12 text-left text-gray-800 block md:table overflow-x-auto rounded-xl md:rounded-2xl border border-gray-200 text-xs md:text-base;
+		@apply w-full border-separate my-6 md:my-12 text-left text-gray-800 block md:table overflow-hidden rounded-xl md:rounded-2xl border border-gray-100 text-xs md:text-base shadow-sm hover:shadow-md transition-all duration-300;
+		border-spacing: 0;
 	}
 
 	th,
 	td {
-		@apply px-3 py-2 md:px-6 md:py-4 border-b border-gray-100;
+		@apply px-4 py-3 md:px-6 md:py-4 border-b border-gray-100;
 	}
 
 	th {
-		@apply font-bold text-black uppercase tracking-wider !text-[10px] md:text-xs bg-gray-50;
+		@apply font-semibold uppercase tracking-wider !text-[11px] md:text-xs bg-[#090B10] py-3.5;
+	}
+
+	th, th * {
+		color: #ffffff !important;
 	}
 
 	td {
-		@apply align-top leading-snug md:leading-relaxed;
+		@apply align-middle leading-snug md:leading-relaxed;
+	}
+
+	tr {
+		@apply transition-colors duration-200;
 	}
 
 	tr:last-child td {
@@ -447,11 +456,16 @@ input[type="date"]::-moz-calendar-picker-indicator {
 	}
 
 	tr:nth-child(even) {
-		@apply bg-gray-50/30;
+		@apply bg-slate-50/40;
 	}
 
 	tr:hover {
-		@apply bg-blue-50/30 transition-colors duration-200;
+		@apply bg-blue-50/30;
+	}
+
+	/* First column emphasis for labels */
+	td:first-child {
+		@apply font-semibold text-slate-900;
 	}
 
 	/* Horizontal Rule */

@@ -69,9 +69,9 @@ export async function loader({ params }) {
 export default function BlogDetail() {
 	const { blog, blogs } = useLoaderData();
 
-	// Clean up legacy WordPress paths in articleSchema dynamically
+	// Clean up legacy WordPress paths or build fallback in articleSchema dynamically
 	let cleanArticleSchema = blog?.articleSchema;
-	if (cleanArticleSchema && typeof cleanArticleSchema === "string") {
+	if (cleanArticleSchema && typeof cleanArticleSchema === "string" && cleanArticleSchema.trim()) {
 		try {
 			const parsed = JSON.parse(cleanArticleSchema.trim());
 			if (parsed && typeof parsed === "object") {
@@ -84,6 +84,10 @@ export default function BlogDetail() {
 				if (blog.updatedAt) {
 					parsed.dateModified = blog.updatedAt;
 				}
+				parsed.author = {
+					"@type": "Person",
+					"name": "Dr. Jerome Joseph"
+				};
 				cleanArticleSchema = JSON.stringify(parsed);
 			}
 		} catch (e) {
@@ -92,6 +96,28 @@ export default function BlogDetail() {
 				cleanArticleSchema = cleanArticleSchema.replace(/https:\/\/jeromejoseph\.com\/wp-content\/uploads\/[^\"]+/g, fullImgUrl);
 			}
 		}
+	} else {
+		const fallbackSchema = {
+			"@context": "https://schema.org",
+			"@type": "Article",
+			"headline": blog?.title,
+			"image": blog?.imageUrl ? (blog.imageUrl.startsWith("http") ? blog.imageUrl : `https://jeromejoseph.com${blog.imageUrl}`) : undefined,
+			"datePublished": blog?.createdAt,
+			"dateModified": blog?.updatedAt || blog?.createdAt,
+			"author": {
+				"@type": "Person",
+				"name": "Dr. Jerome Joseph"
+			},
+			"publisher": {
+				"@type": "Organization",
+				"name": "Dr. Jerome Joseph",
+				"logo": {
+					"@type": "ImageObject",
+					"url": "https://jeromejoseph.com/images/og-image.png"
+				}
+			}
+		};
+		cleanArticleSchema = JSON.stringify(fallbackSchema);
 	}
 
 	return (

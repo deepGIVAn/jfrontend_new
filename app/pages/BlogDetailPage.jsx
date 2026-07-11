@@ -7,6 +7,17 @@ import { Routespath } from "../lib/routes";
 import { motion } from "framer-motion";
 import { BlogCategories } from "../utils/utils";
 import { BlogCard } from "../components/blogs/AllBlogs";
+import { format, parseISO } from "date-fns";
+
+const formatDate = (dateString) => {
+	if (!dateString) return "";
+	try {
+		const date = parseISO(dateString);
+		return format(date, "MMMM dd, yyyy");
+	} catch {
+		return "";
+	}
+};
 
 export default function BlogDetailPage({blog, blogs}) {
 	const RelatedPosts = (blogs || []).filter(b => b._id !== blog._id) || [];
@@ -221,6 +232,20 @@ export default function BlogDetailPage({blog, blogs}) {
 
 					{/* Back to Blogs */}
 					<div className="px-4 md:px-8 pb-8 md:pb-12">
+						{/* Author and Published Date */}
+						<div className="flex flex-wrap items-center justify-between gap-y-2 mb-4 text-gray-500 text-xs md:text-sm font-medium tracking-wide w-full">
+							<div className="flex items-center gap-1.5">
+								<span className="w-1.5 h-1.5 rounded-full bg-gray-300" />
+								<span>By Dr. Jerome Joseph</span>
+							</div>
+							{blog?.createdAt && (
+								<div className="flex items-center gap-1.5">
+									<span className="w-1.5 h-1.5 rounded-full bg-gray-300" />
+									<span>Published on {formatDate(blog.createdAt)}</span>
+								</div>
+							)}
+						</div>
+
 						<div className="mt-4 md:mt-8 border-t border-gray-100 pt-4 md:pt-12">
 							<Link
 								to={Routespath.blogs}
