@@ -2,7 +2,7 @@ import { Link } from "@remix-run/react";
 import WebLayout from "../layouts/WebLayout";
 import { useEffect, useRef, useState } from "react";
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { IconChevronLeft, IconChevronRight, IconBrandFacebook, IconBrandX, IconBrandLinkedin } from "@tabler/icons-react";
+import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
 import { Routespath } from "../lib/routes";
 import { motion } from "framer-motion";
 import { BlogCategories } from "../utils/utils";
@@ -93,6 +93,18 @@ export default function BlogDetailPage({blog, blogs}) {
 									// }}
 									dangerouslySetInnerHTML={{ __html: blog.title }}
 								/>
+								<div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-4 text-white/70 text-xs md:text-sm font-medium tracking-wide">
+									<div className="flex items-center gap-2">
+										<span className="w-1.5 h-1.5 rounded-full bg-[#71A3EE]" />
+										<span>By Dr. Jerome Joseph</span>
+									</div>
+									{blog?.createdAt && (
+										<div className="flex items-center gap-2">
+											<span className="w-1.5 h-1.5 rounded-full bg-white/30" />
+											<span>Published on {formatDate(blog.createdAt)}</span>
+										</div>
+									)}
+								</div>
 							</div>
 
 							{/* Social Sharing */}
@@ -233,7 +245,7 @@ export default function BlogDetailPage({blog, blogs}) {
 					{/* Back to Blogs */}
 					<div className="px-4 md:px-8 pb-8 md:pb-12">
 						{/* Author and Published Date */}
-						<div className="flex flex-wrap items-center justify-between gap-y-2 mb-4 text-gray-500 text-xs md:text-sm font-medium tracking-wide w-full">
+						{/* <div className="flex flex-wrap items-center justify-between gap-y-2 mb-4 text-gray-500 text-xs md:text-sm font-medium tracking-wide w-full">
 							<div className="flex items-center gap-1.5">
 								<span className="w-1.5 h-1.5 rounded-full bg-gray-300" />
 								<span>By Dr. Jerome Joseph</span>
@@ -244,7 +256,7 @@ export default function BlogDetailPage({blog, blogs}) {
 									<span>Published on {formatDate(blog.createdAt)}</span>
 								</div>
 							)}
-						</div>
+						</div> */}
 
 						<div className="mt-4 md:mt-8 border-t border-gray-100 pt-4 md:pt-12">
 							<Link
