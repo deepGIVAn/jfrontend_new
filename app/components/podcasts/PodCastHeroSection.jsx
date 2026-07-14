@@ -6,7 +6,7 @@ import Button from "../Button";
 export default function PodCastHeroSection({ onStartListening }) {
   return (
     <div className='bg-dark-100 h-screen relative z-[10]'>
-      <img src="/svg/vlog_top.svg" loading="lazy" className="absolute top-0 !w-full" alt="Dr Jerome Joseph Podcast Hero Decor" title="Dr Jerome Joseph Podcast Hero Decor" />
+      <img src="/svg/vlog_top.svg" loading="lazy" className="absolute top-0 !w-full" alt="Dr. Jerome Joseph Podcast Hero Decor" title="Dr. Jerome Joseph Podcast Hero Decor" />
       <div className="relative !z-30 max-w-6xl 2xl:max-w-[1440px] m-auto text-white h-screen">
         <div className="flex lg:flex-row flex-col-reverse justify-between items-end md:items-center h-screen">
           <div className="flex flex-col gap-[16px] md:gap-8 px-4 xl:px-0 mb-12 lg:mb-0">
@@ -31,7 +31,7 @@ export default function PodCastHeroSection({ onStartListening }) {
           </div>
           <div className="mt-52 lg:mt-0 w-full lg:w-auto flex justify-center lg:justify-end">
             <div className="relative overflow-hidden rounded-xl flex justify-end">
-              <img src="/images/brand_playbook.jpg" alt="The Brand Playbook Show with Dr Jerome Joseph - Global Brand Guru" title="The Brand Playbook Show with Dr Jerome Joseph - Global Brand Guru" className="h-[240px] mb-[40px] md:mb-0 md:h-[400px] self-center rounded-2xl" />
+              <img src="/images/brand_playbook.jpg" alt="The Brand Playbook Show with Dr. Jerome Joseph - Global Brand Guru" title="The Brand Playbook Show with Dr. Jerome Joseph - Global Brand Guru" className="h-[240px] mb-[40px] md:mb-0 md:h-[400px] self-center rounded-2xl" />
             </div>
           </div>
         </div>

@@ -140,7 +140,7 @@ const AIAvatar = () => {
                   <div className="px-4 md:px-8 lg:px-[194px]">
                     <div className="animated-text">
                       <SectionTitle
-                        text="MEET DR. JEROME'S AI AVATAR"
+                        text="MEET Dr. Jerome'S AI AVATAR"
                         className="uppercase text-white sf-inter-heading text-center text-5xl font-bold pb-2"
                       />
                     </div>
@@ -169,8 +169,8 @@ const AIAvatar = () => {
           >
             <img 
               src="/images/phone_mockupa.png"
-              alt="Dr Jerome Joseph AI Avatar Interface on Smartphone" 
-              title="Dr Jerome Joseph AI Avatar Interface on Smartphone" 
+              alt="Dr. Jerome Joseph AI Avatar Interface on Smartphone" 
+              title="Dr. Jerome Joseph AI Avatar Interface on Smartphone" 
               className="w-full h-full object-contain"
               // loading="lazy"
             />

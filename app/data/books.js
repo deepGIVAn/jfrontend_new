@@ -85,7 +85,7 @@ export const BooksData = [
 			},
 			{
 				type: "para",
-				data: "In this playbook, Jerome Joseph, the Brand Guy, draws in his years of experience as a Brand strategist and Brand coach for Fortune 500 companies, MNC’s and SME’s. He outlines 88 plays that you can use to enhance your organization’s brand or your personal brand to gain a competitive edge and win in the marketplace."
+				data: "In this playbook, Dr. Jerome Joseph, the Brand Guy, draws in his years of experience as a Brand strategist and Brand coach for Fortune 500 companies, MNC’s and SME’s. He outlines 88 plays that you can use to enhance your organization’s brand or your personal brand to gain a competitive edge and win in the marketplace."
 			},
 			{
 				type: "para",

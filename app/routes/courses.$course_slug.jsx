@@ -5,22 +5,22 @@ import { redirect } from "@remix-run/node";
 
 const COURSE_META = {
 	"brand-playbook-course": {
-		title: "Brand Playbook Course by Jerome Joseph",
+		title: "Brand Playbook Course by Dr. Jerome Joseph",
 		description:
-			"Learn how to build, position, and scale a powerful personal or business brand with Jerome Joseph's Brand Playbook Course.",
+			"Learn how to build, position, and scale a powerful personal or business brand with Dr. Jerome Joseph's Brand Playbook Course.",
 	},
 	"the-linkedin-personal-branding-masterclass": {
-		title: "LinkedIn Personal Branding Masterclass by Jerome Joseph",
+		title: "LinkedIn Personal Branding Masterclass by Dr. Jerome Joseph",
 		description:
-			"Master LinkedIn personal branding to grow visibility, authority, and leads with Jerome Joseph's expert-led masterclass.",
+			"Master LinkedIn personal branding to grow visibility, authority, and leads with Dr. Jerome Joseph's expert-led masterclass.",
 	},
 	"sales-mastery-e-learning-module": {
-		title: "Sales Mastery E-Learning Module by Jerome Joseph",
+		title: "Sales Mastery E-Learning Module by Dr. Jerome Joseph",
 		description:
-			"Improve sales performance, persuasion, and closing skills with Jerome Joseph's proven sales mastery e-learning module.",
+			"Improve sales performance, persuasion, and closing skills with Dr. Jerome Joseph's proven sales mastery e-learning module.",
 	},
 	"global-brand-trends-mini-course": {
-		title: "Global Brand Trends Mini Course by Jerome Joseph",
+		title: "Global Brand Trends Mini Course by Dr. Jerome Joseph",
 		description:
 			"Stay future-ready by learning the latest global brand trends and strategies with this expert-led mini course.",
 	},
@@ -39,8 +39,8 @@ export function meta({ data, params }) {
 	}
 
 	return [
-		{ title: "Online Academy — Jerome Joseph" },
-		{ name: "description", content: "Explore Jerome Joseph's courses on branding, sales, and personal growth." },
+		{ title: "Online Academy — Dr. Jerome Joseph" },
+		{ name: "description", content: "Explore Dr. Jerome Joseph's courses on branding, sales, and personal growth." },
 	];
 }
 

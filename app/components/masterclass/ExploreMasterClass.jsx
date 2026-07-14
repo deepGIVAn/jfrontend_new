@@ -106,7 +106,7 @@ const ExploreMasterClass = () => {
 					</div>
 
 					<div className="py-[4rem] md:py-[5rem] flex items-center justify-center relative z-[18] overflow-hidden">
-						<img src="/images/key_transformation_main.png" alt="The Brand Transformation Model - Dr Jerome Joseph" title="The Brand Transformation Model - Dr Jerome Joseph" className="ms-[4rem]" />
+						<img src="/images/key_transformation_main.png" alt="The Brand Transformation Model - Dr. Jerome Joseph" title="The Brand Transformation Model - Dr. Jerome Joseph" className="ms-[4rem]" />
 						<div className="absolute top-[16%] xl:top-[20%] left-[4%] xl:left-[8%] 2xl:left-[16%]">
 							<AnimatedBorderWrapper rayColor="#FF6C3B">
 								<button className="text-center bg-[radial-gradient(90.79%_92.39%_at_63.06%_110.8%,_#2C2F3D_0%,_#121319_100%)] py-2 xl:py-4 px-3 xl:px-10 rounded-sm md:rounded-2xl cursor-pointer" onClick={()=>(buttonClicked(5))}>
@@ -403,7 +403,7 @@ const ExploreMasterClass = () => {
 								<div className="grid grid-cols-1 md:grid-cols-5 gap-3 xl:gap-4">
 									<div className="md:col-span-3">
 										<BorderWrapper>
-											<img src="/images/jerome_action_one.jpg" alt="Dr Jerome Joseph Showreel - Masterclass Highlights" title="Dr Jerome Joseph Showreel - Masterclass Highlights" className="h-full w-full rounded-xl object-cover" />
+											<img src="/images/jerome_action_one.jpg" alt="Dr. Jerome Joseph Showreel - Masterclass Highlights" title="Dr. Jerome Joseph Showreel - Masterclass Highlights" className="h-full w-full rounded-xl object-cover" />
 											<div className="absolute top-[50%] left-[50%] transform translate-x-[-50%] translate-y-[-50%]">
 											<button className="rounded-full bg-white p-3.5 hover:bg-[#f1f1f1]" onClick={()=>openVideoPopup('https://www.backend.jeromejoseph.com/uploads/reels/DR._JEROME_JOSEPH_SHOWREEL_20231_f8igp4.mp4')} >
 												<IconPlayerPlayFilled className="text-black" size={20}/>
@@ -414,7 +414,7 @@ const ExploreMasterClass = () => {
 									<div className="grid grid-cols-1 md:col-span-2 gap-3 xl:gap-4">
 										<div className="relative group">
 											<BorderWrapper>
-												<img src="/images/reels/tesla_car.jpg" alt="Jerome Joseph - AI Strategy Insights" title="Jerome Joseph - AI Strategy Insights" className="h-full w-full rounded-xl object-cover" />
+												<img src="/images/reels/tesla_car.jpg" alt="Dr. Jerome Joseph - AI Strategy Insights" title="Dr. Jerome Joseph - AI Strategy Insights" className="h-full w-full rounded-xl object-cover" />
 												<div className="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] z-50">
 													<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-2 md:p-3  transition-all duration-300 ease-in-out opacity-0 transform group-hover:opacity-100 translate-y-2 group-hover:translate-y-0" onClick={()=>openVideoPopup('/videos/tesla_car.mp4')} >
 														<IconPlayerPlayFilled className="text-black hidden md:block" size={20} />
@@ -425,7 +425,7 @@ const ExploreMasterClass = () => {
 										</div>
 										<div className="relative group">
 											<BorderWrapper>
-												<img src="/images/reels/future_self.jpg" alt="Jerome Joseph - Personal Branding Workshop" title="Jerome Joseph - Personal Branding Workshop" className="h-full w-full rounded-xl object-cover" />
+												<img src="/images/reels/future_self.jpg" alt="Dr. Jerome Joseph - Personal Branding Workshop" title="Dr. Jerome Joseph - Personal Branding Workshop" className="h-full w-full rounded-xl object-cover" />
 												<div className="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] z-50">
 													<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-2 md:p-3  transition-all duration-300 ease-in-out opacity-0 transform group-hover:opacity-100 translate-y-2 group-hover:translate-y-0" onClick={()=>openVideoPopup('/videos/future_self.mp4')} >
 														<IconPlayerPlayFilled className="text-black hidden md:block" size={20} />

@@ -8,32 +8,32 @@ import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
 
 const RecognitionData = [
 	{ 
-		icon : <img src="/svg/apss.svg" alt="Dr Jerome Joseph - Speaker Hall of Fame Singapore Lifetime Achievement" title="Dr Jerome Joseph - Speaker Hall of Fame Singapore Lifetime Achievement" className="h-14 md:h-16" />,
+		icon : <img src="/svg/apss.svg" alt="Dr. Jerome Joseph - Speaker Hall of Fame Singapore Lifetime Achievement" title="Dr. Jerome Joseph - Speaker Hall of Fame Singapore Lifetime Achievement" className="h-14 md:h-16" />,
 		title:"Speaker Hall of Fame",
 		description : "Honored with the Speaker Hall of Fame 2022 - Asia's highest lifetime achievement award for exceptional speaking excellence, thought leadership, integrity, and community impact."
 	},
 	{
-		icon : <img src="/svg/csp.svg" alt="Dr Jerome Joseph - Certified Speaking Professional CSP Designation" title="Dr Jerome Joseph - Certified Speaking Professional CSP Designation" className="h-14 md:h-16" />,
+		icon : <img src="/svg/csp.svg" alt="Dr. Jerome Joseph - Certified Speaking Professional CSP Designation" title="Dr. Jerome Joseph - Certified Speaking Professional CSP Designation" className="h-14 md:h-16" />,
 		title:"Certified Speaking Professional (CSP)",
 		description : "Which is held by only the top 12% speakers in the world as an award for speaking expertise."
 	},
 	{
-		icon : <img src="/svg/gsf.avif" alt="Dr Jerome Joseph - Global Speaking Fellow GSF Award" title="Dr Jerome Joseph - Global Speaking Fellow GSF Award" className="h-14 md:h-16" />,
+		icon : <img src="/svg/gsf.avif" alt="Dr. Jerome Joseph - Global Speaking Fellow GSF Award" title="Dr. Jerome Joseph - Global Speaking Fellow GSF Award" className="h-14 md:h-16" />,
 		title:"Global Speaking Fellow (GSF)",
-		description : "Dr. Joseph was awarded the Global Speaking Fellow in 2015, a prestigious designation held by less than 1% of speakers globally. "
+		description : "Dr Joseph was awarded the Global Speaking Fellow in 2015, a prestigious designation held by less than 1% of speakers globally. "
 	},
 	{
-		icon : <img src="/svg/apss_emp.avif" alt="Dr Jerome Joseph - Former President of Asia Professional Speakers Singapore" title="Dr Jerome Joseph - Former President of Asia Professional Speakers Singapore" className="h-14 md:h-16" />,
+		icon : <img src="/svg/apss_emp.avif" alt="Dr. Jerome Joseph - Former President of Asia Professional Speakers Singapore" title="Dr. Jerome Joseph - Former President of Asia Professional Speakers Singapore" className="h-14 md:h-16" />,
 		title:"President, APSS",
 		description : "Dr. Jerome was also President of the Asia Professional Speakers Singapore (APSS) from 2017-2018."
 	},
 	{
-		icon : <img src="/svg/pmc.png" alt="Dr Jerome Joseph - Certified Practising Management Consultant PMC" title="Dr Jerome Joseph - Certified Practising Management Consultant PMC" className="h-14 md:h-16" />,
+		icon : <img src="/svg/pmc.png" alt="Dr. Jerome Joseph - Certified Practising Management Consultant PMC" title="Dr. Jerome Joseph - Certified Practising Management Consultant PMC" className="h-14 md:h-16" />,
 		title:"Practising Management Consultant (PMC)",
 		description : "As a certified Practising Management Consultant (PMC), recognised in over 80 countries, Dr. Jerome Joseph brings globally endorsed expertise, credibility, and excellence to every client engagement."
 	},
 	{
-		icon : <img src="/svg/ggb.avif" alt="Dr Jerome Joseph - Top 30 Global Gurus in Branding Ranking" title="Dr Jerome Joseph - Top 30 Global Gurus in Branding Ranking" className="h-14 md:h-16" />,
+		icon : <img src="/svg/ggb.avif" alt="Dr. Jerome Joseph - Top 30 Global Gurus in Branding Ranking" title="Dr. Jerome Joseph - Top 30 Global Gurus in Branding Ranking" className="h-14 md:h-16" />,
 		title:"Top 30 Global Gurus in Branding",
 		description : "In 2018, he was recognised as one of the Top 30 Global Gurus in Branding, and in both 2020 and 2021, he was ranked No. 2 in the world."
 	},

@@ -115,7 +115,7 @@ export default function AllBlogs({ blogs: initialBlogs, pagination: initialPagin
 							>
 								<div className="flex flex-row items-center gap-6">
 									<div className="opacity-60 text-sm">Filter</div>
-									<img src="/svg/filter_icon.svg" alt="Filter Dr Jerome Joseph Blogs" title="Filter Dr Jerome Joseph Blogs" className="cursor-pointer" />
+									<img src="/svg/filter_icon.svg" alt="Filter Dr. Jerome Joseph Blogs" title="Filter Dr. Jerome Joseph Blogs" className="cursor-pointer" />
 								</div>
 							</button>
 							<div id="filterDropdown" className="absolute right-0 mt-2 w-64 bg-white rounded-md shadow-lg z-[5] hidden dropdown-menu">

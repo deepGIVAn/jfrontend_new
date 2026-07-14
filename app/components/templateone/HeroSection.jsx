@@ -196,8 +196,8 @@ export default function HeroSection({ page }) {
 								<source srcSet="/images/1a_obl8fe.avif" type="image/avif" />
 								<img
 									src="/images/1a_obl8fe.jpg"
-									alt="Jerome Joseph - Global Keynote Speaker & Corporate Trainer Singapore"
-									title="Jerome Joseph - Global Keynote Speaker & Corporate Trainer Singapore"
+									alt="Dr. Jerome Joseph - Global Keynote Speaker & Corporate Trainer Singapore"
+									title="Dr. Jerome Joseph - Global Keynote Speaker & Corporate Trainer Singapore"
 									className="w-full h-full object-cover"
 								/>
 							</picture>
@@ -343,7 +343,7 @@ export default function HeroSection({ page }) {
 														<IconPlayerPlayFilled className="text-black 2xl:hidden" size={16} />
 													</div>
 													<div className="flex flex-col items-start gap-1">
-														<div className="uppercase font-medium text-sm 2xl:text-lg">Watch dr. jerome</div>
+														<div className="uppercase font-medium text-sm 2xl:text-lg">Watch Dr. Jerome </div>
 														<div className="uppercase text-2xl 2xl:text-3xl heading-class font-black">in action</div>
 													</div>
 												</div>

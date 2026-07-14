@@ -71,7 +71,7 @@ export const meta = () => {
   return [
     { title },
     { name: "description", content: description },
-    { name: "keywords", content: "AI Keynote Speaker Singapore, AI Speaker Singapore, Best AI Speaker, Jerome Joseph, Global Brand Guru, Speaking Hall of Fame" },
+    { name: "keywords", content: "AI Keynote Speaker Singapore, AI Speaker Singapore, Best AI Speaker, Dr. Jerome Joseph, Global Brand Guru, Speaking Hall of Fame" },
     { property: "og:title", content: title },
     { property: "og:description", content: description },
     { property: "og:image", content: "https://jeromejoseph.com/images/og-image.png" },

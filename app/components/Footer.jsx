@@ -24,7 +24,7 @@ export default function Footer() {
         <div className="max-w-6xl 2xl:max-w-[1440px] m-auto relative !z-10 px-4 xl:px-0">
           <div className="flex w-full justify-between flex-col md:flex-row gap-8">
             <div>
-              <Link to="/"><img className="w-[120px] lg:w-[144px]" src="/images/logo.avif" alt="Dr Jerome Joseph - Global Brand Guru and Hall of Fame Speaker Logo" title="Dr Jerome Joseph - Global Brand Guru and Hall of Fame Speaker Logo" /></Link>
+              <Link to="/"><img className="w-[120px] lg:w-[144px]" src="/images/logo.avif" alt="Dr. Jerome Joseph - Global Brand Guru and Hall of Fame Speaker Logo" title="Dr. Jerome Joseph - Global Brand Guru and Hall of Fame Speaker Logo" /></Link>
               {/* <div className="text-sm md:text-md mt-[16px] md:mt-[20px] leading-6 opacity-100 md:opacity-70 hover:opacity-100">
                 Revolutionize your sourcing with
                 <br />
@@ -67,8 +67,8 @@ export default function Footer() {
                   <a  target="_blank" rel="noreferrer" href="https://www.instagram.com/jeromebrandguy/">
                     <img
                       src="/svg/insta.svg"
-                      alt="Dr Jerome Joseph Instagram"
-                      title="Follow Dr Jerome Joseph on Instagram"
+                      alt="Dr. Jerome Joseph Instagram"
+                      title="Follow Dr. Jerome Joseph on Instagram"
                       className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
                       style={{ minWidth: "18px", maxWidth: "18px", maxHeight: "18px", alignSelf: "center" }}
                     />
@@ -76,8 +76,8 @@ export default function Footer() {
                   <a target="_blank" rel="noreferrer" href="https://www.facebook.com/jeromejoseph">
                     <img
                       src="/svg/facebook.svg"
-                      alt="Dr Jerome Joseph Facebook"
-                      title="Follow Dr Jerome Joseph on Facebook"
+                      alt="Dr. Jerome Joseph Facebook"
+                      title="Follow Dr. Jerome Joseph on Facebook"
                       className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
                       style={{ minWidth: "18px", maxWidth: "18px", maxHeight: "18px", alignSelf: "center" }}
                     />
@@ -85,8 +85,8 @@ export default function Footer() {
                   <a  target="_blank" rel="noreferrer" href="https://twitter.com/jeromejoseph">
                     <img
                       src="/svg/twitter.svg"
-                      alt="Dr Jerome Joseph Twitter"
-                      title="Follow Dr Jerome Joseph on Twitter"
+                      alt="Dr. Jerome Joseph Twitter"
+                      title="Follow Dr. Jerome Joseph on Twitter"
                       className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
                       style={{ minWidth: "18px", maxWidth: "18px", maxHeight: "18px", alignSelf: "center" }}
                     />
@@ -94,8 +94,8 @@ export default function Footer() {
                   <a target="_blank" rel="noreferrer" href="https://www.tiktok.com/@drjeromejoseph">
                     <img
                       src="/svg/tiktok.svg"
-                      alt="Dr Jerome Joseph TikTok"
-                      title="Follow Dr Jerome Joseph on TikTok"
+                      alt="Dr. Jerome Joseph TikTok"
+                      title="Follow Dr. Jerome Joseph on TikTok"
                       className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
                       style={{ minWidth: "18px", maxWidth: "18px", maxHeight: "18px", alignSelf: "center" }}
                     />
@@ -103,8 +103,8 @@ export default function Footer() {
                   <a  target="_blank" rel="noreferrer" href="https://www.youtube.com/jeromejoseph">
                     <img
                       src="/svg/youtube.svg"
-                      alt="Dr Jerome Joseph YouTube"
-                      title="Subscribe to Dr Jerome Joseph on YouTube"
+                      alt="Dr. Jerome Joseph YouTube"
+                      title="Subscribe to Dr. Jerome Joseph on YouTube"
                       className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
                       style={{ minWidth: "18px", maxWidth: "18px", maxHeight: "18px", alignSelf: "center" }}
                     />
@@ -112,8 +112,8 @@ export default function Footer() {
                   <a  target="_blank" rel="noreferrer" href="https://open.spotify.com/show/5QfQitEu5hjcuvQUL9fdd6">
                     <img
                       src="/svg/spotify.svg"
-                      alt="Dr Jerome Joseph Spotify"
-                      title="Listen to Dr Jerome Joseph on Spotify"
+                      alt="Dr. Jerome Joseph Spotify"
+                      title="Listen to Dr. Jerome Joseph on Spotify"
                       className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
                       style={{ minWidth: "18px", maxWidth: "18px", maxHeight: "18px", alignSelf: "center" }}
                     />
@@ -121,8 +121,8 @@ export default function Footer() {
                   <a  target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/jeromebrandguru/">
                     <img
                       src="/svg/linkedin.svg"
-                      alt="Dr Jerome Joseph LinkedIn"
-                      title="Follow Dr Jerome Joseph on LinkedIn"
+                      alt="Dr. Jerome Joseph LinkedIn"
+                      title="Follow Dr. Jerome Joseph on LinkedIn"
                       className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
                       style={{ minWidth: "18px", maxWidth: "18px", maxHeight: "18px", alignSelf: "center" }}
                     />

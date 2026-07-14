@@ -14,8 +14,8 @@ const KeyHeroSection = () => {
     <div className='bg-[#0b0d11] h-screen relative'>
 			<div className="absolute !z-0 !top-0 !right-0 max-h-[90vh] w-auto">
 				<div className="relative">
-          <img src="/images/keynotes_hero_section_11zon_bd57kk.avif" alt="Keynote Speaker Singapore Jerome Joseph" title="Keynote Speaker Singapore Jerome Joseph" className="min-h-[90vh] max-h-[100vh] relative w-full object-cover hidden md:block" />
-          <img src="/images/keynotes_hero_mobile_hmghus.avif" alt="Keynote Speaker Singapore Jerome Joseph" title="Keynote Speaker Singapore Jerome Joseph" className="min-h-[90vh] max-h-[100vh] relative w-full object-cover md:hidden" />
+          <img src="/images/keynotes_hero_section_11zon_bd57kk.avif" alt="Keynote Speaker Singapore Dr. Jerome Joseph" title="Keynote Speaker Singapore Dr. Jerome Joseph" className="min-h-[90vh] max-h-[100vh] relative w-full object-cover hidden md:block" />
+          <img src="/images/keynotes_hero_mobile_hmghus.avif" alt="Keynote Speaker Singapore Dr. Jerome Joseph" title="Keynote Speaker Singapore Dr. Jerome Joseph" className="min-h-[90vh] max-h-[100vh] relative w-full object-cover md:hidden" />
 					<div className="absolute inset-0 bg-gradient-to-t z-10 from-dark-100 via-transparent to-transparent block md:hidden"></div>
 				</div>
 			</div>
@@ -27,7 +27,7 @@ const KeyHeroSection = () => {
           background: 'linear-gradient(to right, #0a0b11 0%, #0a0b11 40%, transparent 100%)',
         }}
       ></div> */}
-      <img src="/images/keyheroleft.svg" className='absolute right-0 bottom-0 z-10 translate-y-[44%]' alt="Jerome Joseph Keynote Speaker Decor" title="Jerome Joseph Keynote Speaker Decor" />
+      <img src="/images/keyheroleft.svg" className='absolute right-0 bottom-0 z-10 translate-y-[44%]' alt="Dr. Jerome Joseph Keynote Speaker Decor" title="Dr. Jerome Joseph Keynote Speaker Decor" />
       <div className="relative !z-30 max-w-6xl 2xl:max-w-[1440px] m-auto text-white h-screen">
         <div className="flex justify-between items-end md:items-center h-screen px-4 xl:px-0">
           <div className="flex flex-col gap-[16px] md:gap-8 mb-12 md:mb-0">

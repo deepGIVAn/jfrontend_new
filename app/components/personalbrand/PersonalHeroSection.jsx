@@ -17,8 +17,8 @@ const PersonalHeroSection = () => {
 
     <div className="absolute !z-0 !top-0 !right-0 max-h-[90vh] w-auto">
       <div className="relative">
-        <img src="/images/3_zazyam.avif" alt="Jerome Joseph - Personal Branding Coach Singapore & Branding Courses Online" title="Jerome Joseph - Personal Branding Coach Singapore & Branding Courses Online" className="min-h-[90vh] xl:min-h-[40vh] max-h-[97vh] relative w-full object-cover xl:right-[-10rem] hidden md:block" />
-        <img src="/images/personal_branding_mobile_y2nbjz.avif" alt="Jerome Joseph - Personal Brand Coaching Singapore" title="Jerome Joseph - Personal Brand Coaching Singapore" className="min-h-[90vh] xl:min-h-[40vh] max-h-[97vh] relative w-full object-cover xl:right-[-10rem] md:hidden" />
+        <img src="/images/3_zazyam.avif" alt="Dr. Jerome Joseph - Personal Branding Coach Singapore & Branding Courses Online" title="Dr. Jerome Joseph - Personal Branding Coach Singapore & Branding Courses Online" className="min-h-[90vh] xl:min-h-[40vh] max-h-[97vh] relative w-full object-cover xl:right-[-10rem] hidden md:block" />
+        <img src="/images/personal_branding_mobile_y2nbjz.avif" alt="Dr. Jerome Joseph - Personal Brand Coaching Singapore" title="Dr. Jerome Joseph - Personal Brand Coaching Singapore" className="min-h-[90vh] xl:min-h-[40vh] max-h-[97vh] relative w-full object-cover xl:right-[-10rem] md:hidden" />
         <div className="absolute inset-0 bg-gradient-to-r z-10 from-dark-100 to-transparent hidden md:block"></div>
       </div>
     </div>

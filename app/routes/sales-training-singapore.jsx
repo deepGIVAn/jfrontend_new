@@ -24,10 +24,10 @@ const faqSchema = {
     },
     {
       "@type": "Question",
-      "name": "What makes Jerome Joseph's sales training different?",
+      "name": "What makes Dr. Jerome Joseph's sales training different?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The core difference is the integration of personal branding, AI tools and consultative selling into a single practical framework. Most sales training focuses on technique. Dr. Joseph's programmes train salespeople to sell from trust, authority and value rather than pressure and persuasion. The AI-Powered Sales Advantage framework (Attract, Diagnose, Influence, Commit, Grow) gives teams a complete, repeatable sales process that works in digital-first, relationship-driven selling environments. Clients including TikTok, Prudential Singapore and AIA have engaged Global Brand Academy for sales transformation."
+        "text": "The core difference is the integration of personal branding, AI tools and consultative selling into a single practical framework. Most sales training focuses on technique. Dr. Jerome Joseph's programmes train salespeople to sell from trust, authority and value rather than pressure and persuasion. The AI-Powered Sales Advantage framework (Attract, Diagnose, Influence, Commit, Grow) gives teams a complete, repeatable sales process that works in digital-first, relationship-driven selling environments. Clients including TikTok, Prudential Singapore and AIA have engaged Global Brand Academy for sales transformation."
       }
     },
     {

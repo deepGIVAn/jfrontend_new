@@ -21,7 +21,7 @@ const JeromeInAction = () => {
 			<div className="max-w-6xl 2xl:max-w-[1440px] m-auto pt-[0px] md:pt-[40px] pb-[10px] md:pb-[40px] relative z-[10]">
 				<div className="max-w-5xl 2xl:max-w-6xl m-auto px-4 xl:px-0">
 					<SectionTitleH4
-						text="WATCH DR JEROME joseph IN ACTION"
+						text="WATCH Dr. Jerome Joseph IN ACTION"
 						className="uppercase text-white sf-inter-heading text-center text-2xl md:text-4xl font-bold mb-4"
 					/>
 					<div className="text-sm md:text-lg text-white/60 font-medium text-center mb-6 md:mb-10">
@@ -31,7 +31,7 @@ const JeromeInAction = () => {
 				<div className="pt-[1rem] md:pt-[2rem] px-4 xl:px-0">
 					<div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
 						<BorderWrapper>
-							<img src="/images/jerome_action_one.jpg" alt="AI Keynote Speaker Singapore - Jerome Joseph in Action" title="AI Keynote Speaker Singapore - Jerome Joseph in Action" className="h-full w-full rounded-lg md:rounded-xl object-cover" />
+							<img src="/images/jerome_action_one.jpg" alt="AI Keynote Speaker Singapore - Dr. Jerome Joseph in Action" title="AI Keynote Speaker Singapore - Dr. Jerome Joseph in Action" className="h-full w-full rounded-lg md:rounded-xl object-cover" />
 							<div className="absolute top-[50%] left-[50%] transform translate-x-[-50%] translate-y-[-50%]">
 								<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-4 md:p-5" onClick={()=>openPopup('https://www.backend.jeromejoseph.com/uploads/reels/DR._JEROME_JOSEPH_SHOWREEL_20231_f8igp4.mp4')} >
 									<IconPlayerPlayFilled className="text-black hidden md:block" size={24} />
@@ -64,7 +64,7 @@ const JeromeInAction = () => {
 							</div>
 							<div className="relative group">
 								<BorderWrapper>
-									<img src="/images/reels/disney_story.jpg" alt="Branding Keynote Speaker Jerome Joseph" title="Branding Keynote Speaker Jerome Joseph" className="h-full w-full rounded-lg md:rounded-xl object-cover" />
+									<img src="/images/reels/disney_story.jpg" alt="Branding Keynote Speaker Dr. Jerome Joseph" title="Branding Keynote Speaker Dr. Jerome Joseph" className="h-full w-full rounded-lg md:rounded-xl object-cover" />
 									<div className="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] z-50">
 										<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-2 md:p-3  transition-all duration-300 ease-in-out opacity-0 transform group-hover:opacity-100 translate-y-2 group-hover:translate-y-0" onClick={()=>openPopup('/videos/disney_story.mp4')} >
 											<IconPlayerPlayFilled className="text-black hidden md:block" size={20} />
@@ -89,7 +89,7 @@ const JeromeInAction = () => {
 				</div>
 				<div className="mt-7 md:mt-14">
 					<AnimatedTitle
-						title="To See More Jerome in Action follow Dr Jerome Channels"
+						title="To See More Jerome in Action follow Dr. Jerome Channels"
 						containerClass="!uppercase !text-white !sf-inter-heading !text-center !font-bold !text-md md:text-2xl !mb-4 !leading-none"
 					/>
 				</div>
@@ -97,8 +97,8 @@ const JeromeInAction = () => {
 						<a target="_blank" rel="noreferrer" href="https://www.tiktok.com/@drjeromejoseph">
 							<img
 								src="/svg/tiktok.svg"
-								alt="TikTok - Follow Jerome Joseph AI Motivational Speaker"
-								title="TikTok - Follow Jerome Joseph AI Motivational Speaker"
+								alt="TikTok - Follow Dr. Jerome Joseph AI Motivational Speaker"
+								title="TikTok - Follow Dr. Jerome Joseph AI Motivational Speaker"
 								className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
 								style={{ minWidth: "34px", maxWidth: "34px", maxHeight: "34px", alignSelf: "center" }}
 							/>
@@ -106,8 +106,8 @@ const JeromeInAction = () => {
 						<a  target="_blank" rel="noreferrer" href="https://www.youtube.com/jeromejoseph">
 							<img
 								src="/svg/youtube.svg"
-								alt="YouTube - Jerome Joseph AI Speaker Trainer Programs"
-								title="YouTube - Jerome Joseph AI Speaker Trainer Programs"
+								alt="YouTube - Dr. Jerome Joseph AI Speaker Trainer Programs"
+								title="YouTube - Dr. Jerome Joseph AI Speaker Trainer Programs"
 								className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
 								style={{ minWidth: "34px", maxWidth: "34px", maxHeight: "34px", alignSelf: "center" }}
 							/>
@@ -115,8 +115,8 @@ const JeromeInAction = () => {
 						<a  target="_blank" rel="noreferrer" href="https://www.instagram.com/jeromebrandguy/">
 							<img
 								src="/svg/insta.svg"
-								alt="Instagram - Jerome Joseph Personal Branding Speaker"
-								title="Instagram - Jerome Joseph Personal Branding Speaker"
+								alt="Instagram - Dr. Jerome Joseph Personal Branding Speaker"
+								title="Instagram - Dr. Jerome Joseph Personal Branding Speaker"
 								className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
 								style={{ minWidth: "34px", maxWidth: "34px", maxHeight: "34px", alignSelf: "center" }}
 							/>
@@ -124,8 +124,8 @@ const JeromeInAction = () => {
 						<a  target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/jeromebrandguru/">
 							<img
 								src="/svg/linkedin.svg"
-								alt="LinkedIn - Jerome Joseph Global Keynote Speaker Singapore"
-								title="LinkedIn - Jerome Joseph Global Keynote Speaker Singapore"
+								alt="LinkedIn - Dr. Jerome Joseph Global Keynote Speaker Singapore"
+								title="LinkedIn - Dr. Jerome Joseph Global Keynote Speaker Singapore"
 								className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
 								style={{ minWidth: "34px", maxWidth: "34px", maxHeight: "34px", alignSelf: "center" }}
 							/>

@@ -7,7 +7,7 @@ export default function BlogHeroSrction({blogs}) {
 
 	return (
 		<div className="bg-dark-100 min-h-screen relative">
-			<img src="/svg/vlog_top.svg" loading="lazy" className="absolute top-0 !w-full" alt="Dr Jerome Joseph Blog Inspiration Decor" title="Dr Jerome Joseph Blog Inspiration Decor" />
+			<img src="/svg/vlog_top.svg" loading="lazy" className="absolute top-0 !w-full" alt="Dr. Jerome Joseph Blog Inspiration Decor" title="Dr. Jerome Joseph Blog Inspiration Decor" />
 			<div className="relative !z-30 max-w-7xl 2xl:max-w-[1600px] m-auto text-white min-h-screen px-4 xl:px-0">
 				<div className="flex justify-center items-center min-h-screen w-full flex-col">
 					<div className="flex flex-row justify-start w-full mt-28">

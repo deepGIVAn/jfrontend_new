@@ -30,7 +30,7 @@ const Unleash = () => {
 					/>
 				</div>
 				<div className="overflow-hidden rounded-xl md:rounded-3xl bg-white/20 p-1.5 md:p-2.5 relative max-w-5xl 2xl:max-w-6xl m-auto z-[5]">
-					<img src="/images/jerome_action_one_updated.jpg" alt="Dr Jerome Joseph - Personal Branding Video Highlight" title="Dr Jerome Joseph - Personal Branding Video Highlight" className="w-full h-full object-cover m-auto rounded-lg md:rounded-2xl opacity-80" />
+					<img src="/images/jerome_action_one_updated.jpg" alt="Dr. Jerome Joseph - Personal Branding Video Highlight" title="Dr. Jerome Joseph - Personal Branding Video Highlight" className="w-full h-full object-cover m-auto rounded-lg md:rounded-2xl opacity-80" />
 					<div className="absolute top-[50%] left-[50%] transform translate-x-[-50%] translate-y-[-50%]">
 						<button 
 							className="rounded-full bg-white hover:bg-[#f1f1f1] p-4 md:p-6" 

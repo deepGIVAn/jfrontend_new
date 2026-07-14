@@ -4,8 +4,8 @@ import { API_URL } from "../env";
 import { generatePersonSchema, generateLocalBusinessSchema } from "../utils/schema";
 
 export const meta = () => {
-  const title = "Jerome Joseph - Global Keynote Speaker in Singapore";
-  const description = "Jerome Joseph is a known corporate trainer and a professional global keynote speaker in Singapore, who has helped Brands to deliver outstanding performance.";
+  const title = "Dr. Jerome Joseph - Global Keynote Speaker in Singapore";
+  const description = "Dr. Jerome Joseph is a known corporate trainer and a professional global keynote speaker in Singapore, who has helped Brands to deliver outstanding performance.";
   return [
     { title },
     { name: "description", content: description },

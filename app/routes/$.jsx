@@ -128,9 +128,9 @@ export default function NotFound() {
 export function meta({ data }) {
 	if (data?.type === 'blog' && data?.blogData) {
 		return [
-			{ title: data.blogData.metatitle || "Jerome Joseph - Global Keynote Speaker in Singapore" },
-			{ name: "description", content: data.blogData.metadescription || "Jerome Joseph is a known corporate trainer and a professional global keynote speaker in Singapore, who has helped Brands to deliver outstanding performance." },
-			{ name: "keywords", content: data.blogData.metakeywords || "Jerome Joseph, Keynote Speaker Singapore, Corporate Trainer, Professional Speaker, Motivational Speaker, Business Consultant" },
+			{ title: data.blogData.metatitle || "Dr. Jerome Joseph - Global Keynote Speaker in Singapore" },
+			{ name: "description", content: data.blogData.metadescription || "Dr. Jerome Joseph is a known corporate trainer and a professional global keynote speaker in Singapore, who has helped Brands to deliver outstanding performance." },
+			{ name: "keywords", content: data.blogData.metakeywords || "Dr. Jerome Joseph, Keynote Speaker Singapore, Corporate Trainer, Professional Speaker, Motivational Speaker, Business Consultant" },
 		];
 	}
 

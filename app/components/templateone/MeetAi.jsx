@@ -13,7 +13,7 @@ export default function MeetAi() {
 			<div className="max-w-6xl 2xl:max-w-[1440px] m-auto pt-[20px] pb-[40px] md:pb-[50px] md:!pt-[0px] px-4 xl:px-0 md:flex md:flex-row-reverse gap-8 md:gap-0">
 				<div className="max-w-5xl 2xl:max-w-6xl m-auto">
 					<SectionTitle
-						text="MEET DR. JEROME'S AI TWIN"
+						text="MEET Dr. Jerome'S AI TWIN"
 						className="uppercase text-white sf-inter-heading text-center text-3xl md:text-3xl font-bold mb-3 md:mb-4"
 					/>
 					{/* <AnimatedTitle

@@ -42,7 +42,7 @@ export default function OurProductBundles() {
 						</div>
 						</div>
 						<div className="w-full md:w-2/5 md:flex-shrink-0 flex justify-center items-center py-4">
-							<img src="/images/course_image_tbumb.jpg" alt="Dr Jerome Joseph LinkedIn Personal Branding Masterclass Bundle" title="Dr Jerome Joseph LinkedIn Personal Branding Masterclass Bundle" className="h-[175px] md:h-[260px] m-auto rounded-xl" />
+							<img src="/images/course_image_tbumb.jpg" alt="Dr. Jerome Joseph LinkedIn Personal Branding Masterclass Bundle" title="Dr. Jerome Joseph LinkedIn Personal Branding Masterclass Bundle" className="h-[175px] md:h-[260px] m-auto rounded-xl" />
 						</div>
 					</div>
 				</div>

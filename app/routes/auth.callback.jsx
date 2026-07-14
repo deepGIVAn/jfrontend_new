@@ -5,8 +5,8 @@ import { Routespath } from "../lib/routes";
 
 export const meta = () => {
 	return [
-		{ title: "Jerome Joseph - Global Keynote Speaker in Singapore" },
-		{ name: "description", content: "Jerome Joseph is a known corporate trainer and a professional global keynote speaker in Singapore, who has helped Brands to deliver outstanding performance." },
+		{ title: "Dr. Jerome Joseph - Global Keynote Speaker in Singapore" },
+		{ name: "description", content: "Dr. Jerome Joseph is a known corporate trainer and a professional global keynote speaker in Singapore, who has helped Brands to deliver outstanding performance." },
 	];
 };
 

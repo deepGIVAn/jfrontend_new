@@ -3,7 +3,7 @@ export function generatePersonSchema() {
 		"@context": "https://schema.org",
 		"@type": "Person",
 		"name": "Dr. Jerome Joseph",
-		"alternateName": ["Jerome Joseph", "Dr Jerome Joseph", "The Brand Guru"],
+		"alternateName": ["Dr. Jerome Joseph", "Dr. Jerome Joseph", "The Brand Guru"],
 		"url": "https://jeromejoseph.com",
 		"image": "https://jeromejoseph.com/images/og-image.png",
 		"description": "Dr. Jerome Joseph is a globally recognised keynote speaker, brand strategist, AI thought leader, corporate trainer and bestselling author based in Singapore. He is ranked No. 2 Global Brand Thought Leader by Global Gurus (2020 and 2022), inducted into the Speaker Hall of Fame by Asia Professional Speakers Singapore, and has delivered keynotes and masterclasses in over 40 countries to more than 1.2 million people.",
@@ -171,7 +171,7 @@ export function generateOrganizationSchema() {
 	return {
 		"@context": "https://schema.org",
 		"@type": "ProfessionalService",
-		"name": "Jerome Joseph Consulting",
+		"name": "Dr. Jerome Joseph Consulting",
 		"description": "Expert branding, marketing, and AI consulting services with over 30 years of experience across 1,000+ brands in 40 countries.",
 		"url": "https://jeromejoseph.com",
 		"founder": {
@@ -237,7 +237,7 @@ export function generateBookSchema(bookTitle, description) {
 		"inLanguage": "en",
 		"publisher": {
 			"@type": "Organization",
-			"name": "Jerome Joseph Publications" // Update with actual publisher
+			"name": "Dr. Jerome Joseph Publications" // Update with actual publisher
 		}
 	};
 }
@@ -246,7 +246,7 @@ export function generateTestimonialSchema(testimonials) {
 	return {
 		"@context": "https://schema.org",
 		"@type": "Service",
-		"name": "Jerome Joseph Consulting Services",
+		"name": "Dr. Jerome Joseph Consulting Services",
 		"review": testimonials.map(testimonial => ({
 			"@type": "Review",
 			"reviewBody": testimonial.text,
@@ -382,7 +382,7 @@ export function generateFAQSchema() {
 			},
 			{
 				"@type": "Question",
-				"name": "Are there AI courses for beginners available through Jerome Joseph's academy?",
+				"name": "Are there AI courses for beginners available through Dr. Jerome Joseph's academy?",
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "Yes. The online academy of Dr. Jerome offers entry-level AI courses designed for beginners to understand how AI can be used practically in branding, marketing, and business strategy."

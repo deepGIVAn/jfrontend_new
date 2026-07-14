@@ -65,7 +65,7 @@ const KeyPillars = () => {
       </div>
       <img src="/images/brand_ellipse.svg" alt="Pillar Decor" title="Pillar Decor" className="absolute top-0 w-full z-[5] translate-y-[-50%]" />
       <img src="/images/brand_ellipse.svg" alt="Pillar Decor" title="Pillar Decor" className="absolute bottom-0 w-full z-[5] translate-y-[50%]" />
-      <img src="/images/brand_pillars.png" alt="Jerome Joseph Brand Pillars" title="Jerome Joseph Brand Pillars" className="absolute bottom-0 opacity-60 w-full bg-dark-100" />
+      <img src="/images/brand_pillars.png" alt="Dr. Jerome Joseph Brand Pillars" title="Dr. Jerome Joseph Brand Pillars" className="absolute bottom-0 opacity-60 w-full bg-dark-100" />
       <div className="absolute inset-0 bg-gradient-to-t from-dark-100 to-dark-100 opacity-60"></div>
     </div>
   )

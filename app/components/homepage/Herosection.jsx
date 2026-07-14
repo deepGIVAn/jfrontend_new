@@ -216,8 +216,8 @@ export default function Herosection() {
 								<source srcSet="/images/1a_obl8fe.avif" type="image/avif" />
 								<img
 									src="/images/1a_obl8fe.jpg"
-									alt="Jerome Joseph - AI Keynote Speaker Singapore"
-									title="Jerome Joseph - AI Keynote Speaker Singapore"
+									alt="Dr. Jerome Joseph - AI Keynote Speaker Singapore"
+									title="Dr. Jerome Joseph - AI Keynote Speaker Singapore"
 									className="w-full h-full object-cover"
 								/>
 							</picture>
@@ -375,7 +375,7 @@ export default function Herosection() {
 														<IconPlayerPlayFilled className="text-black 2xl:hidden" size={16} />
 													</div>
 													<div className="flex flex-col items-start gap-1">
-														<div className="uppercase font-medium text-sm 2xl:text-lg">Watch dr. jerome</div>
+														<div className="uppercase font-medium text-sm 2xl:text-lg">Watch Dr. Jerome </div>
 														<div className="uppercase text-2xl 2xl:text-3xl heading-class font-black">in action</div>
 													</div>
 												</div>
@@ -395,8 +395,8 @@ export default function Herosection() {
 					animate={{ opacity: 1, y: 1 }}
 					transition={{ duration: 1.2, ease: "easeOut", delay: 0.6 }}
 					src="/svg/home_hero_btm.svg"
-					alt="Jerome Joseph Brand Shaping"
-					title="Jerome Joseph Brand Shaping"
+					alt="Dr. Jerome Joseph Brand Shaping"
+					title="Dr. Jerome Joseph Brand Shaping"
 					className="absolute bottom-[-1rem] left-0 w-full z-10"
 				/>
 	

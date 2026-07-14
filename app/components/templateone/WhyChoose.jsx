@@ -91,7 +91,7 @@ const Whychoose = ({discoverMore = true}) => {
       <div className={`max-w-6xl 2xl:max-w-[1440px] m-auto ${discoverMore ? 'pt-[20px] pb-[60px] md:py-[80px]' : 'py-[40px]'} relative z-10`}>
         <div className="max-w-2xl m-auto px-4 xl:px-0">
           <SectionTitle
-            text="WHY CHOOSE DR JEROME?"
+            text="WHY CHOOSE Dr. Jerome ?"
             className="uppercase text-white sf-inter-heading text-center text-2xl md:text-4xl font-bold pb-2"
           />
           <AnimatedTitle

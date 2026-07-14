@@ -450,7 +450,7 @@ const Main = () => {
 								<div className="h-full w-full relative">
 									{/* first screen */}
 									<div className="p-4 absolute top-0 left-0 h-full w-screen md:w-full md:h-full flex justify-center items-center">
-										<img src="/svg/chat_splash_screen.svg" alt="CARA AI - Dr Jerome Joseph Brand Assistant Splash" title="CARA AI - Dr Jerome Joseph Brand Assistant Splash" className="animate-fade" />
+										<img src="/svg/chat_splash_screen.svg" alt="CARA AI - Dr. Jerome Joseph Brand Assistant Splash" title="CARA AI - Dr. Jerome Joseph Brand Assistant Splash" className="animate-fade" />
 									</div>
 									{/* Second Screen - Slides Left */}
 										{showSecondScreen && (
@@ -751,7 +751,7 @@ const Main = () => {
 								flex-shrink-0 rounded-[5px] custom-gradient"
 									style={{background: 'linear-gradient(215deg, #3B4F75 12.73%, #1B253E 40.36%, #101012 64.91%)'}}
 								>
-									<img src="/svg/chat.svg" alt="CARA AI - Talk to Dr Jerome Joseph AI Assistant" title="CARA AI - Talk to Dr Jerome Joseph AI Assistant" className='w-6 2xl:w-7' />
+									<img src="/svg/chat.svg" alt="CARA AI - Talk to Dr. Jerome Joseph AI Assistant" title="CARA AI - Talk to Dr. Jerome Joseph AI Assistant" className='w-6 2xl:w-7' />
 								<div className='bg-gradient-to-b from-[#ECF9FD] from-[12.87%] to-[#516DB1] to-[86.63%] bg-clip-text text-transparent text-md 2xl:!text-xl font-bold'>
 									CARA AI
 								</div>
@@ -761,7 +761,7 @@ const Main = () => {
 				</div>
 			</div>
 			<PopupOverlay isOpen={isPopupOpen} onClose={() => closePopup()}>
-				<img src={popupData.path} alt="Dr Jerome Joseph Brand Resource Preview" title="Dr Jerome Joseph Brand Resource Preview" className='max-w-7xl h-auto' />
+				<img src={popupData.path} alt="Dr. Jerome Joseph Brand Resource Preview" title="Dr. Jerome Joseph Brand Resource Preview" className='max-w-7xl h-auto' />
 			</PopupOverlay>
 		</>
 	)

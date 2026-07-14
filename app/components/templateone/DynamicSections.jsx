@@ -102,7 +102,7 @@ const DynamicSections = ({ page }) => {
                       </div>
                     ))}
                   </div>
-                  <span className="text-xs uppercase tracking-widest text-white/30 font-bold">Jerome Joseph Experience</span>
+                  <span className="text-xs uppercase tracking-widest text-white/30 font-bold">Dr. Jerome Joseph Experience</span>
                 </motion.div>
               </motion.div>
             </motion.div>

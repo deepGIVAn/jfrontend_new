@@ -25,7 +25,7 @@ export default function BookHeroSection() {
 					</div>
 					<div className="mt-36 lg:mt-0 w-full lg:w-auto lg:max-w-[30%] flex justify-center lg:justify-end">
 						<div className="relative overflow-hidden rounded-xl">
-							<img src="/images/books_listing_image_fmkkfd.avif" alt="Jerome Joseph - Books and Strategic Toolkits" title="Jerome Joseph - Books and Strategic Toolkits" className="max-w-[70%] m-auto lg:max-w-[100%]" />
+							<img src="/images/books_listing_image_fmkkfd.avif" alt="Dr. Jerome Joseph - Books and Strategic Toolkits" title="Dr. Jerome Joseph - Books and Strategic Toolkits" className="max-w-[70%] m-auto lg:max-w-[100%]" />
 						</div>
 					</div>
 				</div>

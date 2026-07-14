@@ -24,7 +24,7 @@ const faqSchema = {
     },
     {
       "@type": "Question",
-      "name": "What does a typical participant walk away with from Jerome Joseph's AI training?",
+      "name": "What does a typical participant walk away with from Dr. Jerome Joseph's AI training?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Participants consistently report moving from AI curiosity to AI capability within a single session. Practical outputs include: reusable prompt frameworks (RTF, TAG, BAB and others), AI sales playbooks and prospecting tools, personalised AI content calendar workflows, AI productivity tools for daily work, and a 30-day AI personal brand plan. The training is designed to produce immediate workplace application — not just awareness or theory."

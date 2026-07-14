@@ -862,7 +862,7 @@ const CoursesData2 = [
 	},
 	{
 		module: "Congrats! Here's what's next...",
-		synopsis: "<p class='pt-2 px-2 text-white/60 text-sm'>To find out more information about what we do, please click the links below:</p><p class='pt-2 px-2 text-white/60 text-sm'>To connect with our CEO Jerome Joseph: www.jeromejoseph.com</p><p class='pt-2 px-2 text-white/60 text-sm'>We will be creating a lot more courses for you. Stay tuned for our programs in Personal Branding, Brand Mastery & Internal Branding</p>",
+		synopsis: "<p class='pt-2 px-2 text-white/60 text-sm'>To find out more information about what we do, please click the links below:</p><p class='pt-2 px-2 text-white/60 text-sm'>To connect with our CEO Dr. Jerome Joseph: www.jeromejoseph.com</p><p class='pt-2 px-2 text-white/60 text-sm'>We will be creating a lot more courses for you. Stay tuned for our programs in Personal Branding, Brand Mastery & Internal Branding</p>",
 		time: "2 min",
 	},
 ]

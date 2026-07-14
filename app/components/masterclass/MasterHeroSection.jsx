@@ -12,8 +12,8 @@ const MasterHeroSection = () => {
 	<div className="bg-dark-100 h-screen relative">
 		<div className="absolute !z-0 !top-0 !right-0 max-h-[90vh] w-auto">
 			<div className="relative">
-				<img src="/images/meeting_hero_section_gceqtu.avif" alt="Jerome Joseph - AI and Branding Masterclasses Singapore" title="Jerome Joseph - AI and Branding Masterclasses Singapore" className="min-h-[90vh] max-h-[97vh] relative object-cover xl:right-[-10rem] hidden md:block" />
-				<img src="/images/masterclass_hero_mobile_oxyxfw.avif" alt="Jerome Joseph - AI and Branding Masterclasses Singapore" title="Jerome Joseph - AI and Branding Masterclasses Singapore" className="min-h-[90vh] max-h-[97vh] relative object-cover xl:right-[-10rem] md:hidden" />
+				<img src="/images/meeting_hero_section_gceqtu.avif" alt="Dr. Jerome Joseph - AI and Branding Masterclasses Singapore" title="Dr. Jerome Joseph - AI and Branding Masterclasses Singapore" className="min-h-[90vh] max-h-[97vh] relative object-cover xl:right-[-10rem] hidden md:block" />
+				<img src="/images/masterclass_hero_mobile_oxyxfw.avif" alt="Dr. Jerome Joseph - AI and Branding Masterclasses Singapore" title="Dr. Jerome Joseph - AI and Branding Masterclasses Singapore" className="min-h-[90vh] max-h-[97vh] relative object-cover xl:right-[-10rem] md:hidden" />
 				<div className="absolute inset-0 bg-gradient-to-t z-10 from-dark-100 to-transparent md:hidden"></div>
 				<div className="absolute inset-0 bg-gradient-to-r z-10 from-dark-100 to-transparent hidden md:block"></div>
 			</div>

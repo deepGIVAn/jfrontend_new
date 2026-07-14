@@ -16,7 +16,7 @@ const InteracttoAi = () => {
       <div className="max-w-6xl 2xl:max-w-[1440px] m-auto py-[40px] md:py-[70px] px-4 xl:px-0">
         <div className="max-w-5xl 2xl:max-w-6xl m-auto">
           <SectionTitle
-            text="MEET DR. JEROME'S AI TWIN"
+            text="MEET Dr. Jerome'S AI TWIN"
             className="uppercase text-white sf-inter-heading text-center text-3xl md:text-5xl font-bold mb-3 md:mb-4"
           />
           <AnimatedTitle
@@ -28,7 +28,7 @@ const InteracttoAi = () => {
           </div>
         </div>
         <div className="overflow-hidden rounded-xl md:rounded-3xl p-1.5 md:p-2.5 relative max-w-5xl 2xl:max-w-7xl m-auto">
-          <img src="/images/jerome_animation.avif" alt="AI Keynote Speaker Singapore - Jerome Joseph AI Twin" title="AI Keynote Speaker Singapore - Jerome Joseph AI Twin" className="w-full h-full object-cover m-auto rounded-lg md:rounded-2xl opacity-80" />
+          <img src="/images/jerome_animation.avif" alt="AI Keynote Speaker Singapore - Dr. Jerome Joseph AI Twin" title="AI Keynote Speaker Singapore - Dr. Jerome Joseph AI Twin" className="w-full h-full object-cover m-auto rounded-lg md:rounded-2xl opacity-80" />
           <div className="absolute top-[50%] left-[50%] transform translate-x-[-50%] translate-y-[-50%]">
             <Button text="Ask Me Anything" size="large" onClick={()=>handleBotNavigate()} />
            {/* <div className="rounded-full bg-white p-4 md:p-6">

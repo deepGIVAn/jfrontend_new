@@ -177,8 +177,8 @@ export default function Header({user, profile, setProfile}) {
                 <img 
                   className="w-[120px] lg:w-[144px] transition-all duration-500 ease-in-out" 
                   src={isLogoHovered ? "/images/logo_glow.png" : "/images/logo.avif"} 
-                  alt="Dr Jerome Joseph - Global Brand Guru and Hall of Fame Speaker" 
-                  title="Dr Jerome Joseph - Global Brand Guru and Hall of Fame Speaker" 
+                  alt="Dr. Jerome Joseph - Global Brand Guru and Hall of Fame Speaker" 
+                  title="Dr. Jerome Joseph - Global Brand Guru and Hall of Fame Speaker" 
                 />
               </Link>
             </div>
@@ -499,8 +499,8 @@ export default function Header({user, profile, setProfile}) {
                       <a target="_blank" rel="noreferrer" href="https://www.instagram.com/jeromebrandguy/">
                         <img
                             src="/svg/insta.svg"
-                            alt="Dr Jerome Joseph Instagram"
-                            title="Follow Dr Jerome Joseph on Instagram"
+                            alt="Dr. Jerome Joseph Instagram"
+                            title="Follow Dr. Jerome Joseph on Instagram"
                             className="opacity-80"
                             style={{ width: "24px", height: "24px" }}
                         />
@@ -508,8 +508,8 @@ export default function Header({user, profile, setProfile}) {
                       <a target="_blank" rel="noreferrer" href="https://www.tiktok.com/@drjeromejoseph">
                         <img
                           src="/svg/tiktok.svg"
-                          alt="Dr Jerome Joseph TikTok"
-                          title="Follow Dr Jerome Joseph on TikTok"
+                          alt="Dr. Jerome Joseph TikTok"
+                          title="Follow Dr. Jerome Joseph on TikTok"
                           className="opacity-80"
                           style={{ width: "24px", height: "24px" }}
                         />
@@ -517,8 +517,8 @@ export default function Header({user, profile, setProfile}) {
                       <a target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/jeromebrandguru/">
                         <img
                           src="/svg/linkedin.svg"
-                          alt="Dr Jerome Joseph LinkedIn"
-                          title="Follow Dr Jerome Joseph on LinkedIn"
+                          alt="Dr. Jerome Joseph LinkedIn"
+                          title="Follow Dr. Jerome Joseph on LinkedIn"
                           className="opacity-80"
                           style={{ width: "24px", height: "24px" }}
                         />
@@ -526,8 +526,8 @@ export default function Header({user, profile, setProfile}) {
                       <a target="_blank" rel="noreferrer" href="https://www.facebook.com/jeromejoseph">
                         <img
                           src="/svg/facebook.svg"
-                          alt="Dr Jerome Joseph Facebook"
-                          title="Follow Dr Jerome Joseph on Facebook"
+                          alt="Dr. Jerome Joseph Facebook"
+                          title="Follow Dr. Jerome Joseph on Facebook"
                           className="opacity-80"
                           style={{ width: "24px", height: "24px" }}
                         />
@@ -657,22 +657,22 @@ const navItems = [
 const knowledgeHubItems = [
   {
     title:"Books",
-    icon: <img src="/svg/books.svg" alt="Dr Jerome Joseph Branding Books" title="Dr Jerome Joseph Branding Books" className="w-10 h-10" />,
+    icon: <img src="/svg/books.svg" alt="Dr. Jerome Joseph Branding Books" title="Dr. Jerome Joseph Branding Books" className="w-10 h-10" />,
     link: Routespath.books
   },
   {
     title:"Blogs",
-    icon: <img src="/svg/masterclass.svg" alt="Dr Jerome Joseph Branding Blogs" title="Dr Jerome Joseph Branding Blogs" className="w-10 h-10" />,
+    icon: <img src="/svg/masterclass.svg" alt="Dr. Jerome Joseph Branding Blogs" title="Dr. Jerome Joseph Branding Blogs" className="w-10 h-10" />,
     link: Routespath.blogs
   },
   {
     title:"Podcasts",
-    icon: <img src="/svg/lsicon_microphone-filled.svg" alt="Dr Jerome Joseph Podcasts" title="Dr Jerome Joseph Podcasts" className="w-10 h-10" />,
+    icon: <img src="/svg/lsicon_microphone-filled.svg" alt="Dr. Jerome Joseph Podcasts" title="Dr. Jerome Joseph Podcasts" className="w-10 h-10" />,
     link: Routespath.podcasts
   },
   {
     title:"Videos",
-    icon: <img src="/svg/vlogs.svg" alt="Dr Jerome Joseph Branding Videos" title="Dr Jerome Joseph Branding Videos" className="w-10 h-10" />,
+    icon: <img src="/svg/vlogs.svg" alt="Dr. Jerome Joseph Branding Videos" title="Dr. Jerome Joseph Branding Videos" className="w-10 h-10" />,
     link: Routespath.vlogs
   },
 ]
@@ -680,22 +680,22 @@ const knowledgeHubItems = [
 const expertiseItems = [
   {
     title:"Keynotes",
-    icon: <img src="/svg/lsicon_microphone-filled.svg" alt="Dr Jerome Joseph Keynote Speaking" title="Dr Jerome Joseph Keynote Speaking" className="w-10 h-10" />,
+    icon: <img src="/svg/lsicon_microphone-filled.svg" alt="Dr. Jerome Joseph Keynote Speaking" title="Dr. Jerome Joseph Keynote Speaking" className="w-10 h-10" />,
     link:Routespath.keynotes
   },
   {
     title:"Masterclasses",
-    icon: <img src="/svg/masterclass.svg" alt="Dr Jerome Joseph Masterclasses" title="Dr Jerome Joseph Masterclasses" className="w-10 h-10" />,
+    icon: <img src="/svg/masterclass.svg" alt="Dr. Jerome Joseph Masterclasses" title="Dr. Jerome Joseph Masterclasses" className="w-10 h-10" />,
     link:Routespath.masterclasses
   },
   {
     title:"Personal brand coaching",
-    icon: <img src="/svg/personal_brand.svg" alt="Dr Jerome Joseph Personal Brand Coaching" title="Dr Jerome Joseph Personal Brand Coaching" className="w-10 h-10" />,
+    icon: <img src="/svg/personal_brand.svg" alt="Dr. Jerome Joseph Personal Brand Coaching" title="Dr. Jerome Joseph Personal Brand Coaching" className="w-10 h-10" />,
     link:Routespath.personalbrandcoaching
   },
   {
     title:"Strategic advisory",
-    icon: <img src="/svg/strategic_advisory.svg" alt="Dr Jerome Joseph Strategic Advisory" title="Dr Jerome Joseph Strategic Advisory" className="w-10 h-10" />,
+    icon: <img src="/svg/strategic_advisory.svg" alt="Dr. Jerome Joseph Strategic Advisory" title="Dr. Jerome Joseph Strategic Advisory" className="w-10 h-10" />,
     link:Routespath.strategicadvisory
   },
 ]

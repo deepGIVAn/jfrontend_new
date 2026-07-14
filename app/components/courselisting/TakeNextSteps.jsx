@@ -15,7 +15,7 @@ export default function TakeNextSteps() {
 						/>
 					</div>
 					<div className="text-sm md:text-lg text-white/60 font-medium text-center mb-10">
-						Transform your skills and achieve measurable success. Browse the courses and sign up today for an in person experience with Dr Jerome Joseph
+						Transform your skills and achieve measurable success. Browse the courses and sign up today for an in person experience with Dr. Jerome Joseph
 					</div>
 				</div>
 				<div className="flex justify-center">

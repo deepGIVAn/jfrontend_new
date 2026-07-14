@@ -113,19 +113,19 @@ export default function BlogDetailPage({blog, blogs}) {
 									onClick={shareOnFacebook}
 									className="w-10 h-10 p-3 rounded-full bg-white/10 flex items-center justify-center hover:bg-opacity-80 transition-all"
 								>
-									<img src="/svg/facebook.svg" alt="Share Dr Jerome Joseph Blog on Facebook" title="Share Dr Jerome Joseph Blog on Facebook" className="w-4 h-4" />
+									<img src="/svg/facebook.svg" alt="Share Dr. Jerome Joseph Blog on Facebook" title="Share Dr. Jerome Joseph Blog on Facebook" className="w-4 h-4" />
 								</button>
 								<button
 									onClick={shareOnTwitter}
 									className="w-10 h-10 p-3 rounded-full bg-white/10 flex items-center justify-center hover:bg-opacity-80 transition-all"
 								>
-									<img src="/svg/twitter.svg" alt="Share Dr Jerome Joseph Blog on Twitter" title="Share Dr Jerome Joseph Blog on Twitter" className="w-4 h-4" />
+									<img src="/svg/twitter.svg" alt="Share Dr. Jerome Joseph Blog on Twitter" title="Share Dr. Jerome Joseph Blog on Twitter" className="w-4 h-4" />
 								</button>
 								<button
 									onClick={shareOnLinkedIn}
 									className="w-10 h-10 p-3 rounded-full bg-white/10 flex items-center justify-center hover:bg-opacity-80 transition-all"
 								>
-									<img src="/svg/linkedin.svg" alt="Share Dr Jerome Joseph Blog on LinkedIn" title="Share Dr Jerome Joseph Blog on LinkedIn" className="w-4 h-4" />
+									<img src="/svg/linkedin.svg" alt="Share Dr. Jerome Joseph Blog on LinkedIn" title="Share Dr. Jerome Joseph Blog on LinkedIn" className="w-4 h-4" />
 								</button>
 							</div>
 						</div>

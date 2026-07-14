@@ -127,7 +127,7 @@ const Challenges = () => {
       <div className="max-w-6xl 2xl:max-w-[1440px] m-auto py-[60px]">
         <div className="max-w-5xl 2xl:max-w-6xl m-auto mb-0 md:mb-32 px-4 xl:px-0">
           <SectionTitle
-            text="Challenges Dr. jerome joseph solves"
+            text="Challenges Dr. Jerome Joseph solves"
             className="uppercase text-white sf-inter-heading text-center text-3xl md:text-5xl font-bold mb-6"
           />
           <div className="text-sm md:text-lg text-white/70 font-medium text-center">

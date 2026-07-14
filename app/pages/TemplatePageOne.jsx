@@ -30,7 +30,7 @@ export default function TemplatePageOne({ testimonials, pageData, faqs }) {
 				<StageImages page={pageData} /> 
 				<MeetAi />
 				<JeromeInAction />
-				<Enquiryform title="Contact dr. jerome joseph" />
+				<Enquiryform title="Contact Dr. Jerome Joseph" />
 				<Faqs faqs={faqs} page={pageData} />
 				<Testimonials testimonials={testimonials} />
 			</div>

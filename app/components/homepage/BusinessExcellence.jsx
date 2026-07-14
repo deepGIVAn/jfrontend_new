@@ -16,8 +16,8 @@ const BusinessImages = [
 		id: 'Business_Online_Academy2_p2zavi',
 		type: "video",
 		link: `${Routespath.onlineacademy}`,
-		alt: "Dr Jerome Joseph Business Online Academy - Personal Brand Coaching",
-		title: "Dr Jerome Joseph Business Online Academy - Personal Brand Coaching"
+		alt: "Dr. Jerome Joseph Business Online Academy - Personal Brand Coaching",
+		title: "Dr. Jerome Joseph Business Online Academy - Personal Brand Coaching"
 	},
 	{
 		image: "/images/excellence4.avif",
@@ -26,8 +26,8 @@ const BusinessImages = [
 		id: 'Prasonal_Brand_Coaching_zszckv',
 		type: "video",
 		link: `${Routespath.personalbrandcoaching}`,
-		alt: "Dr Jerome Joseph Personal Branding Coaching Singapore - Global Brand Guru",
-		title: "Dr Jerome Joseph Personal Branding Coaching Singapore - Global Brand Guru"
+		alt: "Dr. Jerome Joseph Personal Branding Coaching Singapore - Global Brand Guru",
+		title: "Dr. Jerome Joseph Personal Branding Coaching Singapore - Global Brand Guru"
 	},
 	{
 		image: "/images/excellence4.avif",
@@ -36,8 +36,8 @@ const BusinessImages = [
 		id: 'Brand_Purpose_and_Leadership_ct4k3e',
 		type: "video",
 		link: `${Routespath.masterclasses}`,
-		alt: "Dr Jerome Joseph Brand Purpose and Leadership Masterclass",
-		title: "Dr Jerome Joseph Brand Purpose and Leadership Masterclass"
+		alt: "Dr. Jerome Joseph Brand Purpose and Leadership Masterclass",
+		title: "Dr. Jerome Joseph Brand Purpose and Leadership Masterclass"
 	},
 	{
 		image: "/images/excellence5.avif",
@@ -46,8 +46,8 @@ const BusinessImages = [
 		id: "Untitled_design_2_gotfr3",
 		type: "video",
 		link: `${Routespath.keynotes}?keynote=keynote-culture-leadership`,
-		alt: "Dr Jerome Joseph Keynote Speaker Leadership Culture - Global Keynote Speaker",
-		title: "Dr Jerome Joseph Keynote Speaker Leadership Culture - Global Keynote Speaker"
+		alt: "Dr. Jerome Joseph Keynote Speaker Leadership Culture - Global Keynote Speaker",
+		title: "Dr. Jerome Joseph Keynote Speaker Leadership Culture - Global Keynote Speaker"
 	},
 	{
 		image: "/images/excellence6.avif",
@@ -56,8 +56,8 @@ const BusinessImages = [
 		type: "video",
 		id: "Brand_Transformation_Power_pkni1q",
 		link: `${Routespath.keynotes}?keynote=keynote-brand-transformation`,
-		alt: "Dr Jerome Joseph Brand Transformation Strategy Session - Strategic Advisory",
-		title: "Dr Jerome Joseph Brand Transformation Strategy Session - Strategic Advisory"
+		alt: "Dr. Jerome Joseph Brand Transformation Strategy Session - Strategic Advisory",
+		title: "Dr. Jerome Joseph Brand Transformation Strategy Session - Strategic Advisory"
 	},
 	{
 		image: "/images/excellence6.avif",
@@ -66,8 +66,8 @@ const BusinessImages = [
 		type: "video",
 		id: "download_2_etlv14",
 		link: `${Routespath.keynotes}?keynote=keynote-ai-digital`,
-		alt: "Dr Jerome Joseph AI and Digital Branding Masterclass - AI Keynote Speaker",
-		title: "Dr Jerome Joseph AI and Digital Branding Masterclass - AI Keynote Speaker"
+		alt: "Dr. Jerome Joseph AI and Digital Branding Masterclass - AI Keynote Speaker",
+		title: "Dr. Jerome Joseph AI and Digital Branding Masterclass - AI Keynote Speaker"
 	},
 ];
 

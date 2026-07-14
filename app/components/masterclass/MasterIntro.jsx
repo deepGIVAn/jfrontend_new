@@ -28,7 +28,7 @@ const MasterIntro = () => {
         </h2>
       </div>
       <div className="w-full relative md:h-[44rem]  bg-dark-100 overflow-hidden">
-        <img src="/images/ai_intro.png" alt="Jerome Joseph - AI and Branding Masterclasses Singapore" title="Jerome Joseph - AI and Branding Masterclasses Singapore" className="absolute left-0 w-[52%] !max-w-[52%] xl:w-[46%]  z-0 md:h-[70%] xl:h-auto object-cover hidden md:block" />
+        <img src="/images/ai_intro.png" alt="Dr. Jerome Joseph - AI and Branding Masterclasses Singapore" title="Dr. Jerome Joseph - AI and Branding Masterclasses Singapore" className="absolute left-0 w-[52%] !max-w-[52%] xl:w-[46%]  z-0 md:h-[70%] xl:h-auto object-cover hidden md:block" />
         <img src="/images/ai_left_top.svg" alt="Masterclass Intro Decor" title="Masterclass Intro Decor" className="absolute  left-0 w-[80%] h-auto top-0 translate-y-[-50%] hidden md:block" />
         <img src="/images/ai_left_bottom.svg" alt="Masterclass Intro Decor" title="Masterclass Intro Decor" className="absolute  left-0 w-[80%] h-auto bottom-40 xl:bottom-0 translate-y-[45%] hidden md:block" />
         <img src="/images/master_right.svg" alt="Masterclass Intro Decor" title="Masterclass Intro Decor" className="absolute  right-[2%] w-[80%] h-auto top-0 translate-y-[-20%] hidden md:block" />
@@ -36,7 +36,7 @@ const MasterIntro = () => {
         <div className="max-w-6xl 2xl:max-w-[1440px] m-auto h-auto xl:h-full relative z-[20] flex justify-between flex-col md:flex-row text-white">
             <div>
               <div className='relative block md:hidden'>
-                  <img src="/images/ai_intro.png" alt="Jerome Joseph - AI and Branding Masterclasses Singapore" title="Jerome Joseph - AI and Branding Masterclasses Singapore" className='w-full' />
+                  <img src="/images/ai_intro.png" alt="Dr. Jerome Joseph - AI and Branding Masterclasses Singapore" title="Dr. Jerome Joseph - AI and Branding Masterclasses Singapore" className='w-full' />
                   <img src="/svg/ecs_top.svg" alt="Masterclass Intro Decor" title="Masterclass Intro Decor" className='absolute top-0 -translate-y-1/2' />
                   <img src="/svg/ecs_bottom.svg" alt="Masterclass Intro Decor" title="Masterclass Intro Decor" className='absolute bottom-0 translate-y-1/2' />
                   <img src="/svg/ecs_left.svg" alt="Masterclass Intro Decor" title="Masterclass Intro Decor" className='absolute left-0 -translate-y-1/2 -translate-x-1/3' />
