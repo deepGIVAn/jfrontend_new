@@ -16,7 +16,13 @@ import { Toaster } from "sonner";
 import "./tailwind.css";
 
 export const links = () => [
+	{ rel: "icon", href: "/favicon.ico", sizes: "any" },
 	{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
+	{ rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+	{ rel: "icon", type: "image/png", sizes: "16x16", href: "/favicon-16x16.png" },
+	{ rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32x32.png" },
+	{ rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+	{ rel: "manifest", href: "/site.webmanifest" },
 	{ rel: "preconnect", href: "https://fonts.googleapis.com" },
 	{
 		rel: "preconnect",
@@ -61,6 +67,7 @@ export function Layout({ children }) {
 			<head>
 				<meta charSet="utf-8" />
 				<meta name="viewport" content="width=device-width, initial-scale=1" />
+				<meta name="apple-mobile-web-app-title" content="Dr. Jerome Joseph" />
 				<meta name="google-site-verification" content="Ztn6sEYpVVBbLDzrSbEXBnnetAWnxL2HFsM-tZahVRM" />
 				
 				{/* Google Tag Manager */}
