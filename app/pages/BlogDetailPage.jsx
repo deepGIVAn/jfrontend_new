@@ -271,7 +271,7 @@ export default function BlogDetailPage({blog, blogs}) {
 			<p className="text-[11px] font-semibold uppercase text-gray-700 bg-[#EEF4FC] px-5 py-3 border-b border-[#D6E4F7]">
 				On this page
 			</p>
-			<ul className="space-y-[3px] p-2">
+			<ul className="space-y-[6px] p-2">
 				{tableOfContents.map((item) => {
 					const isActive = activeHeadingId === item.id;
 					return (
@@ -279,9 +279,9 @@ export default function BlogDetailPage({blog, blogs}) {
 							<a
 								href={`#${item.id}`}
 								onClick={(event) => scrollToHeading(event, item.id)}
-								className={`block text-[13px] leading-snug rounded-md px-2 py-1 transition-colors border-l-2 ${
+								className={`block text-[12px] rounded-md px-2 py-1 transition-colors border-l-2 ${
 									isActive
-										? "text-[#1E5AAD] font-medium bg-[#EEF4FC] border-[#71A3EE]"
+										? "text-[#1E5AAD] bg-[#EEF4FC] border-[#71A3EE]"
 										: "text-gray-700 hover:text-gray-900 border-transparent hover:bg-gray-50"
 								}`}
 							>
@@ -369,8 +369,8 @@ export default function BlogDetailPage({blog, blogs}) {
 				<div className="relative z-[5] max-w-5xl mx-auto pt-8 md:pt-0 px-4 md:px-8">
 					{tableOfContents.length > 0 && (
 						/* Desktop only: TOC in left gutter — hidden on mobile & tablet */
-						<aside className="hidden 2xl:block absolute inset-y-0 right-full mr-8 w-[min(300px,max(0px,calc((min(100vw,100rem)-64rem)/2-2rem)))] pointer-events-none">
-							<div className="sticky top-28 pointer-events-auto">
+						<aside className="hidden lg:block absolute inset-y-0 right-full mr-8 mb-12 w-[min(300px,max(0px,calc((min(100vw,100rem)-64rem)/2-2rem)))] pointer-events-none">
+							<div className="sticky top-32 pointer-events-auto">
 								<TocNav />
 							</div>
 						</aside>
