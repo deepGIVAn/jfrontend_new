@@ -3,10 +3,18 @@ import BlogDetailPage from "../pages/BlogDetailPage";
 import { useLoaderData } from "@remix-run/react";
 import StructuredDataScripts from "../components/common/StructuredDataScripts";
 
+const truncate = (value, max) => {
+	const text = (value || "").replace(/\s+/g, " ").trim();
+	if (text.length <= max) return text;
+	return `${text.slice(0, max - 1).trimEnd()}…`;
+};
+
 export const meta = ({ data }) => {
 	const blog = data?.blog;
-	const title = blog?.metatitle || blog?.title || "Blogs | Insights from Dr. Jerome Joseph on Branding & Success";
-	const description = blog?.metadescription || "Explore blogs by Dr. Jerome Joseph. Learn expert tips on branding, leadership, and business growth from Singapore's top keynote speaker.";
+	const rawTitle = blog?.metatitle || blog?.title || "Blogs | Insights from Dr. Jerome Joseph on Branding & Success";
+	const rawDescription = blog?.metadescription || "Explore blogs by Dr. Jerome Joseph. Learn expert tips on branding, leadership, and business growth from Singapore's top keynote speaker.";
+	const title = truncate(rawTitle, 60);
+	const description = truncate(rawDescription, 160);
 	const ogImage = blog?.imageUrl 
 		? (blog.imageUrl.startsWith('http') ? blog.imageUrl : `https://jeromejoseph.com${blog.imageUrl}`) 
 		: "https://jeromejoseph.com/images/og-image.png";
@@ -15,6 +23,7 @@ export const meta = ({ data }) => {
 	return [
 		{ title },
 		{ name: "description", content: description },
+		{ tagName: "link", rel: "canonical", href: canonical },
 		{ property: "og:title", content: title },
 		{ property: "og:description", content: description },
 		{ property: "og:image", content: ogImage },
@@ -69,21 +78,22 @@ export async function loader({ params }) {
 export default function BlogDetail() {
 	const { blog, blogs } = useLoaderData();
 
+	const fullImageUrl = blog?.imageUrl
+		? (blog.imageUrl.startsWith("http") ? blog.imageUrl : `https://jeromejoseph.com${blog.imageUrl}`)
+		: undefined;
+
 	// Clean up legacy WordPress paths or build fallback in articleSchema dynamically
 	let cleanArticleSchema = blog?.articleSchema;
 	if (cleanArticleSchema && typeof cleanArticleSchema === "string" && cleanArticleSchema.trim()) {
 		try {
 			const parsed = JSON.parse(cleanArticleSchema.trim());
 			if (parsed && typeof parsed === "object") {
-				if (blog.imageUrl) {
-					parsed.image = blog.imageUrl.startsWith("http") ? blog.imageUrl : `https://jeromejoseph.com${blog.imageUrl}`;
-				}
-				if (blog.createdAt) {
-					parsed.datePublished = blog.createdAt;
-				}
-				if (blog.updatedAt) {
-					parsed.dateModified = blog.updatedAt;
-				}
+				parsed["@context"] = parsed["@context"] || "https://schema.org";
+				parsed["@type"] = parsed["@type"] || "Article";
+				parsed.headline = blog?.title || parsed.headline;
+				if (fullImageUrl) parsed.image = fullImageUrl;
+				if (blog.createdAt) parsed.datePublished = blog.createdAt;
+				if (blog.updatedAt) parsed.dateModified = blog.updatedAt;
 				parsed.author = {
 					"@type": "Person",
 					"name": "Dr. Jerome Joseph"
@@ -91,9 +101,8 @@ export default function BlogDetail() {
 				cleanArticleSchema = JSON.stringify(parsed);
 			}
 		} catch (e) {
-			if (blog.imageUrl) {
-				const fullImgUrl = blog.imageUrl.startsWith("http") ? blog.imageUrl : `https://jeromejoseph.com${blog.imageUrl}`;
-				cleanArticleSchema = cleanArticleSchema.replace(/https:\/\/jeromejoseph\.com\/wp-content\/uploads\/[^\"]+/g, fullImgUrl);
+			if (fullImageUrl) {
+				cleanArticleSchema = cleanArticleSchema.replace(/https:\/\/jeromejoseph\.com\/wp-content\/uploads\/[^\"]+/g, fullImageUrl);
 			}
 		}
 	} else {
@@ -101,7 +110,7 @@ export default function BlogDetail() {
 			"@context": "https://schema.org",
 			"@type": "Article",
 			"headline": blog?.title,
-			"image": blog?.imageUrl ? (blog.imageUrl.startsWith("http") ? blog.imageUrl : `https://jeromejoseph.com${blog.imageUrl}`) : undefined,
+			"image": fullImageUrl,
 			"datePublished": blog?.createdAt,
 			"dateModified": blog?.updatedAt || blog?.createdAt,
 			"author": {
