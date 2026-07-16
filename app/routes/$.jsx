@@ -3,6 +3,7 @@ import NotFoundPage from "../pages/NotFoundPage";
 import { API_URL } from "../env";
 import TemplatePageOne from "../pages/TemplatePageOne";
 import StructuredDataScripts from "../components/common/StructuredDataScripts";
+import { loadRedirects } from "../utils/redirects";
 
 export async function loader({ request }) {
 	const url = new URL(request.url);
@@ -20,23 +21,7 @@ export async function loader({ request }) {
 	}
 
 	const cleanPath = normalizedPathname.toLowerCase().replace(/\/$/, '');
-	const redirects = {
-		'/index.php': '/',
-		'/about-jerome': '/about',
-		'/coaching': '/personal-brand-coaching',
-		'/motivational-speaker-malaysia': '/best-keynote-speaker-in-malaysia',
-		'/keynote-speakers-in-indonesia': '/ai-keynote-speaker-indonesia',
-		'/workshops': '/strategic-advisory',
-		'/how-ai-is-shaping-leadership-development-in-corporate-training': '/ai-training-for-corporates-singapore',
-		'/how-to-choose-the-best-keynote-speaker-that-fits-your-needs':'/how-to-choose-the-right-keynote-speaker',
-		'/how-ai-is-changing-the-world-of-branding': '/blog/how-ai-is-changing-the-world-of-branding',
-		'/blog/personal-branding-coaching-for-entrepreneurs': '/blog/what-is-included-in-personal-branding-coaching',
-		'/personal-branding-marketing-strategies-for-personal-development': '/blog/personal-branding-marketing-strategy',
-		'/motivational-speaker-singapore': '/sales-motivation-speaker-for-corporates',
-		'/the-future-of-keynote-speaking-in-asia-trends-and-insights': '/blog/the-future-of-keynote-speaking-in-asia-trends-and-insights',
-		'/keynote-speaker-guest-speaker-difference': '/blog/keynote-speaker-guest-speaker-difference',
-		'/personal-branding-quotes-captions': '/blog/personal-branding-quotes-captions',
-	};
+	const redirects = await loadRedirects();
 
 	if (redirects[cleanPath] !== undefined) {
 		return new Response(null, {
