@@ -17,7 +17,7 @@ import "./tailwind.css";
 
 export const links = () => [
 	{ rel: "icon", href: "/favicon.ico", sizes: "any" },
-	{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
+	{ rel: "icon", type: "image/x-icon", href: "/favicon.ico", sizes: "48x48" },
 	{ rel: "shortcut icon", href: "/favicon.ico" },
 	{ rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
 	{ rel: "icon", type: "image/png", sizes: "16x16", href: "/favicon-16x16.png" },
