@@ -369,7 +369,7 @@ export default function BlogDetailPage({blog, blogs}) {
 				<div className="relative z-[5] max-w-5xl mx-auto pt-8 md:pt-0 px-4 md:px-8">
 					{tableOfContents.length > 0 && (
 						/* Desktop only: TOC in left gutter — hidden on mobile & tablet */
-						<aside className="hidden lg:block absolute inset-y-0 right-full mr-8 mb-12 w-[min(300px,max(0px,calc((min(100vw,100rem)-64rem)/2-2rem)))] pointer-events-none">
+						<aside className="hidden xl:block absolute inset-y-0 right-full mr-8 mb-12 w-[min(300px,max(0px,calc((min(100vw,100rem)-64rem)/2-2rem)))] pointer-events-none">
 							<div className="sticky top-32 pointer-events-auto">
 								<TocNav />
 							</div>
