@@ -5,7 +5,7 @@ import { generatePersonSchema, generateLocalBusinessSchema } from "../utils/sche
 
 export const meta = () => {
   const title = "Dr. Jerome Joseph - Global Keynote Speaker in Singapore";
-  const description = "Dr. Jerome Joseph is a known corporate trainer and a professional global keynote speaker in Singapore, who has helped Brands to deliver outstanding performance.";
+  const description = "Dr. Jerome Joseph is a global keynote speaker, corporate trainer and brand strategist in Singapore, delivering keynotes, workshops, coaching and advisory worldwide.";
   return [
     { title },
     { name: "description", content: description },
