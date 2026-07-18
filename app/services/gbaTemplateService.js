@@ -1,11 +1,11 @@
 import httpservice from "../utils/httpservice";
 
 export function useGbaTemplateService() {
-	const createPage = async ({ data, user, pageId }) => {
+	const createPage = async ({ data, user, pageId, templateType }) => {
 		try {
 			const url = pageId
-				? `/blogs/edit-gba-page/${pageId}`
-				: `/blogs/create-gba-page`;
+				? (templateType === "TemplateTwo" ? `/blogs/edit-gba-page-two/${pageId}` : `/blogs/edit-gba-page/${pageId}`)
+				: (templateType === "TemplateTwo" ? `/blogs/create-gba-page-two` : `/blogs/create-gba-page`);
 			const res = await httpservice.post(url, data, {
 				headers: {
 					"Content-Type": "multipart/form-data",

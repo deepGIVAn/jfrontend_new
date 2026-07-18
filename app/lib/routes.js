@@ -43,4 +43,5 @@ export const Routespath = {
 	adminAddTemplate: "/admin/templates-add-page",
 	adminGBATemplates: "/admin/gba-templates",
 	adminGBAAddTemplate: "/admin/gba-templates-add-page",
+	adminGBATemplatesTwoAddTemplate: "/admin/gba-templates-two-add-page",
 }

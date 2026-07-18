@@ -69,8 +69,11 @@ export default function AdminGBATemplatesPage() {
 	const handleDeleteConfirm = async () => {
 		if (!templateToDelete) return;
 		try {
+			const endpoint = templateToDelete.templateType === "TemplateTwo"
+				? `/blogs/delete-gba-page-two/${templateToDelete._id}`
+				: `/blogs/delete-gba-page/${templateToDelete._id}`;
 			const response = await service.delete(
-				`/blogs/delete-gba-page/${templateToDelete._id}`,
+				endpoint,
 				{ headers: authHeaders }
 			);
 			const data = response.data;
@@ -97,8 +100,11 @@ export default function AdminGBATemplatesPage() {
 	const handleDuplicate = async (template) => {
 		setDuplicatingId(template._id);
 		try {
+			const endpoint = template.templateType === "TemplateTwo"
+				? `/blogs/duplicate-gba-page-two/${template._id}`
+				: `/blogs/duplicate-gba-page/${template._id}`;
 			const response = await service.get(
-				`/blogs/duplicate-gba-page/${template._id}`,
+				endpoint,
 				{ headers: authHeaders }
 			);
 			const data = response.data;
@@ -163,7 +169,14 @@ export default function AdminGBATemplatesPage() {
 						prefetch="intent"
 						className="flex items-center gap-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm"
 					>
-						<IconPlus size={18} /> Add Page
+						<IconPlus size={18} /> Add Template 1 Page
+					</Link>
+					<Link
+						to={Routespath.adminGBATemplatesTwoAddTemplate}
+						prefetch="intent"
+						className="flex items-center gap-1 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors text-sm"
+					>
+						<IconPlus size={18} /> Add Template 2 Page
 					</Link>
 				</div>
 			</div>
@@ -214,7 +227,9 @@ export default function AdminGBATemplatesPage() {
 											<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{formatDate(template.createdAt)}</td>
 											<td className="px-6 py-4 whitespace-nowrap flex gap-2">
 												<Link
-													to={`/admin/gba-templates-edit/${template?._id}`}
+													to={template.templateType === "TemplateTwo"
+														? `/admin/gba-templates-two-edit/${template?._id}`
+														: `/admin/gba-templates-edit/${template?._id}`}
 													prefetch="intent"
 													className="inline-flex items-center gap-1 px-3 py-1 rounded-md bg-yellow-50 text-yellow-700 hover:bg-yellow-100 transition-colors text-sm"
 												>
