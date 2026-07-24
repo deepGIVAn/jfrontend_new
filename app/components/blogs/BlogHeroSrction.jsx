@@ -12,11 +12,10 @@ export default function BlogHeroSrction({blogs}) {
 				<div className="flex justify-center items-center min-h-screen w-full flex-col">
 					<div className="flex flex-row justify-start w-full mt-28">
 						<div className="flex flex-col gap-[16px] md:gap-8 mb-12 lg:mb-0">
-							<h1 className="uppercase heading-class sf-inter-heading text-3xl md:text-5xl font-bold leading-none md:leading-[56px]"
+							<h1 className="uppercase heading-class sf-inter-heading text-2xl md:text-3xl 2xl:text-4xl font-bold leading-none md:leading-[42px] max-w-3xl"
 								style={headingShadowSecondStyle}
 							>
-								Inspiration at your <br/>
-								fingertips
+								Insights on AI, Branding, Sales, Culture and Business Transformation
 							</h1>
 						</div>
 					</div>

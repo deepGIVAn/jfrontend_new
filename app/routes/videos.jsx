@@ -1,7 +1,7 @@
 import VlogPage from "../pages/VlogPage";
 
 export const meta = () => {
-  const title = "Dr. Jerome Joseph Videos - Keynote Talks, Branding & Leadership Insights";
+  const title = "AI Keynote Videos & Branding Talks | Dr. Jerome Joseph";
   const description = "Watch keynote talks, brand insights, and leadership videos by Dr. Jerome Joseph to learn branding, sales, and influence strategies.";
   return [
     { title },

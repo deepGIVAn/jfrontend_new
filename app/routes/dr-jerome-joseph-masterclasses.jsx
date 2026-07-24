@@ -10,7 +10,7 @@ export const meta = () => {
 }
 
 export async function loader() {
-	return redirect("/masterclasses", { status: 301 });
+	return redirect("/corporate-training", { status: 301 });
 }
 
 export default function Masterclasses() {

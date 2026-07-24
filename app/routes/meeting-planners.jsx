@@ -5,7 +5,7 @@ import Meetingpage from "../pages/Meetingpage";
 
 export const meta = () => {
   return [
-    { title: "Dr. Jerome Joseph - Digital Brand Speakers Singapore" },
+    { title: "Meeting Planner & Speaker Resources | Dr. Jerome Joseph" },
     { name: "description", content: "Let Dr. Jerome Joseph, one of the best digital brand speakers in Singapore, help you tailor both personal and corporate programme for your branding solutions." },
   ];
 };

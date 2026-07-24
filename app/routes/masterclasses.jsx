@@ -1,24 +1,15 @@
-// import React from 'react'
-
+import { redirect } from "@remix-run/node";
 import Masterclasspage from "../pages/Masterclasspage";
 
 export const meta = () => {
-  const title = "Masterclass by Dr. Jerome Joseph | Branding & Leadership Coach";
-  const description = "Join Dr. Jerome Joseph’s masterclass to learn leadership, branding, and business growth strategies from Singapore’s top keynote speaker.";
   return [
-    { title },
-    { name: "description", content: description },
-    { name: "keywords", content: "Digital marketing masterclass, Business growth masterclass, Social media masterclass, SEO masterclass" },
-    { property: "og:title", content: title },
-    { property: "og:description", content: description },
-    { property: "og:image", content: "https://jeromejoseph.com/images/og-image.png" },
-    { property: "og:url", content: "https://jeromejoseph.com/masterclasses" },
-    { property: "og:type", content: "website" },
-    { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:title", content: title },
-    { name: "twitter:description", content: description },
-    { name: "twitter:image", content: "https://jeromejoseph.com/images/og-image.png" },
+    { title: "Corporate Training in AI & Branding | Dr. Jerome Joseph" },
+    { name: "description", content: "Corporate Training in AI, Branding, Sales and Culture Transformation by Dr. Jerome Joseph." },
   ];
+};
+
+export async function loader() {
+  return redirect("/corporate-training", { status: 301 });
 }
 
 export default function Masterclasses() {
@@ -26,5 +17,5 @@ export default function Masterclasses() {
     <>
       <Masterclasspage />
     </>
-  )
+  );
 }

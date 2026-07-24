@@ -4,7 +4,7 @@ import { API_URL } from "../env";
 import { generateLocalBusinessSchema } from "../utils/schema";
 
 export const meta = () => {
-	const title = "Dr. Jerome Joseph - Contact Us - Best Keynote Speakers";
+	const title = "Book Dr. Jerome Joseph | Keynotes, AI Training & Advisory";
 	const description = "Book Dr. Jerome Joseph as one of the best keynote Speakers and Motivational Speakers about branding. Contact us at jerome@jeromejoseph.com or +65 9271 6973.";
 	return [
 		{ title },

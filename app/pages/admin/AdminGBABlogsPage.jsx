@@ -223,7 +223,17 @@ export default function AdminGBABlogsPage() {
                 {blogs.length > 0 ? (
                   blogs.map((blog, idx) => (
                     <tr key={blog._id || idx} className="hover:bg-gray-50 transition-colors">
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 max-w-xs truncate">{blog.title}</td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 max-w-xs truncate">
+                        <a
+                          href={`/blog/${blog.blog_slug || blog.slug}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-blue-600 hover:text-blue-800 hover:underline"
+                          title={blog.title}
+                        >
+                          {blog.title}
+                        </a>
+                      </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700 max-w-xs truncate">{blog.description}</td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700 max-w-xs truncate">{
                         categories.find(c => c.value === blog.category)?.name || blog.category || 'N/A'

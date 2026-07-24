@@ -2,7 +2,7 @@
 import BookPage from "../pages/BookPage";
 
 export const meta = () => {
-  const title = "Books by Dr. Jerome Joseph | Branding & Leadership Insights";
+  const title = "AI, Branding & Personal Branding Books | Dr. Jerome Joseph";
   const description = "Discover books by Dr. Jerome Joseph covering branding, leadership, and success strategies. Learn from Singapore’s top keynote speaker today.";
   return [
     { title },

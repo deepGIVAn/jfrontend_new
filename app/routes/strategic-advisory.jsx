@@ -3,7 +3,7 @@ import { API_URL } from "../env";
 import Strategicadvisory from "../pages/Strategicadvisory";
 
 export const meta = () => {
-  const title = "Strategic Advisory Services | Dr. Jerome Joseph Expertise";
+  const title = "Brand & AI Strategic Advisor | Dr. Jerome Joseph";
   const description = "Unlock growth with Dr. Jerome Joseph’s strategic advisory services. Get expert guidance in branding, leadership, and business strategy today.";
   return [
     { title },

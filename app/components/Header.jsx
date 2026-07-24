@@ -685,8 +685,8 @@ const expertiseItems = [
   },
   {
     title:"Masterclasses",
-    icon: <img src="/svg/masterclass.svg" alt="Dr. Jerome Joseph Masterclasses" title="Dr. Jerome Joseph Masterclasses" className="w-10 h-10" />,
-    link:Routespath.masterclasses
+    icon: <img src="/svg/masterclass.svg" alt="Dr. Jerome Joseph Corporate Training" title="Dr. Jerome Joseph Corporate Training" className="w-10 h-10" />,
+    link:Routespath.corporateTraining
   },
   {
     title:"Personal brand coaching",

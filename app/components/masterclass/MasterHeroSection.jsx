@@ -22,8 +22,8 @@ const MasterHeroSection = () => {
 		<div className="relative !z-30 max-w-6xl 2xl:max-w-[1440px] m-auto text-white h-screen">
 			<div className="flex justify-between items-end md:items-center h-screen px-4 xl:px-0">
 					<div className="flex flex-col gap-[16px] md:gap-8 mb-12 md:mb-0">
-						<h1 className="uppercase heading-class sf-inter-heading text-3xl md:text-5xl font-bold md:leading-[56px]" style={headingShadowSecondStyle}>
-							MASTERCLASSES
+						<h1 className="uppercase heading-class sf-inter-heading text-2xl md:text-3xl 2xl:text-4xl font-bold md:leading-[42px] max-w-2xl" style={headingShadowSecondStyle}>
+							Corporate Training in AI, Branding, Sales and Culture Transformation
 						</h1>
 						<div className="text-sm md:text-xl text-white/60 font-normal max-w-[60rem]">
 							Inspiring, Engaging, and Transformative - Insights to Shape Your Brand&apos;s Future

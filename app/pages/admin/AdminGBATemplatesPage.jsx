@@ -221,7 +221,17 @@ export default function AdminGBATemplatesPage() {
 								{templates.length > 0 ? (
 									templates.map((template, idx) => (
 										<tr key={template._id || idx} className="hover:bg-gray-50 transition-colors">
-											<td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 max-w-xs truncate">{template.title}</td>
+											<td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 max-w-xs truncate">
+												<a
+													href={`/${template.slug}`}
+													target="_blank"
+													rel="noopener noreferrer"
+													className="text-blue-600 hover:text-blue-800 hover:underline"
+													title={template.title}
+												>
+													{template.title}
+												</a>
+											</td>
 											<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-600 max-w-[150px] truncate">{template.slug || "N/A"}</td>
 											<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700 max-w-xs truncate">{getTemplatePreview(template)}</td>
 											<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{formatDate(template.createdAt)}</td>

@@ -2,7 +2,7 @@ import Aboutpage from "../pages/Aboutpage";
 import { generatePersonSchema } from "../utils/schema";
 
 export const meta = () => {
-  const title = "About Best Keynote Speaker Singapore  | Dr. Jerome Joseph";
+  const title = "About Dr. Jerome Joseph | AI Speaker & Brand Thought Leader";
   const description = "Discover Dr. Jerome Joseph – Singapore's top keynote speaker specializing in branding, leadership, and business growth. Learn more about him today.";
   return [
     { title },

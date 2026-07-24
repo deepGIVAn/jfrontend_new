@@ -3,7 +3,7 @@ import CourseListingPage from "../pages/CourseListingPage";
 import { getSession } from "../sessions.server";
 
 export const meta = () => {
-  const title = "Online Academy by Dr. Jerome Joseph | Learn Leadership & Branding";
+  const title = "Online AI, Branding & Sales Courses | Dr. Jerome Joseph";
   const description = "Join Dr. Jerome Joseph’s online academy to master leadership, branding, and business skills with expert guidance from Singapore’s top speaker.";
   return [
     { title },

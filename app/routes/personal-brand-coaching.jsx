@@ -4,7 +4,7 @@ import Personalbrandcoaching from "../pages/Personalbrandcoaching";
 import { API_URL } from "../env";
 
 export const meta = () => {
-  const title = "Personal Branding Coaching | Dr. Jerome Joseph Academy";
+  const title = "Personal Branding Coach Singapore | Dr. Jerome Joseph";
   const description = "Transform your brand with Dr. Jerome Joseph’s personal branding coaching. Learn expert strategies to grow your personal and business identity.";
   return [
     { title },

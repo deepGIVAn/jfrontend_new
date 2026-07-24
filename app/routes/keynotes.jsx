@@ -1,7 +1,7 @@
 import Keynotespage from "../pages/Keynotespage";
 
 export const meta = () => {
-  const title = "Global Keynote Speaker | Dr. Jerome Joseph";
+  const title = "Global Keynote Speaker on AI & Branding | Dr. Jerome Joseph";
   const description = "Book Dr. Jerome Joseph, a top global keynote speaker in Singapore. Expert in branding, leadership, and business success to inspire your next event.";
   return [
     { title },

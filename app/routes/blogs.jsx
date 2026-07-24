@@ -3,7 +3,7 @@ import BlogPage from "../pages/BlogPage";
 import { API_URL } from "../env";
 
 export const meta = () => {
-	const title = "Blogs | Insights from Dr. Jerome Joseph on Branding & Success";
+	const title = "AI, Branding, Sales & Culture Insights | Dr. Jerome Joseph";
 	const description = "Explore blogs by Dr. Jerome Joseph. Learn expert tips on branding, leadership, and business growth from Singapore’s top keynote speaker.";
 	return [
 		{ title },

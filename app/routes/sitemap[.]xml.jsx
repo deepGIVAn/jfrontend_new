@@ -45,7 +45,7 @@ export async function loader() {
   <url><loc>https://jeromejoseph.com/about</loc></url>
   <url><loc>https://jeromejoseph.com/ai</loc></url>
   <url><loc>https://jeromejoseph.com/keynotes</loc></url>
-  <url><loc>https://jeromejoseph.com/masterclasses</loc></url>
+  <url><loc>https://jeromejoseph.com/corporate-training</loc></url>
   <url><loc>https://jeromejoseph.com/personal-brand-coaching</loc></url>
   <url><loc>https://jeromejoseph.com/strategic-advisory</loc></url>
   <url><loc>https://jeromejoseph.com/online-academy</loc></url>

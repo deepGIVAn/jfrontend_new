@@ -18,7 +18,7 @@ export default function Herosection() {
 		const nextVdRef = useRef(null);
 		const popupVideoRef = useRef(null);
 		const headings = [
-			"SHAPING ICONIC BRANDS.",
+			"Dr. Jerome Joseph - Global AI Keynote Speaker, Brand Thought Leader and Strategic Advisor",
 			"CREATING LASTING IMPACT.",
 			"TRANSFORMING BUSINESSES."
 		];
@@ -256,7 +256,7 @@ export default function Herosection() {
 												scale: 0.9,
 												filter: "blur(10px)"
 											}}
-											className="uppercase heading-class sf-inter-heading text-start xl:text-center text-3xl md:text-5xl 2xl:text-6xl font-bold relative"
+											className="uppercase heading-class sf-inter-heading text-start xl:text-left text-2xl md:text-3xl 2xl:text-4xl font-bold relative"
 										>
 											{headings[currentHeading]}
 											<motion.div
