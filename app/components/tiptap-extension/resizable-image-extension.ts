@@ -20,6 +20,9 @@ declare module '@tiptap/core' {
         title?: string
         width?: number | string
         height?: number | string
+        href?: string
+        target?: string
+        rel?: string
       }) => ReturnType
     }
   }
@@ -101,11 +104,38 @@ export const ResizableImage = Node.create<ResizableImageOptions>({
           }
         },
       },
+      href: {
+        default: null,
+        parseHTML: element => element.getAttribute('href') || element.closest('a')?.getAttribute('href') || null,
+      },
+      target: {
+        default: null,
+        parseHTML: element => element.getAttribute('target') || element.closest('a')?.getAttribute('target') || null,
+      },
+      rel: {
+        default: null,
+        parseHTML: element => element.getAttribute('rel') || element.closest('a')?.getAttribute('rel') || null,
+      },
     }
   },
 
   parseHTML() {
     return [
+      {
+        tag: 'a[href] img',
+        getAttrs: dom => {
+          const img = dom as HTMLImageElement
+          const a = img.closest('a')
+          return {
+            src: img.getAttribute('src'),
+            alt: img.getAttribute('alt'),
+            title: img.getAttribute('title'),
+            href: a?.getAttribute('href') || null,
+            target: a?.getAttribute('target') || null,
+            rel: a?.getAttribute('rel') || null,
+          }
+        },
+      },
       {
         tag: this.options.allowBase64
           ? 'img[src]'
@@ -115,7 +145,21 @@ export const ResizableImage = Node.create<ResizableImageOptions>({
   },
 
   renderHTML({ HTMLAttributes }) {
-    return ['img', mergeAttributes(this.options.HTMLAttributes, HTMLAttributes)]
+    const { href, target, rel, ...imgAttributes } = HTMLAttributes
+
+    if (href) {
+      return [
+        'a',
+        {
+          href,
+          target: target || '_blank',
+          rel: rel || 'noopener noreferrer',
+        },
+        ['img', mergeAttributes(this.options.HTMLAttributes, imgAttributes)],
+      ]
+    }
+
+    return ['img', mergeAttributes(this.options.HTMLAttributes, imgAttributes)]
   },
 
   addNodeView() {
