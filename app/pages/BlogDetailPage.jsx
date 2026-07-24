@@ -317,7 +317,7 @@ export default function BlogDetailPage({blog, blogs}) {
 									whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
 									transition={{ duration: 0.8, ease: "easeOut" }}
 									viewport={{ once: true, amount: 0.2 }}
-									className="text-[30px] md:text-[40px] font-bold uppercase heading-class leading-[1.2]"
+									className="text-[24px] md:text-[40px] font-bold uppercase heading-class leading-[1.2]"
 									dangerouslySetInnerHTML={{ __html: blog.title }}
 								/>
 								<div className="flex flex-col gap-1 mt-4 text-white/70 text-[15px] leading-[1.5] font-normal tracking-wide">

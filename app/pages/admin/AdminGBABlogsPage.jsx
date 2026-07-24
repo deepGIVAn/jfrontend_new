@@ -225,7 +225,7 @@ export default function AdminGBABlogsPage() {
                     <tr key={blog._id || idx} className="hover:bg-gray-50 transition-colors">
                       <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 max-w-xs truncate">
                         <a
-                          href={`/blog/${blog.blog_slug || blog.slug}`}
+                          href={`https://theglobalbrandacademy.com/blog/${blog.blog_slug || blog.slug}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-blue-600 hover:text-blue-800 hover:underline"
