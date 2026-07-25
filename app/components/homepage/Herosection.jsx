@@ -83,7 +83,7 @@ export default function Herosection() {
 
 		const getVideoSrc = (index) => `/videos/reel_new_${index}.webm`;
 		// const hero_img = getCldImage('images/1a_obl8fe', 3000);
-		const hero_img = "/images/1a_obl8fe.avif";
+		// const hero_img = "/images/1a_obl8fe.avif";
 
 		// Add useEffect to handle video transitions
 		useEffect(() => {
@@ -218,7 +218,7 @@ export default function Herosection() {
 									src="/images/1a_obl8fe.jpg"
 									alt="Dr. Jerome Joseph - AI Keynote Speaker Singapore"
 									title="Dr. Jerome Joseph - AI Keynote Speaker Singapore"
-									className="w-full h-full object-cover"
+									className="w-full h-full object-cover object-[center_75%] md:object-center"
 								/>
 							</picture>
 						</motion.div>
