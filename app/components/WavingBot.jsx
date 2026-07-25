@@ -43,7 +43,7 @@ const WavingBot = ({ onNavigate }) => {
 
   return (
     <motion.div
-      className="fixed top-[26vh] md:top-36 left-0 z-50 flex flex-col items-start border-[0.5px] bg-dark-100/40 border-white/10 backdrop-blur-[44px] rounded-r-xl shadow-lg p-4 gap-2 border-l-0"
+      className="fixed top-[46vh] md:top-36 left-0 z-50 flex flex-col items-start border-[0.5px] bg-dark-100/40 border-white/10 backdrop-blur-[44px] rounded-r-xl shadow-lg p-4 gap-2 border-l-0"
       style={{ minWidth: 260 }}
       initial={{ x: "-100%", opacity: 0 }}
       animate={{ x: isVisible ? 0 : "-100%", opacity: isVisible ? 1 : 0 }}

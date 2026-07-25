@@ -213,12 +213,13 @@ export default function Herosection() {
 							className="absolute inset-0 w-full h-full z-0"
 						>
 							<picture>
-								<source srcSet="/images/1a_obl8fe.avif" type="image/avif" />
+								<source media="(max-width: 767px)" srcSet="/images/1a_obl8fe_mobile.jpg" type="image/jpeg" />
+								<source media="(min-width: 768px)" srcSet="/images/1a_obl8fe.jpg" type="image/jpeg" />
 								<img
 									src="/images/1a_obl8fe.jpg"
 									alt="Dr. Jerome Joseph - AI Keynote Speaker Singapore"
 									title="Dr. Jerome Joseph - AI Keynote Speaker Singapore"
-									className="w-full h-full object-cover object-[center_75%] md:object-center"
+									className="w-full h-full object-cover object-center"
 								/>
 							</picture>
 						</motion.div>
