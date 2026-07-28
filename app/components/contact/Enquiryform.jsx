@@ -351,12 +351,12 @@ const Enquiryform = () => {
                 </div>
             </div>
             <div className="max-w-lg ms-auto">
-                <div id="contact-form" className="ms-auto w-fit p-0.5 pb-0 rounded-2xl bg-gradient-to-t from-[rgba(55,58,77,0.12)] to-[#86B6FF]/30">
-                    <div className="rounded-2xl p-8 md:p-10 bg-dark-100 bg-gradient-to-t from-[rgba(55,58,77,0.6)] to-dark-100">
-                        <div className="text-center text-lg md:text-2xl font-semibold sf-inter-heading mb-3">
+                <div id="contact-form" className="ms-auto w-fit p-[1px] rounded-2xl border border-[#0A0B11]">
+                    <div className="rounded-2xl p-8 md:p-10 bg-white text-gray-900">
+                        <div className="text-center text-lg md:text-2xl font-semibold sf-inter-heading mb-3 text-gray-900">
                             We&apos;d Love to Hear From You!
                         </div>
-                        <div className="text-sm md:text-[16px] text-center text-white/60 mb-6">
+                        <div className="text-sm md:text-[16px] text-center text-gray-600 mb-6">
                             Please fill out the form below, and we&apos;ll get back to you promptly.
                         </div>
 
@@ -378,12 +378,20 @@ const Enquiryform = () => {
                                 <input
                                     type="text"
                                     id="fullName"
-                                    className={clsx(inputFloatingClasses, errors.fullName && "border-red-500")}
+                                    className={clsx(
+                                        "outline-0 peer py-4 px-0 block w-full bg-transparent border-t-transparent border-b-[1.5px] border-x-transparent border-gray-300 text-gray-900 text-sm placeholder:text-transparent focus:border-b-[#0A0B11] focus:ring-0 focus:pt-6 focus:pb-2 [&:not(:placeholder-shown)]:pt-6 [&:not(:placeholder-shown)]:pb-2",
+                                        errors.fullName && "border-red-500"
+                                    )}
                                     placeholder="Full Name"
                                     value={formData.fullName}
                                     onChange={handleChange}
                                 />
-                                <label htmlFor="fullName" className={clsx(labelFloatingClasses)}>Full Name</label>
+                                <label
+                                    htmlFor="fullName"
+                                    className="absolute top-0 start-0 py-4 px-0 h-full text-sm truncate pointer-events-none transition ease-in duration-150 border border-transparent origin-[0_0] text-gray-500 peer-focus:scale-[80%] peer-focus:translate-x-0 peer-focus:-translate-y-2 peer-focus:text-gray-700 peer-[:not(:placeholder-shown)]:scale-[80%] peer-[:not(:placeholder-shown)]:translate-x-0 peer-[:not(:placeholder-shown)]:-translate-y-2 peer-[:not(:placeholder-shown)]:text-gray-700"
+                                >
+                                    Full Name
+                                </label>
                                 {errors.fullName && <p className="text-red-500 text-xs mt-1">{errors.fullName}</p>}
                             </div>
 
@@ -391,23 +399,34 @@ const Enquiryform = () => {
                                 <input
                                     type="email"
                                     id="email"
-                                    className={clsx(inputFloatingClasses, errors.email && "border-red-500")}
+                                    className={clsx(
+                                        "outline-0 peer py-4 px-0 block w-full bg-transparent border-t-transparent border-b-[1.5px] border-x-transparent border-gray-300 text-gray-900 text-sm placeholder:text-transparent focus:border-b-[#0A0B11] focus:ring-0 focus:pt-6 focus:pb-2 [&:not(:placeholder-shown)]:pt-6 [&:not(:placeholder-shown)]:pb-2",
+                                        errors.email && "border-red-500"
+                                    )}
                                     placeholder="Email address"
                                     value={formData.email}
                                     onChange={handleChange}
                                 />
-                                <label htmlFor="email" className={clsx(labelFloatingClasses)}>Email address</label>
+                                <label
+                                    htmlFor="email"
+                                    className="absolute top-0 start-0 py-4 px-0 h-full text-sm truncate pointer-events-none transition ease-in duration-150 border border-transparent origin-[0_0] text-gray-500 peer-focus:scale-[80%] peer-focus:translate-x-0 peer-focus:-translate-y-2 peer-focus:text-gray-700 peer-[:not(:placeholder-shown)]:scale-[80%] peer-[:not(:placeholder-shown)]:translate-x-0 peer-[:not(:placeholder-shown)]:-translate-y-2 peer-[:not(:placeholder-shown)]:text-gray-700"
+                                >
+                                    Email address
+                                </label>
                                 {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
                             </div>
 
-                            <div className="relative mb-4">
+                            <div className="relative mb-4 border-b-[1.5px] border-gray-300 focus-within:border-b-[#0A0B11] pt-1">
                                 <PhoneInput
                                     defaultCountry="SG"
                                     id="hs-floating-underline-input-phone"
                                     placeholder="Phone number"
                                     value={formData.phoneNumber}
                                     onChange={handlePhoneChange}
-                                    className={errors.phoneNumber ? "border-red-500" : ""}
+                                    className={clsx(
+                                        "py-2 text-gray-900 text-sm [&_.PhoneInputInput]:bg-transparent [&_.PhoneInputInput]:border-none [&_.PhoneInputInput]:outline-none [&_.PhoneInputInput]:text-gray-900 [&_.PhoneInputInput]:placeholder-gray-400 [&_.PhoneInputCountrySelect]:text-gray-900 [&_.PhoneInputCountrySelect]:bg-white",
+                                        errors.phoneNumber && "border-red-500"
+                                    )}
                                 />
                                 {errors.phoneNumber && <p className="text-red-500 text-xs mt-1">{errors.phoneNumber}</p>}
                             </div>
@@ -416,28 +435,44 @@ const Enquiryform = () => {
                                 <input
                                     type="text"
                                     id="subject"
-                                    className={clsx(inputFloatingClasses, errors.subject && "border-red-500")}
+                                    className={clsx(
+                                        "outline-0 peer py-4 px-0 block w-full bg-transparent border-t-transparent border-b-[1.5px] border-x-transparent border-gray-300 text-gray-900 text-sm placeholder:text-transparent focus:border-b-[#0A0B11] focus:ring-0 focus:pt-6 focus:pb-2 [&:not(:placeholder-shown)]:pt-6 [&:not(:placeholder-shown)]:pb-2",
+                                        errors.subject && "border-red-500"
+                                    )}
                                     placeholder="Subject"
                                     value={formData.subject}
                                     onChange={handleChange}
                                 />
-                                <label htmlFor="subject" className={clsx(labelFloatingClasses)}>Subject</label>
+                                <label
+                                    htmlFor="subject"
+                                    className="absolute top-0 start-0 py-4 px-0 h-full text-sm truncate pointer-events-none transition ease-in duration-150 border border-transparent origin-[0_0] text-gray-500 peer-focus:scale-[80%] peer-focus:translate-x-0 peer-focus:-translate-y-2 peer-focus:text-gray-700 peer-[:not(:placeholder-shown)]:scale-[80%] peer-[:not(:placeholder-shown)]:translate-x-0 peer-[:not(:placeholder-shown)]:-translate-y-2 peer-[:not(:placeholder-shown)]:text-gray-700"
+                                >
+                                    Subject
+                                </label>
                                 {errors.subject && <p className="text-red-500 text-xs mt-1">{errors.subject}</p>}
                             </div>
 
                             <div className='relative mb-4'>
                                 <select
                                     id="helpType"
-                                    className={clsx(inputFloatingClasses, errors.helpType && "border-red-500")}
+                                    className={clsx(
+                                        "outline-0 peer py-4 px-0 block w-full bg-transparent border-t-transparent border-b-[1.5px] border-x-transparent border-gray-300 text-gray-900 text-sm focus:border-b-[#0A0B11] focus:ring-0 focus:pt-6 focus:pb-2 [&:not(:placeholder-shown)]:pt-6 [&:not(:placeholder-shown)]:pb-2",
+                                        errors.helpType && "border-red-500"
+                                    )}
                                     value={formData.helpType}
                                     onChange={handleHelpTypeChange}
                                 >
-                                    <option value="" disabled>Select</option>
+                                    <option value="" disabled className="text-gray-500">Select</option>
                                     {["Keynotes","Masterclasses", "Coaching", "Strategic Advisory"].map((item, index) => (
-                                        <option key={`option_${index}`} className='text-black uppercase' value={item}>{item}</option>
+                                        <option key={`option_${index}`} className='text-gray-900 uppercase bg-white' value={item}>{item}</option>
                                     ))}
                                 </select>
-                                <label htmlFor="helpType" className={clsx(labelFloatingClasses)}>How can we help?</label>
+                                <label
+                                    htmlFor="helpType"
+                                    className="absolute top-0 start-0 py-4 px-0 h-full text-sm truncate pointer-events-none transition ease-in duration-150 border border-transparent origin-[0_0] text-gray-500 peer-focus:scale-[80%] peer-focus:translate-x-0 peer-focus:-translate-y-2 peer-focus:text-gray-700 peer-[:not(:placeholder-shown)]:scale-[80%] peer-[:not(:placeholder-shown)]:translate-x-0 peer-[:not(:placeholder-shown)]:-translate-y-2 peer-[:not(:placeholder-shown)]:text-gray-700"
+                                >
+                                    How can we help?
+                                </label>
                                 {errors.helpType && <p className="text-red-500 text-xs mt-1">{errors.helpType}</p>}
                             </div>
 
@@ -445,20 +480,25 @@ const Enquiryform = () => {
                                 <textarea
                                     rows="2"
                                     id="message"
-                                    className={clsx(inputFloatingClasses)}
+                                    className="outline-0 peer py-4 px-0 block w-full bg-transparent border-t-transparent border-b-[1.5px] border-x-transparent border-gray-300 text-gray-900 text-sm placeholder:text-transparent focus:border-b-[#0A0B11] focus:ring-0 focus:pt-6 focus:pb-2 [&:not(:placeholder-shown)]:pt-6 [&:not(:placeholder-shown)]:pb-2"
                                     placeholder="Message (optional)"
                                     style={{ resize: "none" }}
                                     value={formData.message}
                                     onChange={handleChange}
                                 ></textarea>
-                                <label htmlFor="message" className={clsx(labelFloatingClasses)}>Message (optional)</label>
+                                <label
+                                    htmlFor="message"
+                                    className="absolute top-0 start-0 py-4 px-0 h-full text-sm truncate pointer-events-none transition ease-in duration-150 border border-transparent origin-[0_0] text-gray-500 peer-focus:scale-[80%] peer-focus:translate-x-0 peer-focus:-translate-y-2 peer-focus:text-gray-700 peer-[:not(:placeholder-shown)]:scale-[80%] peer-[:not(:placeholder-shown)]:translate-x-0 peer-[:not(:placeholder-shown)]:-translate-y-2 peer-[:not(:placeholder-shown)]:text-gray-700"
+                                >
+                                    Message (optional)
+                                </label>
                             </div>
 
                             <div className='relative my-4'>
                                 <div className="flex justify-between items-center">
                                     <label htmlFor="file-upload" className='cursor-pointer flex gap-1 flex-row items-center'>
-                                        <IconPaperclip size={16} className='text-[#71A3EE]'/>
-                                        <span className='text-[#71A3EE] text-sm'>
+                                        <IconPaperclip size={16} className='text-blue-600'/>
+                                        <span className='text-blue-600 text-sm font-medium'>
                                             {formData.attachment ? formData.attachment.name : 'Attachment (optional)'}
                                         </span>
                                     </label>
@@ -466,7 +506,7 @@ const Enquiryform = () => {
                                         <button
                                             type="button"
                                             onClick={() => setFormData({...formData, attachment: null})}
-                                            className="text-red-400 hover:text-red-500 text-xs ml-2 py-1 px-2 rounded-full border border-red-400/30 hover:border-red-400/50 transition-colors"
+                                            className="text-red-500 hover:text-red-600 text-xs ml-2 py-1 px-2 rounded-full border border-red-200 hover:border-red-300 transition-colors"
                                         >
                                             Remove
                                         </button>
@@ -489,12 +529,12 @@ const Enquiryform = () => {
                                             sitekey={RECAPTCHA_SITE_KEY}
                                             onChange={handleRecaptchaChange}
                                             onExpired={handleRecaptchaExpired}
-                                            theme="dark"
+                                            theme="light"
                                             className="flex justify-center"
                                         />
                                     ) : (
                                         <div className="flex justify-center py-4">
-                                            <div className="text-white/60">Loading reCAPTCHA...</div>
+                                            <div className="text-gray-500">Loading reCAPTCHA...</div>
                                         </div>
                                     )}
                                     {errors.recaptcha && <p className="text-red-500 text-xs mt-1">{errors.recaptcha}</p>}
@@ -504,7 +544,7 @@ const Enquiryform = () => {
                             <div className='flex justify-end mt-6'>
                                 <button
                                     type="submit"
-                                    className='bg-[#3E414F] py-[10px] md:py-[13px] px-[24px] md:px-[30px] rounded-full font-semibold text-sm md:text-md text-white hover:text-white/90 hover:bg-[#4a4d5d] transition-colors duration-200 flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed'
+                                    className='bg-[#0A0B11] py-[10px] md:py-[13px] px-[24px] md:px-[30px] rounded-full font-semibold text-sm md:text-md text-white hover:bg-black transition-colors duration-200 flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed'
                                     disabled={isSubmitting}
                                 >
                                     {isSubmitting ? (

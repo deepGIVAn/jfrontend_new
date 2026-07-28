@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 // import AIAvatar from "../components/homepage/AIAvatar";
 import BusinessExcellence from "../components/homepage/BusinessExcellence";
 import Expertise from "../components/homepage/Expertise";
@@ -12,11 +13,21 @@ import WebLayout from "../layouts/WebLayout";
 import useDeviceType from "../lib/device";
 import WavingBot from "../components/WavingBot";
 import AIAvatarSecond from "../components/homepage/AIAvatarSecond";
+import BookPopup from "../components/BookPopup";
 import { AVATAR_URL } from "../env";
 // import Faqs from "../components/homepage/Faqs";
 
 export default function Homepage({ blogs , testimonials }) {
   const { isDesktop } =  useDeviceType();
+  const [isBookPopupOpen, setIsBookPopupOpen] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsBookPopupOpen(true);
+    }, 6000);
+
+    return () => clearTimeout(timer);
+  }, []);
 
   // Navigation handler for the bot button
   const handleBotNavigate = () => {
@@ -27,6 +38,10 @@ export default function Homepage({ blogs , testimonials }) {
     <WebLayout>
       {/* Animated Waving Bot in top-left */}
       <WavingBot onNavigate={handleBotNavigate} />
+      <BookPopup
+        isOpen={isBookPopupOpen}
+        onClose={() => setIsBookPopupOpen(false)}
+      />
       <div className="bg-dark-100 overflow-hidden">
         <Herosection />
         <BusinessExcellence />
@@ -50,3 +65,4 @@ export default function Homepage({ blogs , testimonials }) {
     </WebLayout>
   )
 }
+

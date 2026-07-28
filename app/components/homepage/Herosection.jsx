@@ -1,6 +1,7 @@
 // import React from 'react'
 import { useRef, useState, useEffect } from "react";
 import Button from "../Button";
+import ContactPopup from "../ContactPopup";
 import { IconPlayerPlayFilled } from "@tabler/icons-react";
 import { motion } from "framer-motion";
 // import { AdvancedImage } from "@cloudinary/react";
@@ -14,6 +15,7 @@ import { useLenis } from "../LenisProvider";
 export default function Herosection() {
 		const [currentIndex, setCurrentIndex] = useState(1);
 		const [isVideoPopupOpen, setIsVideoPopupOpen] = useState(false);
+		const [isContactPopupOpen, setIsContactPopupOpen] = useState(false);
 		const [canUnmute, setCanUnmute] = useState(false);
 		const nextVdRef = useRef(null);
 		const popupVideoRef = useRef(null);
@@ -195,7 +197,7 @@ export default function Herosection() {
 
 		const buttonClicked = () => {
 			setTimeout(()=>{
-				const element = document.getElementById(`business_exellence_second`);
+				const element = document.getElementById(`expertise`);
 				if (element && lenis.current) {
 					lenis.current.scrollTo(element, { offset: -110, duration: 1.5 });
 				}
@@ -279,8 +281,10 @@ export default function Herosection() {
 	
 									<motion.div
 										variants={itemVariants}
+										className="flex flex-wrap items-center gap-4"
 									>
 										<Button text="Discover now" size="large" onClick={() => buttonClicked()} />
+										<Button text="Schedule a consultation" size="large" onClick={() => setIsContactPopupOpen(true)} />
 									</motion.div>
 								</motion.div>
 								<motion.div
@@ -419,6 +423,8 @@ export default function Herosection() {
 						</div>
 					</div>
 				</PopupOverlay>
+				{/* Contact Popup */}
+				<ContactPopup isOpen={isContactPopupOpen} onClose={() => setIsContactPopupOpen(false)} />
 			</div>
 		);
 }

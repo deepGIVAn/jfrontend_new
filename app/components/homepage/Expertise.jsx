@@ -11,7 +11,7 @@ const Expertise = () => {
 	const { isDesktop } =  useDeviceType();
 
 	return (
-		<div className="bg-dark-100 text-white">
+		<div id="expertise" className="bg-dark-100 text-white">
 			<div className="max-w-5xl 2xl:max-w-6xl m-auto py-[1rem] relative z-10 px-4 xl:px-0">
 				<div className="max-w-4xl m-auto">
 					<SectionTitle
