@@ -785,7 +785,7 @@ input[type="date"]::-moz-calendar-picker-indicator {
 /* Non-blog usages of section-content (unchanged) */
 .section-content {
 	p {
-		@apply text-gray-700 text-base md:text-lg leading-relaxed mb-2;
+		@apply text-base md:text-lg leading-relaxed mb-2;
 	}
 
 	h1 {
@@ -801,11 +801,11 @@ input[type="date"]::-moz-calendar-picker-indicator {
 	}
 
 	ul {
-		@apply list-disc list-outside mb-4 md:mb-6 pl-5 md:pl-8 space-y-2 text-gray-700;
+		@apply list-disc list-outside mb-4 md:mb-6 pl-5 md:pl-8 space-y-2;
 	}
 
 	ol {
-		@apply list-decimal list-outside mb-4 md:mb-6 pl-5 md:pl-8 space-y-2 text-gray-700;
+		@apply list-decimal list-outside mb-4 md:mb-6 pl-5 md:pl-8 space-y-2;
 	}
 
 	li {
