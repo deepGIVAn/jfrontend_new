@@ -22,8 +22,15 @@ export default function Homepage({ blogs , testimonials }) {
   const [isBookPopupOpen, setIsBookPopupOpen] = useState(false);
 
   useEffect(() => {
+    if (typeof window !== "undefined" && sessionStorage.getItem("hasSeenBookPopup")) {
+      return;
+    }
+
     const timer = setTimeout(() => {
       setIsBookPopupOpen(true);
+      if (typeof window !== "undefined") {
+        sessionStorage.setItem("hasSeenBookPopup", "true");
+      }
     }, 6000);
 
     return () => clearTimeout(timer);
