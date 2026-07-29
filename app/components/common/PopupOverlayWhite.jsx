@@ -87,7 +87,7 @@ const PopupOverlayWhite = ({ isOpen, onClose, children, fullScreen=false }) => {
 				<div className={`bg-white h-auto rounded-2xl ${!fullScreen ? 'my-24' : 'my-0'}  py-10 pb-[1.6rem] px-2 md:px-10 relative`}>
 					<motion.button
 						onClick={onClose}
-						className="absolute top-4 right-4 bg-white text-black p-1 rounded-full text-xl z-10 hover:scale-101 transition-transform duration-150"
+						className="absolute top-4 right-4 bg-white text-black p-1 rounded-full text-xl z-50 cursor-pointer hover:scale-101 transition-transform duration-150"
 						whileHover={{ scale: 1.125 }}
 						whileTap={{ scale: 0.95 }}
 					>

@@ -117,7 +117,7 @@ export default function BookPopup({ isOpen, onClose }) {
           {/* Close Button */}
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 z-10 p-2 text-white bg-[#06030A] rounded-full transition-colors duration-200"
+            className="absolute top-4 right-4 z-50 p-2 text-white bg-[#06030A] hover:bg-black/80 rounded-full transition-colors duration-200 cursor-pointer shadow-md"
             aria-label="Close popup"
           >
             <IconX size={20} className="w-5 h-5" />

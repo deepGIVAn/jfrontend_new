@@ -160,7 +160,7 @@ export default function ContactPopup({ isOpen, onClose }) {
           {/* Close Button */}
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 sm:top-5 sm:right-5 z-20 p-2 sm:p-2.5 text-gray-900 bg-gray-100 hover:bg-gray-200 rounded-full transition-colors cursor-pointer"
+            className="absolute top-4 right-4 sm:top-5 sm:right-5 z-50 p-2 sm:p-2.5 text-gray-900 bg-gray-100 hover:bg-gray-200 rounded-full transition-colors cursor-pointer"
             aria-label="Close popup"
           >
             <IconX size={20} />
