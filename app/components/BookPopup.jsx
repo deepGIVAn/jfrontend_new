@@ -1,15 +1,19 @@
-import React, { useState, useEffect } from "react";
-import { IconX, IconCircleCheck } from "@tabler/icons-react";
+import { useState, useEffect } from "react";
+import { IconX, IconCircleCheck, IconLoader2 } from "@tabler/icons-react";
 import Button from "./Button";
 import { useLenis } from "./LenisProvider";
+import { API_URL } from "../env.js";
 
 export default function BookPopup({ isOpen, onClose }) {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
+    termsAccepted: false,
   });
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
   const lenis = useLenis();
 
   useEffect(() => {
@@ -38,14 +42,60 @@ export default function BookPopup({ isOpen, onClose }) {
   if (!isOpen) return null;
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    const { name, value, type, checked } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: type === "checkbox" ? checked : value,
+    }));
+    if (errorMsg) setErrorMsg("");
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
-    // Add form submission handler here if needed
+    if (!formData.name.trim() || !formData.email.trim() || !formData.termsAccepted) {
+      setErrorMsg("Please fill in all required fields and accept the terms.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    setErrorMsg("");
+
+    let rawPhone = formData.phone ? formData.phone.trim() : "";
+    let finalPhone = null;
+    if (rawPhone.length > 0) {
+      finalPhone = rawPhone;
+    }
+
+    const payload = {
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      company: "",
+      phone: finalPhone,
+      type: "ai_use_cases",
+      termsAccepted: formData.termsAccepted,
+    };
+
+    try {
+      const response = await fetch(`${API_URL}/contacts/create-others`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.message || "Failed to submit form. Please try again.");
+      }
+
+      setSubmitted(true);
+    } catch (err) {
+      console.error("Form submission error:", err);
+      setErrorMsg(err.message || "Something went wrong. Please try again later.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleBackdropClick = (e) => {
@@ -141,6 +191,12 @@ export default function BookPopup({ isOpen, onClose }) {
                   </p>
                 </div>
 
+                {errorMsg && (
+                  <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-lg">
+                    {errorMsg}
+                  </div>
+                )}
+
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
                     <label htmlFor="name" className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
@@ -184,18 +240,43 @@ export default function BookPopup({ isOpen, onClose }) {
                       name="phone"
                       value={formData.phone}
                       onChange={handleChange}
-                      placeholder="+1 (555) 000-0000"
+                      placeholder="+65 9123 4567"
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm text-gray-900 !bg-white focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all"
                     />
                   </div>
 
-                  <div className="pt-8">
+                  <div>
+                    <label htmlFor="termsAccepted" className="flex items-start gap-2.5 text-xs text-gray-600 cursor-pointer pt-1">
+                      <input
+                        type="checkbox"
+                        id="termsAccepted"
+                        name="termsAccepted"
+                        checked={formData.termsAccepted}
+                        onChange={handleChange}
+                        required
+                        className="mt-0.5 w-4 h-4 text-black rounded border-gray-300 focus:ring-black accent-black cursor-pointer"
+                      />
+                      <span>
+                        I consent to the collection and use of my data to receive this resource and relevant updates. I can unsubscribe anytime. <span className="text-red-500">*</span>
+                      </span>
+                    </label>
+                  </div>
+
+                  <div className="pt-4">
                     <Button
                       type="submit"
                       size="large"
-                      customclassName="w-full !bg-[#06030A] !text-white"
+                      disabled={isSubmitting || !formData.termsAccepted}
+                      customclassName="w-full !bg-[#06030A] !text-white disabled:opacity-50 disabled:cursor-not-allowed !flex md:!flex items-center justify-center gap-2"
                     >
-                      Get My Free AI Guide
+                      {isSubmitting ? (
+                        <span className="inline-flex items-center justify-center gap-2">
+                          <IconLoader2 className="w-5 h-5 animate-spin shrink-0" />
+                          <span>Submitting...</span>
+                        </span>
+                      ) : (
+                        "Get My Free AI Guide"
+                      )}
                     </Button>
                   </div>
                 </form>
@@ -207,3 +288,4 @@ export default function BookPopup({ isOpen, onClose }) {
     </div>
   );
 }
+
