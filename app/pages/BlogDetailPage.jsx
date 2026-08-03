@@ -471,9 +471,9 @@ export default function BlogDetailPage({blog, blogs}) {
 								</div>
 							)}
 
-							{/* Back to Blogs */}
+							{/* Back to Blogs & Social Share */}
 							<div className="pb-8 md:pb-12">
-								<div className="border-t border-gray-100 pt-4 md:pt-12">
+								<div className="border-t border-gray-100 pt-6 md:pt-12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
 									<Link
 										to={Routespath.blogs}
 										className="inline-flex items-center text-gray-900 hover:text-[#71A3EE] transition-colors group"
@@ -483,6 +483,30 @@ export default function BlogDetailPage({blog, blogs}) {
 										</div>
 										<span className="text-lg font-medium">Back to all blogs</span>
 									</Link>
+
+									<div className="flex items-center space-x-3">
+										<button
+											onClick={shareOnFacebook}
+											aria-label="Share on Facebook"
+											className="w-10 h-10 rounded-full bg-gray-100 hover:bg-[#71A3EE]/10 flex items-center justify-center transition-all group"
+										>
+											<img src="/svg/facebook.svg" alt="Share Dr. Jerome Joseph Blog on Facebook" title="Share Dr. Jerome Joseph Blog on Facebook" className="w-4 h-4 brightness-0 opacity-70 group-hover:opacity-100 transition-opacity" />
+										</button>
+										<button
+											onClick={shareOnTwitter}
+											aria-label="Share on Twitter"
+											className="w-10 h-10 rounded-full bg-gray-100 hover:bg-[#71A3EE]/10 flex items-center justify-center transition-all group"
+										>
+											<img src="/svg/twitter.svg" alt="Share Dr. Jerome Joseph Blog on Twitter" title="Share Dr. Jerome Joseph Blog on Twitter" className="w-4 h-4 brightness-0 opacity-70 group-hover:opacity-100 transition-opacity" />
+										</button>
+										<button
+											onClick={shareOnLinkedIn}
+											aria-label="Share on LinkedIn"
+											className="w-10 h-10 rounded-full bg-gray-100 hover:bg-[#71A3EE]/10 flex items-center justify-center transition-all group"
+										>
+											<img src="/svg/linkedin.svg" alt="Share Dr. Jerome Joseph Blog on LinkedIn" title="Share Dr. Jerome Joseph Blog on LinkedIn" className="w-4 h-4 brightness-0 opacity-70 group-hover:opacity-100 transition-opacity" />
+										</button>
+									</div>
 								</div>
 							</div>
 					</div>
