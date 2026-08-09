@@ -2,6 +2,7 @@ import { Link } from "@remix-run/react";
 import WebLayout from "../layouts/WebLayout";
 import { useEffect, useRef, useState } from "react";
 import { Swiper, SwiperSlide } from 'swiper/react';
+import "swiper/css";
 import { IconChevronLeft, IconChevronRight, IconLink, IconCheck, IconBrandWhatsapp, IconBrandFacebook, IconBrandX, IconBrandLinkedin } from "@tabler/icons-react";
 import { Routespath } from "../lib/routes";
 import { motion } from "framer-motion";

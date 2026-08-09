@@ -58,6 +58,7 @@ const WavingBot = ({ onNavigate }) => {
         <div className="font-semibold text-white">Talk to Dr. Jerome Joseph AI Twin</div>
         <button 
           onClick={hideNotification}
+          aria-label="Dismiss AI Twin notification"
           className="bg-white rounded-full p-1 hover:bg-gray-200 transition-colors absolute top-0 right-0 translate-x-1/3 -translate-y-1/3"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="black" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

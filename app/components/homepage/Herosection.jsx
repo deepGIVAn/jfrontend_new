@@ -1,7 +1,6 @@
 // import React from 'react'
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect, lazy, Suspense } from "react";
 import Button from "../Button";
-import ContactPopup from "../ContactPopup";
 import { IconPlayerPlayFilled } from "@tabler/icons-react";
 import { motion } from "framer-motion";
 // import { AdvancedImage } from "@cloudinary/react";
@@ -12,12 +11,16 @@ import { useLenis } from "../LenisProvider";
 // import { cld } from "../../lib/cloud";
 // import { preview } from "@cloudinary/url-gen/actions/videoEdit";
 
+const ContactPopup = lazy(() => import("../ContactPopup"));
+
 export default function Herosection() {
 		const [currentIndex, setCurrentIndex] = useState(1);
 		const [isVideoPopupOpen, setIsVideoPopupOpen] = useState(false);
 		const [isContactPopupOpen, setIsContactPopupOpen] = useState(false);
 		const [canUnmute, setCanUnmute] = useState(false);
+		const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
 		const nextVdRef = useRef(null);
+		const videoContainerRef = useRef(null);
 		const popupVideoRef = useRef(null);
 		const headings = [
 			"Dr. Jerome Joseph - Global AI Keynote Speaker, Brand Thought Leader and Strategic Advisor",
@@ -87,8 +90,44 @@ export default function Herosection() {
 		// const hero_img = getCldImage('images/1a_obl8fe', 3000);
 		// const hero_img = "/images/1a_obl8fe.avif";
 
+		// Defer hero reel until idle + visible — keeps LCP free of multi-MB video
+		useEffect(() => {
+			const el = videoContainerRef.current;
+			if (!el) return;
+
+			let idleId;
+			let timeoutId;
+			let cancelled = false;
+
+			const enableVideo = () => {
+				if (!cancelled) setShouldLoadVideo(true);
+			};
+
+			const observer = new IntersectionObserver(
+				([entry]) => {
+					if (!entry.isIntersecting) return;
+					observer.disconnect();
+					if ("requestIdleCallback" in window) {
+						idleId = window.requestIdleCallback(enableVideo, { timeout: 2000 });
+					} else {
+						timeoutId = setTimeout(enableVideo, 1500);
+					}
+				},
+				{ rootMargin: "100px" }
+			);
+			observer.observe(el);
+
+			return () => {
+				cancelled = true;
+				observer.disconnect();
+				if (idleId && window.cancelIdleCallback) window.cancelIdleCallback(idleId);
+				if (timeoutId) clearTimeout(timeoutId);
+			};
+		}, []);
+
 		// Add useEffect to handle video transitions
 		useEffect(() => {
+			if (!shouldLoadVideo) return;
 			// console.log(`Current Index: ${currentIndex}`);
 			let videoTimer;
 			if (currentIndex == 1) {
@@ -106,7 +145,7 @@ export default function Herosection() {
 			}
 	
 			return () => clearTimeout(videoTimer);
-		}, [currentIndex]);
+		}, [currentIndex, shouldLoadVideo]);
 
 		// Safe unmute function
 		const safeUnmute = async (videoElement, index) => {
@@ -208,23 +247,23 @@ export default function Herosection() {
 			<div className="min-h-[100vh] relative bg-[#090B10]">
 				<div className="w-full h-full overflow-hidden">
 					<div className="relative w-full min-h-screen">
-						<motion.div
-							initial={{ opacity: 0 }}
-							animate={{ opacity: 1 }}
-							transition={{ duration: 1.2, ease: "easeOut" }}
-							className="absolute inset-0 w-full h-full z-0"
-						>
+						{/* LCP: static paint, no fade-in — AVIF (~79KB) instead of JPG (~817KB) */}
+						<div className="absolute inset-0 w-full h-full z-0">
 							<picture>
+								<source srcSet="/images/1a_obl8fe.avif" type="image/avif" />
 								<source media="(max-width: 767px)" srcSet="/images/1a_obl8fe_mobile.jpg" type="image/jpeg" />
-								<source media="(min-width: 768px)" srcSet="/images/1a_obl8fe.jpg" type="image/jpeg" />
 								<img
 									src="/images/1a_obl8fe.jpg"
 									alt="Dr. Jerome Joseph - AI Keynote Speaker Singapore"
 									title="Dr. Jerome Joseph - AI Keynote Speaker Singapore"
+									width={1920}
+									height={1080}
+									fetchPriority="high"
+									decoding="async"
 									className="w-full h-full object-cover object-center"
 								/>
 							</picture>
-						</motion.div>
+						</div>
 						
 						<div className="w-full max-w-6xl 2xl:max-w-[1440px] m-auto text-white min-h-screen relative z-[15]">
 							<div className="w-full min-h-screen flex justify-between items-center flex-col md:flex-row gap-24 md:gap-0 bg-transparent px-0 md:px-6 xl:px-0">
@@ -273,7 +312,7 @@ export default function Herosection() {
 	
 									<motion.div 
 										variants={itemVariants}
-										className="text-sm md:text-xl 2xl:text-2xl text-white/60 font-medium"
+										className="text-sm md:text-xl 2xl:text-2xl text-white/80 font-medium"
 									>
 										Elevating Brands through Keynotes, Workshops,
 										<br /> Coaching, and Advisory.
@@ -306,21 +345,9 @@ export default function Herosection() {
 										whileHover={{ scale: 1.02 }}
 										transition={{ duration: 0.5 }}
 										className="relative xl:w-[43.33vh] md:mt-20 h-full md:w-[20rem] xl:h-[65vh] w-full md:max-h-[36em] rounded-3xl overflow-hidden z-50 xl:right-[-3.8rem] my-12 md:my-0"
+										ref={videoContainerRef}
 									>
-										{/* <AdvancedVideo
-											className="w-full h-full object-cover video-gradient !aspect-[384/576]"
-											width={1080}
-											height={1920}
-											cldVid={cld
-												.video('age_of_Ai_zoe1gs_n3ifkr_srka70')
-												// .videoEdit(preview().duration(35))
-												.quality("auto")
-												.format("auto")
-											}
-											autoPlay
-											muted
-											plugins={[lazyload()]}
-										/> */}
+										{shouldLoadVideo ? (
 										<video
 											ref={nextVdRef}
 											src={getVideoSrc(currentIndex)}
@@ -329,6 +356,7 @@ export default function Herosection() {
 											muted
 											preload="metadata"
 											playsInline
+											poster="/images/1a_obl8fe.avif"
 											onMouseEnter={async () => {
 												if (nextVdRef.current && canUnmute) {
 													const unmuted = await safeUnmute(nextVdRef.current, currentIndex);
@@ -351,16 +379,35 @@ export default function Herosection() {
 											onEnded={() => setCurrentIndex((prev) => (prev % 3) + 1)}
 											className="w-full h-full object-cover video-gradient !aspect-[384/576]"
 										/>
+										) : (
+											<img
+												src="/images/dp.avif"
+												alt="Dr. Jerome Joseph speaking reel preview"
+												width={384}
+												height={576}
+												className="w-full h-full object-cover video-gradient !aspect-[384/576]"
+												decoding="async"
+											/>
+										)}
 
 										{/* Story Progress Bars */}
 										<div className="absolute top-4 w-full z-10">
 											<div className="grid grid-cols-3 mx-4 gap-1 overflow-hidden">
 												{[...Array(3)].map((_, index) => (
-													<button key={index} className="w-full h-1 bg-white/30 rounded-full overflow-hidden" type="button" onClick={() => setCurrentIndex(index + 1)}>
+													<button
+														key={index}
+														className="w-full h-1 bg-white/30 rounded-full overflow-hidden"
+														type="button"
+														aria-label={`Play reel ${index + 1}`}
+														onClick={() => {
+															setShouldLoadVideo(true);
+															setCurrentIndex(index + 1);
+														}}
+													>
 														{index + 1 <= currentIndex - 1 && (
 															<div className="w-full h-full bg-white" />
 														)}
-														{index + 1 === currentIndex && (
+														{index + 1 === currentIndex && shouldLoadVideo && (
 															<div className={`w-full h-full bg-white animate-progress-bar${index + 1}`} />
 														)}
 													</button>
@@ -370,7 +417,11 @@ export default function Herosection() {
 
 										{/* Play Button */}
 										<button
-											onClick={() => handlePlayClick(currentIndex)}
+											onClick={() => {
+												setShouldLoadVideo(true);
+												handlePlayClick(currentIndex);
+											}}
+											aria-label="Watch Dr. Jerome in action"
 											className="absolute bottom-8 w-full z-10 hover:opacity-80 transition-opacity"
 										>
 											<div className="mx-6">
@@ -417,14 +468,16 @@ export default function Herosection() {
 								className="h-full w-full object-contain"
 								preload="metadata"
 								crossOrigin="anonymous"
-							>
-								<track kind="captions" srcLang="en" label="English" default />
-							</video>
+							/>
 						</div>
 					</div>
 				</PopupOverlay>
 				{/* Contact Popup */}
-				<ContactPopup isOpen={isContactPopupOpen} onClose={() => setIsContactPopupOpen(false)} />
+				{isContactPopupOpen && (
+					<Suspense fallback={null}>
+						<ContactPopup isOpen={isContactPopupOpen} onClose={() => setIsContactPopupOpen(false)} />
+					</Suspense>
+				)}
 			</div>
 		);
 }

@@ -13,6 +13,8 @@ import { generatePersonSchema, generateOrganizationSchema, generateWebsiteSchema
 import { Toaster } from "sonner";
 import DeferredAnalytics from "./components/common/DeferredAnalytics";
 
+// Self-hosted Inter (Remix equivalent of Next.js next/font) — woff2 + font-display: swap
+import "@fontsource-variable/inter/wght.css";
 import "./tailwind.css";
 
 export const links = () => [
@@ -25,22 +27,7 @@ export const links = () => [
 	{ rel: "icon", type: "image/png", sizes: "96x96", href: "/favicon-96x96.png" },
 	{ rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
 	{ rel: "manifest", href: "/site.webmanifest" },
-	{ rel: "preconnect", href: "https://fonts.googleapis.com" },
-	{
-		rel: "preconnect",
-		href: "https://fonts.gstatic.com",
-		crossOrigin: "anonymous",
-	},
-	{
-		rel: "stylesheet",
-		href: "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
-	},
 ];
-
-
-import 'swiper/css';
-import "swiper/css/effect-coverflow";
-import 'swiper/css/autoplay';
 
 export function Layout({ children }) {
 	const location = useLocation();

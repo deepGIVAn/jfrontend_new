@@ -90,7 +90,7 @@ const VerticalMarquee = ({ isReversed = false, className, ELEMENTS }) => {
 										{item?.name}
 									</span>
 								)}
-								<span className="text-sm leading-none md:leading-[1.2] text-white/60 font-medium">
+								<span className="text-sm leading-none md:leading-[1.2] text-white/80 font-medium">
 									{item?.designation}
 								</span>
 							</div>
@@ -144,7 +144,7 @@ const Testimonials = ({ testimonials }) => {
 						title="trusted by brands & leaders worldwide"
 						containerClass="!uppercase !text-white !sf-inter-heading !text-center !font-bold !text-md !md:text-2xl !mb-4 !leading-none"
 					/>
-					<div className="text-sm md:text-lg text-white/60 font-medium text-center mb-10">
+					<div className="text-sm md:text-lg text-white/80 font-medium text-center mb-10">
 						See how Dr. Jerome has impacted organizations and individuals with
 						his work. Real stories of transformation and success from top
 						professionals across industries.

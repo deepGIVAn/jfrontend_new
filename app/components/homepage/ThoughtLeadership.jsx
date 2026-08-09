@@ -4,7 +4,9 @@ import Button from '../Button';
 import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, EffectFade } from 'swiper/modules';
+import 'swiper/css';
 import 'swiper/css/effect-fade';
+import 'swiper/css/autoplay';
 import { useEffect, useRef, useState } from 'react';
 import useDeviceType from '../../lib/device';
 import { BooksData } from '../../data/books';
@@ -108,7 +110,7 @@ const ThoughtLeadership = () => {
 							title="INSIGHTS THAT SHAPE THE FUTURE"
 							containerClass="!uppercase !text-white !sf-inter-heading !text-center !font-bold !text-md !md:text-2xl !mb-4 leading-none"
 						/>
-						<div className="text-sm md:text-lg text-white/60 font-medium text-center mb-6">
+						<div className="text-sm md:text-lg text-white/80 font-medium text-center mb-6">
 							Fuel your journey to brand greatness with Dr. Jerome&apos;s
 							best-selling books and transformative eCourses.
 						</div>
@@ -165,7 +167,7 @@ const ThoughtLeadership = () => {
 							title="INSIGHTS THAT SHAPE THE FUTURE"
 							containerClass="!uppercase !text-white !sf-inter-heading !text-center !font-bold !text-2xl !mb-4"
 						/>
-						<div className="text-lg text-white/60 font-medium text-center mb-10">
+						<div className="text-lg text-white/80 font-medium text-center mb-10">
 							Fuel your journey to brand greatness with Dr. Jerome&apos;s
 							best-selling books and transformative eCourses.
 						</div>
@@ -206,6 +208,7 @@ const ThoughtLeadership = () => {
 									className="relative z-40 h-11 w-11 rounded-full bg-dark-100/30 backdrop-blur-md border border-white/15 flex items-center justify-center disabled:opacity-50"
 									onClick={() => swiperRef.current?.slidePrev()}
 									disabled={isBeginning}
+									aria-label="Previous slide"
 								>
 									<IconChevronLeft className="h-6 w-6 text-white" />
 								</button>
@@ -213,6 +216,7 @@ const ThoughtLeadership = () => {
 									className="relative z-40 h-11 w-11 rounded-full bg-dark-100/30 backdrop-blur-md border border-white/15 flex items-center justify-center disabled:opacity-50"
 									onClick={() => swiperRef.current?.slideNext()}
 									disabled={isEnd}
+									aria-label="Next slide"
 								>
 									<IconChevronRight className="h-6 w-6 text-white" />
 								</button>

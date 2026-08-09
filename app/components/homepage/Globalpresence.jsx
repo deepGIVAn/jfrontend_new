@@ -177,7 +177,7 @@ const Globalpresence = () => {
             title="Transforming 1.2 million+ audiences worldwide"
             containerClass="!uppercase !text-white !sf-inter-heading !text-center !font-bold !text-2xl !mb-4"
           />
-          <div className="text-lg text-white/60 font-medium text-center mb-10">
+          <div className="text-lg text-white/80 font-medium text-center mb-10">
             Dr. Jerome Joseph has spoken in <br />
             <RedDot /> 40 countries live in-person <BlueDot /> 60 countries
             virtually

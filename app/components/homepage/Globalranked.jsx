@@ -35,7 +35,7 @@ const Globalranked = () => {
             title="Global Brand Thought Leader"
             containerClass="!uppercase !text-white !sf-inter-heading !text-center !font-bold !text-md md:text-2xl !mb-4 !leading-none"
           />
-          <div className="text-sm md:text-lg text-white/60 font-medium text-center mb-10">
+          <div className="text-sm md:text-lg text-white/80 font-medium text-center mb-10">
             Recognised in 2020 & 2022 for Excellence in Branding and Thought
             Leadership—Inspiring Global Brands to Stand Out and Succeed
           </div>

@@ -88,6 +88,7 @@ const PopupOverlay = ({ isOpen, onClose, children }) => {
 				<div className="bg-[#0A0B11] h-auto rounded-2xl my-24 py-10 px-2 md:px-10 relative">
 					<motion.button
 						onClick={onClose}
+						aria-label="Close dialog"
 						className="absolute top-4 right-4 bg-white text-black p-1 rounded-full text-xl z-50 cursor-pointer hover:scale-101 transition-transform duration-150"
 						whileHover={{ scale: 1.125 }}
 						whileTap={{ scale: 0.95 }}

@@ -1,5 +1,6 @@
 // import React from 'react'
 import { Swiper, SwiperSlide } from 'swiper/react';
+import "swiper/css";
 import AnimatedTitle from "../AnimatedTitle"
 import Button from "../Button"
 import SectionTitle from "../SectionTitle"

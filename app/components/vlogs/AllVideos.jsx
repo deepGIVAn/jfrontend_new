@@ -4,6 +4,7 @@ import SectionTitle from "../SectionTitle";
 import PopupOverlay from "../common/PopupOverlay";
 import { IconChevronLeft, IconChevronRight, IconPlayerPlayFilled } from "@tabler/icons-react";
 import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/css";
 import { useAdminService } from "../../services/adminService";
 
 export default function AllVideos() {

@@ -1,5 +1,6 @@
 import SectionTitle from "../SectionTitle"
 import { Swiper, SwiperSlide } from 'swiper/react';
+import "swiper/css";
 import {  Autoplay } from 'swiper/modules';
 import { useEffect, useRef, useState } from "react";
 // import Button from "../Button";

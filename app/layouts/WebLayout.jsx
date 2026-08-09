@@ -9,6 +9,8 @@ import { useLenis, restartLenis } from "../components/LenisProvider";
 export default function WebLayout({children, footer = true, user = null, animate = true, bot = true, header=true, profile, setProfile}) {
 	const location = useLocation();
 	const lenis = useLenis();
+	const isHomepage = location.pathname === "/";
+	const shouldAnimate = animate && !isHomepage;
 
 	// Reset scroll position immediately on page change
 	useEffect(() => {
@@ -22,18 +24,16 @@ export default function WebLayout({children, footer = true, user = null, animate
 			if (lenis?.current) {
 				// Force recalculation of scroll dimensions
 				restartLenis(lenis);
-				// // Double-check that we're still at the top
-				// lenis.current.scrollTo(0, { immediate: true });
 			}
-		}, 1300); // Slightly longer than animation duration
+		}, shouldAnimate ? 1300 : 100);
 
 		return () => clearTimeout(timer);
-	}, [location.pathname, lenis]);
+	}, [location.pathname, lenis, shouldAnimate]);
 
 	return (
 		<div className="bg-dark-100 h-screen w-screen">
 			{header && <Header user={user} profile={profile} setProfile={setProfile} />}
-			{animate ? (
+			{shouldAnimate ? (
 				<AnimatePresence
 					mode="sync"
 					key={location.pathname}

@@ -7,6 +7,9 @@ import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
 import { Link } from "@remix-run/react";
 import VideoCard from "../VideoCard";
 import { Routespath } from "../../lib/routes";
+import "swiper/css";
+import "swiper/css/effect-coverflow";
+import "swiper/css/autoplay";
 
 const BusinessImages = [
 	{
@@ -197,6 +200,7 @@ export default function BusinessExcellence() {
 									className="relative z-40 h-11 w-11 rounded-full bg-dark-100/30 backdrop-blur-md border border-white/15 flex items-center justify-center disabled:opacity-50"
 									onClick={() => swiperRefhere.current?.slidePrev()}
 									disabled={isBeginning}
+									aria-label="Previous slide"
 								>
 									<IconChevronLeft className="h-6 w-6 text-white" />
 								</button>
@@ -204,6 +208,7 @@ export default function BusinessExcellence() {
 									className="relative z-40 h-11 w-11 rounded-full bg-dark-100/30 backdrop-blur-md border border-white/15 flex items-center justify-center disabled:opacity-50"
 									onClick={() => swiperRefhere.current?.slideNext()}
 									disabled={isEnd}
+									aria-label="Next slide"
 								>
 									<IconChevronRight className="h-6 w-6 text-white" />
 								</button>

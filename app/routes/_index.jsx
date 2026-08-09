@@ -21,25 +21,26 @@ export const meta = () => {
   ];
 };
 
+export const links = () => [
+  { rel: "preload", as: "image", type: "image/avif", href: "/images/1a_obl8fe.avif" },
+];
+
 export async function loader() {
   let blogs = [];
   let testimonials = [];
 
   try {
-    const response = await fetch(`${API_URL}/blogs/getforhome`, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
-    const response2 = await fetch(`${API_URL}/courses/get-testis/homepage`, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
-    const data = await response.json();
-    const data2 = await response2.json();
+    const [response, response2] = await Promise.all([
+      fetch(`${API_URL}/blogs/getforhome`, {
+        method: "GET",
+        headers: { "Content-Type": "application/json" },
+      }),
+      fetch(`${API_URL}/courses/get-testis/homepage`, {
+        method: "GET",
+        headers: { "Content-Type": "application/json" },
+      }),
+    ]);
+    const [data, data2] = await Promise.all([response.json(), response2.json()]);
     blogs = data?.data || [];
     testimonials = data2?.data || [];
   } catch (error) {

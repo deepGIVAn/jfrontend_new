@@ -4,6 +4,9 @@ import AnimatedTitle from "../AnimatedTitle";
 import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
 import { Swiper, SwiperSlide } from 'swiper/react';
 import {  Autoplay, EffectFade } from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/effect-fade';
+import 'swiper/css/autoplay';
 // import { Cloudinary } from "@cloudinary/url-gen";
 // import { AdvancedImage, AdvancedVideo, lazyload } from "@cloudinary/react";
 import { useEffect, useRef, useState } from "react";
@@ -265,7 +268,7 @@ const Inspiration = ({ blogs }) => {
 							title="FUEL YOUR PASSION AND DRIVE YOUR SUCCESS"
 							containerClass="!uppercase !text-white !sf-inter-heading !text-center !font-bold !text-md !md:text-2xl !mb-4 !leading-none"
 						/>
-						<div className="text-sm md:text-lg text-white/60 font-medium text-center mb-6">
+						<div className="text-sm md:text-lg text-white/80 font-medium text-center mb-6">
 							Access videos, insights, and resources that will elevate your brand
 							journey and empower your growth.
 						</div>
@@ -362,7 +365,7 @@ const Inspiration = ({ blogs }) => {
 						title="FUEL YOUR PASSION AND DRIVE YOUR SUCCESS"
 						containerClass="!uppercase !text-white !sf-inter-heading !text-center !font-bold !text-md !md:text-2xl !mb-4 !leading-none"
 					/>
-					<div className="text-sm md:text-lg text-white/60 font-medium text-center mb-10">
+					<div className="text-sm md:text-lg text-white/80 font-medium text-center mb-10">
 						Access videos, insights, and resources that will elevate your brand
 						journey and empower your growth.
 					</div>
@@ -412,6 +415,7 @@ const Inspiration = ({ blogs }) => {
 								className="relative z-40 h-11 w-11 rounded-full bg-dark-100/30 backdrop-blur-md border border-white/15 flex items-center justify-center disabled:opacity-50"
 								onClick={() => swiperRef.current?.slidePrev()}
 								disabled={isBeginning}
+								aria-label="Previous slide"
 								>
 								<IconChevronLeft className="h-6 w-6 text-white" />
 							</button>
@@ -419,7 +423,8 @@ const Inspiration = ({ blogs }) => {
 								className="relative z-40 h-11 w-11 rounded-full bg-dark-100/30 backdrop-blur-md border border-white/15 flex items-center justify-center disabled:opacity-50"
 								onClick={() => swiperRef.current?.slideNext()}
 								disabled={isEnd}
-								>
+								aria-label="Next slide"
+							>
 								<IconChevronRight className="h-6 w-6 text-white" />
 							</button>
 						</div>
@@ -627,7 +632,7 @@ export const SwiperCardBlog = ({it, index}) => {
 							</h3>
 							
 							{/* Description */}
-							<p className="text-xs md:text-sm text-white/60 mb-3 line-clamp-3">
+							<p className="text-xs md:text-sm text-white/80 mb-3 line-clamp-3">
 								{it.description}
 							</p>
 							
@@ -797,7 +802,7 @@ export const SwiperCardBlog = ({it, index}) => {
 // 									</h3>
 									
 // 									{/* Description */}
-// 									<p className="text-xs md:text-sm text-white/60 mb-3 line-clamp-3">
+// 									<p className="text-xs md:text-sm text-white/80 mb-3 line-clamp-3">
 // 										{it.description}
 // 									</p>
 									

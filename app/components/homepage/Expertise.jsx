@@ -22,7 +22,7 @@ const Expertise = () => {
 						title="DRIVING IMPACTFUL TRANSFORMATIONS"
 						containerClass="!uppercase !text-white !sf-inter-heading !text-center !font-bold !text-md md:text-2xl !mb-4 !leading-none"
 					/>
-					<div className="text-sm md:text-lg text-white/60 font-medium text-center mb-6 md:mb-10">
+					<div className="text-sm md:text-lg text-white/80 font-medium text-center mb-6 md:mb-10">
 						Explore the breadth of Dr. Jerome&apos;s years of expertise through
 						keynotes, masterclasses, personal brand coaching, and strategic
 						advisory services.
@@ -190,11 +190,11 @@ function Card({ imageSrc, title, para, btnTxt, btnLink }) {
 			// }}
 		>
 			<div className="w-full">
-				<div className="uppercase mb-3 text-3xl font-bold text-white/60">
+				<div className="uppercase mb-3 text-3xl font-bold text-white/80">
 					{title}
 				</div>
 				<div className="flex justify-between flex-col xl:flex-row">
-					<div className="w-72 text-sm text-white/60 mb-4 xl:mb-0">{para}</div>
+					<div className="w-72 text-sm text-white/80 mb-4 xl:mb-0">{para}</div>
 					<div className="flex items-end">
 						<Link to={btnLink} prefetch="intent">
 							<Button text={btnTxt} size="small" />

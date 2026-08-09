@@ -382,7 +382,12 @@ export default function Header({user, profile, setProfile}) {
               )}
             </div>
             <div className="block lg:hidden">
-              <button className="p-3 rounded-full bg-white text-black cursor-pointer" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
+              <button
+                className="p-3 rounded-full bg-white text-black cursor-pointer"
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={isMobileMenuOpen}
+              >
                 {isMobileMenuOpen ? (
                   <IconX className="leading-none text-sm h-5 w-5" />
                 ) : (

@@ -98,7 +98,7 @@ const Whychoose = ({discoverMore = true}) => {
             title="PROVEN RESULTS. GLOBAL IMPACT"
             containerClass="!uppercase !text-white !sf-inter-heading !text-center !font-bold !text-md md:text-2xl !mb-4 !leading-none"
           />
-          <div className="text-sm md:text-lg text-white/60 font-medium text-center mb-4">
+          <div className="text-sm md:text-lg text-white/80 font-medium text-center mb-4">
             From electrifying keynotes to strategic boardroom insights, discover
             why leading global brands trust Dr. Jerome Joseph.{" "}
           </div>
@@ -197,7 +197,7 @@ const FeaturesSection = () => {
             <span className="inline-block text-white">{feature.title}</span>
           </motion.div>
           <motion.p 
-            className="text-center text-sm text-white/60 max-w-xs relative z-10 px-10 md:px-6  xl:px-10"
+            className="text-center text-sm text-white/80 max-w-xs relative z-10 px-10 md:px-6  xl:px-10"
             initial={{ opacity: 0.6 }}
             whileHover={{ opacity: 1 }}
             transition={{ duration: 0.2 }}
@@ -244,7 +244,7 @@ const FeaturesSectionMobile = () => {
           <div className="text-center text-lg font-bold mb-4 relative z-10 px-8">
             <span className="inline-block text-white">{feature.title}</span>
           </div>
-          <p className="text-center text-sm text-white/60 max-w-xs relative z-10 px-6">
+          <p className="text-center text-sm text-white/80 max-w-xs relative z-10 px-6">
             {feature.description}
           </p>
         </div>
