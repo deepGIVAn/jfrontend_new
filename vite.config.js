@@ -24,11 +24,34 @@ import { vitePlugin as remix } from "@remix-run/dev";
 import { defineConfig } from "vite";
 import { fileURLToPath, URL } from "node:url";
 
+function staticAssetCachePlugin() {
+  return {
+    name: "static-asset-cache-plugin",
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        if (req.url && /\.(avif|webp|png|jpg|jpeg|svg|gif|ico|woff2?|ttf|otf|eot)$/i.test(req.url)) {
+          res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+        }
+        next();
+      });
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use((req, res, next) => {
+        if (req.url && /\.(avif|webp|png|jpg|jpeg|svg|gif|ico|woff2?|ttf|otf|eot)$/i.test(req.url)) {
+          res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+        }
+        next();
+      });
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   const isProduction = mode === 'production';
   
   return {
     plugins: [
+      staticAssetCachePlugin(),
       remix({
         future: {
           v3_fetcherPersist: true,
