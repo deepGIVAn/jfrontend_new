@@ -2,7 +2,7 @@ import { Link } from "@remix-run/react";
 import WebLayout from "../layouts/WebLayout";
 import { useEffect, useRef, useState } from "react";
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
+import { IconChevronLeft, IconChevronRight, IconLink, IconCheck, IconBrandWhatsapp, IconBrandFacebook, IconBrandX, IconBrandLinkedin } from "@tabler/icons-react";
 import { Routespath } from "../lib/routes";
 import { motion } from "framer-motion";
 import { BlogCategories } from "../utils/utils";
@@ -135,6 +135,7 @@ export default function BlogDetailPage({blog, blogs}) {
 	const [isBeginning, setIsBeginning] = useState(true);
 	const [isEnd, setIsEnd] = useState(false);
 	const [activeHeadingId, setActiveHeadingId] = useState("");
+	const [copied, setCopied] = useState(false);
 
 	const headingProcessor = createHeadingProcessor();
 	const imageAltFallback = stripTags(blog?.title) || "Blog image";
@@ -266,6 +267,16 @@ export default function BlogDetailPage({blog, blogs}) {
 		window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(blog.title)}`, '_blank');
 	};
 
+	const shareOnWhatsapp = () => {
+		window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(blog.title + ' ' + window.location.href)}`, '_blank');
+	};
+
+	const copyLink = () => {
+		navigator.clipboard.writeText(window.location.href);
+		setCopied(true);
+		setTimeout(() => setCopied(false), 2000);
+	};
+
 	const TocNav = ({ className = "" }) => (
 		<nav className={`rounded-2xl border border-gray-200 bg-white overflow-hidden ${className}`}>
 			<p className="text-[11px] font-semibold uppercase text-gray-700 bg-[#EEF4FC] px-5 py-3 border-b border-[#D6E4F7]">
@@ -293,6 +304,32 @@ export default function BlogDetailPage({blog, blogs}) {
 			</ul>
 		</nav>
 	);
+
+	const renderCTA = (content, btnTxt, btnLink) => {
+		if (!content) return null;
+		
+		return (
+			<div className="mb-12 md:mb-16">
+				<div className="bg-dark-100 rounded-2xl md:rounded-[32px] p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl border border-white/10">
+					<h3 className="text-white text-xl md:text-2xl font-semibold leading-tight max-w-xl">
+						{content}
+					</h3>
+					{btnTxt && btnLink && (
+						<a 
+							href={btnLink}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="block flex-shrink-0"
+						>
+							<button className="px-6 py-3 bg-[#71A3EE] text-white font-semibold rounded-xl hover:bg-opacity-95 hover:shadow-lg transition-all active:scale-[0.98] cursor-pointer">
+								{btnTxt}
+							</button>
+						</a>
+					)}
+				</div>
+			</div>
+		);
+	};
 
 	return (
 		<WebLayout>
@@ -331,21 +368,33 @@ export default function BlogDetailPage({blog, blogs}) {
 							<div className="flex space-x-3 md:pb-4">
 								<button
 									onClick={shareOnFacebook}
-									className="w-10 h-10 p-3 rounded-full bg-white/10 flex items-center justify-center hover:bg-opacity-80 transition-all"
+									className="w-10 h-10 p-3 rounded-full bg-white/10 flex items-center justify-center hover:bg-opacity-80 transition-all cursor-pointer text-white"
 								>
-									<img src="/svg/facebook.svg" alt="Share Dr. Jerome Joseph Blog on Facebook" title="Share Dr. Jerome Joseph Blog on Facebook" className="w-4 h-4" />
+									<IconBrandFacebook size={16} />
 								</button>
 								<button
 									onClick={shareOnTwitter}
-									className="w-10 h-10 p-3 rounded-full bg-white/10 flex items-center justify-center hover:bg-opacity-80 transition-all"
+									className="w-10 h-10 p-3 rounded-full bg-white/10 flex items-center justify-center hover:bg-opacity-80 transition-all cursor-pointer text-white"
 								>
-									<img src="/svg/twitter.svg" alt="Share Dr. Jerome Joseph Blog on Twitter" title="Share Dr. Jerome Joseph Blog on Twitter" className="w-4 h-4" />
+									<IconBrandX size={16} />
 								</button>
 								<button
 									onClick={shareOnLinkedIn}
-									className="w-10 h-10 p-3 rounded-full bg-white/10 flex items-center justify-center hover:bg-opacity-80 transition-all"
+									className="w-10 h-10 p-3 rounded-full bg-white/10 flex items-center justify-center hover:bg-opacity-80 transition-all cursor-pointer text-white"
 								>
-									<img src="/svg/linkedin.svg" alt="Share Dr. Jerome Joseph Blog on LinkedIn" title="Share Dr. Jerome Joseph Blog on LinkedIn" className="w-4 h-4" />
+									<IconBrandLinkedin size={16} />
+								</button>
+								<button
+									onClick={shareOnWhatsapp}
+									className="w-10 h-10 p-3 rounded-full bg-white/10 flex items-center justify-center hover:bg-opacity-80 transition-all cursor-pointer text-white"
+								>
+									<IconBrandWhatsapp size={16} />
+								</button>
+								<button
+									onClick={copyLink}
+									className="w-10 h-10 p-3 rounded-full bg-white/10 flex items-center justify-center hover:bg-opacity-80 transition-all text-white cursor-pointer"
+								>
+									{copied ? <IconCheck size={16} /> : <IconLink size={16} />}
 								</button>
 							</div>
 						</div>
@@ -384,6 +433,8 @@ export default function BlogDetailPage({blog, blogs}) {
 									dangerouslySetInnerHTML={{ __html: processedContent }}
 								/>
 							</div>
+
+							{renderCTA(blog?.cta1_content, blog?.cta1_btntxt, blog?.cta1_btnlink)}
 
 							{/* Video Section */}
 							{blog?.videoUrl && (
@@ -426,6 +477,8 @@ export default function BlogDetailPage({blog, blogs}) {
 									/>
 								</div>
 							)}
+
+							{renderCTA(blog?.cta2_content, blog?.cta2_btntxt, blog?.cta2_btnlink)}
 
 							{/* Dynamic Sections */}
 							{blog?.sections && blog.sections.length > 0 && (
@@ -488,23 +541,37 @@ export default function BlogDetailPage({blog, blogs}) {
 										<button
 											onClick={shareOnFacebook}
 											aria-label="Share on Facebook"
-											className="w-10 h-10 rounded-full bg-gray-100 hover:bg-[#71A3EE]/10 flex items-center justify-center transition-all group"
+											className="w-10 h-10 rounded-full bg-black border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-black hover:border-white transition-all cursor-pointer shadow-sm"
 										>
-											<img src="/svg/facebook.svg" alt="Share Dr. Jerome Joseph Blog on Facebook" title="Share Dr. Jerome Joseph Blog on Facebook" className="w-4 h-4 brightness-0 opacity-70 group-hover:opacity-100 transition-opacity" />
+											<IconBrandFacebook size={16} />
 										</button>
 										<button
 											onClick={shareOnTwitter}
 											aria-label="Share on Twitter"
-											className="w-10 h-10 rounded-full bg-gray-100 hover:bg-[#71A3EE]/10 flex items-center justify-center transition-all group"
+											className="w-10 h-10 rounded-full bg-black border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-black hover:border-white transition-all cursor-pointer shadow-sm"
 										>
-											<img src="/svg/twitter.svg" alt="Share Dr. Jerome Joseph Blog on Twitter" title="Share Dr. Jerome Joseph Blog on Twitter" className="w-4 h-4 brightness-0 opacity-70 group-hover:opacity-100 transition-opacity" />
+											<IconBrandX size={16} />
 										</button>
 										<button
 											onClick={shareOnLinkedIn}
 											aria-label="Share on LinkedIn"
-											className="w-10 h-10 rounded-full bg-gray-100 hover:bg-[#71A3EE]/10 flex items-center justify-center transition-all group"
+											className="w-10 h-10 rounded-full bg-black border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-black hover:border-white transition-all cursor-pointer shadow-sm"
 										>
-											<img src="/svg/linkedin.svg" alt="Share Dr. Jerome Joseph Blog on LinkedIn" title="Share Dr. Jerome Joseph Blog on LinkedIn" className="w-4 h-4 brightness-0 opacity-70 group-hover:opacity-100 transition-opacity" />
+											<IconBrandLinkedin size={16} />
+										</button>
+										<button
+											onClick={shareOnWhatsapp}
+											aria-label="Share on WhatsApp"
+											className="w-10 h-10 rounded-full bg-black border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-black hover:border-white transition-all cursor-pointer shadow-sm"
+										>
+											<IconBrandWhatsapp size={16} />
+										</button>
+										<button
+											onClick={copyLink}
+											aria-label="Copy link"
+											className="w-10 h-10 rounded-full bg-black border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-black hover:border-white transition-all cursor-pointer shadow-sm"
+										>
+											{copied ? <IconCheck size={16} /> : <IconLink size={16} />}
 										</button>
 									</div>
 								</div>

@@ -24,6 +24,13 @@ export default function AdminGBATemplatesTwoPostPage({ template = null }) {
 	const [formError, setFormError] = useState("");
 	const [successMessage, setSuccessMessage] = useState("");
 
+	// Section Toggle states
+	const [showRoiStats, setShowRoiStats] = useState(template ? template.showRoiStats !== false : true);
+	const [showTrainingChallenges, setShowTrainingChallenges] = useState(template ? template.showTrainingChallenges !== false : true);
+	const [showFutureWorkforce, setShowFutureWorkforce] = useState(template ? template.showFutureWorkforce !== false : true);
+	const [showTrainingProgrammes, setShowTrainingProgrammes] = useState(template ? template.showTrainingProgrammes !== false : true);
+	const [showTrainingFormats, setShowTrainingFormats] = useState(template ? template.showTrainingFormats !== false : true);
+
 	// SEO states
 	const [metatitle, setMetatitle] = useState(template?.metatitle || "");
 	const [metadescription, setMetadescription] = useState(template?.metadescription || "");
@@ -141,6 +148,11 @@ export default function AdminGBATemplatesTwoPostPage({ template = null }) {
 			formData['title'] = title;
 			formData['slug'] = slug;
 			formData['templateType'] = "TemplateTwo";
+			formData['showRoiStats'] = showRoiStats;
+			formData['showTrainingChallenges'] = showTrainingChallenges;
+			formData['showFutureWorkforce'] = showFutureWorkforce;
+			formData['showTrainingProgrammes'] = showTrainingProgrammes;
+			formData['showTrainingFormats'] = showTrainingFormats;
 			formData['metatitle'] = metatitle;
 			formData['metadescription'] = metadescription;
 			formData['metakeywords'] = metakeywords;
@@ -585,443 +597,526 @@ export default function AdminGBATemplatesTwoPostPage({ template = null }) {
 
 				{/* ROI Section */}
 				<div className="border border-gray-200 rounded-lg p-6 space-y-4">
-					<h3 className="text-lg font-semibold text-gray-900 mb-2">ROI Stats Section</h3>
-					<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-						<div>
-							<label className="block text-sm font-medium text-gray-700 mb-1">Section Title</label>
+					<div className="flex items-center justify-between border-b border-gray-100 pb-3 mb-2">
+						<h3 className="text-lg font-semibold text-gray-900">ROI Stats Section</h3>
+						<label className="flex items-center gap-2 cursor-pointer select-none">
 							<input
-								type="text"
-								value={roiTitle}
-								onChange={(e) => setRoiTitle(e.target.value)}
-								placeholder="e.g. Corporate training built for real business needs."
-								className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+								type="checkbox"
+								checked={showRoiStats}
+								onChange={(e) => setShowRoiStats(e.target.checked)}
+								className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 cursor-pointer"
 							/>
-						</div>
-						<div>
-							<label className="block text-sm font-medium text-gray-700 mb-1">Section Description</label>
-							<input
-								type="text"
-								value={roiSubtitle}
-								onChange={(e) => setRoiSubtitle(e.target.value)}
-								placeholder="Enter section description text"
-								className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
-							/>
-						</div>
+							<span className="text-sm font-semibold text-gray-700">Enable Section</span>
+						</label>
 					</div>
 
-					<div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 border-t border-gray-100">
-						{roiCards.map((card, idx) => (
-							<div key={idx} className="border border-gray-150 rounded-lg p-4 space-y-3 bg-gray-50">
-								<h4 className="text-sm font-semibold text-gray-800">ROI Card {idx + 1}</h4>
+					{showRoiStats && (
+						<>
+							<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 								<div>
-									<label className="block text-xs text-gray-600 mb-1">Card Title</label>
+									<label className="block text-sm font-medium text-gray-700 mb-1">Section Title</label>
 									<input
 										type="text"
-										value={card.title}
-										onChange={(e) => updateRoiCard(idx, "title", e.target.value)}
-										placeholder="e.g. Clarify the business need"
-										className="w-full px-3 py-1 border border-gray-300 rounded-lg text-sm bg-white"
+										value={roiTitle}
+										onChange={(e) => setRoiTitle(e.target.value)}
+										placeholder="e.g. Corporate training built for real business needs."
+										className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
 									/>
 								</div>
 								<div>
-									<label className="block text-xs text-gray-600 mb-1">Card Description</label>
-									<textarea
-										value={card.description}
-										onChange={(e) => updateRoiCard(idx, "description", e.target.value)}
-										placeholder="Card content"
-										rows={3}
-										className="w-full px-3 py-1 border border-gray-300 rounded-lg text-sm resize-none bg-white"
-									/>
-								</div>
-								<div>
-									<label className="block text-xs text-gray-600 mb-1">Icon Upload</label>
+									<label className="block text-sm font-medium text-gray-700 mb-1">Section Description</label>
 									<input
-										type="file"
-										accept="image/*"
-										onChange={(e) => handleRoiImageChange(idx, e.target.files[0])}
-										className="w-full text-xs"
+										type="text"
+										value={roiSubtitle}
+										onChange={(e) => setRoiSubtitle(e.target.value)}
+										placeholder="Enter section description text"
+										className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
 									/>
-									{card.iconUrl && !roiCardImageFiles[idx] && (
-										<img src={card.iconUrl} alt="Card Icon" className="mt-2 w-8 h-8 object-contain rounded" />
-									)}
 								</div>
 							</div>
-						))}
-					</div>
+
+							<div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 border-t border-gray-100">
+								{roiCards.map((card, idx) => (
+									<div key={idx} className="border border-gray-150 rounded-lg p-4 space-y-3 bg-gray-50">
+										<h4 className="text-sm font-semibold text-gray-800">ROI Card {idx + 1}</h4>
+										<div>
+											<label className="block text-xs text-gray-600 mb-1">Card Title</label>
+											<input
+												type="text"
+												value={card.title}
+												onChange={(e) => updateRoiCard(idx, "title", e.target.value)}
+												placeholder="e.g. Clarify the business need"
+												className="w-full px-3 py-1 border border-gray-300 rounded-lg text-sm bg-white"
+											/>
+										</div>
+										<div>
+											<label className="block text-xs text-gray-600 mb-1">Card Description</label>
+											<textarea
+												value={card.description}
+												onChange={(e) => updateRoiCard(idx, "description", e.target.value)}
+												placeholder="Card content"
+												rows={3}
+												className="w-full px-3 py-1 border border-gray-300 rounded-lg text-sm resize-none bg-white"
+											/>
+										</div>
+										<div>
+											<label className="block text-xs text-gray-600 mb-1">Icon Upload</label>
+											<input
+												type="file"
+												accept="image/*"
+												onChange={(e) => handleRoiImageChange(idx, e.target.files[0])}
+												className="w-full text-xs"
+											/>
+											{card.iconUrl && !roiCardImageFiles[idx] && (
+												<img src={card.iconUrl} alt="Card Icon" className="mt-2 w-8 h-8 object-contain rounded" />
+											)}
+										</div>
+									</div>
+								))}
+							</div>
+						</>
+					)}
 				</div>
 
 				{/* Training Challenges Section */}
 				<div className="border border-gray-200 rounded-lg p-6 space-y-4">
-					<h3 className="text-lg font-semibold text-gray-900 mb-2">Training Challenges Section</h3>
-					<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-						<div>
-							<label className="block text-sm font-medium text-gray-700 mb-1">Headline</label>
+					<div className="flex items-center justify-between border-b border-gray-100 pb-3 mb-2">
+						<h3 className="text-lg font-semibold text-gray-900">Training Challenges Section</h3>
+						<label className="flex items-center gap-2 cursor-pointer select-none">
 							<input
-								type="text"
-								value={challengesTitle}
-								onChange={(e) => setChallengesTitle(e.target.value)}
-								placeholder="e.g. What do you need your people to do better?"
-								className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+								type="checkbox"
+								checked={showTrainingChallenges}
+								onChange={(e) => setShowTrainingChallenges(e.target.checked)}
+								className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 cursor-pointer"
 							/>
-						</div>
-						<div>
-							<label className="block text-sm font-medium text-gray-700 mb-1">Description Subtitle</label>
-							<input
-								type="text"
-								value={challengesSubtitle}
-								onChange={(e) => setChallengesSubtitle(e.target.value)}
-								placeholder="Section copy"
-								className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
-							/>
-						</div>
+							<span className="text-sm font-semibold text-gray-700">Enable Section</span>
+						</label>
 					</div>
 
-					<div className="border-t border-gray-100 pt-4 space-y-3">
-						<h4 className="text-sm font-semibold text-gray-800">CTA Panel Customization</h4>
-						<div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-							<div>
-								<label className="block text-xs text-gray-600 mb-1">CTA Heading Text</label>
-								<input
-									type="text"
-									value={challengesCtaText}
-									onChange={(e) => setChallengesCtaText(e.target.value)}
-									placeholder="e.g. Let us help you build a future-ready..."
-									className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm"
-								/>
-							</div>
-							<div>
-								<label className="block text-xs text-gray-600 mb-1">Button Text</label>
-								<input
-									type="text"
-									value={challengesCtaButtonText}
-									onChange={(e) => setChallengesCtaButtonText(e.target.value)}
-									placeholder="e.g. EXPLORE TRAINING SOLUTIONS"
-									className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm"
-								/>
-							</div>
-							<div>
-								<label className="block text-xs text-gray-600 mb-1">Button Link</label>
-								<input
-									type="text"
-									value={challengesCtaButtonLink}
-									onChange={(e) => setChallengesCtaButtonLink(e.target.value)}
-									placeholder="e.g. #contact-form"
-									className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm"
-								/>
-							</div>
-						</div>
-					</div>
-
-					<div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6 border-t border-gray-100">
-						{challengesCards.map((card, idx) => (
-							<div key={idx} className="border border-gray-150 rounded-lg p-4 space-y-3 bg-gray-50">
-								<div className="flex justify-between items-center">
-									<h4 className="text-sm font-semibold text-gray-800">Card {idx + 1}</h4>
-									<span className="text-xs text-gray-400 font-mono">Num: {card.num}</span>
-								</div>
+					{showTrainingChallenges && (
+						<>
+							<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 								<div>
-									<label className="block text-xs text-gray-600 mb-1">Card Title</label>
+									<label className="block text-sm font-medium text-gray-700 mb-1">Headline</label>
 									<input
 										type="text"
-										value={card.title}
-										onChange={(e) => updateChallengeCard(idx, "title", e.target.value)}
-										placeholder="Card Title"
-										className="w-full px-3 py-1 border border-gray-300 rounded-lg text-sm bg-white"
+										value={challengesTitle}
+										onChange={(e) => setChallengesTitle(e.target.value)}
+										placeholder="e.g. What do you need your people to do better?"
+										className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
 									/>
 								</div>
 								<div>
-									<label className="block text-xs text-gray-600 mb-1">Card Description</label>
-									<textarea
-										value={card.desc}
-										onChange={(e) => updateChallengeCard(idx, "desc", e.target.value)}
-										placeholder="Card description"
-										rows={3}
-										className="w-full px-3 py-1 border border-gray-300 rounded-lg text-sm resize-none bg-white"
-									/>
-								</div>
-								<div>
-									<label className="block text-xs text-gray-600 mb-1">Icon Upload</label>
-									<input
-										type="file"
-										accept="image/*"
-										onChange={(e) => handleChallengeImageChange(idx, e.target.files[0])}
-										className="w-full text-xs"
-									/>
-									{card.iconUrl && !challengeCardImageFiles[idx] && (
-										<img src={card.iconUrl} alt="Card Icon" className="mt-2 w-8 h-8 object-contain rounded" />
-									)}
-								</div>
-							</div>
-						))}
-					</div>
-				</div>
-
-				{/* Pathways Section */}
-				<div className="border border-gray-200 rounded-lg p-6 space-y-6">
-					<h3 className="text-lg font-semibold text-gray-900 mb-2">Future Workforce Pathways (2 Columns)</h3>
-
-					<div className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-4 border-b border-gray-100">
-						<div>
-							<label className="block text-sm font-medium text-gray-700 mb-1">Section Title</label>
-							<input
-								type="text"
-								value={pathwaysTitle}
-								onChange={(e) => setPathwaysTitle(e.target.value)}
-								placeholder="e.g. BUILD A FUTURE-READY, BRAND-DRIVEN WORKFORCE"
-								className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
-							/>
-						</div>
-						<div>
-							<label className="block text-sm font-medium text-gray-700 mb-1">Section Subtitle</label>
-							<textarea
-								value={pathwaysSubtitle}
-								onChange={(e) => setPathwaysSubtitle(e.target.value)}
-								placeholder="Section copy description"
-								rows={2}
-								className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors resize-none"
-							/>
-						</div>
-					</div>
-					
-					<div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-						{pathways.map((pathway, pIdx) => (
-							<div key={pIdx} className="border border-gray-200 rounded-lg p-4 space-y-4 bg-gray-50">
-								<h4 className="text-sm font-bold text-gray-800">Column {pIdx + 1}</h4>
-								<div>
-									<label className="block text-xs text-gray-600 mb-1">Title</label>
+									<label className="block text-sm font-medium text-gray-700 mb-1">Description Subtitle</label>
 									<input
 										type="text"
-										value={pathway.title}
-										onChange={(e) => updatePathway(pIdx, "title", e.target.value)}
-										placeholder="e.g. A.I. & FUTURE SKILLS"
-										className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm bg-white"
+										value={challengesSubtitle}
+										onChange={(e) => setChallengesSubtitle(e.target.value)}
+										placeholder="Section copy"
+										className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
 									/>
 								</div>
-								<div>
-									<label className="block text-xs text-gray-600 mb-1">Subtitle Description</label>
-									<textarea
-										value={pathway.subtitle}
-										onChange={(e) => updatePathway(pIdx, "subtitle", e.target.value)}
-										placeholder="Pathway short description"
-										rows={2}
-										className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm resize-none bg-white"
-									/>
-								</div>
-								
-								<div className="grid grid-cols-2 gap-2">
+							</div>
+
+							<div className="border-t border-gray-100 pt-4 space-y-3">
+								<h4 className="text-sm font-semibold text-gray-800">CTA Panel Customization</h4>
+								<div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+									<div>
+										<label className="block text-xs text-gray-600 mb-1">CTA Heading Text</label>
+										<input
+											type="text"
+											value={challengesCtaText}
+											onChange={(e) => setChallengesCtaText(e.target.value)}
+											placeholder="e.g. Let us help you build a future-ready..."
+											className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm"
+										/>
+									</div>
 									<div>
 										<label className="block text-xs text-gray-600 mb-1">Button Text</label>
 										<input
 											type="text"
-											value={pathway.ctaText}
-											onChange={(e) => updatePathway(pIdx, "ctaText", e.target.value)}
-											placeholder="e.g. EXPLORE A.I. COURSES"
-											className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm bg-white"
+											value={challengesCtaButtonText}
+											onChange={(e) => setChallengesCtaButtonText(e.target.value)}
+											placeholder="e.g. EXPLORE TRAINING SOLUTIONS"
+											className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm"
 										/>
 									</div>
 									<div>
 										<label className="block text-xs text-gray-600 mb-1">Button Link</label>
 										<input
 											type="text"
-											value={pathway.ctaLink}
-											onChange={(e) => updatePathway(pIdx, "ctaLink", e.target.value)}
+											value={challengesCtaButtonLink}
+											onChange={(e) => setChallengesCtaButtonLink(e.target.value)}
 											placeholder="e.g. #contact-form"
-											className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm bg-white"
+											className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm"
 										/>
 									</div>
 								</div>
-
-								<div>
-									<label className="block text-xs text-gray-600 mb-1">Banner Image</label>
-									<input
-										type="file"
-										accept="image/*"
-										onChange={(e) => handlePathwayImageChange(pIdx, e.target.files[0])}
-										className="w-full text-xs"
-									/>
-									{pathway.imageUrl && !pathwayImageFiles[pIdx] && (
-										<img src={pathway.imageUrl} alt="Banner" className="mt-2 w-24 h-16 object-cover rounded border" />
-									)}
-								</div>
-
-								{/* Pathway Courses dynamic items list */}
-								<div className="border-t border-gray-200 pt-3 space-y-3">
-									<div className="flex items-center justify-between">
-										<h5 className="text-xs font-bold text-gray-700">Course List (Accordions)</h5>
-										<button
-											type="button"
-											onClick={() => addPathwayCourse(pIdx)}
-											className="px-2 py-0.5 bg-blue-600 text-white rounded text-[10px] hover:bg-blue-700"
-										>
-											+ Add Course
-										</button>
-									</div>
-
-									<div className="space-y-3">
-										{pathway.courses.map((course, cIdx) => (
-											<div key={cIdx} className="border border-gray-300 rounded p-2 bg-white space-y-2 relative">
-												<div className="flex justify-between items-center">
-													<span className="text-[11px] font-semibold text-gray-600">Course {cIdx + 1}</span>
-													{pathway.courses.length > 1 && (
-														<button
-															type="button"
-															onClick={() => removePathwayCourse(pIdx, cIdx)}
-															className="text-red-500 hover:text-red-700"
-														>
-															<IconTrash size={14} />
-														</button>
-													)}
-												</div>
-												<input
-													type="text"
-													value={course.title}
-													onChange={(e) => updatePathwayCourse(pIdx, cIdx, "title", e.target.value)}
-													placeholder="Course title"
-													className="w-full px-2 py-1 border border-gray-300 rounded text-xs"
-												/>
-												<textarea
-													value={course.description}
-													onChange={(e) => updatePathwayCourse(pIdx, cIdx, "description", e.target.value)}
-													placeholder="Course description"
-													rows={2}
-													className="w-full px-2 py-1 border border-gray-300 rounded text-xs resize-none"
-												/>
-											</div>
-										))}
-									</div>
-								</div>
 							</div>
-						))}
-					</div>
-				</div>
 
-				{/* Corporate Training Programmes Section */}
-				<div className="border border-gray-200 rounded-lg p-6 space-y-6">
-					<div className="flex items-center justify-between">
-						<h3 className="text-lg font-semibold text-gray-900">Corporate Training Programmes Section</h3>
-						<button
-							type="button"
-							onClick={addProgrammeItem}
-							className="flex items-center gap-1 px-3 py-1 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm"
-						>
-							<IconPlus size={16} /> Add Programme Card
-						</button>
-					</div>
-
-					<div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-						<div>
-							<label className="block text-sm font-medium text-gray-700 mb-1">Section Title</label>
-							<input
-								type="text"
-								value={programmesTitle}
-								onChange={(e) => setProgrammesTitle(e.target.value)}
-								placeholder="e.g. Corporate Training Programmes in Singapore."
-								className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
-							/>
-						</div>
-						<div>
-							<label className="block text-sm font-medium text-gray-700 mb-1">Section Subtitle</label>
-							<input
-								type="text"
-								value={programmesSubtitle}
-								onChange={(e) => setProgrammesSubtitle(e.target.value)}
-								placeholder="Section copy"
-								className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
-							/>
-						</div>
-					</div>
-
-					<div className="space-y-6">
-						{programmes.map((prog, idx) => (
-							<div key={idx} className="border border-gray-200 rounded-lg p-4 bg-gray-50 relative space-y-4">
-								<div className="flex justify-between items-center">
-									<h4 className="text-sm font-bold text-gray-800">Programme Card {idx + 1}</h4>
-									{programmes.length > 1 && (
-										<button
-											type="button"
-											onClick={() => removeProgrammeItem(idx)}
-											className="text-red-600 hover:text-red-800 flex items-center gap-0.5 text-xs font-semibold"
-										>
-											<IconTrash size={16} /> Remove Card
-										</button>
-									)}
-								</div>
-
-								<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-									<div className="space-y-3">
+							<div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6 border-t border-gray-100">
+								{challengesCards.map((card, idx) => (
+									<div key={idx} className="border border-gray-150 rounded-lg p-4 space-y-3 bg-gray-50">
+										<div className="flex justify-between items-center">
+											<h4 className="text-sm font-semibold text-gray-800">Card {idx + 1}</h4>
+											<span className="text-xs text-gray-400 font-mono">Num: {card.num}</span>
+										</div>
 										<div>
 											<label className="block text-xs text-gray-600 mb-1">Card Title</label>
 											<input
 												type="text"
-												value={prog.title}
-												onChange={(e) => updateProgrammeItem(idx, "title", e.target.value)}
-												placeholder="e.g. AI Corporate Training"
+												value={card.title}
+												onChange={(e) => updateChallengeCard(idx, "title", e.target.value)}
+												placeholder="Card Title"
+												className="w-full px-3 py-1 border border-gray-300 rounded-lg text-sm bg-white"
+											/>
+										</div>
+										<div>
+											<label className="block text-xs text-gray-600 mb-1">Card Description</label>
+											<textarea
+												value={card.desc}
+												onChange={(e) => updateChallengeCard(idx, "desc", e.target.value)}
+												placeholder="Card description"
+												rows={3}
+												className="w-full px-3 py-1 border border-gray-300 rounded-lg text-sm resize-none bg-white"
+											/>
+										</div>
+										<div>
+											<label className="block text-xs text-gray-600 mb-1">Icon Upload</label>
+											<input
+												type="file"
+												accept="image/*"
+												onChange={(e) => handleChallengeImageChange(idx, e.target.files[0])}
+												className="w-full text-xs"
+											/>
+											{card.iconUrl && !challengeCardImageFiles[idx] && (
+												<img src={card.iconUrl} alt="Card Icon" className="mt-2 w-8 h-8 object-contain rounded" />
+											)}
+										</div>
+									</div>
+								))}
+							</div>
+						</>
+					)}
+				</div>
+
+				{/* Pathways Section */}
+				<div className="border border-gray-200 rounded-lg p-6 space-y-6">
+					<div className="flex items-center justify-between border-b border-gray-100 pb-3 mb-2">
+						<h3 className="text-lg font-semibold text-gray-900">Future Workforce Pathways (2 Columns)</h3>
+						<label className="flex items-center gap-2 cursor-pointer select-none">
+							<input
+								type="checkbox"
+								checked={showFutureWorkforce}
+								onChange={(e) => setShowFutureWorkforce(e.target.checked)}
+								className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 cursor-pointer"
+							/>
+							<span className="text-sm font-semibold text-gray-700">Enable Section</span>
+						</label>
+					</div>
+
+					{showFutureWorkforce && (
+						<>
+							<div className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-4 border-b border-gray-100">
+								<div>
+									<label className="block text-sm font-medium text-gray-700 mb-1">Section Title</label>
+									<input
+										type="text"
+										value={pathwaysTitle}
+										onChange={(e) => setPathwaysTitle(e.target.value)}
+										placeholder="e.g. BUILD A FUTURE-READY, BRAND-DRIVEN WORKFORCE"
+										className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
+									/>
+								</div>
+								<div>
+									<label className="block text-sm font-medium text-gray-700 mb-1">Section Subtitle</label>
+									<textarea
+										value={pathwaysSubtitle}
+										onChange={(e) => setPathwaysSubtitle(e.target.value)}
+										placeholder="Section copy description"
+										rows={2}
+										className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors resize-none"
+									/>
+								</div>
+							</div>
+							
+							<div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+								{pathways.map((pathway, pIdx) => (
+									<div key={pIdx} className="border border-gray-200 rounded-lg p-4 space-y-4 bg-gray-50">
+										<h4 className="text-sm font-bold text-gray-800">Column {pIdx + 1}</h4>
+										<div>
+											<label className="block text-xs text-gray-600 mb-1">Title</label>
+											<input
+												type="text"
+												value={pathway.title}
+												onChange={(e) => updatePathway(pIdx, "title", e.target.value)}
+												placeholder="e.g. A.I. & FUTURE SKILLS"
 												className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm bg-white"
 											/>
 										</div>
 										<div>
-											<label className="block text-xs text-gray-600 mb-1">Card Short Description</label>
+											<label className="block text-xs text-gray-600 mb-1">Subtitle Description</label>
 											<textarea
-												value={prog.description}
-												onChange={(e) => updateProgrammeItem(idx, "description", e.target.value)}
-												placeholder="Brief summary"
-												rows={3}
-												className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm bg-white resize-none"
+												value={pathway.subtitle}
+												onChange={(e) => updatePathway(pIdx, "subtitle", e.target.value)}
+												placeholder="Pathway short description"
+												rows={2}
+												className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm resize-none bg-white"
 											/>
 										</div>
+										
+										<div className="grid grid-cols-2 gap-2">
+											<div>
+												<label className="block text-xs text-gray-600 mb-1">Button Text</label>
+												<input
+													type="text"
+													value={pathway.ctaText}
+													onChange={(e) => updatePathway(pIdx, "ctaText", e.target.value)}
+													placeholder="e.g. EXPLORE A.I. COURSES"
+													className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm bg-white"
+												/>
+											</div>
+											<div>
+												<label className="block text-xs text-gray-600 mb-1">Button Link</label>
+												<input
+													type="text"
+													value={pathway.ctaLink}
+													onChange={(e) => updatePathway(pIdx, "ctaLink", e.target.value)}
+													placeholder="e.g. #contact-form"
+													className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm bg-white"
+												/>
+											</div>
+										</div>
+
 										<div>
-											<label className="block text-xs text-gray-600 mb-1">Background Image</label>
+											<label className="block text-xs text-gray-600 mb-1">Banner Image</label>
 											<input
 												type="file"
 												accept="image/*"
-												onChange={(e) => handleProgrammeImageChange(idx, e.target.files[0])}
+												onChange={(e) => handlePathwayImageChange(pIdx, e.target.files[0])}
 												className="w-full text-xs"
 											/>
-											{prog.imageUrl && !programmeImageFiles[idx] && (
-												<img src={prog.imageUrl} alt="Card BG" className="mt-2 w-24 h-16 object-cover rounded border" />
+											{pathway.imageUrl && !pathwayImageFiles[pIdx] && (
+												<img src={pathway.imageUrl} alt="Banner" className="mt-2 w-24 h-16 object-cover rounded border" />
 											)}
 										</div>
-									</div>
 
-									{/* Programme Bullets list */}
-									<div className="border border-gray-200 rounded-lg p-3 bg-white space-y-3">
-										<div className="flex items-center justify-between">
-											<label className="block text-xs font-bold text-gray-700">Bullets list (✓ check items)</label>
-											<button
-												type="button"
-												onClick={() => addProgrammeBullet(idx)}
-												className="px-2 py-0.5 bg-blue-600 text-white rounded text-[10px] hover:bg-blue-700"
-											>
-												+ Add Bullet
-											</button>
-										</div>
-										<div className="space-y-2">
-											{prog.bullets.map((bullet, bIdx) => (
-												<div key={bIdx} className="flex items-center gap-2">
-													<span className="text-gray-400 text-xs">✓</span>
-													<input
-														type="text"
-														value={bullet}
-														onChange={(e) => updateProgrammeBullet(idx, bIdx, e.target.value)}
-														placeholder={`Bullet point ${bIdx + 1}`}
-														className="flex-1 px-2 py-1 border border-gray-300 rounded text-xs"
-													/>
-													{prog.bullets.length > 1 && (
-														<button
-															type="button"
-															onClick={() => removeProgrammeBullet(idx, bIdx)}
-															className="text-red-500 hover:text-red-700"
-														>
-															<IconTrash size={14} />
-														</button>
-													)}
-												</div>
-											))}
+										{/* Pathway Courses dynamic items list */}
+										<div className="border-t border-gray-200 pt-3 space-y-3">
+											<div className="flex items-center justify-between">
+												<h5 className="text-xs font-bold text-gray-700">Course List (Accordions)</h5>
+												<button
+													type="button"
+													onClick={() => addPathwayCourse(pIdx)}
+													className="px-2 py-0.5 bg-blue-600 text-white rounded text-[10px] hover:bg-blue-700"
+												>
+													+ Add Course
+												</button>
+											</div>
+
+											<div className="space-y-3">
+												{pathway.courses.map((course, cIdx) => (
+													<div key={cIdx} className="border border-gray-300 rounded p-2 bg-white space-y-2 relative">
+														<div className="flex justify-between items-center">
+															<span className="text-[11px] font-semibold text-gray-600">Course {cIdx + 1}</span>
+															{pathway.courses.length > 1 && (
+																<button
+																	type="button"
+																	onClick={() => removePathwayCourse(pIdx, cIdx)}
+																	className="text-red-500 hover:text-red-700"
+																>
+																	<IconTrash size={14} />
+																</button>
+															)}
+														</div>
+														<input
+															type="text"
+															value={course.title}
+															onChange={(e) => updatePathwayCourse(pIdx, cIdx, "title", e.target.value)}
+															placeholder="Course title"
+															className="w-full px-2 py-1 border border-gray-300 rounded text-xs"
+														/>
+														<textarea
+															value={course.description}
+															onChange={(e) => updatePathwayCourse(pIdx, cIdx, "description", e.target.value)}
+															placeholder="Course description"
+															rows={2}
+															className="w-full px-2 py-1 border border-gray-300 rounded text-xs resize-none"
+														/>
+													</div>
+												))}
+											</div>
 										</div>
 									</div>
+								))}
+							</div>
+						</>
+					)}
+				</div>
+
+				{/* Corporate Training Programmes Section */}
+				<div className="border border-gray-200 rounded-lg p-6 space-y-6">
+					<div className="flex items-center justify-between border-b border-gray-100 pb-3 mb-2">
+						<div className="flex items-center gap-4">
+							<h3 className="text-lg font-semibold text-gray-900">Corporate Training Programmes Section</h3>
+							{showTrainingProgrammes && (
+								<button
+									type="button"
+									onClick={addProgrammeItem}
+									className="flex items-center gap-1 px-3 py-1 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm animate-fade-in"
+								>
+									<IconPlus size={16} /> Add Programme Card
+								</button>
+							)}
+						</div>
+						<label className="flex items-center gap-2 cursor-pointer select-none">
+							<input
+								type="checkbox"
+								checked={showTrainingProgrammes}
+								onChange={(e) => setShowTrainingProgrammes(e.target.checked)}
+								className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 cursor-pointer"
+							/>
+							<span className="text-sm font-semibold text-gray-700">Enable Section</span>
+						</label>
+					</div>
+
+					{showTrainingProgrammes && (
+						<>
+							<div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+								<div>
+									<label className="block text-sm font-medium text-gray-700 mb-1">Section Title</label>
+									<input
+										type="text"
+										value={programmesTitle}
+										onChange={(e) => setProgrammesTitle(e.target.value)}
+										placeholder="e.g. Corporate Training Programmes in Singapore."
+										className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+									/>
+								</div>
+								<div>
+									<label className="block text-sm font-medium text-gray-700 mb-1">Section Subtitle</label>
+									<input
+										type="text"
+										value={programmesSubtitle}
+										onChange={(e) => setProgrammesSubtitle(e.target.value)}
+										placeholder="Section copy"
+										className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+									/>
 								</div>
 							</div>
-						))}
+
+							<div className="space-y-6">
+								{programmes.map((prog, idx) => (
+									<div key={idx} className="border border-gray-200 rounded-lg p-4 bg-gray-50 relative space-y-4">
+										<div className="flex justify-between items-center">
+											<h4 className="text-sm font-bold text-gray-800">Programme Card {idx + 1}</h4>
+											{programmes.length > 1 && (
+												<button
+													type="button"
+													onClick={() => removeProgrammeItem(idx)}
+													className="text-red-600 hover:text-red-800 flex items-center gap-0.5 text-xs font-semibold"
+												>
+													<IconTrash size={16} /> Remove Card
+												</button>
+											)}
+										</div>
+
+										<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+											<div className="space-y-3">
+												<div>
+													<label className="block text-xs text-gray-600 mb-1">Card Title</label>
+													<input
+														type="text"
+														value={prog.title}
+														onChange={(e) => updateProgrammeItem(idx, "title", e.target.value)}
+														placeholder="e.g. AI Corporate Training"
+														className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm bg-white"
+													/>
+												</div>
+												<div>
+													<label className="block text-xs text-gray-600 mb-1">Card Short Description</label>
+													<textarea
+														value={prog.description}
+														onChange={(e) => updateProgrammeItem(idx, "description", e.target.value)}
+														placeholder="Brief summary"
+														rows={3}
+														className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm bg-white resize-none"
+													/>
+												</div>
+												<div>
+													<label className="block text-xs text-gray-600 mb-1">Background Image</label>
+													<input
+														type="file"
+														accept="image/*"
+														onChange={(e) => handleProgrammeImageChange(idx, e.target.files[0])}
+														className="w-full text-xs"
+													/>
+													{prog.imageUrl && !programmeImageFiles[idx] && (
+														<img src={prog.imageUrl} alt="Card BG" className="mt-2 w-24 h-16 object-cover rounded border" />
+													)}
+												</div>
+											</div>
+
+											{/* Programme Bullets list */}
+											<div className="border border-gray-200 rounded-lg p-3 bg-white space-y-3">
+												<div className="flex items-center justify-between">
+													<label className="block text-xs font-bold text-gray-700">Bullets list (✓ check items)</label>
+													<button
+														type="button"
+														onClick={() => addProgrammeBullet(idx)}
+														className="px-2 py-0.5 bg-blue-600 text-white rounded text-[10px] hover:bg-blue-700"
+													>
+														+ Add Bullet
+													</button>
+												</div>
+												<div className="space-y-2">
+													{prog.bullets.map((bullet, bIdx) => (
+														<div key={bIdx} className="flex items-center gap-2">
+															<span className="text-gray-400 text-xs">✓</span>
+															<input
+																type="text"
+																value={bullet}
+																onChange={(e) => updateProgrammeBullet(idx, bIdx, e.target.value)}
+																placeholder={`Bullet point ${bIdx + 1}`}
+																className="flex-1 px-2 py-1 border border-gray-300 rounded text-xs"
+															/>
+															{prog.bullets.length > 1 && (
+																<button
+																	type="button"
+																	onClick={() => removeProgrammeBullet(idx, bIdx)}
+																	className="text-red-500 hover:text-red-700"
+																>
+																	<IconTrash size={14} />
+																</button>
+															)}
+														</div>
+													))}
+												</div>
+											</div>
+										</div>
+									</div>
+								))}
+							</div>
+						</>
+					)}
+				</div>
+
+				{/* Training Formats Section */}
+				<div className="border border-gray-200 rounded-lg p-6 space-y-4">
+					<div className="flex items-center justify-between">
+						<div>
+							<h3 className="text-lg font-semibold text-gray-900">Flexible Training Formats Section</h3>
+							<p className="text-xs text-gray-500 mt-1">This section displays the static table of "Flexible Training Formats" (Short Session, Workshop, Programme, Learning Journey).</p>
+						</div>
+						<label className="flex items-center gap-2 cursor-pointer select-none">
+							<input
+								type="checkbox"
+								checked={showTrainingFormats}
+								onChange={(e) => setShowTrainingFormats(e.target.checked)}
+								className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 cursor-pointer"
+							/>
+							<span className="text-sm font-semibold text-gray-700">Enable Section</span>
+						</label>
 					</div>
 				</div>
 
