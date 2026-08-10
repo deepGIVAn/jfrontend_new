@@ -43,8 +43,7 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://jeromejoseph.com/sitemap.xml
-llms: https://jeromejoseph.com/llms.txt`;
+Sitemap: https://jeromejoseph.com/sitemap.xml`;
 
 	return new Response(robotText, {
 		status: 200,
