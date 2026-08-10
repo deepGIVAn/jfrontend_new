@@ -463,7 +463,7 @@ const Main = () => {
 											>
 												<div className="relative h-[90vh] md:h-full z-0">
 													<div className="flex justify-between flex-row items-center mb-4">
-														<div className="flex items-center gap-3"><img src="/svg/chat.svg" alt="CARA AI Icon - Strategic Advisory" title="CARA AI Icon - Strategic Advisory" className='w-8' /><span className="chat-gradient-text font-semibold">{" "}CARA</span></div>
+														<div className="flex items-center gap-3"><img src="/svg/chat.svg" alt="CARA AI Icon - Strategic Advisory" title="CARA AI Icon - Strategic Advisory" className='w-8 flex-shrink-0' /><span className="chat-gradient-text font-semibold">{" "}CARA</span></div>
 														<button className="rounded-full bg-white text-black p-2 block md:hidden" onClick={() => chatWindowAction(false)} >
 															<IconX className="leading-none text-sm h-5 w-5" />
 														</button>
@@ -508,7 +508,7 @@ const Main = () => {
 											>
 												<div className="relative h-[90vh] md:h-full z-[1]">
 													<div className="flex justify-between flex-row items-center mb-4">
-														<div className="flex items-center gap-3"><img src="/svg/chat.svg" alt="CARA AI Icon - Strategic Advisory" title="CARA AI Icon - Strategic Advisory" className='w-8' /><span className="chat-gradient-text font-semibold">{" "}CARA</span></div>
+														<div className="flex items-center gap-3"><img src="/svg/chat.svg" alt="CARA AI Icon - Strategic Advisory" title="CARA AI Icon - Strategic Advisory" className='w-8 flex-shrink-0' /><span className="chat-gradient-text font-semibold">{" "}CARA</span></div>
 														<div className="flex gap-3 md:gap-0">
 															<Button onClick={()=>initializeNewChat()} text="New Chat" size="small" customclassName="!py-2 !px-4" />
 															{/* <button  onClick={()=>initializeNewChat()} className="rounded-full text-xs text-black font-semibold bg-white py-2 px-4">
@@ -726,7 +726,7 @@ const Main = () => {
 			
 			
 					{/* bot button */}
-					<motion.div className='relative cursor-pointer z-[5]'
+					<motion.div className='relative cursor-pointer z-[5] select-none flex-shrink-0'
 						initial={{ opacity: 1, scale: 1, width: "auto", height: "auto" }}
 						animate={chatWindowVisible ? { opacity: 0, scale: 0, width: 0, height: 0 } : { opacity: 1, scale: 1, width: "auto", height: "auto" }}
 						transition={{
@@ -735,24 +735,24 @@ const Main = () => {
 						}}
 						onClick={()=>chatWindowAction(true)}
 					>
-							<div className="w-[128px] h-[47px] 2xl:w-[146.25px] 2xl:h-[58.75px] flex-shrink-0 blur-[10px] absolute z-1"
+							<div className="w-full h-full flex-shrink-0 blur-[10px] absolute z-1 rounded-lg"
 									style={{background: 'linear-gradient(225deg, #EBF8FC 8.33%, #7FB8EF 28.88%, #5142F1 48.46%, #1D1D29 77.96%)'}}
 							>
 							</div>
-							<div className="w-[128px] h-[47px] 2xl:w-[146.25px] 2xl:h-[58.75px] flex-shrink-0 flex justify-center items-center
-								rounded-lg border border-white/50 overflow-hidden
+							<div className="min-w-[136px] 2xl:min-w-[160px] h-[47px] 2xl:h-[58.75px] px-1 flex-shrink-0 flex justify-center items-center
+								rounded-lg border border-white/50 overflow-hidden relative z-2
 								shadow-md backdrop-blur-[39px]"
 									style={{
 											background: 'linear-gradient(229deg, rgba(121, 174, 231, 0.70) 7.02%, rgba(73, 96, 167, 0.70) 25%, rgba(16, 16, 18, 0.70) 61.26%)',
 											filter: 'drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25))'
 									}}
 								>
-								<div className="flex w-[120px] h-[39px] 2xl:w-[136.25px] 2xl:h-[48.75px] px-[10px] py-[7px] justify-center items-center gap-[6px]
+								<div className="flex w-full h-[39px] 2xl:h-[48.75px] px-2 py-[7px] justify-center items-center gap-[6px]
 								flex-shrink-0 rounded-[5px] custom-gradient"
 									style={{background: 'linear-gradient(215deg, #3B4F75 12.73%, #1B253E 40.36%, #101012 64.91%)'}}
 								>
-									<img src="/svg/chat.svg" alt="CARA AI - Talk to Dr. Jerome Joseph AI Assistant" title="CARA AI - Talk to Dr. Jerome Joseph AI Assistant" className='w-6 2xl:w-7' />
-								<div className='bg-gradient-to-b from-[#ECF9FD] from-[12.87%] to-[#516DB1] to-[86.63%] bg-clip-text text-transparent text-md 2xl:!text-xl font-bold'>
+									<img src="/svg/chat.svg" alt="CARA AI - Talk to Dr. Jerome Joseph AI Assistant" title="CARA AI - Talk to Dr. Jerome Joseph AI Assistant" className='w-6 2xl:w-7 h-auto flex-shrink-0 object-contain' />
+								<div className='bg-gradient-to-b from-[#ECF9FD] from-[12.87%] to-[#516DB1] to-[86.63%] bg-clip-text text-transparent text-sm md:text-base 2xl:text-xl font-bold whitespace-nowrap leading-none'>
 									CARA AI
 								</div>
 							</div>
