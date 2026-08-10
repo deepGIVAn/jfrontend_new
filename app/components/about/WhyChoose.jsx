@@ -51,7 +51,7 @@ const WhyChoose = () => {
             </AnimatedBorderWrapper>
             <AnimatedBorderWrapper rayColor="#5AC4FB">
               <div className="p-0 relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#A6B2EB]/4 to-[#A6B2EB]/10">
-                <img src="/images/about_why_choose4.avif" alt="Real-Life Experience - Best AI Keynote Speaker for Events Malaysia" title="Real-Life Experience - Best AI Keynote Speaker for Events Malaysia" className="w-full object-cover h-full aspect-square md:aspect-auto" />
+                <img src="/images/about_why_choose5.avif" alt="Real-Life Experience - Best AI Keynote Speaker for Events Malaysia" title="Real-Life Experience - Best AI Keynote Speaker for Events Malaysia" className="w-full object-cover h-full aspect-square md:aspect-auto" />
                 <div className="absolute w-full h-full top-0 left-0 p-4 md:p-6 md:pe-24">
                   <div className="text-md md:!text-xl font-medium mb-2">Real-Life Experience</div>
                   <div className="opacity-60 text-xs md:text-sm max-w-sm">As a former CEO of Public Listed Consultancy, he brings practical, hands-on insights into brand growth, internal culture, and leadership transformation, speaking from a place of experience that truly resonates.</div>

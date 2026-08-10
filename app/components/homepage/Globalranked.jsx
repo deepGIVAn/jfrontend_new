@@ -20,7 +20,7 @@ const Globalranked = () => {
       // }}
     >
       <img 
-        src="/images/global_background_t3bmkk.avif" 
+        src="/images/global_background_t3bmkkk.avif" 
         alt="Dr. Jerome Joseph - Ranked #2 Global Brand Thought Leader" 
         title="Dr. Jerome Joseph - Ranked #2 Global Brand Thought Leader"
         className="w-full h-full object-cover absolute bottom-0 md:left-[-0.94rem]" 
