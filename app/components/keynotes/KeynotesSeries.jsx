@@ -209,8 +209,8 @@ const KeynotesSeries = () => {
 									<div className="grid grid-cols-1 lg:grid-cols-2 gap-6 p-4 xl:p-8 relative overflow-hidden">
 											{index == 0 && (
 												<>
-													<img src="/images/keynotes/key_d_1_svb3rp.png" alt="Brand Transformation Keynote Series" title="Brand Transformation Keynote Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
-													<img src="/images/keynotes/key_m_1_xcx5qb.png" alt="Brand Transformation Keynote Series" title="Brand Transformation Keynote Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/keynotes/key_d_1_svb3rp.webp" alt="Brand Transformation Keynote Series" title="Brand Transformation Keynote Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/keynotes/key_m_1_xcx5qb.webp" alt="Brand Transformation Keynote Series" title="Brand Transformation Keynote Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 												</>
 												// <div className="absolute left-0 bottom-0 z-0 w-full h-full">
 												// 	<img src="/images/2151904311a.jpg" alt="" className="absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
@@ -223,38 +223,38 @@ const KeynotesSeries = () => {
 											)}
 											{index == 1 && (
 												<>
-													<img src="/images/keynotes/key_d_2_c83u72.png" alt="Personal Branding Keynote Series" title="Personal Branding Keynote Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
-													<img src="/images/keynotes/key_m_2_e6aqhu.png" alt="Personal Branding Keynote Series" title="Personal Branding Keynote Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/keynotes/key_d_2_c83u72.webp" alt="Personal Branding Keynote Series" title="Personal Branding Keynote Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/keynotes/key_m_2_e6aqhu.webp" alt="Personal Branding Keynote Series" title="Personal Branding Keynote Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 												</>
 											)}
 											{index == 2 && (
 												<>
-													<img src="/images/keynotes/key_d_3_vav9ou.png" alt="Culture and Leadership Transformation Keynote Series" title="Culture and Leadership Transformation Keynote Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
-													<img src="/images/keynotes/key_m_3_xkhoje.png" alt="Culture and Leadership Transformation Keynote Series" title="Culture and Leadership Transformation Keynote Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/keynotes/key_d_3_vav9ou.webp" alt="Culture and Leadership Transformation Keynote Series" title="Culture and Leadership Transformation Keynote Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/keynotes/key_m_3_xkhoje.webp" alt="Culture and Leadership Transformation Keynote Series" title="Culture and Leadership Transformation Keynote Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 												</>
 											)}
 											{index == 3 && (
 												<>
-													<img src="/images/keynotes/key_d_4_jqrhzy.png" alt="Customer Experience Keynote Series" title="Customer Experience Keynote Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
-													<img src="/images/keynotes/key_m_4_dtq7u7.png" alt="Customer Experience Keynote Series" title="Customer Experience Keynote Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/keynotes/key_d_4_jqrhzy.webp" alt="Customer Experience Keynote Series" title="Customer Experience Keynote Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/keynotes/key_m_4_dtq7u7.webp" alt="Customer Experience Keynote Series" title="Customer Experience Keynote Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 												</>
 											)}
 											{index == 4 && (
 												<>
-													<img src="/images/keynotes/key_d_5_kntghi.png" alt="Sales Keynote Series" title="Sales Keynote Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
-													<img src="/images/keynotes/key_m_5_aznqya.png" alt="Sales Keynote Series" title="Sales Keynote Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/keynotes/key_d_5_kntghi.webp" alt="Sales Keynote Series" title="Sales Keynote Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/keynotes/key_m_5_aznqya.webp" alt="Sales Keynote Series" title="Sales Keynote Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 												</>
 											)}
 											{index == 5 && (
 												<>
-													<img src="/images/keynotes/key_d_6_kotqcr.png" alt="AI and Digital Keynote Series" title="AI and Digital Keynote Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
-													<img src="/images/keynotes/key_m_6_tcucvy.png" alt="AI and Digital Keynote Series" title="AI and Digital Keynote Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/keynotes/key_d_6_kotqcr.webp" alt="AI and Digital Keynote Series" title="AI and Digital Keynote Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/keynotes/key_m_6_tcucvy.webp" alt="AI and Digital Keynote Series" title="AI and Digital Keynote Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 												</>
 											)}
 											{index == 6 && (
 												<>
-													<img src="/images/keynotes/key_d_7_geavj8.png" alt="Motivation Keynote Series" title="Motivation Keynote Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
-													<img src="/images/keynotes/key_m_7_zpgnek.png" alt="Motivation Keynote Series" title="Motivation Keynote Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/keynotes/key_d_7_geavj8.webp" alt="Motivation Keynote Series" title="Motivation Keynote Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/keynotes/key_m_7_zpgnek.webp" alt="Motivation Keynote Series" title="Motivation Keynote Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 												</>
 											)}
 											<div className="relative z-10">

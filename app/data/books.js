@@ -73,7 +73,7 @@ export const BooksData = [
 		price: 25.00,
 		soldOut: false,
 		amazonLink: "https://www.amazon.com/Brand-Playbook-Game-Changing-Strategies-Marketplace-ebook/dp/B07QCWZ54H",
-		imgSrc: "/images/cover_brand_playbook_page_0001.jpg",
+		imgSrc: "/images/cover_brand_playbook_page_0001.avif",
 		description: [
 			{
 				type: "para",

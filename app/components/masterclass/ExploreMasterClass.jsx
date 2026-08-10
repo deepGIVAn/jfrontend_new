@@ -207,51 +207,51 @@ const ExploreMasterClass = () => {
 									<div className="grid grid-cols-1 lg:grid-cols-2 gap-6 p-4 xl:p-8 relative overflow-hidden">
 											{index == 0 && (
 												<>
-													<img src="/images/masterclasses/masterclass_d_1_rm6yeq.png" alt="Brand Transformation Masterclass Series" title="Brand Transformation Masterclass Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
-													<img src="/images/masterclasses/masterclass_m_1_nkwiqk.png" alt="Brand Transformation Masterclass Series" title="Brand Transformation Masterclass Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_d_1_rm6yeq.webp" alt="Brand Transformation Masterclass Series" title="Brand Transformation Masterclass Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_m_1_nkwiqk.webp" alt="Brand Transformation Masterclass Series" title="Brand Transformation Masterclass Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 												</>
 											)}
 											{index == 1 && (
 												<>
-													<img src="/images/masterclasses/masterclass_d_3_sntbbf.png" alt="AI and Digital Masterclass Series" title="AI and Digital Masterclass Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
-													<img src="/images/masterclasses/masterclass_m_3_xcft3z.png" alt="AI and Digital Masterclass Series" title="AI and Digital Masterclass Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_d_3_sntbbf.webp" alt="AI and Digital Masterclass Series" title="AI and Digital Masterclass Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_m_3_xcft3z.webp" alt="AI and Digital Masterclass Series" title="AI and Digital Masterclass Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 												</>
 												// <img src="/images/masterclass2back.png" alt="" className="absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 											)}
 											{index == 2 && (
 												<>
-													<img src="/images/masterclasses/masterclass_d_8_udfirl.png" alt="Sales Masterclass Series" title="Sales Masterclass Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
-													<img src="/images/masterclasses/masterclass_m_8_lgmazk.png" alt="Sales Masterclass Series" title="Sales Masterclass Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_d_8_udfirl.webp" alt="Sales Masterclass Series" title="Sales Masterclass Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_m_8_lgmazk.webp" alt="Sales Masterclass Series" title="Sales Masterclass Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 												</>
 											)}
 											{index == 3 && (
 												<>
-													<img src="/images/masterclasses/masterclass_d_4_zptazf.png" alt="Culture and Leadership Transformation Masterclass Series" title="Culture and Leadership Transformation Masterclass Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
-													<img src="/images/masterclasses/masterclass_m_4_mxdjuy.png" alt="Culture and Leadership Transformation Masterclass Series" title="Culture and Leadership Transformation Masterclass Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_d_4_zptazf.webp" alt="Culture and Leadership Transformation Masterclass Series" title="Culture and Leadership Transformation Masterclass Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_m_4_mxdjuy.webp" alt="Culture and Leadership Transformation Masterclass Series" title="Culture and Leadership Transformation Masterclass Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 												</>
 											)}
 											{index == 4 && (
 												<>
-													<img src="/images/masterclasses/masterclass_d_5_vjsvne.png" alt="Leadership Masterclass Series" title="Leadership Masterclass Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
-													<img src="/images/masterclasses/masterclass_m_5_dxuxrc.png" alt="Leadership Masterclass Series" title="Leadership Masterclass Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_d_5_vjsvne.webp" alt="Leadership Masterclass Series" title="Leadership Masterclass Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_m_5_dxuxrc.webp" alt="Leadership Masterclass Series" title="Leadership Masterclass Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 												</>
 											)}
 											{index == 5 && (
 												<>
-													<img src="/images/masterclasses/masterclass_d_6_s37qvx.png" alt="Personal Branding Masterclass Series" title="Personal Branding Masterclass Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
-													<img src="/images/masterclasses/masterclass_m_6_hs8onl.png" alt="Personal Branding Masterclass Series" title="Personal Branding Masterclass Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_d_6_s37qvx.webp" alt="Personal Branding Masterclass Series" title="Personal Branding Masterclass Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_m_6_hs8onl.webp" alt="Personal Branding Masterclass Series" title="Personal Branding Masterclass Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 												</>
 											)}
 											{index == 6 && (
 												<>
-													<img src="/images/masterclasses/masterclass_d_7_cdojpn.png" alt="Customer Experience Masterclass Series" title="Customer Experience Masterclass Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
-													<img src="/images/masterclasses/masterclass_m_7_ls6gay.png" alt="Customer Experience Masterclass Series" title="Customer Experience Masterclass Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_d_7_cdojpn.webp" alt="Customer Experience Masterclass Series" title="Customer Experience Masterclass Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_m_7_ls6gay.webp" alt="Customer Experience Masterclass Series" title="Customer Experience Masterclass Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 												</>
 											)}
 											{index == 7 && (
 												<>
-													<img src="/images/masterclasses/masterclass_d_2_r6qxio.png" alt="Motivation Masterclass Series" title="Motivation Masterclass Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
-													<img src="/images/masterclasses/masterclass_m_2_cjtdzy.png" alt="Motivation Masterclass Series" title="Motivation Masterclass Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_d_2_r6qxio.webp" alt="Motivation Masterclass Series" title="Motivation Masterclass Series" className="hidden lg:block absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
+													<img src="/images/masterclasses/masterclass_m_2_cjtdzy.webp" alt="Motivation Masterclass Series" title="Motivation Masterclass Series" className="lg:hidden absolute left-0 bottom-0 z-0 w-full h-full object-cover" />
 												</>
 											)}
 											<div className="relative z-10">

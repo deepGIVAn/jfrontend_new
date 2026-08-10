@@ -250,10 +250,10 @@ export default function Herosection() {
 						{/* LCP: static paint, no fade-in — AVIF (~79KB) instead of JPG (~817KB) */}
 						<div className="absolute inset-0 w-full h-full z-0">
 							<picture>
-								<source srcSet="/images/1a_obl8fe.avif" type="image/avif" />
-								<source media="(max-width: 767px)" srcSet="/images/1a_obl8fe_mobile.jpg" type="image/jpeg" />
+								<source media="(max-width: 767px)" srcSet="/images/1a_obl8fe_mobile.avif" type="image/avif" />
+								<source media="(min-width: 768px)" srcSet="/images/1a_obl8fe.avif" type="image/avif" />
 								<img
-									src="/images/1a_obl8fe.jpg"
+									src="/images/1a_obl8fe.avif"
 									alt="Dr. Jerome Joseph - AI Keynote Speaker Singapore"
 									title="Dr. Jerome Joseph - AI Keynote Speaker Singapore"
 									width={1920}
