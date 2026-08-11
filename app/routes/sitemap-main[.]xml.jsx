@@ -1,5 +1,7 @@
+import { loadRedirects } from "../utils/redirects";
+
 export async function loader() {
-  const mainUrls = [
+  const rawUrls = [
     "https://jeromejoseph.com",
     "https://jeromejoseph.com/about",
     "https://jeromejoseph.com/ai",
@@ -8,10 +10,9 @@ export async function loader() {
     "https://jeromejoseph.com/blogs",
     "https://jeromejoseph.com/books",
     "https://jeromejoseph.com/contact-us",
-    "https://jeromejoseph.com/corporate-speaker-for-leadership-events",
+    "https://jeromejoseph.com/leadership-keynote-speaker",
     "https://jeromejoseph.com/corporate-training",
     "https://jeromejoseph.com/keynotes",
-    "https://jeromejoseph.com/masterclasses",
     "https://jeromejoseph.com/meeting-planners",
     "https://jeromejoseph.com/online-academy",
     "https://jeromejoseph.com/personal-brand-coaching",
@@ -25,9 +26,22 @@ export async function loader() {
     "https://jeromejoseph.com/courses/sales-mastery-e-learning-module",
   ];
 
+  const redirectsMap = await loadRedirects();
+
+  // Filter out any URL whose pathname is defined as a redirect in redirects.csv
+  const validUrls = Array.from(new Set(rawUrls)).filter((fullUrl) => {
+    try {
+      const url = new URL(fullUrl);
+      const path = url.pathname.toLowerCase().replace(/\/$/, '') || '/';
+      return redirectsMap[path] === undefined;
+    } catch {
+      return true;
+    }
+  });
+
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${mainUrls.map((url) => `  <url><loc>${url}</loc></url>`).join("\n")}
+${validUrls.map((url) => `  <url><loc>${url}</loc></url>`).join("\n")}
 </urlset>`;
 
   return new Response(sitemap, {

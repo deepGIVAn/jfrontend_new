@@ -15,6 +15,7 @@ export const meta = () => {
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: description },
     { name: "twitter:image", content: "https://jeromejoseph.com/images/og-image.png" },
+    { tagName: "link", rel: "canonical", href: "https://jeromejoseph.com/videos" },
   ];
 };
 

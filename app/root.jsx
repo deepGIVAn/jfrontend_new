@@ -35,15 +35,13 @@ export function Layout({ children }) {
 	const organizationSchema = generateOrganizationSchema();
 	const websiteSchema = generateWebsiteSchema();
 
-	// Get the current host dynamically
+	// Get the canonical URL with standardized origin and clean pathname
 	const getCanonicalUrl = () => {
-		if (typeof window !== 'undefined') {
-			// Client-side: use window.location
-			return `${window.location.protocol}//${window.location.host}${location.pathname}`;
-		} else {
-			// Server-side: fallback to your domain
-			return `https://jeromejoseph.com${location.pathname}`;
+		let cleanPath = location.pathname.toLowerCase().replace(/\/+/g, '/');
+		if (cleanPath !== '/' && cleanPath.endsWith('/')) {
+			cleanPath = cleanPath.slice(0, -1);
 		}
+		return `https://jeromejoseph.com${cleanPath}`;
 	};
 
 	const canonicalUrl = getCanonicalUrl();

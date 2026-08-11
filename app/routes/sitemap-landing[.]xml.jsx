@@ -2,6 +2,8 @@
 import fs from "fs";
 import path from "path";
 
+import { loadRedirects } from "../utils/redirects";
+
 function escapeXml(unsafe) {
   return unsafe
     .replace(/&/g, "&amp;")
@@ -29,9 +31,21 @@ export async function loader() {
     console.error("Error reading jeromedb.templatestructures.csv:", error);
   }
 
+  const redirectsMap = await loadRedirects();
+
+  const validLandingPageUrls = Array.from(new Set(landingPageUrls)).filter((fullUrl) => {
+    try {
+      const url = new URL(fullUrl);
+      const path = url.pathname.toLowerCase().replace(/\/$/, '') || '/';
+      return redirectsMap[path] === undefined;
+    } catch {
+      return true;
+    }
+  });
+
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${landingPageUrls.map((url) => `  <url><loc>${escapeXml(url)}</loc></url>`).join("\n")}
+${validLandingPageUrls.map((url) => `  <url><loc>${escapeXml(url)}</loc></url>`).join("\n")}
 </urlset>`;
 
   return new Response(sitemap, {

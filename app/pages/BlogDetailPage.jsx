@@ -340,60 +340,68 @@ export default function BlogDetailPage({blog, blogs}) {
 				{/* Top Hero Section (Theme Background) */}
 				<div className="pt-28 pb-10 md:pt-36 md:pb-16 relative z-[5]">
 					<div className="max-w-5xl mx-auto px-4 md:px-8">
-						{blog?.category && (
-							<div className="flex items-center gap-1.5 mb-4 text-white/80 text-[15px] leading-[1.5] font-medium tracking-wide">
-								<span className="w-1.5 h-1.5 rounded-full bg-[#71A3EE]" />
-								{BlogCategories.find(c => c.value === blog.category)?.name || blog.category}
-							</div>
-						)}
-
-						<div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 md:gap-8">
-							<div className="max-w-5xl">
-								<motion.h1
-									id="blog-title"
-									initial={{ opacity: 0, y: 50, filter: "blur(6px)" }}
-									whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-									transition={{ duration: 0.8, ease: "easeOut" }}
-									viewport={{ once: true, amount: 0.2 }}
-									className="text-[24px] md:text-[40px] font-bold uppercase heading-class leading-[1.2]"
-									dangerouslySetInnerHTML={{ __html: blog.title }}
-								/>
-								<div className="flex flex-col gap-1 mt-4 text-white/70 text-[15px] leading-[1.5] font-normal tracking-wide">
-									{blog?.createdAt && (
-										<span>Published on {formatDate(blog.createdAt)}</span>
-									)}
-									<span>By Team Dr. Jerome Joseph</span>
+						{/* Top Section: Category Tag + Full Width Title */}
+						<div className="w-full">
+							{blog?.category && (
+								<div className="flex items-center gap-1.5 mb-4 text-white/80 text-[15px] leading-[1.5] font-medium tracking-wide">
+									<span className="w-1.5 h-1.5 rounded-full bg-[#71A3EE]" />
+									{BlogCategories.find(c => c.value === blog.category)?.name || blog.category}
 								</div>
+							)}
+
+							<motion.h1
+								id="blog-title"
+								initial={{ opacity: 0, y: 50, filter: "blur(6px)" }}
+								whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+								transition={{ duration: 0.8, ease: "easeOut" }}
+								viewport={{ once: true, amount: 0.2 }}
+								className="w-full text-[24px] md:text-[40px] font-bold uppercase heading-class leading-[1.2]"
+								dangerouslySetInnerHTML={{ __html: blog.title }}
+							/>
+						</div>
+
+						{/* Bottom Section: 2 Half Divs (Metadata Left, Social Share Right) */}
+						<div className="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-6">
+							<div className="flex flex-col gap-1 text-white/70 text-[15px] leading-[1.5] font-normal tracking-wide">
+								{blog?.createdAt && (
+									<span>Published on {formatDate(blog.createdAt)}</span>
+								)}
+								<span>By Team Dr. Jerome Joseph</span>
 							</div>
 
-							<div className="flex space-x-3 md:pb-4">
+							<div className="flex items-center space-x-3">
 								<button
 									onClick={shareOnFacebook}
-									className="w-10 h-10 p-3 rounded-full bg-white/10 flex items-center justify-center hover:bg-opacity-80 transition-all cursor-pointer text-white"
+									aria-label="Share on Facebook"
+									className="w-10 h-10 p-2.5 rounded-full bg-white/10 flex items-center justify-center hover:bg-opacity-80 transition-all cursor-pointer text-white"
 								>
 									<IconBrandFacebook size={16} />
 								</button>
 								<button
 									onClick={shareOnTwitter}
-									className="w-10 h-10 p-3 rounded-full bg-white/10 flex items-center justify-center hover:bg-opacity-80 transition-all cursor-pointer text-white"
+									aria-label="Share on X (Twitter)"
+									className="w-10 h-10 p-2.5 rounded-full bg-white/10 flex items-center justify-center hover:bg-opacity-80 transition-all cursor-pointer text-white"
 								>
 									<IconBrandX size={16} />
 								</button>
 								<button
 									onClick={shareOnLinkedIn}
-									className="w-10 h-10 p-3 rounded-full bg-white/10 flex items-center justify-center hover:bg-opacity-80 transition-all cursor-pointer text-white"
+									aria-label="Share on LinkedIn"
+									className="w-10 h-10 p-2.5 rounded-full bg-white/10 flex items-center justify-center hover:bg-opacity-80 transition-all cursor-pointer text-white"
 								>
 									<IconBrandLinkedin size={16} />
 								</button>
 								<button
 									onClick={shareOnWhatsapp}
-									className="w-10 h-10 p-3 rounded-full bg-white/10 flex items-center justify-center hover:bg-opacity-80 transition-all cursor-pointer text-white"
+									aria-label="Share on WhatsApp"
+									className="w-10 h-10 p-2.5 rounded-full bg-white/10 flex items-center justify-center hover:bg-opacity-80 transition-all cursor-pointer text-white"
 								>
 									<IconBrandWhatsapp size={16} />
 								</button>
 								<button
 									onClick={copyLink}
-									className="w-10 h-10 p-3 rounded-full bg-white/10 flex items-center justify-center hover:bg-opacity-80 transition-all text-white cursor-pointer"
+									aria-label="Copy link"
+									className="w-10 h-10 p-2.5 rounded-full bg-white/10 flex items-center justify-center hover:bg-opacity-80 transition-all text-white cursor-pointer"
 								>
 									{copied ? <IconCheck size={16} /> : <IconLink size={16} />}
 								</button>
