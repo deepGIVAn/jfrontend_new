@@ -63,7 +63,7 @@ export default function HeroSection({ page }) {
 			}
 		}, [currentIndex]);
 
-		const getVideoSrc = (index) => `/videos/reel_new_${index}.webm`;
+		const getVideoSrc = (index) => `/media/reel_new_${index}.webm`;
 		// const hero_img = getCldImage('images/1a_obl8fe', 3000);
 		const hero_img = "/images/1a_obl8fe.avif";
 

@@ -44,7 +44,7 @@ const JeromeInAction = () => {
 								<BorderWrapper>
 									<img src="/images/reels/tesla_car.jpg" alt="AI Trends Keynote Speaker Singapore" title="AI Trends Keynote Speaker Singapore" className="h-full w-full rounded-lg md:rounded-xl object-cover" />
 									<div className="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] z-50">
-										<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-2 md:p-3  transition-all duration-300 ease-in-out opacity-0 transform group-hover:opacity-100 translate-y-2 group-hover:translate-y-0" onClick={()=>openPopup('/videos/tesla_car.mp4')} >
+										<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-2 md:p-3  transition-all duration-300 ease-in-out opacity-0 transform group-hover:opacity-100 translate-y-2 group-hover:translate-y-0" onClick={()=>openPopup('/media/tesla_car.mp4')} >
 											<IconPlayerPlayFilled className="text-black hidden md:block" size={20} />
 											<IconPlayerPlayFilled className="text-black block md:hidden" size={16}/>
 										</button>
@@ -55,7 +55,7 @@ const JeromeInAction = () => {
 								<BorderWrapper>
 									<img src="/images/reels/future_self.jpg" alt="AI Leadership Training for Executives" title="AI Leadership Training for Executives" className="h-full w-full rounded-lg md:rounded-xl object-cover" />
 									<div className="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] z-50">
-										<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-2 md:p-3  transition-all duration-300 ease-in-out opacity-0 transform group-hover:opacity-100 translate-y-2 group-hover:translate-y-0" onClick={()=>openPopup('/videos/future_self.mp4')} >
+										<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-2 md:p-3  transition-all duration-300 ease-in-out opacity-0 transform group-hover:opacity-100 translate-y-2 group-hover:translate-y-0" onClick={()=>openPopup('/media/future_self.mp4')} >
 											<IconPlayerPlayFilled className="text-black hidden md:block" size={20} />
 											<IconPlayerPlayFilled className="text-black block md:hidden" size={16}/>
 										</button>
@@ -66,7 +66,7 @@ const JeromeInAction = () => {
 								<BorderWrapper>
 									<img src="/images/reels/disney_story.jpg" alt="Branding Keynote Speaker Dr. Jerome Joseph" title="Branding Keynote Speaker Dr. Jerome Joseph" className="h-full w-full rounded-lg md:rounded-xl object-cover" />
 									<div className="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] z-50">
-										<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-2 md:p-3  transition-all duration-300 ease-in-out opacity-0 transform group-hover:opacity-100 translate-y-2 group-hover:translate-y-0" onClick={()=>openPopup('/videos/disney_story.mp4')} >
+										<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-2 md:p-3  transition-all duration-300 ease-in-out opacity-0 transform group-hover:opacity-100 translate-y-2 group-hover:translate-y-0" onClick={()=>openPopup('/media/disney_story.mp4')} >
 											<IconPlayerPlayFilled className="text-black hidden md:block" size={20} />
 											<IconPlayerPlayFilled className="text-black block md:hidden" size={16}/>
 										</button>
@@ -77,7 +77,7 @@ const JeromeInAction = () => {
 								<BorderWrapper>
 									<img src="/images/reels/chatgpt_wife.jpg" alt="Generative AI Keynote Speaker Singapore" title="Generative AI Keynote Speaker Singapore" className="h-full w-full rounded-lg md:rounded-xl object-cover" />
 									<div className="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] z-50">
-										<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-2 md:p-3  transition-all duration-300 ease-in-out opacity-0 transform group-hover:opacity-100 translate-y-2 group-hover:translate-y-0" onClick={()=>openPopup('/videos/chatgpt_wife.mp4')} >
+										<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-2 md:p-3  transition-all duration-300 ease-in-out opacity-0 transform group-hover:opacity-100 translate-y-2 group-hover:translate-y-0" onClick={()=>openPopup('/media/chatgpt_wife.mp4')} >
 											<IconPlayerPlayFilled className="text-black hidden md:block" size={20} />
 											<IconPlayerPlayFilled className="text-black block md:hidden" size={16}/>
 										</button>

@@ -124,7 +124,7 @@ const AIAvatar = () => {
           >
             {/* <div className="relative w-full h-full overflow-hidden">
               <video
-                src="/videos/ahi.mp4"
+                src="/media/ahi.mp4"
                 autoPlay
                 muted
                 loop

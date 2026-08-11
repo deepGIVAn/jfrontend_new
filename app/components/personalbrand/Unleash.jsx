@@ -34,7 +34,7 @@ const Unleash = () => {
 					<div className="absolute top-[50%] left-[50%] transform translate-x-[-50%] translate-y-[-50%]">
 						<button 
 							className="rounded-full bg-white hover:bg-[#f1f1f1] p-4 md:p-6" 
-							onClick={()=>openPopup('/videos/build-a-powerful-personal-brand-today-personal-brand-coaching-with-dr-jerome-joseph.mp4')}
+							onClick={()=>openPopup('/media/build-a-powerful-personal-brand-today-personal-brand-coaching-with-dr-jerome-joseph.mp4')}
 						>
 							<IconPlayerPlayFilled className="text-black hidden md:block" size={32}/>
 							<IconPlayerPlayFilled className="text-black block md:hidden" size={20}/>
