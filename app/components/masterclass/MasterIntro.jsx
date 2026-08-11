@@ -32,7 +32,7 @@ const MasterIntro = () => {
         <img src="/images/ai_left_top.svg" alt="Masterclass Intro Decor" title="Masterclass Intro Decor" className="absolute  left-0 w-[80%] h-auto top-0 translate-y-[-50%] hidden md:block" />
         <img src="/images/ai_left_bottom.svg" alt="Masterclass Intro Decor" title="Masterclass Intro Decor" className="absolute  left-0 w-[80%] h-auto bottom-40 xl:bottom-0 translate-y-[45%] hidden md:block" />
         <img src="/images/master_right.svg" alt="Masterclass Intro Decor" title="Masterclass Intro Decor" className="absolute  right-[2%] w-[80%] h-auto top-0 translate-y-[-20%] hidden md:block" />
-        <img src="/images/master_intro_right.svg" alt="Masterclass Intro Decor" title="Masterclass Intro Decor" className="absolute right-0 top-[-20rem] z-10 hidden md:block" />
+        {/* <img src="/images/master_intro_right.svg" alt="Masterclass Intro Decor" title="Masterclass Intro Decor" className="absolute right-0 top-[-20rem] z-10 hidden md:block" /> */}
         <div className="max-w-6xl 2xl:max-w-[1440px] m-auto h-auto xl:h-full relative z-[20] flex justify-between flex-col md:flex-row text-white">
             <div>
               <div className='relative block md:hidden'>

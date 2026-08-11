@@ -11,7 +11,7 @@ const KeyHeroSection = () => {
   // const key_hero_mobile = getCldImage('images/keynotes_hero_mobile_hmghus', 1000);
 
   return (
-    <div className='bg-[#0b0d11] h-screen relative'>
+    <div className='bg-dark-100 h-screen relative'>
 			<div className="absolute !z-0 !top-0 !right-0 max-h-[90vh] w-auto">
 				<div className="relative">
           <img src="/images/keynotes_hero_section_11zon_bd57kk.avif" alt="Keynote Speaker Singapore Dr. Jerome Joseph" title="Keynote Speaker Singapore Dr. Jerome Joseph" className="min-h-[90vh] max-h-[100vh] relative w-full object-cover hidden md:block" />
@@ -31,7 +31,7 @@ const KeyHeroSection = () => {
       <div className="relative !z-30 max-w-6xl 2xl:max-w-[1440px] m-auto text-white h-screen">
         <div className="flex justify-between items-end md:items-center h-screen px-4 xl:px-0">
           <div className="flex flex-col gap-[16px] md:gap-8 mb-12 md:mb-0">
-            <h1 className="uppercase heading-class sf-inter-heading text-2xl md:text-3xl 2xl:text-4xl font-bold md:leading-[42px] max-w-3xl"
+            <h1 className="uppercase heading-class sf-inter-heading text-2xl md:text-3xl 2xl:text-4xl font-bold md:leading-[42px] max-w-3xl "
               style={headingShadowSecondStyle}
             >
               Global Keynote Speaker on AI, Branding, Sales and Culture Transformation
