@@ -1,4 +1,13 @@
+import { redirect } from "@remix-run/node";
 import VlogPage from "../pages/VlogPage";
+
+export async function loader({ request }) {
+  const url = new URL(request.url);
+  if (url.pathname.endsWith("/") && url.pathname.length > 1) {
+    return redirect(url.pathname.replace(/\/+$/, "") + url.search, { status: 301 });
+  }
+  return null;
+}
 
 export const meta = () => {
   const title = "AI Keynote Videos & Branding Talks | Dr. Jerome Joseph";

@@ -23,7 +23,7 @@ export async function loader({ request }) {
 	const cleanPath = normalizedPathname.toLowerCase().replace(/\/$/, '');
 	const redirects = await loadRedirects();
 
-	if (redirects[cleanPath] !== undefined) {
+	if (redirects[cleanPath] !== undefined && redirects[cleanPath] !== normalizedPathname) {
 		return new Response(null, {
 			status: 301,
 			headers: {

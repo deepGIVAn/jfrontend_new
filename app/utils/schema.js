@@ -167,6 +167,96 @@ export function generatePersonSchema() {
 	};
 }
 
+function getBusinessAddress() {
+	return {
+		"@type": "PostalAddress",
+		"streetAddress": "1 Jln Kilang Timor, #06-01, Pacific Tech Centre",
+		"addressLocality": "Singapore",
+		"postalCode": "159303",
+		"addressCountry": "SG"
+	};
+}
+
+function getBusinessGeo() {
+	return {
+		"@type": "GeoCoordinates",
+		"latitude": "1.2851",
+		"longitude": "103.8108"
+	};
+}
+
+function getBusinessSameAs() {
+	return [
+		"https://www.linkedin.com/in/jeromebrandguru",
+		"https://www.facebook.com/jeromejoseph",
+		"https://www.instagram.com/jeromebrandguy"
+	];
+}
+
+function getConsultingOfferCatalog() {
+	const services = [
+		{
+			name: "Branding Consultation",
+			serviceType: "Branding Consultation",
+			description: "Expert branding strategy and consultation for individuals and organisations"
+		},
+		{
+			name: "Marketing Strategy",
+			serviceType: "Marketing Strategy",
+			description: "Strategic marketing guidance to grow brand visibility and acquisition"
+		},
+		{
+			name: "AI Implementation",
+			serviceType: "AI Implementation",
+			description: "Practical AI adoption for branding, marketing, sales, and leadership"
+		},
+		{
+			name: "Sales Training",
+			serviceType: "Sales Training",
+			description: "High-impact sales training and coaching programmes"
+		},
+		{
+			name: "Leadership Development",
+			serviceType: "Leadership Development",
+			description: "Leadership keynotes, coaching, and culture transformation programmes"
+		},
+		{
+			name: "Digital Marketing",
+			serviceType: "Digital Marketing",
+			description: "Advanced digital marketing strategies and implementation"
+		},
+		{
+			name: "Branding Workshop",
+			serviceType: "Branding Workshop",
+			description: "Comprehensive branding strategy and implementation workshop"
+		},
+		{
+			name: "AI and Sales Training",
+			serviceType: "AI and Sales Training",
+			description: "Cutting-edge AI-driven sales and marketing training programs"
+		},
+		{
+			name: "Digital Marketing Masterclass",
+			serviceType: "Digital Marketing Masterclass",
+			description: "Advanced digital marketing strategies and implementation"
+		}
+	];
+
+	return {
+		"@type": "OfferCatalog",
+		"name": "Consulting Services",
+		"itemListElement": services.map((service) => ({
+			"@type": "Offer",
+			"itemOffered": {
+				"@type": "Service",
+				"name": service.name,
+				"serviceType": service.serviceType,
+				"description": service.description
+			}
+		}))
+	};
+}
+
 export function generateOrganizationSchema() {
 	return {
 		"@context": "https://schema.org",
@@ -174,52 +264,24 @@ export function generateOrganizationSchema() {
 		"name": "Dr. Jerome Joseph Consulting",
 		"description": "Expert branding, marketing, and AI consulting services with over 30 years of experience across 1,000+ brands in 40 countries.",
 		"url": "https://jeromejoseph.com",
+		"logo": "https://jeromejoseph.com/images/logo.png",
+		"image": "https://jeromejoseph.com/images/logo.png",
+		"telephone": "+65-9271-6973",
+		"email": "jerome@jeromejoseph.com",
+		"priceRange": "$$",
+		"openingHours": "Mo-Fr 09:00-18:00",
+		"address": getBusinessAddress(),
+		"geo": getBusinessGeo(),
+		"sameAs": getBusinessSameAs(),
 		"founder": {
 			"@type": "Person",
 			"name": "Dr. Jerome Joseph"
 		},
-		"serviceType": [
-			"Branding Consultation",
-			"Marketing Strategy",
-			"AI Implementation",
-			"Sales Training",
-			"Leadership Development",
-			"Digital Marketing"
-		],
 		"areaServed": {
 			"@type": "Place",
 			"name": "Worldwide"
 		},
-		"hasOfferCatalog": {
-			"@type": "OfferCatalog",
-			"name": "Consulting Services",
-			"itemListElement": [
-				{
-					"@type": "Offer",
-					"itemOffered": {
-						"@type": "Service",
-						"name": "Branding Workshop",
-						"description": "Comprehensive branding strategy and implementation workshop"
-					}
-				},
-				{
-					"@type": "Offer",
-					"itemOffered": {
-						"@type": "Service",
-						"name": "AI and Sales Training",
-						"description": "Cutting-edge AI-driven sales and marketing training programs"
-					}
-				},
-				{
-					"@type": "Offer",
-					"itemOffered": {
-						"@type": "Service",
-						"name": "Digital Marketing Masterclass",
-						"description": "Advanced digital marketing strategies and implementation"
-					}
-				}
-			]
-		}
+		"hasOfferCatalog": getConsultingOfferCatalog()
 	};
 }
 
@@ -420,26 +482,13 @@ export function generateLocalBusinessSchema() {
 		"logo": "https://jeromejoseph.com/images/logo.png",
 		"image": "https://jeromejoseph.com/images/logo.png",
 		"description": "Dr. Jerome Joseph is a globally recognized AI Keynote Speaker in Singapore, Corporate Trainer, and Personal Branding Coach. He specializes in AI training, inspirational keynotes, leadership talks, and branding workshops.",
-		"address": {
-			"@type": "PostalAddress",
-			"streetAddress": "Pacific Tech Centre",
-			"addressLocality": "Singapore",
-			"postalCode": "159303",
-			"addressCountry": "SG"
-		},
-		"geo": {
-			"@type": "GeoCoordinates",
-			"latitude": "1.2830",
-			"longitude": "103.8510"
-		},
+		"address": getBusinessAddress(),
+		"geo": getBusinessGeo(),
 		"telephone": "+65-9271-6973",
+		"email": "jerome@jeromejoseph.com",
 		"priceRange": "$$",
 		"openingHours": "Mo-Fr 09:00-18:00",
-		"sameAs": [
-			"https://www.linkedin.com/in/jeromebrandguru",
-			"https://www.facebook.com/jeromejoseph",
-			"https://www.instagram.com/jeromebrandguy",
-		],
+		"sameAs": getBusinessSameAs(),
 		"knowsAbout": [
 			"AI Keynote Speaker in Singapore",
 			"AI Training Singapore",
@@ -449,7 +498,8 @@ export function generateLocalBusinessSchema() {
 			"Motivational and Inspirational Speakers",
 			"Leadership Keynote Speaker",
 			"AI Innovation Speaker Singapore"
-		]
+		],
+		"hasOfferCatalog": getConsultingOfferCatalog()
 	};
 }
 
