@@ -69,7 +69,7 @@ export default function Homepage({ blogs , testimonials }) {
       if (typeof window !== "undefined") {
         sessionStorage.setItem("hasSeenBookPopup", "true");
       }
-    }, 6000);
+    }, 15000);
 
     return () => clearTimeout(timer);
   }, [showOverlays]);

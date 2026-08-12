@@ -1,11 +1,17 @@
 // import React from 'react'
 // import { AdvancedImage } from "@cloudinary/react"
 // import { getCldImage} from "../../lib/cloud"
+import { useState, lazy, Suspense } from 'react';
 import { headingShadowStyle } from "../../lib/utils";
+import Button from '../Button';
+
+const ContactPopup = lazy(() => import('../ContactPopup'));
 
 const PersonalHeroSection = () => {
   // const personal_hero = getCldImage(`images/3_zazyam`, 2500);
   // const personal_hero_mobile = getCldImage(`images/personal_branding_mobile_y2nbjz`, 2500);
+
+  const [isContactPopupOpen, setIsContactPopupOpen] = useState(false);
 
   return (
   <div className="bg-dark-100 h-screen relative">
@@ -33,9 +39,22 @@ const PersonalHeroSection = () => {
                 <div className="text-sm md:text-xl text-white/60 font-normal max-w-[60rem]">
                   Empowering Leaders, Entrepreneurs, Executives, and Sales Professionals to Dominate the Digital Landscape with Proven Personal Branding Strategies.
                 </div>
+                <div className="flex flex-wrap items-center gap-4">
+                  <Button
+                    text="Schedule a consultation"
+                    size="large"
+                    onClick={() => setIsContactPopupOpen(true)}
+                  />
+                </div>
               </div>
           </div>
       </div>
+
+    {isContactPopupOpen && (
+      <Suspense fallback={null}>
+        <ContactPopup isOpen={isContactPopupOpen} onClose={() => setIsContactPopupOpen(false)} />
+      </Suspense>
+    )}
   </div>
   )
 }

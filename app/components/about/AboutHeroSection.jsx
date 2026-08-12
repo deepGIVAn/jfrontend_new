@@ -17,10 +17,10 @@ const AboutHeroSection = () => {
 			<img src="/svg/about_vector1.svg" alt="Keynote Speaker Asia - Dr. Jerome Joseph" title="Keynote Speaker Asia - Dr. Jerome Joseph" className="absolute !z-20 w-[30%] hidden md:block" />
 			<img src="/svg/about_vector2.svg" alt="Personal branding keynote and AI Innovation" title="Personal branding keynote and AI Innovation" className="absolute !z-20 top-[9vh] w-[40%] hidden md:block" />
 
-			<div className="absolute !z-0 !top-0 !right-0 max-h-[90vh] w-auto">
-				<div className="relative">
+			<div className="absolute !z-0 !top-0 !right-0 w-full md:w-auto max-h-[100vh] md:max-h-[90vh]">
+				<div className="relative w-full h-full">
 					<img src="/images/about_herobackground_vetcsoo.avif" alt="Dr. Jerome Joseph - Top Global Brand Consultant and Keynote Speaker" title="Dr. Jerome Joseph - Top Global Brand Consultant and Keynote Speaker"  className="min-h-[90vh] max-h-[100vh] relative w-full object-cover hidden md:block" />
-					<img src="/images/about_hero_mobile_uyd3hz.avif" alt="Dr. Jerome Joseph - Top Global Brand Consultant and Keynote Speaker" title="Dr. Jerome Joseph - Top Global Brand Consultant and Keynote Speaker" className="min-h-[90vh] max-h-[100vh] relative w-full object-cover md:hidden" />
+					<img src="/images/about_hero_mobile_uyd3hzz.avif" alt="Dr. Jerome Joseph - Top Global Brand Consultant and Keynote Speaker" title="Dr. Jerome Joseph - Top Global Brand Consultant and Keynote Speaker" className="min-h-[90vh] max-h-[100vh] relative w-full object-cover object-top md:hidden" />
 					{/* <AdvancedImage cldImg={about_hero} loading="lazy" className="min-h-[90vh] max-h-[100vh] relative w-full object-cover hidden md:block" /> */}
 					{/* <AdvancedImage cldImg={about_hero_mobile} loading="lazy" className="min-h-[90vh] max-h-[100vh] relative w-full object-cover md:hidden" /> */}
 					<div className="absolute inset-0 bg-gradient-to-t z-10 from-dark-100 via-transparent to-transparent block md:hidden"></div>

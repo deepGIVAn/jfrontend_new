@@ -4,7 +4,7 @@ import SectionTitle from "../SectionTitle"
 
 const KeyTransformation = () => {
   return (
-    <div className="w-full bg-dark-100 text-white relative z-[15]">
+    <div id="key-transformation" className="w-full bg-dark-100 text-white relative z-[15]">
       <div className="max-w-6xl 2xl:max-w-[1440px] m-auto py-[20px]">
         <div className="max-w-5xl 2xl:max-w-6xl m-auto">
           <SectionTitle

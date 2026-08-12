@@ -1,14 +1,19 @@
 // import React from 'react'
 // import { AdvancedImage } from '@cloudinary/react';
 // import { getCldImage } from '../../lib/cloud';
-import { headingShadowSecondStyle } from '../../lib/utils'
-// import Button from '../Button'
+import { useState, lazy, Suspense } from 'react';
+import { headingShadowSecondStyle } from '../../lib/utils';
+import Button from '../Button';
 // import SectionTitle from '../SectionTitle'
+
+const ContactPopup = lazy(() => import('../ContactPopup'));
 
 const StrategicHeroSection = () => {
   // const about_hero = getCldImage(`images/2_1_qq7jft`, 3000);
   // const personal_hero_mobile = getCldImage(`images/strategic_hero_mobile_yfetcj`, 1000);
   
+  const [isContactPopupOpen, setIsContactPopupOpen] = useState(false);
+
   return (
   <div className="h-[100vh] w-full bg-dark-100 relative !overflow-hidden">
     <img src="/svg/about_svg.svg" alt="Dr. Jerome Joseph - Strategic Advisory & Global Keynote Speaker Singapore" title="Dr. Jerome Joseph - Strategic Advisory & Global Keynote Speaker Singapore" className="absolute !z-10 w-[120vh] hidden xl:block" />
@@ -34,9 +39,22 @@ const StrategicHeroSection = () => {
           <div className="text-sm md:text-xl text-white/60 font-normal">
             Accelerating Success Through Strategic Vision and <br/> Expertise.
           </div>
+          <div className="flex flex-wrap items-center gap-4">
+            <Button
+              text="Schedule a consultation"
+              size="large"
+              onClick={() => setIsContactPopupOpen(true)}
+            />
+          </div>
         </div>
       </div>
     </div>
+
+    {isContactPopupOpen && (
+      <Suspense fallback={null}>
+        <ContactPopup isOpen={isContactPopupOpen} onClose={() => setIsContactPopupOpen(false)} />
+      </Suspense>
+    )}
   </div>
   )
 }

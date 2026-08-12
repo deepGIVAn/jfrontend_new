@@ -12,31 +12,31 @@ const Challenges = () => {
     {
       title: "Challenge of Brand Growth",
       description: "Solution: Dr. Jerome provides strategic insights and actionable frameworks that drive scalable growth and market impact.",
-      image: "/images/about/Challenge of Brand Growth.avif",
+      image: "/images/about/challenge_of_brand_growth.avif",
       number: "01"
     },
     {
       title: "Challenge of Culture Transformation",
       description: "Solution: Through internal branding and leadership programs, he fosters a culture where employees embody brand values, enhancing both loyalty and performance.",
-      image: "/images/about/Challenge of Culture Transformation.avif",
+      image: "/images/about/challenge_of_culture_transformation.avif",
       number: "02"
     },
     {
       title: "Challenge of Sales & Market Positioning",
       description: "Solution:  Dr. Jerome's sales and personal branding programs equip teams to differentiate and build credibility, enhancing brand influence and trust.",
-      image: "/images/about/Challenge of Sales & Market Positioning.avif",
+      image: "/images/about/challenge_of_sales_and_market_positioning.avif",
       number: "03"
     },
     {
       title: "Challenge of Brand Visibility",
       description: "Solution: He crafts customized strategies to boost digital and offline presence, creating a cohesive brand image that stands out.",
-      image: "/images/about/hallenge of Brand Visibility.avif",
+      image: "/images/about/challenge_of_brand_visibility.avif",
       number: "04"
     },
     {
       title: "Challenge of Embracing the Future with AI",
       description: "Solution: Dr. Jerome's AI-driven sessions guide brands in adopting AI for personalized marketing, sales optimization, and forward-thinking brand management.",
-      image: "/images/about/Challenge of Embracing the Future with AI.avif",
+      image: "/images/about/challenge_of_embracing_the_future_with_ai.avif",
       number: "05"
     },
   ];

@@ -1,13 +1,33 @@
 // import React from 'react'
-
+import { useState, lazy, Suspense } from 'react';
 // import { AdvancedImage } from "@cloudinary/react";
 // import { getCldImage } from "../../lib/cloud";
-import { headingShadowSecondStyle } from "../../lib/utils"
+import { headingShadowSecondStyle } from "../../lib/utils";
+import Button from "../Button";
+import { useLenis } from "../LenisProvider";
+
+const ContactPopup = lazy(() => import('../ContactPopup'));
 
 const MasterHeroSection = () => {
 	// const personal_hero = getCldImage(`images/meeting_hero_section_gceqtu`, 3000);
 	// const master_hero_mobile = getCldImage(`images/masterclass_hero_mobile_oxyxfw`, 1000);
 	
+	const [isContactPopupOpen, setIsContactPopupOpen] = useState(false);
+	const lenis = useLenis();
+
+	const handleExploreClick = () => {
+		setTimeout(() => {
+			const element = document.getElementById('explore_masterclass') || document.getElementById('masterbrand');
+			if (element) {
+				if (lenis?.current) {
+					lenis.current.scrollTo(element, { offset: -110, duration: 1.5 });
+				} else {
+					element.scrollIntoView({ behavior: 'smooth' });
+				}
+			}
+		}, 100);
+	};
+
 	return (
 	<div className="bg-dark-100 h-screen relative">
 		<div className="absolute !z-0 !top-0 !right-0 max-h-[90vh] w-auto">
@@ -28,9 +48,27 @@ const MasterHeroSection = () => {
 						<div className="text-sm md:text-xl text-white/60 font-normal max-w-[60rem]">
 							Inspiring, Engaging, and Transformative - Insights to Shape Your Brand&apos;s Future
 						</div>
+						<div className="flex flex-wrap items-center gap-4">
+							<Button
+								text="Explore Program"
+								size="large"
+								onClick={handleExploreClick}
+							/>
+							<Button
+								text="Schedule a consultation"
+								size="large"
+								onClick={() => setIsContactPopupOpen(true)}
+							/>
+						</div>
 					</div>
 			</div>
 		</div>
+
+		{isContactPopupOpen && (
+			<Suspense fallback={null}>
+				<ContactPopup isOpen={isContactPopupOpen} onClose={() => setIsContactPopupOpen(false)} />
+			</Suspense>
+		)}
 	</div>
 	)
 }

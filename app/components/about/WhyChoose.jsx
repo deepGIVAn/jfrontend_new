@@ -30,7 +30,7 @@ const WhyChoose = () => {
 
             <div className="relative md:col-span-4 row-span-1">
               <AnimatedBorderWrapper rayColor="#607FC3">
-                  <img src="/images/about_why_choose2.jpg" alt="High-Engagement Speaking Style - AI Motivational Speaker vietnam" title="High-Engagement Speaking Style - AI Motivational Speaker vietnam" className="w-full object-cover h-full aspect-square md:aspect-auto" />
+                  <img src="/images/about_why_choose2.avif" alt="High-Engagement Speaking Style - AI Motivational Speaker vietnam" title="High-Engagement Speaking Style - AI Motivational Speaker vietnam" className="w-full object-cover h-full aspect-square md:aspect-auto" />
                   <div className="absolute w-full h-full top-0 left-0 p-4 md:p-6 z-10">
                     <div className="text-md md:!text-xl font-semibold mb-2">High-Engagement Speaking Style</div>
                     <div className="opacity-60 text-xs md:text-sm">Known for his infectious energy and interactive approach, Dr. Jerome&apos;s sessions are transformative, balancing insightful content with memorable storytelling that keeps audiences engaged and inspired.</div>
@@ -42,7 +42,7 @@ const WhyChoose = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
             <AnimatedBorderWrapper rayColor="#6E0112">
             <div className="relative p-0 overflow-hidden rounded-2xl bg-gradient-to-r from-[#A6B2EB]/20 to-[#A6B2EB]/10">
-              <img src="/images/about_why_choose3.jpg" alt="Thought Leadership - AI Keynote speaker in India and Branding Guru" title="Thought Leadership - AI Keynote speaker in India and Branding Guru" className="w-full object-cover h-full aspect-square md:aspect-auto" />
+              <img src="/images/about_why_choose3.avif" alt="Thought Leadership - AI Keynote speaker in India and Branding Guru" title="Thought Leadership - AI Keynote speaker in India and Branding Guru" className="w-full object-cover h-full aspect-square md:aspect-auto" />
               <div className="absolute w-full h-full top-0 left-0 p-4 md:p-6 md:pe-24">
                 <div className="text-md md:!text-xl font-semibold mb-2">Thought Leadership</div>
                 <div className="opacity-60 text-xs md:text-sm">Ranked Number 2 in the World in 2022 and recognized among the top branding experts worldwide, Dr. Jerome&apos;s contributions to strategy, culture, and personal branding are widely acclaimed in both corporate and entrepreneurial circles.</div>

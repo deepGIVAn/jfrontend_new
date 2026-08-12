@@ -1,14 +1,34 @@
 // import React from 'react'
 // import { getCldImage } from '../../lib/cloud'
 // import { AdvancedImage } from '@cloudinary/react';
+import { useState, lazy, Suspense } from 'react';
 import { headingShadowSecondStyle } from '../../lib/utils';
 // import { Link } from '@remix-run/react';
-// import Button from '../Button';
+import Button from '../Button';
+import { useLenis } from '../LenisProvider';
 // import { Routespath } from '../../lib/routes';
+
+const ContactPopup = lazy(() => import('../ContactPopup'));
 
 const KeyHeroSection = () => {
   // const key_hero = getCldImage('images/keynotes_hero_section_11zon_bd57kk', 2500);
   // const key_hero_mobile = getCldImage('images/keynotes_hero_mobile_hmghus', 1000);
+
+  const [isContactPopupOpen, setIsContactPopupOpen] = useState(false);
+  const lenis = useLenis();
+
+  const handleExploreClick = () => {
+    setTimeout(() => {
+      const element = document.getElementById('keynotes_series') || document.getElementById('key-transformation');
+      if (element) {
+        if (lenis?.current) {
+          lenis.current.scrollTo(element, { offset: -110, duration: 1.5 });
+        } else {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    }, 100);
+  };
 
   return (
     <div className='bg-dark-100 h-screen relative'>
@@ -39,9 +59,27 @@ const KeyHeroSection = () => {
             <div className="text-sm md:text-xl text-white/60 font-normal max-w-[40rem]">
               Inspiring, Engaging, and Transformative Insights to Shape Your Brand&apos;s Future
             </div>
+            <div className="flex flex-wrap items-center gap-4">
+              <Button
+                text="Explore Program"
+                size="large"
+                onClick={handleExploreClick}
+              />
+              <Button
+                text="Schedule a consultation"
+                size="large"
+                onClick={() => setIsContactPopupOpen(true)}
+              />
+            </div>
           </div>
         </div>
       </div>
+
+      {isContactPopupOpen && (
+        <Suspense fallback={null}>
+          <ContactPopup isOpen={isContactPopupOpen} onClose={() => setIsContactPopupOpen(false)} />
+        </Suspense>
+      )}
     </div>
   )
 }
