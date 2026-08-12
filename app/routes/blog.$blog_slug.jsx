@@ -3,6 +3,7 @@ import BlogDetailPage from "../pages/BlogDetailPage";
 import { useLoaderData, isRouteErrorResponse, useRouteError } from "@remix-run/react";
 import NotFoundPage from "../pages/NotFoundPage";
 import StructuredDataScripts from "../components/common/StructuredDataScripts";
+import { loadRedirects } from "../utils/redirects";
 
 const truncate = (value, max) => {
 	const text = (value || "").replace(/\s+/g, " ").trim();
@@ -37,8 +38,21 @@ export const meta = ({ data }) => {
 	];
 };
 
-export async function loader({ params }) {
+export async function loader({ request, params }) {
 	const { blog_slug } = params;
+	const url = new URL(request.url);
+	const pathname = url.pathname.replace(/\/+/g, "/");
+	const cleanPath = pathname.toLowerCase().replace(/\/$/, "");
+
+	const redirects = await loadRedirects();
+	if (redirects[cleanPath] !== undefined && redirects[cleanPath] !== pathname) {
+		return new Response(null, {
+			status: 301,
+			headers: {
+				Location: redirects[cleanPath] + url.search,
+			},
+		});
+	}
 
 	let blog = null;
 	let blogs = [];
