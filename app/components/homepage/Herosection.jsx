@@ -341,15 +341,20 @@ export default function Herosection() {
 				decoding="async"
 			/>
 
-			<PopupOverlay isOpen={isVideoPopupOpen} onClose={() => closeVideoPopup()}>
-				<div className="w-full flex items-center justify-center">
-					<div className="max-w-4xl aspect-video">
+			<PopupOverlay
+				isOpen={isVideoPopupOpen}
+				onClose={() => closeVideoPopup()}
+				contentClassName="bg-[#0A0B11] h-auto rounded-2xl my-8 p-0 relative overflow-hidden"
+			>
+				<div className="flex items-center justify-center">
+					<div className="h-[min(85vh,900px)] aspect-[384/576] max-w-[90vw] rounded-2xl overflow-hidden">
 						<video
 							ref={popupVideoRef}
 							src={currentVideoPopup}
 							controls
 							autoPlay
-							className="h-full w-full object-contain"
+							playsInline
+							className="h-full w-full object-cover"
 							preload="metadata"
 							crossOrigin="anonymous"
 						/>
