@@ -47,8 +47,8 @@ export default function Herosection() {
 		};
 	}, []);
 
-	const getVideoSrc = (index) => `/media/reel_new_${index}_sm.webm`;
-	const getVideoMp4 = (index) => `/media/reel_new_${index}_sm.mp4`;
+	const getVideoSrc = (index) => `/media/reel_new_${index}.webm`;
+	// const getVideoMp4 = (index) => `/media/reel_new_${index}_sm.mp4`;
 
 	// Desktop only: load muted autoplay after idle + visible. Mobile: tap only.
 	useEffect(() => {
@@ -253,7 +253,7 @@ export default function Herosection() {
 											className="w-full h-full object-cover video-gradient !aspect-[384/576]"
 										>
 											<source src={getVideoSrc(currentIndex)} type="video/webm" />
-											<source src={getVideoMp4(currentIndex)} type="video/mp4" />
+											{/* <source src={getVideoMp4(currentIndex)} type="video/mp4" /> */}
 										</video>
 									) : (
 										<button
