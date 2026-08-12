@@ -10,25 +10,25 @@ const Features = [
   {
     title: "Global Expertise",
     description: "30 years working with over 1,000 brands in 40 countries.",
-    icon: <img src="/svg/vaadin_globe.svg" alt="Dr. Jerome Joseph - Global Corporate Branding Trainer Singapore" title="Dr. Jerome Joseph - Global Corporate Branding Trainer Singapore" className="w-18" />,
+    icon: <img src="/svg/vaadin_globe.svg" alt="Dr. Jerome Joseph - Global Corporate Branding Trainer Singapore" title="Dr. Jerome Joseph - Global Corporate Branding Trainer Singapore" width={72} height={72} className="w-18 aspect-square" />,
   },
   {
     title: "Thought Leadership",
     description:
       "Author of 12 best-selling books shaping the future of branding.",
-    icon: <img src="/svg/books.svg" alt="Dr. Jerome Joseph - Best Selling Author on Branding and Leadership" title="Dr. Jerome Joseph - Best Selling Author on Branding and Leadership" className="w-22 h-22" />,
+    icon: <img src="/svg/books.svg" alt="Dr. Jerome Joseph - Best Selling Author on Branding and Leadership" title="Dr. Jerome Joseph - Best Selling Author on Branding and Leadership" width={88} height={88} className="w-22 h-22 aspect-square" />,
   },
   {
     title: "Dynamic Speaker",
     description:
       "Captivating audiences with compelling stories and actionable insights.",
-    icon: <img src="/svg/lsicon_microphone-filled.svg" alt="Dr. Jerome Joseph - Expert Conference Keynote Speaker Singapore" title="Dr. Jerome Joseph - Expert Conference Keynote Speaker Singapore" className="w-18" />,
+    icon: <img src="/svg/lsicon_microphone-filled.svg" alt="Dr. Jerome Joseph - Expert Conference Keynote Speaker Singapore" title="Dr. Jerome Joseph - Expert Conference Keynote Speaker Singapore" width={72} height={72} className="w-18 aspect-square" />,
   },
   {
     title: "AI Innovator",
     description:
       "Pioneering AI-driven solutions in branding, sales, and marketing.",
-    icon: <img src="/svg/ri_speak-ai-fill.svg" alt="Dr. Jerome Joseph - AI Innovation and Digital Branding Speaker" title="Dr. Jerome Joseph - AI Innovation and Digital Branding Speaker" className="w-18" />,
+    icon: <img src="/svg/ri_speak-ai-fill.svg" alt="Dr. Jerome Joseph - AI Innovation and Digital Branding Speaker" title="Dr. Jerome Joseph - AI Innovation and Digital Branding Speaker" width={72} height={72} className="w-18 aspect-square" />,
   },
   {
     title: "Real Transformation",
@@ -38,7 +38,7 @@ const Features = [
         src="/svg/fluent_people-team-32-filled.svg"
         alt="Dr. Jerome Joseph - Motivational and Inspirational Corporate Speaker"
         title="Dr. Jerome Joseph - Motivational and Inspirational Corporate Speaker"
-      className="w-18" />
+      width={72} height={72} className="w-18 aspect-square" />
     ),
   },
   {
@@ -49,7 +49,7 @@ const Features = [
         src="/svg/material-symbols_award-star-rounded.svg"
         alt="Dr. Jerome Joseph - Hall of Fame Famous Keynote Speaker Singapore"
         title="Dr. Jerome Joseph - Hall of Fame Famous Keynote Speaker Singapore"
-      className="w-18" />
+      width={72} height={72} className="w-18 aspect-square" />
     ),
   },
   {
@@ -61,7 +61,7 @@ const Features = [
         src="/svg/fluent_arrow-growth-20-filled.svg"
         alt="Dr. Jerome Joseph - Top Corporate Branding Trainer in Singapore"
         title="Dr. Jerome Joseph - Top Corporate Branding Trainer in Singapore"
-      className="w-18" />
+      width={72} height={72} className="w-18 aspect-square" />
     ),
   },
   {
@@ -73,7 +73,7 @@ const Features = [
         src="/svg/streamline_graduation-cap-solid.svg"
         alt="Dr. Jerome Joseph - Global Leadership Speaker Singapore and Malaysia"
         title="Dr. Jerome Joseph - Global Leadership Speaker Singapore and Malaysia"
-      className="w-18" />
+      width={72} height={72} className="w-18 aspect-square" />
     ),
   },
 ];

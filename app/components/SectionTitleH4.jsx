@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 
 const SectionTitleH4 = ({ text, className }) => {
   return (
-    <motion.h4
+    <motion.h2
       initial={{ opacity: 0, y: 50, filter: "blur(6px)" }}
       whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       transition={{ duration: 0.8, ease: "easeOut" }}
@@ -17,7 +17,7 @@ const SectionTitleH4 = ({ text, className }) => {
       }}
     >
       {text}
-    </motion.h4>
+    </motion.h2>
   );
 };
 

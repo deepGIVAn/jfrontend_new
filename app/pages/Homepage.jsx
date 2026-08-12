@@ -1,22 +1,42 @@
 import { useState, useEffect, lazy, Suspense } from "react";
-// import AIAvatar from "../components/homepage/AIAvatar";
-import BusinessExcellence from "../components/homepage/BusinessExcellence";
 import Expertise from "../components/homepage/Expertise";
-import Globalpresence from "../components/homepage/Globalpresence";
 import Globalranked from "../components/homepage/Globalranked";
 import Herosection from "../components/homepage/Herosection";
-import Inspiration from "../components/homepage/Inspiration";
-import Testimonials from "../components/homepage/Testimonials";
-import ThoughtLeadership from "../components/homepage/ThoughtLeadership";
 import Whychoose from "../components/homepage/Whychoose";
 import WebLayout from "../layouts/WebLayout";
 import useDeviceType from "../lib/device";
-import AIAvatarSecond from "../components/homepage/AIAvatarSecond";
 import { AVATAR_URL } from "../env";
-// import Faqs from "../components/homepage/Faqs";
 
+const BusinessExcellence = lazy(() => import("../components/homepage/BusinessExcellence"));
+const Globalpresence = lazy(() => import("../components/homepage/Globalpresence"));
+const AIAvatarSecond = lazy(() => import("../components/homepage/AIAvatarSecond"));
+const ThoughtLeadership = lazy(() => import("../components/homepage/ThoughtLeadership"));
+const Inspiration = lazy(() => import("../components/homepage/Inspiration"));
+const Testimonials = lazy(() => import("../components/homepage/Testimonials"));
 const WavingBot = lazy(() => import("../components/WavingBot"));
 const BookPopup = lazy(() => import("../components/BookPopup"));
+
+function BelowFold({ children }) {
+  const [show, setShow] = useState(false);
+
+  useEffect(() => {
+    let idleId;
+    let timerId;
+    const reveal = () => setShow(true);
+    if ("requestIdleCallback" in window) {
+      idleId = window.requestIdleCallback(reveal, { timeout: 2500 });
+    } else {
+      timerId = setTimeout(reveal, 1200);
+    }
+    return () => {
+      if (idleId && window.cancelIdleCallback) window.cancelIdleCallback(idleId);
+      if (timerId) clearTimeout(timerId);
+    };
+  }, []);
+
+  if (!show) return <div className="min-h-[40vh]" aria-hidden="true" />;
+  return <Suspense fallback={<div className="min-h-[40vh]" aria-hidden="true" />}>{children}</Suspense>;
+}
 
 export default function Homepage({ blogs , testimonials }) {
   const { isDesktop } =  useDeviceType();
@@ -54,7 +74,6 @@ export default function Homepage({ blogs , testimonials }) {
     return () => clearTimeout(timer);
   }, [showOverlays]);
 
-  // Navigation handler for the bot button
   const handleBotNavigate = () => {
     window.location.href = AVATAR_URL;
   };
@@ -72,23 +91,31 @@ export default function Homepage({ blogs , testimonials }) {
       )}
       <div className="bg-dark-100 overflow-hidden">
         <Herosection />
-        <BusinessExcellence />
+        <BelowFold>
+          <BusinessExcellence />
+        </BelowFold>
         <Globalranked />
         <Whychoose />
-        {isDesktop && 
-          <Globalpresence />
-        }
+        {isDesktop && (
+          <BelowFold>
+            <Globalpresence />
+          </BelowFold>
+        )}
         <Expertise />
-        {isDesktop && 
-          <AIAvatarSecond />
-        }
-        {/* {isDesktop && 
-          <AIAvatar />
-        } */}
-        <ThoughtLeadership />
-        <Inspiration blogs={blogs} />
-        {/* <Faqs /> */}
-        <Testimonials testimonials={testimonials} />
+        {isDesktop && (
+          <BelowFold>
+            <AIAvatarSecond />
+          </BelowFold>
+        )}
+        <BelowFold>
+          <ThoughtLeadership />
+        </BelowFold>
+        <BelowFold>
+          <Inspiration blogs={blogs} />
+        </BelowFold>
+        <BelowFold>
+          <Testimonials testimonials={testimonials} />
+        </BelowFold>
       </div>
     </WebLayout>
   )

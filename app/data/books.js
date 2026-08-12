@@ -5,7 +5,7 @@ export const BooksData = [
 		price: 0.00,
 		soldOut: false,
 		amazonLink: "https://www.amazon.sg/dp/B0FT8V3L5L?&tag=notionpcom-21",
-		imgSrc: "/images/ai_personal_brand_plan.jpg",
+		imgSrc: "/images/ai_personal_brand_plan-400.avif",
 		description: [
 			{
 				type: "para",
@@ -73,7 +73,7 @@ export const BooksData = [
 		price: 25.00,
 		soldOut: false,
 		amazonLink: "https://www.amazon.com/Brand-Playbook-Game-Changing-Strategies-Marketplace-ebook/dp/B07QCWZ54H",
-		imgSrc: "/images/cover_brand_playbook_page_0001.avif",
+		imgSrc: "/images/cover_brand_playbook_page_0001-400.avif",
 		description: [
 			{
 				type: "para",
@@ -120,7 +120,7 @@ export const BooksData = [
 		price: 15.00,
 		soldOut: false,
 		amazonLink: "https://www.amazon.sg/AI-Customer-Acquisition-Playbook-Customers/dp/B0FD473BWB/ref=sr_1_1?crid=Y8S8V6698J65&dib=eyJ2IjoiMSJ9.nKmIw3zI4fvq3DYcvm8yWw.rbuKGJhMaDEe-awmFSmPAvJ5a0VqZGfvibpda9Cniaw&dib_tag=se&keywords=the+brand+playbook+jerome&qid=1750922561&sprefix=the+brand+playbook+jerome%2Caps%2C232&sr=8-1",
-		imgSrc: "/images/the_ai_customer_acquisition_playbook.jpg",
+		imgSrc: "/images/the_ai_customer_acquisition_playbook-400.avif",
 		description: [
 			{
 				type: "para",
@@ -159,7 +159,7 @@ export const BooksData = [
 		price: 20.00,
 		soldOut: false,
 		amazonLink: "https://www.amazon.sg/Internal-Branding-Growing-Brand-Within/dp/9810741111",
-		imgSrc: "/images/cover_internal_branding_page_0001.jpg",
+		imgSrc: "/images/cover_internal_branding_page_0001-400.avif",
 		description: [
 			{
 				type: "para",
@@ -185,7 +185,7 @@ export const BooksData = [
 		price: 5.00,
 		soldOut: false,
 		amazonLink: "https://www.amazon.com/Stand-Out-Principles-Personal-Brand/dp/1729439659?ref_=ast_author_dp&dib=eyJ2IjoiMSJ9.oeJSWOnZ3uNaZqMGPbzuKidUYCVe8YtFccPJzhHVgUoNxSlkqeX_VvenImBDQilQyScriS9cBZl-qJraXI_8PRMKM_VxuRJn_9O_ZMmabDI.DIIPHxxja0pcQMm2bLbzQYzM84J6SYpcQGNfj3K96Ws&dib_tag=AUTHOR",
-		imgSrc: "/images/cover_stand_out_page_0001.jpg",
+		imgSrc: "/images/cover_stand_out_page_0001-400.avif",
 		description: [
 			{
 				type: "para",
@@ -203,7 +203,7 @@ export const BooksData = [
 		price: 5.00,
 		soldOut: false,
 		amazonLink: "https://www.amazon.com/Get-Aligned-Principles-Internal-Brand/dp/172948526X?ref_=ast_author_dp&dib=eyJ2IjoiMSJ9.oeJSWOnZ3uNaZqMGPbzuKidUYCVe8YtFccPJzhHVgUoNxSlkqeX_VvenImBDQilQyScriS9cBZl-qJraXI_8PRMKM_VxuRJn_9O_ZMmabDI.DIIPHxxja0pcQMm2bLbzQYzM84J6SYpcQGNfj3K96Ws&dib_tag=AUTHOR",
-		imgSrc: "/images/cover_get_aligned_page_0001.jpg",
+		imgSrc: "/images/cover_get_aligned_page_0001-400.avif",
 		description: [
 			{
 				type: "para",
@@ -221,7 +221,7 @@ export const BooksData = [
 		price: 20.00,
 		soldOut: false,
 		amazonLink: null,
-		imgSrc: "/images/cover_tbt_2_page_0001.jpg",
+		imgSrc: "/images/cover_tbt_2_page_0001-400.avif",
 		description: [
 			{
 				type: "para",
@@ -247,7 +247,7 @@ export const BooksData = [
 		price: 20.00,
 		soldOut: true,
 		amazonLink: null,
-		imgSrc: "/images/turn_me_on.jpg",
+		imgSrc: "/images/turn_me_on-400.avif",
 		description: [
 			{
 				type: "para",
@@ -275,7 +275,7 @@ export const BooksData = [
 		price: 20.00,
 		soldOut: true,
 		amazonLink: null,
-		imgSrc: "/images/turn_me_on_workbook.jpg",
+		imgSrc: "/images/turn_me_on_workbook-400.avif",
 		description: [
 			{
 				type: "para",
@@ -307,7 +307,7 @@ export const BooksData = [
 		price: 20.00,
 		soldOut: false,
 		amazonLink: null,
-		imgSrc: "/images/cover_tbt_page_0001.jpg",
+		imgSrc: "/images/cover_tbt_page_0001-400.avif",
 		description: [
 			{
 				type: "para",
@@ -341,7 +341,7 @@ export const BooksData = [
 		price: 0.00,
 		soldOut: false,
 		amazonLink: "https://www.amazon.com/Ultimate-Personal-Checklist-Jerome-Joseph/dp/B0CSWMTLWD",
-		imgSrc: "/images/Ultimate_Personal_Brand_Checklist.avif",
+		imgSrc: "/images/Ultimate_Personal_Brand_Checklist-400.avif",
 		description: [
 			{
 				type: "para",

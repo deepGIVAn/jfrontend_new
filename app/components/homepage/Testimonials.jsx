@@ -3,7 +3,7 @@ import Button from "../Button";
 import { useGSAP } from "@gsap/react";
 import clsx from "clsx";
 import AnimatedTitle from "../AnimatedTitle";
-import gsap from "gsap";
+import gsap from "../../lib/gsap";
 import { Link } from "@remix-run/react";
 import { Routespath } from "../../lib/routes";
 import SectionTitleH4 from "../SectionTitleH4";

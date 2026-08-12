@@ -67,6 +67,9 @@ export default defineConfig(({ mode }) => {
         "@": fileURLToPath(new URL("./app", import.meta.url)),
       },
     },
+    optimizeDeps: {
+      include: ["gsap", "gsap/ScrollTrigger"],
+    },
     build: {
       sourcemap: false, // Disable sourcemaps for production build to avoid SSR issues
       minify: 'esbuild',

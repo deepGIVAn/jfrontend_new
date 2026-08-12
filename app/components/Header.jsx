@@ -175,10 +175,13 @@ export default function Header({user, profile, setProfile}) {
                 className="transition-all duration-500 ease-in-out flex items-center"
               >
                 <img 
-                  className="w-[120px] lg:w-[144px] transition-all duration-500 ease-in-out" 
-                  src={isLogoHovered ? "/images/logo_glow.png" : "/images/logo.avif"} 
+                  className="w-[120px] lg:w-[144px] transition-all duration-500 ease-in-out object-contain" 
+                  src={isLogoHovered ? "/images/logo_glow.png" : "/images/logo-240.avif"} 
                   alt="Dr. Jerome Joseph - Global Brand Guru and Hall of Fame Speaker" 
-                  title="Dr. Jerome Joseph - Global Brand Guru and Hall of Fame Speaker" 
+                  title="Dr. Jerome Joseph - Global Brand Guru and Hall of Fame Speaker"
+                  width={240}
+                  height={64}
+                  decoding="async"
                 />
               </Link>
             </div>

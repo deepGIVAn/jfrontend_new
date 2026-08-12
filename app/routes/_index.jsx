@@ -23,6 +23,7 @@ export const meta = () => {
 
 export const links = () => [
   { rel: "preload", as: "image", type: "image/avif", href: "/images/1a_obl8fe.avif" },
+  { rel: "preload", as: "image", type: "image/avif", href: "/images/reel-poster-720.avif", media: "(min-width: 1024px)" },
 ];
 
 export async function loader() {

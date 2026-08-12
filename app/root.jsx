@@ -27,6 +27,13 @@ export const links = () => [
 	{ rel: "icon", type: "image/png", sizes: "96x96", href: "/favicon-96x96.png" },
 	{ rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
 	{ rel: "manifest", href: "/site.webmanifest" },
+	{
+		rel: "preload",
+		href: "/fonts/inter-latin-wght-normal.woff2",
+		as: "font",
+		type: "font/woff2",
+		crossOrigin: "anonymous",
+	},
 ];
 
 export function Layout({ children }) {

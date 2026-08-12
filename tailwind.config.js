@@ -19,7 +19,7 @@ export default {
         '2xl': '1920px',
       },
       fontFamily: {
-        inter: ["Inter Variable", "Inter", "sans-serif"],
+        inter: ["Inter Variable", "Inter Fallback", "Inter", "system-ui", "sans-serif"],
       },
       colors: {
         dark: {

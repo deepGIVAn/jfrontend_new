@@ -1,6 +1,6 @@
 import {  useMemo, useRef } from "react";
 import Button from "../Button";
-import gsap from "gsap";
+import gsap from "../../lib/gsap";
 import { useGSAP } from "@gsap/react";
 import clsx from "clsx";
 import SectionTitle from "../SectionTitle";

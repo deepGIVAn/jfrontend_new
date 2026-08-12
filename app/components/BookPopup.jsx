@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { IconX, IconCircleCheck, IconLoader2 } from "@tabler/icons-react";
 import Button from "./Button";
 import { useLenis } from "./LenisProvider";
@@ -15,19 +15,46 @@ export default function BookPopup({ isOpen, onClose }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const lenis = useLenis();
+  const dialogRef = useRef(null);
+  const previouslyFocused = useRef(null);
 
   useEffect(() => {
     if (isOpen) {
+      previouslyFocused.current = document.activeElement;
       document.body.style.overflow = "hidden";
       if (lenis?.current) lenis.current.stop();
+      requestAnimationFrame(() => {
+        const focusable = dialogRef.current?.querySelector(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+        focusable?.focus();
+      });
     } else {
       document.body.style.overflow = "";
       if (lenis?.current) lenis.current.start();
+      previouslyFocused.current?.focus?.();
     }
 
     const handleKeyDown = (e) => {
       if (e.key === "Escape" && onClose) {
         onClose();
+        return;
+      }
+      if (e.key !== "Tab" || !dialogRef.current) return;
+      const focusable = Array.from(
+        dialogRef.current.querySelectorAll(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((el) => !el.hasAttribute("disabled") && el.offsetParent !== null);
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
     };
 
@@ -106,11 +133,14 @@ export default function BookPopup({ isOpen, onClose }) {
 
   return (
     <div
+      ref={dialogRef}
       className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm overflow-y-auto p-3 sm:p-6 md:p-12"
       data-lenis-prevent
       onClick={handleBackdropClick}
       aria-modal="true"
       role="dialog"
+      aria-labelledby="lead-magnet-title"
+      aria-describedby="lead-magnet-desc"
     >
       <div className="min-h-full flex items-center justify-center py-8 sm:py-12">
         <div className="relative w-full max-w-6xl bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col md:flex-row transform transition-all duration-300 scale-100">
@@ -118,7 +148,7 @@ export default function BookPopup({ isOpen, onClose }) {
           <button
             onClick={onClose}
             className="absolute top-4 right-4 z-50 p-2 text-white bg-[#06030A] hover:bg-black/80 rounded-full transition-colors duration-200 cursor-pointer shadow-md"
-            aria-label="Close popup"
+            aria-label="Close dialog"
           >
             <IconX size={20} className="w-5 h-5" />
           </button>
@@ -133,8 +163,10 @@ export default function BookPopup({ isOpen, onClose }) {
             />
             <div className="relative z-10 w-full h-full flex items-center justify-center">
               <img
-                src="/images/jerome_book.avif"
+                src="/images/jerome_book-400.avif"
                 alt="Free AI Guide Book Cover"
+                width={400}
+                height={580}
                 className="h-full w-auto max-h-[600px] md:max-h-[650px] max-w-full object-contain"
               />
             </div>
@@ -150,12 +182,12 @@ export default function BookPopup({ isOpen, onClose }) {
                 </div>
 
                 {/* Title */}
-                <h2 className="text-2xl md:text-3xl font-bold text-[#06030A] mb-6 leading-tight">
+                <h2 id="lead-magnet-title" className="text-2xl md:text-3xl font-bold text-[#06030A] mb-6 leading-tight">
                   Thank You – Your Guide Is On Its Way
                 </h2>
 
                 {/* Body copy */}
-                <div className="space-y-4 text-sm md:text-base text-gray-700 leading-relaxed mb-8">
+                <div id="lead-magnet-desc" className="space-y-4 text-sm md:text-base text-gray-700 leading-relaxed mb-8">
                   <p>
                     Thank you for requesting <strong className="text-[#0A0B11]">101 Ways to Use AI to Grow Your Business</strong>.
                   </p>
@@ -183,10 +215,10 @@ export default function BookPopup({ isOpen, onClose }) {
             ) : (
               <>
                 <div className="mb-6">
-                  <h2 className="text-2xl md:text-3xl font-bold text-[#06030A] leading-tight">
+                  <h2 id="lead-magnet-title" className="text-2xl md:text-3xl font-bold text-[#06030A] leading-tight">
                     101 Practical AI Use Cases to Work Smarter, Lead Better and Grow Faster
                   </h2>
-                  <p className="mt-4 text-sm md:text-base text-gray-600">
+                  <p id="lead-magnet-desc" className="mt-4 text-sm md:text-base text-gray-600">
                     Discover practical ways to use AI across business, leadership, branding, marketing, sales and everyday productivity. Download your complimentary guide and start turning AI possibilities into real-world results.
                   </p>
                 </div>
@@ -232,7 +264,7 @@ export default function BookPopup({ isOpen, onClose }) {
 
                   <div>
                     <label htmlFor="phone" className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
-                      Phone Number <span className="text-gray-400 font-normal">(Optional)</span>
+                      Phone Number <span className="text-gray-600 font-normal">(Optional)</span>
                     </label>
                     <input
                       type="tel"

@@ -46,7 +46,13 @@ const Main = () => {
 	}
 
 	useEffect(()=>{
-		if (searchParams.get("chat") == "open") {
+		const shouldOpen =
+			searchParams.get("chat") == "open" ||
+			(typeof sessionStorage !== "undefined" && sessionStorage.getItem("cara-open") === "1");
+		if (shouldOpen) {
+			if (typeof sessionStorage !== "undefined") {
+				sessionStorage.removeItem("cara-open");
+			}
 			chatWindowAction(true)
 		}
 		// if (!setChatWindowVisible) {

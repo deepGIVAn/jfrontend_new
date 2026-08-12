@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-import Main from "../components/bot/Main";
+import LazyBot from "../components/bot/LazyBot";
 import { useLenis, restartLenis } from "../components/LenisProvider";
 
 export default function WebLayout({children, footer = true, user = null, animate = true, bot = true, header=true, profile, setProfile}) {
@@ -62,13 +62,13 @@ export default function WebLayout({children, footer = true, user = null, animate
 						{children}
 						{footer && <Footer />}
 					</motion.div>
-					{bot && <Main />}
+					{bot && <LazyBot />}
 				</AnimatePresence>
 			) : (
 				<div className="min-h-screen">
 					{children}
 					{footer && <Footer />}
-					{bot && <Main />}
+					{bot && <LazyBot />}
 				</div>
 			)}
 		</div>

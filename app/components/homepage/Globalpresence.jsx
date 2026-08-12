@@ -2,9 +2,7 @@ import AnimatedTitle from "../AnimatedTitle";
 import SectionTitle from "../SectionTitle";
 import { IconMapPinFilled } from "@tabler/icons-react";
 import { useEffect, useRef } from "react";
-// import gsap from "gsap";
-// import ScrollTrigger from "gsap/ScrollTrigger";
-// gsap.registerPlugin(ScrollTrigger);
+import { gsap } from "../../lib/gsap";
 
 const RedDot = () => {
   return (
@@ -138,31 +136,22 @@ const Globalpresence = () => {
   const mapRef = useRef(null);
   
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      (async () => {
-        const gsap = await import("gsap");
-        const ScrollTrigger = await import("gsap/ScrollTrigger");
-        
-        gsap.registerPlugin(ScrollTrigger);
+    if (typeof window === "undefined" || !mapRef.current) return;
 
-        const ctx = gsap.context(() => {
-          // Initial map state - fully visible
-          gsap.set(mapRef.current, {
-            opacity: 1,
-            y: 0
-          });
-    
-          // Optional: Add a simple fade-in animation when component mounts
-          gsap.from(mapRef.current, {
-            opacity: 0,
-            duration: 1,
-            ease: "power2.out"
-          });
-        });
+    const ctx = gsap.context(() => {
+      gsap.set(mapRef.current, {
+        opacity: 1,
+        y: 0,
+      });
 
-        return () => ctx.revert();
-      })();
-    }
+      gsap.from(mapRef.current, {
+        opacity: 0,
+        duration: 1,
+        ease: "power2.out",
+      });
+    });
+
+    return () => ctx.revert();
   }, []);
 
   return (

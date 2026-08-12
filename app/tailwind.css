@@ -20,8 +20,65 @@ body {
 	width: 100dvw;
 	overflow-x: hidden;
 	background-color: var(--background);
-	font-family: "Inter Variable", Inter, sans-serif;
+	font-family: "Inter Variable", "Inter Fallback", Inter, system-ui, sans-serif;
 	font-optical-sizing: auto;
+}
+
+@font-face {
+	font-family: "Inter Fallback";
+	src: local("Arial");
+	size-adjust: 107%;
+	ascent-override: 90%;
+	descent-override: 22.5%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: "Inter Variable";
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2-variations");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@keyframes heroIn {
+	from {
+		transform: translateY(12px);
+	}
+	to {
+		transform: none;
+	}
+}
+
+.hero-line {
+	opacity: 1;
+	animation: heroIn 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-line-delay-1 {
+	animation-delay: 80ms;
+}
+
+.hero-line-delay-2 {
+	animation-delay: 160ms;
+}
+
+.hero-underline {
+	transform-origin: left;
+	animation: heroIn 600ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border-width: 0;
 }
 
 ::-webkit-scrollbar {
@@ -225,6 +282,10 @@ input[type="date"]::-moz-calendar-picker-indicator {
 
 
 @media (prefers-reduced-motion: reduce) {
+	.hero-line,
+	.hero-underline {
+		animation: none !important;
+	}
 	*,
 	*::before,
 	*::after {

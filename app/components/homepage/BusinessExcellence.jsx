@@ -14,7 +14,7 @@ import "swiper/css/autoplay";
 const BusinessImages = [
 	{
 		image: "/images/excellence4.avif",
-		thumbUrl: "/images/business_excellence/Business_Online_Academy2_p2zavi.webp",
+		thumbUrl: "/images/business_excellence/Business_Online_Academy2_p2zavi-746.avif",
 		videoUrl: "https://www.backend.jeromejoseph.com/uploads/reels/Business_Online_Academy2_p2zavi.mp4",
 		id: 'Business_Online_Academy2_p2zavi',
 		type: "video",
@@ -24,7 +24,7 @@ const BusinessImages = [
 	},
 	{
 		image: "/images/excellence4.avif",
-		thumbUrl: "/images/business_excellence/Prasonal_Brand_Coaching_zszckv.webp",
+		thumbUrl: "/images/business_excellence/Prasonal_Brand_Coaching_zszckv-746.avif",
 		videoUrl: "https://www.backend.jeromejoseph.com/uploads/reels/Prasonal_Brand_Coaching_zszckv.mp4",
 		id: 'Prasonal_Brand_Coaching_zszckv',
 		type: "video",
@@ -34,7 +34,7 @@ const BusinessImages = [
 	},
 	{
 		image: "/images/excellence4.avif",
-		thumbUrl: "/images/business_excellence/Brand_Purpose_and_Leadership_ct4k3e.webp",
+		thumbUrl: "/images/business_excellence/Brand_Purpose_and_Leadership_ct4k3e-746.avif",
 		videoUrl: "https://www.backend.jeromejoseph.com/uploads/reels/Brand_Purpose_and_Leadership_ct4k3e.mp4",
 		id: 'Brand_Purpose_and_Leadership_ct4k3e',
 		type: "video",
@@ -44,7 +44,7 @@ const BusinessImages = [
 	},
 	{
 		image: "/images/excellence5.avif",
-		thumbUrl: "/images/business_excellence/Untitled_design_2_gotfr3.webp",
+		thumbUrl: "/images/business_excellence/Untitled_design_2_gotfr3-746.avif",
 		videoUrl: "https://www.backend.jeromejoseph.com/uploads/reels/Untitled_design_2_gotfr3_jv6ipu.mp4",
 		id: "Untitled_design_2_gotfr3",
 		type: "video",
@@ -54,7 +54,7 @@ const BusinessImages = [
 	},
 	{
 		image: "/images/excellence6.avif",
-		thumbUrl: "/images/business_excellence/Brand_Transformation_Power_pkni1q.webp",
+		thumbUrl: "/images/business_excellence/Brand_Transformation_Power_pkni1q-746.avif",
 		videoUrl: "https://www.backend.jeromejoseph.com/uploads/reels/Brand_Transformation_Power_pkni1q.mp4",
 		type: "video",
 		id: "Brand_Transformation_Power_pkni1q",
@@ -64,7 +64,7 @@ const BusinessImages = [
 	},
 	{
 		image: "/images/excellence6.avif",
-		thumbUrl: "/images/business_excellence/download_2_etlv14.webp",
+		thumbUrl: "/images/business_excellence/download_2_etlv14-746.avif",
 		videoUrl: "https://www.backend.jeromejoseph.com/uploads/reels/download_2_etlv14.mp4",
 		type: "video",
 		id: "download_2_etlv14",
