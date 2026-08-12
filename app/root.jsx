@@ -4,6 +4,8 @@ import {
 	Outlet,
 	Scripts,
 	useLocation,
+	isRouteErrorResponse,
+	useRouteError,
 	// Remove ScrollRestoration as we're handling it with Lenis
 } from "@remix-run/react";
 import LenisProvider from "./components/LenisProvider";
@@ -12,6 +14,7 @@ import APIInitializer from "./components/APIInitializer";
 import { generatePersonSchema, generateOrganizationSchema, generateWebsiteSchema } from "./utils/schema";
 import { Toaster } from "sonner";
 import DeferredAnalytics from "./components/common/DeferredAnalytics";
+import NotFoundPage from "./pages/NotFoundPage";
 
 // Self-hosted Inter (Remix equivalent of Next.js next/font) — woff2 + font-display: swap
 import "@fontsource-variable/inter/wght.css";
@@ -124,4 +127,22 @@ export function Layout({ children }) {
 
 export default function App() {
 	return <Outlet />;
+}
+
+export function ErrorBoundary() {
+	const error = useRouteError();
+
+	if (isRouteErrorResponse(error) && error.status === 404) {
+		return <NotFoundPage />;
+	}
+
+	return (
+		<div className="min-h-screen flex flex-col items-center justify-center bg-dark-100 text-white p-4">
+			<h1 className="text-3xl font-bold mb-2">Something went wrong</h1>
+			<p className="text-white/60 mb-6">{error?.statusText || error?.message || "An unexpected error occurred."}</p>
+			<a href="/" className="px-6 py-3 bg-[#71A3EE] text-white rounded-lg hover:bg-opacity-90 transition-all">
+				Go to homepage
+			</a>
+		</div>
+	);
 }

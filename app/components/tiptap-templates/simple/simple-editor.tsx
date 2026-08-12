@@ -22,6 +22,7 @@ import { Selection } from "@/components/tiptap-extension/selection-extension"
 import { TrailingNode } from "@/components/tiptap-extension/trailing-node-extension"
 import { ResizableImage } from "@/components/tiptap-extension/resizable-image-extension"
 import { SpacerNode } from "@/components/tiptap-node/spacer-node/spacer-node-extension"
+import { stripNofollowFromHtml } from "@/utils/stripNofollowFromHtml"
 
 // --- UI Primitives ---
 import { Button } from "@/components/tiptap-ui-primitive/button"
@@ -245,13 +246,18 @@ export function SimpleEditor({ content = "", onContentChange }: SimpleEditorProp
         onError: (error) => console.error("Upload failed:", error),
       }),
       TrailingNode,
-      Link.configure({ openOnClick: false }),
+      Link.configure({
+        openOnClick: false,
+        HTMLAttributes: {
+          rel: "noopener noreferrer",
+        },
+      }),
       SpacerNode,
     ],
     // Placeholder.configure({
     //   placeholder: "Type something...",
     // }),
-    content: content,
+    content: stripNofollowFromHtml(content),
   })
 
   const bodyRect = useCursorVisibility({
@@ -264,7 +270,7 @@ export function SimpleEditor({ content = "", onContentChange }: SimpleEditorProp
     if (!editor || !onContentChange) return;
 
     const handleUpdate = () => {
-      const html = editor.getHTML();
+      const html = stripNofollowFromHtml(editor.getHTML());
       onContentChange(html);
     };
 

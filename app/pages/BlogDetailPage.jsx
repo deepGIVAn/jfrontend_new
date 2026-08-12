@@ -7,6 +7,7 @@ import { IconChevronLeft, IconChevronRight, IconLink, IconCheck, IconBrandWhatsa
 import { Routespath } from "../lib/routes";
 import { motion } from "framer-motion";
 import { BlogCategories } from "../utils/utils";
+import { stripNofollowFromHtml } from "../utils/stripNofollowFromHtml";
 import { BlogCard } from "../components/blogs/AllBlogs";
 import { format, parseISO } from "date-fns";
 import { useLenis } from "../components/LenisProvider";
@@ -87,7 +88,8 @@ const createHeadingProcessor = () => {
 
 	const processHtml = (html, fallbackAlt = "") => {
 		if (!html) return "";
-		let next = wrapTables(html);
+		let next = stripNofollowFromHtml(html);
+		next = wrapTables(next);
 		next = ensureImageAlts(next, fallbackAlt);
 
 		// Demote extra H1s in the article body (page already has the title H1)
