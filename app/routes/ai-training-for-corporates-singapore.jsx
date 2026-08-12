@@ -1,6 +1,7 @@
-import { useLoaderData } from "@remix-run/react";
+import { useLoaderData, isRouteErrorResponse, useRouteError } from "@remix-run/react";
 import { API_URL } from "../env";
 import TemplatePageOne from "../pages/TemplatePageOne";
+import NotFoundPage from "../pages/NotFoundPage";
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -112,5 +113,23 @@ export default function AITrainingForCorporatesSingapore() {
       />
       <TemplatePageOne pageData={blogData} testimonials={testimonials} faqs={faqs} />
     </>
+  );
+}
+
+export function ErrorBoundary() {
+  const error = useRouteError();
+
+  if (isRouteErrorResponse(error) && error.status === 404) {
+    return <NotFoundPage />;
+  }
+
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center bg-dark-100 text-white p-4">
+      <h1 className="text-3xl font-bold mb-2">Something went wrong</h1>
+      <p className="text-white/60 mb-6">{error?.message || "An unexpected error occurred."}</p>
+      <a href="/" className="px-6 py-3 bg-[#71A3EE] text-white rounded-lg hover:bg-opacity-90 transition-all">
+        Go to homepage
+      </a>
+    </div>
   );
 }
