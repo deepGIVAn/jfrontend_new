@@ -23,7 +23,7 @@ const StrategicHeroSection = () => {
     <img src="/svg/about_vector2.svg" alt="Top AI Keynote Speaker" title="Top AI Keynote Speaker" className="absolute !z-20 top-[9vh] w-[40%] hidden xl:block" />
   
     {/* <img src="/images/2_1_qq7jft.avif" alt="" className="absolute !z-0 !top-0 object-cover xl:object-cover !right-0  min-h-[90vh] max-h-[100vh] hidden md:block" /> */}
-    <img src="/images/strategic_desktop.jpg" alt="Dr. Jerome Joseph - Strategic Advisory for Brand Excellence & Marketing Keynote Speaker" title="Dr. Jerome Joseph - Strategic Advisory for Brand Excellence & Marketing Keynote Speaker" className="absolute !z-0 !top-0 object-cover xl:object-cover !right-0  min-h-[90vh] max-h-[100vh] hidden md:block" />
+    <img src="/images/strategic_desktop.avif" alt="Dr. Jerome Joseph - Strategic Advisory for Brand Excellence & Marketing Keynote Speaker" title="Dr. Jerome Joseph - Strategic Advisory for Brand Excellence & Marketing Keynote Speaker" className="absolute !z-0 !top-0 object-cover xl:object-cover !right-0  min-h-[90vh] max-h-[100vh] hidden md:block" />
     <img src="/images/strategic_mobile.avif" alt="Corporate Trainer & Brand Management Course Singapore" title="Corporate Trainer & Brand Management Course Singapore" className="absolute !z-0 !top-0 object-cover xl:object-contain !right-0 min-h-[90vh] max-h-[100vh] md:hidden" />
   
     <img src="/svg/about_left_down.svg" alt="AI Keynote speaker in Dubai" title="AI Keynote speaker in Dubai" className="absolute !z-20 left-0 bottom-0 w-[90%] translate-y-[40%]" />

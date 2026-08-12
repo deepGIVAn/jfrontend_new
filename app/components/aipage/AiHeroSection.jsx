@@ -13,7 +13,7 @@ const AiHeroSection = () => {
         <div className="absolute !z-0 !top-0 !right-0 min-h-[80vh] w-auto">
           <div className="!relative">
             <img src="/images/ai_hero_image_mobile_igkknr.avif" alt="AI Keynote Speaker Dr. Jerome Joseph Digital Avatar" title="AI Keynote Speaker Dr. Jerome Joseph Digital Avatar" className="min-h-[60vh] object-cover md:min-h-[80vh] md:hidden" />
-            <img src="/images/ai_hero_image.png" alt="AI Keynote Speaker Dr. Jerome Joseph Digital Avatar" title="AI Keynote Speaker Dr. Jerome Joseph Digital Avatar" className="min-h-[60vh] object-cover md:min-h-[80vh] hidden md:block" />
+            <img src="/images/ai_hero_image.avif" alt="AI Keynote Speaker Dr. Jerome Joseph Digital Avatar" title="AI Keynote Speaker Dr. Jerome Joseph Digital Avatar" className="min-h-[60vh] object-cover md:min-h-[80vh] hidden md:block" />
             <div className="absolute inset-0 bg-gradient-to-r z-10 from-dark-100 to-transparent hidden md:block"></div>
             <div className="absolute top-[40vh] inset-0 bg-gradient-to-t z-10 from-dark-100 to-transparent block md:hidden h-[20vh]"></div>
           </div>

@@ -16,7 +16,7 @@ const MeetingHeroSection = () => {
 		<div className="absolute !z-0 !top-0 !right-0 max-h-[90vh] w-auto">
 			<div className="relative">
 				<img src="/images/meeting_hero_section_background_qmixja.avif" alt="Dr. Jerome Joseph Meeting Planner Hero Image" title="Dr. Jerome Joseph Meeting Planner Hero Image" className="min-h-[90vh] max-h-[100vh] relative w-full object-cover hidden md:block md:right-[-1rem]" />
-				<img src="/images/meeting_hero_section_background_qmixja.jpg" alt="Dr. Jerome Joseph Meeting Planner Hero Image" title="Dr. Jerome Joseph Meeting Planner Hero Image" className="min-h-[90vh] max-h-[100vh] relative w-full object-cover md:right-[-1rem] md:hidden" />
+				<img src="/images/meeting_mobile_hero_section_background_qmixja.avif" alt="Dr. Jerome Joseph Meeting Planner Hero Image" title="Dr. Jerome Joseph Meeting Planner Hero Image" className="min-h-[90vh] max-h-[100vh] relative w-full object-cover md:right-[-1rem] md:hidden" />
 				<div className="absolute inset-0 bg-gradient-to-r z-10 from-dark-100 to-transparent"></div>
 			</div>
 		</div>

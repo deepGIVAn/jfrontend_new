@@ -5,7 +5,7 @@ import { useLenis } from "../LenisProvider";
 import { motion, AnimatePresence } from "framer-motion";
 
 
-const PopupOverlay = ({ isOpen, onClose, children }) => {
+const PopupOverlay = ({ isOpen, onClose, children, contentClassName }) => {
 	const lenis = useLenis();
 
 	useEffect(() => {
@@ -85,7 +85,7 @@ const PopupOverlay = ({ isOpen, onClose, children }) => {
 				className="min-h-full flex items-center justify-center p-4"
 				variants={contentVariants}
 				>
-				<div className="bg-[#0A0B11] h-auto rounded-2xl my-24 py-10 px-2 md:px-10 relative">
+				<div className={contentClassName ?? "bg-[#0A0B11] h-auto rounded-2xl my-24 py-10 px-2 md:px-10 relative"}>
 					<motion.button
 						onClick={onClose}
 						aria-label="Close dialog"

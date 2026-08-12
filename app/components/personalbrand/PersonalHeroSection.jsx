@@ -21,11 +21,12 @@ const PersonalHeroSection = () => {
     <img src="/svg/about_vector1.svg" alt="Keynote Speaker Personal Branding" title="Keynote Speaker Personal Branding" className="absolute !z-20 w-[30%] hidden md:block" />
     <img src="/svg/about_vector2.svg" alt="Personal Branding Speaker Singapore" title="Personal Branding Speaker Singapore" className="absolute !z-20 top-[9vh] w-[40%] hidden md:block" />
 
-    <div className="absolute !z-0 !top-0 !right-0 max-h-[90vh] w-auto">
-      <div className="relative">
+    <div className="absolute !z-0 !top-0 !right-0 w-full md:w-auto max-h-[100vh] md:max-h-[90vh]">
+      <div className="relative w-full h-full">
         <img src="/images/3_zazyam.avif" alt="Dr. Jerome Joseph - Personal Branding Coach Singapore & Branding Courses Online" title="Dr. Jerome Joseph - Personal Branding Coach Singapore & Branding Courses Online" className="min-h-[90vh] xl:min-h-[40vh] max-h-[97vh] relative w-full object-cover xl:right-[-10rem] hidden md:block" />
-        <img src="/images/personal_branding_mobile_y2nbjz.avif" alt="Dr. Jerome Joseph - Personal Brand Coaching Singapore" title="Dr. Jerome Joseph - Personal Brand Coaching Singapore" className="min-h-[90vh] xl:min-h-[40vh] max-h-[97vh] relative w-full object-cover xl:right-[-10rem] md:hidden" />
+        <img src="/images/personal_branding_mobile_y2nbjz.avif" alt="Dr. Jerome Joseph - Personal Brand Coaching Singapore" title="Dr. Jerome Joseph - Personal Brand Coaching Singapore" className="min-h-[90vh] max-h-[100vh] relative w-full object-cover object-top md:hidden" />
         <div className="absolute inset-0 bg-gradient-to-r z-10 from-dark-100 to-transparent hidden md:block"></div>
+        <div className="absolute inset-0 bg-gradient-to-t z-10 from-dark-100 via-transparent to-transparent block md:hidden"></div>
       </div>
     </div>
     <img src="/svg/about_left_down.svg" alt="AI in Branding Singapore" title="AI in Branding Singapore" className="absolute !z-20 left-0 bottom-0 w-[90%] translate-y-[40%]" />

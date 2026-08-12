@@ -27,7 +27,7 @@ const AreaExpertise = () => {
             <div className="md:col-span-6 md:!row-span-1">
               <AnimatedBorderWrapper rayColor='#FF7C93'>
                 <div className="relative p-0 overflow-hidden rounded-2xl bg-dark-100">
-                  <img src="/images/strat_brand.png" alt="Brand Strategy Strategic Advisory" title="Brand Strategy Strategic Advisory" className="w-full object-cover h-full max-h-[560px]" />
+                  <img src="/images/strat_brand.webp" alt="Brand Strategy Strategic Advisory" title="Brand Strategy Strategic Advisory" className="w-full object-cover h-full max-h-[560px]" />
                   <div className="absolute w-full h-full top-0 left-0 p-6 md:pe-24">
                     <div className="text-xl font-semibold mb-4">Brand Strategy</div>
                     <ul className='list-disc ps-4 text-white/80 text-sm'>
@@ -43,7 +43,7 @@ const AreaExpertise = () => {
         <div className="relative md:col-span-4 row-span-1">
           <AnimatedBorderWrapper rayColor="#00FF9D">
               <div className="relative p-0 overflow-hidden rounded-2xl bg-dark-100">
-                <img src="/images/strat_sales.png" alt="Sales Optimization Strategic Advisory" title="Sales Optimization Strategic Advisory" className="w-full object-cover h-full" />
+                <img src="/images/strat_sales.webp" alt="Sales Optimization Strategic Advisory" title="Sales Optimization Strategic Advisory" className="w-full object-cover h-full" />
                 <div className="absolute w-full h-full top-0 left-0 p-6 z-10">
                   <div className="text-xl font-semibold mb-4">Sales</div>
                   <ul className='list-disc ps-4 text-white/80 text-sm'>
@@ -60,7 +60,7 @@ const AreaExpertise = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
             <AnimatedBorderWrapper rayColor="#FFECB9">
             <div className="relative p-0 overflow-hidden rounded-2xl bg-dark-100">
-              <img src="/images/strat_marketing.png" alt="Marketing in the Age of AI Strategic Advisory" title="Marketing in the Age of AI Strategic Advisory" className="w-full object-cover h-full" />
+              <img src="/images/strat_marketing.webp" alt="Marketing in the Age of AI Strategic Advisory" title="Marketing in the Age of AI Strategic Advisory" className="w-full object-cover h-full" />
               <div className="absolute w-full h-full top-0 left-0 p-6 md:pe-24">
                 <div className="text-xl font-semibold mb-4">Marketing in the Age of AI</div>
                 <ul className='list-disc ps-4 text-white/80 text-sm'>
@@ -73,7 +73,7 @@ const AreaExpertise = () => {
             </AnimatedBorderWrapper>
             <AnimatedBorderWrapper rayColor="#0091FF">
               <div className="p-0 relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#A6B2EB]/4 to-[#A6B2EB]/10">
-                <img src="/images/start_organisation.png" alt="Organizational Culture Strategic Advisory" title="Organizational Culture Strategic Advisory" className="w-full object-cover h-full" />
+                <img src="/images/start_organisation.webp" alt="Organizational Culture Strategic Advisory" title="Organizational Culture Strategic Advisory" className="w-full object-cover h-full" />
                 <div className="absolute w-full h-full top-0 left-0 p-6 md:pe-24">
                   <div className="text-xl font-medium mb-4">Organizational Culture</div>
                   <ul className='list-disc ps-4 text-white/80 text-sm'>

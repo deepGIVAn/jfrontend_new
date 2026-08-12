@@ -47,8 +47,8 @@ export default function Herosection() {
 		};
 	}, []);
 
-	const getVideoSrc = (index) => `/media/reel_new_${index}_sm.webm`;
-	const getVideoMp4 = (index) => `/media/reel_new_${index}_sm.mp4`;
+	const getVideoSrc = (index) => `/media/reel_new_${index}.webm`;
+	// const getVideoMp4 = (index) => `/media/reel_new_${index}_sm.mp4`;
 
 	// Desktop only: load muted autoplay after idle + visible. Mobile: tap only.
 	useEffect(() => {
@@ -253,7 +253,7 @@ export default function Herosection() {
 											className="w-full h-full object-cover video-gradient !aspect-[384/576]"
 										>
 											<source src={getVideoSrc(currentIndex)} type="video/webm" />
-											<source src={getVideoMp4(currentIndex)} type="video/mp4" />
+											{/* <source src={getVideoMp4(currentIndex)} type="video/mp4" /> */}
 										</video>
 									) : (
 										<button
@@ -341,15 +341,20 @@ export default function Herosection() {
 				decoding="async"
 			/>
 
-			<PopupOverlay isOpen={isVideoPopupOpen} onClose={() => closeVideoPopup()}>
-				<div className="w-full flex items-center justify-center">
-					<div className="max-w-4xl aspect-video">
+			<PopupOverlay
+				isOpen={isVideoPopupOpen}
+				onClose={() => closeVideoPopup()}
+				contentClassName="bg-[#0A0B11] h-auto rounded-2xl my-8 p-0 relative overflow-hidden"
+			>
+				<div className="flex items-center justify-center">
+					<div className="h-[min(85vh,900px)] aspect-[384/576] max-w-[90vw] rounded-2xl overflow-hidden">
 						<video
 							ref={popupVideoRef}
 							src={currentVideoPopup}
 							controls
 							autoPlay
-							className="h-full w-full object-contain"
+							playsInline
+							className="h-full w-full object-cover"
 							preload="metadata"
 							crossOrigin="anonymous"
 						/>
