@@ -4,19 +4,15 @@ import { useLoaderData, isRouteErrorResponse, useRouteError } from "@remix-run/r
 import NotFoundPage from "../pages/NotFoundPage";
 import StructuredDataScripts from "../components/common/StructuredDataScripts";
 import { loadRedirects } from "../utils/redirects";
+import { applyBlogSeoFixes } from "../utils/applyBlogSeoFixes";
 
-const truncate = (value, max) => {
-	const text = (value || "").replace(/\s+/g, " ").trim();
-	if (text.length <= max) return text;
-	return `${text.slice(0, max - 1).trimEnd()}…`;
-};
+const FALLBACK_DESCRIPTION =
+	"Explore blogs by Dr. Jerome Joseph. Learn expert tips on branding, leadership, and business growth from Singapore's top keynote speaker.";
 
 export const meta = ({ data }) => {
 	const blog = data?.blog;
-	const rawTitle = blog?.metatitle || blog?.title || "Blogs | Insights from Dr. Jerome Joseph on Branding & Success";
-	const rawDescription = blog?.metadescription || "Explore blogs by Dr. Jerome Joseph. Learn expert tips on branding, leadership, and business growth from Singapore's top keynote speaker.";
-	const title = truncate(rawTitle, 60);
-	const description = truncate(rawDescription, 160);
+	const title = blog?.metatitle || blog?.title || "Blogs | Insights from Dr. Jerome Joseph on Branding & Success";
+	const description = blog?.metadescription || blog?.description || FALLBACK_DESCRIPTION;
 	const ogImage = blog?.imageUrl 
 		? (blog.imageUrl.startsWith('http') ? blog.imageUrl : `https://jeromejoseph.com${blog.imageUrl}`) 
 		: "https://jeromejoseph.com/images/og-image.png";
@@ -65,7 +61,7 @@ export async function loader({ request, params }) {
 			},
 		});
 		const data = await response.json();
-		blog = data?.data || null;
+		blog = applyBlogSeoFixes(data?.data || null);
 	} catch (error) {
 		console.log("Error fetching blogs:", error);
 	}

@@ -1,4 +1,9 @@
+/* eslint-disable no-undef */
+import fs from "fs";
+import path from "path";
+
 import { loadRedirects } from "../utils/redirects";
+import { BLOGS_PAGE_SIZE } from "../utils/blogListing";
 
 export async function loader() {
   const rawUrls = [
@@ -22,13 +27,33 @@ export async function loader() {
   ];
 
   const redirectsMap = await loadRedirects();
+  const blogsCsvPath = path.resolve(process.cwd(), "app/data/jeromedb.blogs.csv");
+
+  try {
+    if (fs.existsSync(blogsCsvPath)) {
+      const csvContent = fs.readFileSync(blogsCsvPath, "utf-8");
+      const blogCount = csvContent
+        .split(/\r?\n/)
+        .slice(1)
+        .map((line) => line.trim())
+        .filter((line) => line.length > 0)
+        .filter((slug) => redirectsMap[`/blog/${slug.toLowerCase()}`] === undefined)
+        .length;
+      const pages = Math.ceil(blogCount / BLOGS_PAGE_SIZE);
+      for (let page = 2; page <= pages; page += 1) {
+        rawUrls.push(`https://jeromejoseph.com/blogs/page/${page}`);
+      }
+    }
+  } catch (error) {
+    console.error("Error adding blog pagination URLs to sitemap:", error);
+  }
 
   // Filter out any URL whose pathname is defined as a redirect in redirects.csv
   const validUrls = Array.from(new Set(rawUrls)).filter((fullUrl) => {
     try {
       const url = new URL(fullUrl);
-      const path = url.pathname.toLowerCase().replace(/\/$/, '') || '/';
-      return redirectsMap[path] === undefined;
+      const pathName = url.pathname.toLowerCase().replace(/\/$/, '') || '/';
+      return redirectsMap[pathName] === undefined;
     } catch {
       return true;
     }
