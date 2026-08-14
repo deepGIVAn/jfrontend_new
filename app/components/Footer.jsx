@@ -58,6 +58,7 @@ export default function Footer() {
                   <li><Link to={Routespath.onlineacademy}  className="opacity-70 hover:opacity-100">Online Academy</Link></li>
                   <li><Link to={Routespath.meeting}  className="opacity-70 hover:opacity-100">Meeting Planner</Link></li>
                   <li><Link to={Routespath.contact}  className="opacity-70 hover:opacity-100">Contact us</Link></li>
+                  <li><Link to={Routespath.siteIndex}  className="opacity-70 hover:opacity-100">Site Index</Link></li>
                 </ul>
               </div>
               <div className="md:hidden"></div>

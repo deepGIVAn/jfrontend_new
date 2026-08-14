@@ -15,6 +15,7 @@ export const Routespath = {
 	// podcasts: "/podcasts",
 	vlogs: "/videos",
 	onlineacademy: "/online-academy",
+	siteIndex: "/site-index",
 	signin: "/signin",
 	signup: "/singup",
 	dashboard: "/dashboard",
