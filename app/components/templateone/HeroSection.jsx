@@ -199,6 +199,8 @@ export default function HeroSection({ page }) {
 									alt="Dr. Jerome Joseph - Global Keynote Speaker & Corporate Trainer Singapore"
 									title="Dr. Jerome Joseph - Global Keynote Speaker & Corporate Trainer Singapore"
 									className="w-full h-full object-cover"
+									fetchPriority="high"
+									decoding="async"
 								/>
 							</picture>
 						</motion.div>

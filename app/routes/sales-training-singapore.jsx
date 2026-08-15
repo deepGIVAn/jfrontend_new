@@ -51,7 +51,7 @@ const faqSchema = {
 };
 
 export const meta = () => {
-  const title = "Sales Training Singapore | Professional Sales Courses | Dr. Jerome Joseph";
+  const title = "Sales Training Singapore | Dr Jerome Joseph";
   const description = "Supercharge sales performance with bespoke sales training programmes in Singapore by Dr. Jerome Joseph. Learn consultative selling & AI sales advantages.";
   return [
     { title },

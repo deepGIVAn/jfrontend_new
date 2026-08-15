@@ -15,7 +15,7 @@ const Features = [
   {
     title: "Thought Leadership",
     description:
-      "Author of 12 best-selling books shaping the future of branding.",
+      "Author of 14 best-selling books shaping the future of branding.",
     icon: <img src="/svg/books.svg" alt="Branding Management Course Thought Leadership" title="Branding Management Course Thought Leadership" className="w-22 h-22" />,
   },
   {

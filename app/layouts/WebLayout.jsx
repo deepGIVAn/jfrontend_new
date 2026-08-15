@@ -59,14 +59,18 @@ export default function WebLayout({children, footer = true, user = null, animate
 						}}
 						className="min-h-screen"
 					>
-						{children}
+						<main id="main-content">
+							{children}
+						</main>
 						{footer && <Footer />}
 					</motion.div>
 					{bot && <LazyBot />}
 				</AnimatePresence>
 			) : (
 				<div className="min-h-screen">
-					{children}
+					<main id="main-content">
+						{children}
+					</main>
 					{footer && <Footer />}
 					{bot && <LazyBot />}
 				</div>

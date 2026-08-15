@@ -294,7 +294,9 @@ export default function BusinessExcellence() {
 												src={data.image}
 												alt={data.alt}
 												title={data.title}
-												className="rounded-xl aspect-[5/7] w-full"
+												loading="lazy"
+												decoding="async"
+												className="rounded-xl aspect-[5/7] w-full object-cover"
 												style={{
 													// transformStyle: 'preserve-3d',
 													backfaceVisibility: 'hidden',

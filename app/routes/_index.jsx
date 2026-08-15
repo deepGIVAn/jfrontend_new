@@ -1,7 +1,8 @@
 import { useLoaderData } from "@remix-run/react";
 import Homepage from "../pages/Homepage";
 import { API_URL } from "../env";
-import { generatePersonSchema, generateLocalBusinessSchema } from "../utils/schema";
+import { generateLocalBusinessSchema } from "../utils/schema";
+import { toBlogListItems } from "../utils/blogListing";
 
 export const meta = () => {
   const title = "Dr. Jerome Joseph | Global AI Keynote Speaker & Corporate Trainer";
@@ -42,7 +43,7 @@ export async function loader() {
       }),
     ]);
     const [data, data2] = await Promise.all([response.json(), response2.json()]);
-    blogs = data?.data || [];
+    blogs = toBlogListItems(data?.data || []);
     testimonials = data2?.data || [];
   } catch (error) {
     console.log("Error fetching blogs:", error);
@@ -55,10 +56,6 @@ export default function Index() {
   const { blogs, testimonials } = useLoaderData();
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(generatePersonSchema()) }}
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(generateLocalBusinessSchema()) }}

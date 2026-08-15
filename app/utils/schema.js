@@ -294,7 +294,7 @@ export function generateBookSchema(bookTitle, description) {
 			"@type": "Person",
 			"name": "Dr. Jerome Joseph"
 		},
-		"description": description || `One of 12 best-selling books by Dr. Jerome Joseph on branding and business strategy.`,
+		"description": description || `One of 14 best-selling books by Dr. Jerome Joseph on branding and business strategy.`,
 		"genre": ["Business", "Marketing", "Branding"],
 		"inLanguage": "en",
 		"publisher": {
@@ -337,7 +337,7 @@ export function generateWebsiteSchema() {
 		"@type": "WebSite",
 		"name": "Dr. Jerome Joseph - Official Website",
 		"url": "https://jeromejoseph.com",
-		"description": "Official website of Dr. Jerome Joseph - Branding Expert, Business Consultant, and Author of 12 best-selling books",
+		"description": "Official website of Dr. Jerome Joseph - Branding Expert, Business Consultant, and Author of 14 best-selling books",
 		"author": {
 			"@type": "Person",
 			"name": "Dr. Jerome Joseph"
@@ -407,7 +407,7 @@ export function generateFAQSchema() {
 				"name": "What makes Dr. Jerome Joseph a top AI keynote speaker in Singapore?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Dr. Jerome Joseph combines over 30 years of experience, authorship of 12 best-selling books, and proven impact in branding, leadership, culture and AI innovation. He delivers inspiring, actionable keynotes that elevate brands and audiences in Singapore and globally."
+					"text": "Dr. Jerome Joseph combines over 30 years of experience, authorship of 14 best-selling books, and proven impact in branding, leadership, culture and AI innovation. He delivers inspiring, actionable keynotes that elevate brands and audiences in Singapore and globally."
 				}
 			},
 			{

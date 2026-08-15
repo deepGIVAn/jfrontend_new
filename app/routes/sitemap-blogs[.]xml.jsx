@@ -1,4 +1,4 @@
-import { getBlogSitemapUrls } from "../utils/sitemapUrls";
+import { getBlogSitemapEntries, sitemapUrlXml } from "../utils/sitemapUrls";
 
 function escapeXml(unsafe) {
   return unsafe
@@ -10,11 +10,11 @@ function escapeXml(unsafe) {
 }
 
 export async function loader() {
-  const validBlogUrls = await getBlogSitemapUrls();
+  const entries = await getBlogSitemapEntries();
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${validBlogUrls.map((url) => `  <url><loc>${escapeXml(url)}</loc></url>`).join("\n")}
+${entries.map((entry) => sitemapUrlXml(escapeXml(entry.loc), entry.lastmod)).join("\n")}
 </urlset>`;
 
   return new Response(sitemap, {

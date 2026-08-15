@@ -6,6 +6,7 @@ import { SimpleEditor } from "@/components/tiptap-templates/simple/simple-editor
 import { useBlogService } from "../../services/blogService";
 import { useNavigate, useRouteLoaderData } from "@remix-run/react";
 import { Routespath } from "../../lib/routes";
+import FieldCharCount from "../../components/admin/FieldCharCount";
 
 const categories = BlogCategories;
 
@@ -203,6 +204,7 @@ const handleSubmit = async (e) => {
 		placeholder="Enter meta title for SEO"
 		className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
 		/>
+		<FieldCharCount value={metaTitle} />
 		</div>
 
 		{/* Meta Description */}
@@ -216,6 +218,7 @@ const handleSubmit = async (e) => {
 		rows={3}
 		className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors resize-none"
 		/>
+		<FieldCharCount value={metaDescription} />
 		</div>
 		
 		{/* Slug */}
@@ -246,6 +249,7 @@ const handleSubmit = async (e) => {
 		)}
 		required
 		/>
+		<FieldCharCount value={title} />
 		</div>
 
 		{/* Category */}

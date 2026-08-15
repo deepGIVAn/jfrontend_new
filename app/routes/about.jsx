@@ -1,5 +1,4 @@
 import Aboutpage from "../pages/Aboutpage";
-import { generatePersonSchema } from "../utils/schema";
 
 export const meta = () => {
   const title = "About Dr. Jerome Joseph | AI Speaker & Brand Thought Leader";
@@ -22,10 +21,6 @@ export const meta = () => {
 export default function AboutUs() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(generatePersonSchema()) }}
-      />
       <Aboutpage />
       {/* ABout Us */}
     </>

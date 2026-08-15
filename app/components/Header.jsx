@@ -185,7 +185,7 @@ export default function Header({user, profile, setProfile}) {
                 />
               </Link>
             </div>
-            <div className="hidden lg:flex gap-[18px] items-center">
+            <nav aria-label="Main navigation" className="hidden lg:flex gap-[18px] items-center">
               {!isAuthenticated || !isProtectedRoute() ? (
                 /* Navigation links for non-authenticated users */
                 <>
@@ -383,7 +383,7 @@ export default function Header({user, profile, setProfile}) {
                   </div>
                 </div>
               )}
-            </div>
+            </nav>
             <div className="block lg:hidden">
               <button
                 className="p-3 rounded-full bg-white text-black cursor-pointer"
@@ -447,7 +447,7 @@ export default function Header({user, profile, setProfile}) {
               {!isAuthenticated || !isProtectedRoute() ? (
                 /* Navigation for non-authenticated users */
                 <>
-                  <div>
+                  <nav aria-label="Main navigation">
                     {navItems.map((nav, index) => {
                       if (index == 2 || index == 3) {
                         return (
@@ -541,7 +541,7 @@ export default function Header({user, profile, setProfile}) {
                         />
                       </a>
                     </div>
-                  </div>
+                  </nav>
                   <div className="flex gap-6 items-center pt-6 pb-2 relative z-[100]">
                     {/* Change Contact Us button to Sign In when on Online Academy route */}
                     {location.pathname === Routespath.onlineacademy ? (

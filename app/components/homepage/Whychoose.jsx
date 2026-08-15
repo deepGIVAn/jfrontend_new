@@ -15,7 +15,7 @@ const Features = [
   {
     title: "Thought Leadership",
     description:
-      "Author of 12 best-selling books shaping the future of branding.",
+      "Author of 14 best-selling books shaping the future of branding.",
     icon: <img src="/svg/books.svg" alt="Dr. Jerome Joseph - Best Selling Author on Branding and Leadership" title="Dr. Jerome Joseph - Best Selling Author on Branding and Leadership" width={88} height={88} className="w-22 h-22 aspect-square" />,
   },
   {

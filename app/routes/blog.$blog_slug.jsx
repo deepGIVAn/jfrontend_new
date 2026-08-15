@@ -5,6 +5,7 @@ import NotFoundPage from "../pages/NotFoundPage";
 import StructuredDataScripts from "../components/common/StructuredDataScripts";
 import { loadRedirects } from "../utils/redirects";
 import { applyBlogSeoFixes } from "../utils/applyBlogSeoFixes";
+import { toBlogListItems } from "../utils/blogListing";
 
 const FALLBACK_DESCRIPTION =
 	"Explore blogs by Dr. Jerome Joseph. Learn expert tips on branding, leadership, and business growth from Singapore's top keynote speaker.";
@@ -78,7 +79,7 @@ export async function loader({ request, params }) {
 			},
 		});
 		const data = await response.json();
-		blogs = data?.data || [];
+		blogs = toBlogListItems(data?.data || []);
 	} catch (error) {
 		console.log("Error fetching blogs:", error);
 	}
@@ -92,8 +93,22 @@ export default function BlogDetail() {
 	const fullImageUrl = blog?.imageUrl
 		? (blog.imageUrl.startsWith("http") ? blog.imageUrl : `https://jeromejoseph.com${blog.imageUrl}`)
 		: undefined;
+	const canonicalUrl = `https://jeromejoseph.com/blog/${blog?.slug || ""}`;
 
-	// Clean up legacy WordPress paths or build fallback in articleSchema dynamically
+	const author = {
+		"@type": "Person",
+		"name": "Dr Jerome Joseph",
+		"url": "https://jeromejoseph.com/about"
+	};
+	const publisher = {
+		"@type": "Organization",
+		"name": "Dr Jerome Joseph",
+		"logo": {
+			"@type": "ImageObject",
+			"url": "https://jeromejoseph.com/images/logo.avif"
+		}
+	};
+
 	let cleanArticleSchema = blog?.articleSchema;
 	if (cleanArticleSchema && typeof cleanArticleSchema === "string" && cleanArticleSchema.trim()) {
 		try {
@@ -102,40 +117,32 @@ export default function BlogDetail() {
 				parsed["@context"] = parsed["@context"] || "https://schema.org";
 				parsed["@type"] = parsed["@type"] || "Article";
 				parsed.headline = blog?.title || parsed.headline;
+				parsed.description = blog?.description || parsed.description;
 				if (fullImageUrl) parsed.image = fullImageUrl;
 				if (blog.createdAt) parsed.datePublished = blog.createdAt;
-				if (blog.updatedAt) parsed.dateModified = blog.updatedAt;
-				parsed.author = {
-					"@type": "Person",
-					"name": "Dr. Jerome Joseph"
-				};
+				parsed.dateModified = blog.updatedAt || blog.createdAt || parsed.dateModified;
+				parsed.author = author;
+				parsed.publisher = publisher;
+				parsed.mainEntityOfPage = canonicalUrl;
 				cleanArticleSchema = JSON.stringify(parsed);
 			}
 		} catch (e) {
-			if (fullImageUrl) {
-				cleanArticleSchema = cleanArticleSchema.replace(/https:\/\/jeromejoseph\.com\/wp-content\/uploads\/[^\"]+/g, fullImageUrl);
-			}
+			cleanArticleSchema = null;
 		}
-	} else {
+	}
+
+	if (!cleanArticleSchema || (typeof cleanArticleSchema === "string" && !cleanArticleSchema.trim())) {
 		const fallbackSchema = {
 			"@context": "https://schema.org",
 			"@type": "Article",
 			"headline": blog?.title,
+			"description": blog?.description,
 			"image": fullImageUrl,
 			"datePublished": blog?.createdAt,
 			"dateModified": blog?.updatedAt || blog?.createdAt,
-			"author": {
-				"@type": "Person",
-				"name": "Dr. Jerome Joseph"
-			},
-			"publisher": {
-				"@type": "Organization",
-				"name": "Dr. Jerome Joseph",
-				"logo": {
-					"@type": "ImageObject",
-					"url": "https://jeromejoseph.com/images/og-image.png"
-				}
-			}
+			"author": author,
+			"publisher": publisher,
+			"mainEntityOfPage": canonicalUrl
 		};
 		cleanArticleSchema = JSON.stringify(fallbackSchema);
 	}

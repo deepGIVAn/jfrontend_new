@@ -112,10 +112,25 @@ export default function NotFound() {
 
 export function meta({ data }) {
 	if (data?.type === 'blog' && data?.blogData) {
+		const title = data.blogData.metatitle || "Dr. Jerome Joseph - Global Keynote Speaker in Singapore";
+		const description = data.blogData.metadescription || "Dr. Jerome Joseph is a known corporate trainer and a professional global keynote speaker in Singapore, who has helped Brands to deliver outstanding performance.";
+		const ogImage = "https://jeromejoseph.com/images/og-image.png";
+		const canonical = `https://jeromejoseph.com/${data.blogData.slug || ""}`;
 		return [
-			{ title: data.blogData.metatitle || "Dr. Jerome Joseph - Global Keynote Speaker in Singapore" },
-			{ name: "description", content: data.blogData.metadescription || "Dr. Jerome Joseph is a known corporate trainer and a professional global keynote speaker in Singapore, who has helped Brands to deliver outstanding performance." },
+			{ title },
+			{ name: "description", content: description },
 			{ name: "keywords", content: data.blogData.metakeywords || "Dr. Jerome Joseph, Keynote Speaker Singapore, Corporate Trainer, Professional Speaker, Motivational Speaker, Business Consultant" },
+			{ property: "og:title", content: title },
+			{ property: "og:description", content: description },
+			{ property: "og:image", content: ogImage },
+			{ property: "og:image:width", content: "1200" },
+			{ property: "og:image:height", content: "630" },
+			{ property: "og:url", content: canonical },
+			{ property: "og:type", content: "website" },
+			{ name: "twitter:card", content: "summary_large_image" },
+			{ name: "twitter:title", content: title },
+			{ name: "twitter:description", content: description },
+			{ name: "twitter:image", content: ogImage },
 		];
 	}
 

@@ -9,6 +9,9 @@ Disallow: /404
 Disallow: /404.html
 Disallow: /page-not-found
 Disallow: /error
+Disallow: /dashboard
+Disallow: /order/
+Disallow: /signin
 Allow: /
 Allow: /llms.txt
 

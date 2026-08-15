@@ -5,6 +5,7 @@ import { useNavigate, useRouteLoaderData } from "@remix-run/react";
 import { Routespath } from "../../lib/routes";
 import { useTemplateService } from "../../services/templateService";
 import { SimpleEditor } from "@/components/tiptap-templates/simple/simple-editor";
+import FieldCharCount from "../../components/admin/FieldCharCount";
 
 export default function AdminTemplatesPostPage({ template = null }) {
   const isEdit = template && template._id ? true : false;
@@ -269,6 +270,7 @@ export default function AdminTemplatesPostPage({ template = null }) {
             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
             required
           />
+          <FieldCharCount value={title} />
         </div>
 
         {/* Page Slug */}
@@ -298,6 +300,7 @@ export default function AdminTemplatesPostPage({ template = null }) {
                 placeholder="Enter meta title for SEO"
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
               />
+              <FieldCharCount value={metatitle} />
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Meta Description</label>
@@ -308,6 +311,7 @@ export default function AdminTemplatesPostPage({ template = null }) {
                 rows={3}
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors resize-none"
               />
+              <FieldCharCount value={metadescription} />
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Meta Keywords</label>

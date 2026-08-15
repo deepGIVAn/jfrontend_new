@@ -98,12 +98,12 @@ const Marquee = () => {
       <div className="flex">
         <motion.div initial={{x:0}} animate={{x:"-100%"}} transition={{duration:30, repeat:Infinity, ease:"linear"}} className="flex flex-shrink-0">
           {upperMarquee.map((image, index) => (
-            <img src={image} className="h-72 w-64 object-cover mx-2 rounded-xl" alt={regionalKeywords[index % regionalKeywords.length]} title={regionalKeywords[index % regionalKeywords.length]} key={index} />
+            <img src={image} className="h-72 w-64 object-cover mx-2 rounded-xl" alt={regionalKeywords[index % regionalKeywords.length]} title={regionalKeywords[index % regionalKeywords.length]} loading="lazy" decoding="async" key={index} />
           ))}
         </motion.div>
         <motion.div initial={{x:0}} animate={{x:"-100%"}} transition={{duration:30, repeat:Infinity, ease:"linear"}} className="flex flex-shrink-0">
           {upperMarquee.map((image, index) => (
-            <img src={image} className="h-72 w-64 object-cover mx-2 rounded-xl" alt={regionalKeywords[index % regionalKeywords.length]} title={regionalKeywords[index % regionalKeywords.length]} key={index} />
+            <img src={image} className="h-72 w-64 object-cover mx-2 rounded-xl" alt={regionalKeywords[index % regionalKeywords.length]} title={regionalKeywords[index % regionalKeywords.length]} loading="lazy" decoding="async" key={index} />
           ))}
         </motion.div>
       </div>

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import SectionTitle from "../SectionTitle"
 import { IconChevronDown } from "@tabler/icons-react";
+import { stripNofollowFromHtml } from "../../utils/stripNofollowFromHtml";
 // import { Link } from "@remix-run/react";
 // import { Routespath } from "../../lib/routes";
 
@@ -91,7 +92,7 @@ const Faq = ({ faqs }) => {
 							}`}
 						>
 							<div className="overflow-hidden">
-								<div className="pt-2 md:pt-4 text-white/60 text-xs md:text-[14px]" dangerouslySetInnerHTML={{ __html: item.answer }}>
+								<div className="pt-2 md:pt-4 text-white/60 text-xs md:text-[14px]" dangerouslySetInnerHTML={{ __html: stripNofollowFromHtml(item.answer) }}>
 								</div>
 							</div>
 						</div>

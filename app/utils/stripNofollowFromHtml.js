@@ -23,3 +23,14 @@ export function stripNofollowFromHtml(html) {
 		return `<a${withoutRel} rel=${quote}${cleanedRel}${quote}>`;
 	});
 }
+
+export function unwrapSelfLinks(html, pathname) {
+	if (!html || typeof html !== "string" || !pathname) return html || "";
+
+	const escaped = pathname.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+	const hrefPattern = new RegExp(
+		`<a\\b([^>]*?)href\\s*=\\s*(["'])([^"'\\s]*${escaped}\\/?)\\2([^>]*)>([\\s\\S]*?)<\\/a>`,
+		"gi"
+	);
+	return html.replace(hrefPattern, "$5");
+}

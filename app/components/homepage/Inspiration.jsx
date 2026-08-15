@@ -608,11 +608,13 @@ export const SwiperCardBlog = ({it, index}) => {
 				<div className="text-white w-full p-[1.5px] pb-0 rounded-2xl bg-gradient-to-t from-[rgba(55,58,77,0.12)] to-[#86B6FF]/30 h-full">
 					<div className="rounded-2xl p-3 md:p-4 bg-dark-100 bg-gradient-to-t from-[rgba(55,58,77,0.6)] to-dark-100 w-full h-full flex flex-col">
 						{/* Blog Image */}
-						<div className="w-full aspect-[16/9] rounded-xl overflow-hidden mb-3 md:mb-4 bg-gradient-to-br from-gray-800 to-gray-900">
+						<div className="w-full aspect-[16/9] rounded-xl overflow-hidden mb-3 md:mb-4 bg-gradient-to-br from-gray-800 to-gray-900 image-frame">
 							<img 
 								src={it.imageUrl} 
 								alt={it.title}
 								title={it.title}
+								loading="lazy"
+								decoding="async"
 								className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
 							/>
 						</div>

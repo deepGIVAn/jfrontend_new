@@ -3,6 +3,7 @@ import { useState } from "react";
 import AnimatedTitle from "../AnimatedTitle"
 import SectionTitle from "../SectionTitle"
 import { IconChevronDown } from "@tabler/icons-react";
+import { stripNofollowFromHtml, unwrapSelfLinks } from "../../utils/stripNofollowFromHtml";
 // import Button from "../Button";
 
 const Meetingfaq = ({ faqs }) => {
@@ -93,7 +94,7 @@ const Meetingfaq = ({ faqs }) => {
 							}`}
 						>
 							<div className="overflow-hidden">
-								<div className="pt-2 md:pt-4 text-white/60 text-xs md:text-[14px]" dangerouslySetInnerHTML={{ __html: item?.answer }}>
+								<div className="pt-2 md:pt-4 text-white/60 text-xs md:text-[14px]" dangerouslySetInnerHTML={{ __html: unwrapSelfLinks(stripNofollowFromHtml(item?.answer), "/meeting-planners") }}>
 								</div>
 							</div>
 						</div>

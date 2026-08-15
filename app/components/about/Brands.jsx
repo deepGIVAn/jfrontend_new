@@ -1,6 +1,6 @@
 // import React from 'react'
-import { motion } from "framer-motion"
 import SectionTitle from "../SectionTitle"
+import LogoMarquee from "../common/LogoMarquee"
 
 const Brands = () => {
   return (
@@ -125,29 +125,16 @@ const Marquee = () => {
 
   return (
     <div>
-      <div className="flex">
-        <motion.div initial={{x:0}} animate={{x:"-100%"}} transition={{duration:120, repeat:Infinity, ease:"linear"}} className="flex flex-shrink-0">
-          {upperMarquee.map((image, index) => (
-            <img src={image} className="h-10 md:h-16 w-auto mx-4 md:mx-16" alt="Dr. Jerome Joseph Client Brand Logo" title="Dr. Jerome Joseph Client Brand Logo" key={index} />
-          ))}
-        </motion.div>
-        <motion.div initial={{x:0}} animate={{x:"-100%"}} transition={{duration:120, repeat:Infinity, ease:"linear"}} className="flex flex-shrink-0">
-          {upperMarquee.map((image, index) => (
-            <img src={image} className="h-10 md:h-16 w-auto mx-4 md:mx-16" alt="Client Brand Logo" title="Client Brand Logo" key={index} />
-          ))}
-        </motion.div>
-      </div>
-      <div className="flex mt-6 md:mt-12">
-        <motion.div initial={{x:"-100%"}} animate={{x:0}} transition={{duration:120, repeat:Infinity, ease:"linear"}} className="flex flex-shrink-0">
-          {lowerMarquee.map((image, index) => (
-            <img src={image} className="h-10 md:h-16 w-auto mx-4 md:mx-16" alt="Dr. Jerome Joseph Client Brand Logo" title="Dr. Jerome Joseph Client Brand Logo" key={index} />
-          ))}
-        </motion.div>
-        <motion.div initial={{x:"-100%"}} animate={{x:0}} transition={{duration:120, repeat:Infinity, ease:"linear"}} className="flex flex-shrink-0">
-          {lowerMarquee.map((image, index) => (
-            <img src={image} className="h-10 md:h-16 w-auto mx-4 md:mx-16" alt="Client Brand Logo" title="Client Brand Logo" key={index} />
-          ))}
-        </motion.div>
+      <LogoMarquee
+        items={upperMarquee}
+        getAlt={() => "Dr. Jerome Joseph Client Brand Logo"}
+      />
+      <div className="mt-6 md:mt-12">
+        <LogoMarquee
+          items={lowerMarquee}
+          reverse
+          getAlt={() => "Dr. Jerome Joseph Client Brand Logo"}
+        />
       </div>
     </div>
   );

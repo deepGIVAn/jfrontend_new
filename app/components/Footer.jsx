@@ -65,7 +65,7 @@ export default function Footer() {
               <div>
                 <div className="text-md md:text-lg font-bold">Socials</div>
                 <div className="flex flex-row mt-[20px] gap-[10px] md:gap-[14px] items-center">
-                  <a  target="_blank" rel="noreferrer" href="https://www.instagram.com/jeromebrandguy/">
+                  <a target="_blank" rel="noreferrer" href="https://www.instagram.com/jeromebrandguy/" aria-label="Dr Jerome Joseph on Instagram">
                     <img
                       src="/svg/insta.svg"
                       alt="Dr. Jerome Joseph Instagram"
@@ -74,7 +74,7 @@ export default function Footer() {
                       style={{ minWidth: "18px", maxWidth: "18px", maxHeight: "18px", alignSelf: "center" }}
                     />
                   </a>
-                  <a target="_blank" rel="noreferrer" href="https://www.facebook.com/jeromejoseph">
+                  <a target="_blank" rel="noreferrer" href="https://www.facebook.com/jeromejoseph" aria-label="Dr Jerome Joseph on Facebook">
                     <img
                       src="/svg/facebook.svg"
                       alt="Dr. Jerome Joseph Facebook"
@@ -83,7 +83,7 @@ export default function Footer() {
                       style={{ minWidth: "18px", maxWidth: "18px", maxHeight: "18px", alignSelf: "center" }}
                     />
                   </a>
-                  <a  target="_blank" rel="noreferrer" href="https://twitter.com/jeromejoseph">
+                  <a target="_blank" rel="noreferrer" href="https://x.com/jeromejoseph" aria-label="Dr Jerome Joseph on X">
                     <img
                       src="/svg/twitter.svg"
                       alt="Dr. Jerome Joseph Twitter"
@@ -92,7 +92,7 @@ export default function Footer() {
                       style={{ minWidth: "18px", maxWidth: "18px", maxHeight: "18px", alignSelf: "center" }}
                     />
                   </a>
-                  <a target="_blank" rel="noreferrer" href="https://www.tiktok.com/@drjeromejoseph">
+                  <a target="_blank" rel="noreferrer" href="https://www.tiktok.com/@drjeromejoseph" aria-label="Dr Jerome Joseph on TikTok">
                     <img
                       src="/svg/tiktok.svg"
                       alt="Dr. Jerome Joseph TikTok"
@@ -101,7 +101,7 @@ export default function Footer() {
                       style={{ minWidth: "18px", maxWidth: "18px", maxHeight: "18px", alignSelf: "center" }}
                     />
                   </a>
-                  <a  target="_blank" rel="noreferrer" href="https://www.youtube.com/jeromejoseph">
+                  <a target="_blank" rel="noreferrer" href="https://www.youtube.com/jeromejoseph" aria-label="Dr Jerome Joseph on YouTube">
                     <img
                       src="/svg/youtube.svg"
                       alt="Dr. Jerome Joseph YouTube"
@@ -110,7 +110,7 @@ export default function Footer() {
                       style={{ minWidth: "18px", maxWidth: "18px", maxHeight: "18px", alignSelf: "center" }}
                     />
                   </a>
-                  <a  target="_blank" rel="noreferrer" href="https://open.spotify.com/show/5QfQitEu5hjcuvQUL9fdd6">
+                  <a target="_blank" rel="noreferrer" href="https://open.spotify.com/show/5QfQitEu5hjcuvQUL9fdd6" aria-label="Dr Jerome Joseph Podcast on Spotify">
                     <img
                       src="/svg/spotify.svg"
                       alt="Dr. Jerome Joseph Spotify"
@@ -119,7 +119,7 @@ export default function Footer() {
                       style={{ minWidth: "18px", maxWidth: "18px", maxHeight: "18px", alignSelf: "center" }}
                     />
                   </a>
-                  <a  target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/jeromebrandguru/">
+                  <a target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/jeromebrandguru" aria-label="Dr Jerome Joseph on LinkedIn">
                     <img
                       src="/svg/linkedin.svg"
                       alt="Dr. Jerome Joseph LinkedIn"

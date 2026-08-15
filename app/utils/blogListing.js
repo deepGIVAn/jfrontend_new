@@ -20,6 +20,32 @@ export function blogsPageCanonical(page) {
 	return `https://jeromejoseph.com${blogsPagePath(page)}`;
 }
 
+const BLOG_LIST_FIELDS = [
+	"_id",
+	"title",
+	"slug",
+	"description",
+	"imageUrl",
+	"createdAt",
+	"category",
+	"author",
+	"isActive",
+];
+
+export function toBlogListItem(blog) {
+	if (!blog || typeof blog !== "object") return blog;
+	const item = {};
+	for (const key of BLOG_LIST_FIELDS) {
+		if (blog[key] !== undefined) item[key] = blog[key];
+	}
+	return item;
+}
+
+export function toBlogListItems(blogs) {
+	if (!Array.isArray(blogs)) return [];
+	return blogs.map(toBlogListItem);
+}
+
 export async function loadBlogListing({ page, search = "", categories = "" }) {
 	let blogs = [];
 	let pagination = { total: 0, page, limit: BLOGS_PAGE_SIZE, pages: 1 };
@@ -63,7 +89,7 @@ export async function loadBlogListing({ page, search = "", categories = "" }) {
 			throw parseError;
 		}
 
-		blogs = data?.data || [];
+		blogs = toBlogListItems(data?.data || []);
 		if (data?.pagination) pagination = data.pagination;
 	} catch (error) {
 		console.error("[Loader] Error fetching blogs:", error);

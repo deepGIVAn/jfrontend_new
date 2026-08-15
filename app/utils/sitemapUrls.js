@@ -3,7 +3,7 @@ import fs from "fs";
 import path from "path";
 
 import { BLOGS_PAGE_SIZE } from "./blogListing";
-import { parseCsvSlugs } from "./csvSlugs";
+import { parseCsvRows, parseCsvSlugs } from "./csvSlugs";
 import { loadRedirects } from "./redirects";
 
 export const SITE_ORIGIN = "https://jeromejoseph.com";
@@ -133,4 +133,54 @@ export function urlToPathname(fullUrl) {
 	} catch {
 		return null;
 	}
+}
+
+export function formatLastmod(value) {
+	if (!value) return null;
+	const date = value instanceof Date ? value : new Date(value);
+	if (Number.isNaN(date.getTime())) return null;
+	return date.toISOString().slice(0, 10);
+}
+
+export function sitemapUrlXml(loc, lastmod) {
+	if (lastmod) {
+		return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`;
+	}
+	return `  <url><loc>${loc}</loc></url>`;
+}
+
+function lastmodBySlugFromCsv(relativePath) {
+	const map = new Map();
+	try {
+		const csvContent = readCsv(relativePath);
+		if (!csvContent) return map;
+		for (const row of parseCsvRows(csvContent)) {
+			if (!row?.slug) continue;
+			const lastmod = formatLastmod(row.updatedAt);
+			if (lastmod) map.set(String(row.slug).toLowerCase(), lastmod);
+		}
+	} catch (error) {
+		console.error("Error reading sitemap lastmod from CSV:", error);
+	}
+	return map;
+}
+
+export async function getBlogSitemapEntries(redirectsMap) {
+	const urls = await getBlogSitemapUrls(redirectsMap);
+	const updatedAtBySlug = lastmodBySlugFromCsv("app/data/jeromedb.blogs.csv");
+	return urls.map((loc) => {
+		const pathname = pathnameFromUrl(loc);
+		const slug = pathname?.replace(/^\/blog\//, "") || "";
+		return { loc, lastmod: updatedAtBySlug.get(slug) || null };
+	});
+}
+
+export async function getLandingSitemapEntries(redirectsMap) {
+	const urls = await getLandingSitemapUrls(redirectsMap);
+	const updatedAtBySlug = lastmodBySlugFromCsv("app/data/jeromedb.templatestructures.csv");
+	return urls.map((loc) => {
+		const pathname = pathnameFromUrl(loc);
+		const slug = pathname?.replace(/^\//, "") || "";
+		return { loc, lastmod: updatedAtBySlug.get(slug) || null };
+	});
 }

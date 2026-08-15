@@ -1,18 +1,39 @@
-function unquote(value) {
-	let text = String(value).trim();
-	if (
-		(text.startsWith('"') && text.endsWith('"')) ||
-		(text.startsWith("'") && text.endsWith("'"))
-	) {
-		text = text.slice(1, -1);
+function parseCsvLine(line) {
+	const fields = [];
+	let current = "";
+	let inQuotes = false;
+
+	for (let i = 0; i < line.length; i += 1) {
+		const char = line[i];
+		if (inQuotes) {
+			if (char === '"') {
+				if (line[i + 1] === '"') {
+					current += '"';
+					i += 1;
+				} else {
+					inQuotes = false;
+				}
+			} else {
+				current += char;
+			}
+		} else if (char === '"') {
+			inQuotes = true;
+		} else if (char === ",") {
+			fields.push(current.trim());
+			current = "";
+		} else {
+			current += char;
+		}
 	}
-	return text.replace(/""/g, '"').trim();
+
+	fields.push(current.trim());
+	return fields;
 }
 
 /**
- * Parse slug + title rows from a CSV whose first column is `slug`.
+ * Parse slug + title (+ optional updatedAt) rows from a CSV whose first column is `slug`.
  * Skips the header row and ignores empty lines.
- * Titles may contain commas; slugs do not, so the first comma splits the columns.
+ * Titles may contain commas and quotes; updatedAt is optional for older 2-column dumps.
  */
 export function parseCsvRows(csvContent) {
 	return csvContent
@@ -21,13 +42,11 @@ export function parseCsvRows(csvContent) {
 		.map((line) => line.trim())
 		.filter((line) => line.length > 0)
 		.map((line) => {
-			const comma = line.indexOf(",");
-			if (comma === -1) {
-				return { slug: line.trim(), title: null };
-			}
-			const slug = line.slice(0, comma).trim();
-			const title = unquote(line.slice(comma + 1));
-			return { slug, title: title || null };
+			const fields = parseCsvLine(line);
+			const slug = (fields[0] || "").trim();
+			const title = (fields[1] || "").trim() || null;
+			const updatedAt = (fields[2] || "").trim() || null;
+			return { slug, title, updatedAt };
 		})
 		.filter((row) => row.slug.length > 0);
 }
