@@ -30,7 +30,7 @@ const Reels = [
 		thumbUrl: "/images/reels/You_Got_This_uandfr_zwvcmz.webp",
 		videoUrl: "https://www.backend.jeromejoseph.com/uploads/reels/You_Got_This_uandfr.mp4",
 		id: "You_Got_This_uandfr_zwvcmz",
-		link: "http://google.com",
+		link: "https://jeromejoseph.com/videos",
 		title: "Vlog 01",
 	},
 	{
@@ -39,7 +39,7 @@ const Reels = [
 		thumbUrl: "/images/reels/Leave_Your_Legacy_afpvhn_ip7zdi.webp",
 		videoUrl: "https://www.backend.jeromejoseph.com/uploads/reels/Leave_Your_Legacy_afpvhn.mp4",
 		id: "Leave_Your_Legacy_afpvhn_ip7zdi",
-		link: "http://google.com",
+		link: "https://jeromejoseph.com/videos",
 		title: "Vlog 02",
 	},
 	{
@@ -48,7 +48,7 @@ const Reels = [
 		thumbUrl: "/images/reels/Selling_to_High_Net_Worth_Individuals_qtkmef_zbg6vb.webp",
 		videoUrl: "https://www.backend.jeromejoseph.com/uploads/reels/Selling_to_High_Net_Worth_Individuals_qtkmef.mp4",
 		id: "Selling_to_High_Net_Worth_Individuals_qtkmef_zbg6vb",
-		link: "http://google.com",
+		link: "https://jeromejoseph.com/videos",
 		title: "Vlog 03",
 	},
 	{
@@ -57,7 +57,7 @@ const Reels = [
 		thumbUrl: "/images/reels/Why_Empathy_Makes_You_a_Better_Leader_yblesx_oxz6is.webp",
 		videoUrl: "https://www.backend.jeromejoseph.com/uploads/reels/Why_Empathy_Makes_You_a_Better_Leader_yblesx.mp4",
 		id: "Why_Empathy_Makes_You_a_Better_Leader_yblesx_oxz6is",
-		link: "http://google.com",
+		link: "https://jeromejoseph.com/videos",
 		title: "Vlog 04",
 	},
 	{
@@ -66,7 +66,7 @@ const Reels = [
 		thumbUrl: "/images/reels/Unlock_Sales_Success_uqvqwn_zzab4e.webp",
 		videoUrl: "https://www.backend.jeromejoseph.com/uploads/reels/Unlock_Sales_Success_uqvqwn.mp4",
 		id: "Unlock_Sales_Success_uqvqwn_zzab4e",
-		link: "http://google.com",
+		link: "https://jeromejoseph.com/videos",
 		title: "Vlog 05",
 	},
 	{
@@ -75,7 +75,7 @@ const Reels = [
 		thumbUrl: "/images/reels/Add_Value_to_Your_Clients_ydnhj5_u9xcjp.jpg",
 		videoUrl: "https://www.backend.jeromejoseph.com/uploads/reels/Add_Value_to_Your_Clients_ydnhj5.mp4",
 		id: "Add_Value_to_Your_Clients_ydnhj5_u9xcjp",
-		link: "http://google.com",
+		link: "https://jeromejoseph.com/videos",
 		title: "Vlog 06",
 	},
 	{
@@ -84,7 +84,7 @@ const Reels = [
 		thumbUrl: "/images/reels/Wow_Your_Customers_xag9cm_bwwftc.webp",
 		videoUrl: "https://www.backend.jeromejoseph.com/uploads/reels/Wow_Your_Customers_xag9cm.mp4",
 		id: "Wow_Your_Customers_xag9cm_bwwftc",
-		link: "http://google.com",
+		link: "https://jeromejoseph.com/videos",
 		title: "Vlog 07",
 	},
 	{
@@ -93,7 +93,7 @@ const Reels = [
 		thumbUrl: "/images/reels/Beyond_2-2-_Why_AI_Can_t_Teach_pr5wf7_fg2gwn.webp",
 		videoUrl: "https://www.backend.jeromejoseph.com/uploads/reels/Beyond_2-2-_Why_AI_Can_t_Teach_pr5wf7.mp4",
 		id: "Beyond_2-2-_Why_AI_Can_t_Teach_pr5wf7_fg2gwn",
-		link: "http://google.com",
+		link: "https://jeromejoseph.com/videos",
 		title: "Vlog 08",
 	},
 	{
@@ -102,7 +102,7 @@ const Reels = [
 		thumbUrl: "/images/reels/Baby_Jerome_pemw6r.webp",
 		videoUrl: "https://www.backend.jeromejoseph.com/uploads/reels/Baby_Jerome_pemw6r.mp4",
 		id: "Baby_Jerome_pemw6r",
-		link: "http://google.com",
+		link: "https://jeromejoseph.com/videos",
 		title: "Vlog 08",
 	},
 	{
@@ -111,7 +111,7 @@ const Reels = [
 		thumbUrl: "/images/reels/Global_Guru_bvzren.webp",
 		videoUrl: "https://www.backend.jeromejoseph.com/uploads/reels/Global_Guru_bvzren.mp4",
 		id: "Global_Guru_bvzren",
-		link: "http://google.com",
+		link: "https://jeromejoseph.com/videos",
 		title: "Vlog 08",
 	},
 ];

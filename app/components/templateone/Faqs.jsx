@@ -3,6 +3,7 @@ import { useState } from "react";
 import AnimatedTitle from "../AnimatedTitle"
 import SectionTitle from "../SectionTitle"
 import { IconChevronDown } from "@tabler/icons-react";
+import { sanitizeHttpLinks } from "../../utils/sanitizeHttpLinks";
 
 const Faqs = ({ page }) => {
 	const [openIndices, setOpenIndices] = useState([]);
@@ -49,7 +50,7 @@ const Faqs = ({ page }) => {
 							}`}
 						>
 							<div className="overflow-hidden">
-								<div className="pt-2 md:pt-4 text-white/60 text-xs md:text-[14px]" dangerouslySetInnerHTML={{ __html: item?.answer }}>
+								<div className="pt-2 md:pt-4 text-white/60 text-xs md:text-[14px]" dangerouslySetInnerHTML={{ __html: sanitizeHttpLinks(item?.answer) }}>
 								</div>
 							</div>
 						</div>

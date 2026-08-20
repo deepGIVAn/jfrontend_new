@@ -24,7 +24,7 @@ export default function Footer() {
         <div className="max-w-6xl 2xl:max-w-[1440px] m-auto relative !z-10 px-4 xl:px-0">
           <div className="flex w-full justify-between flex-col md:flex-row gap-8">
             <div>
-              <Link to="/"><img className="w-[120px] lg:w-[144px]" src="/images/logo.avif" alt="Dr. Jerome Joseph - Global Brand Guru and Hall of Fame Speaker Logo" title="Dr. Jerome Joseph - Global Brand Guru and Hall of Fame Speaker Logo" /></Link>
+              <Link to="/"><img className="w-[120px] lg:w-[144px]" src="/images/logo.avif" alt="Dr. Jerome Joseph - Global Brand Guru and Hall of Fame Speaker Logo" title="Dr. Jerome Joseph - Global Brand Guru and Hall of Fame Speaker Logo" loading="lazy" decoding="async" /></Link>
               {/* <div className="text-sm md:text-md mt-[16px] md:mt-[20px] leading-6 opacity-100 md:opacity-70 hover:opacity-100">
                 Revolutionize your sourcing with
                 <br />

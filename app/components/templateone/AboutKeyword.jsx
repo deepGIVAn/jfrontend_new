@@ -1,4 +1,5 @@
 import Button from "../Button"
+import { sanitizeHttpLinks } from "../../utils/sanitizeHttpLinks"
 import { useLenis } from "../LenisProvider";
 import { motion } from "framer-motion";
 import SectionTitle from "../SectionTitle";
@@ -35,7 +36,7 @@ export default function AboutKeyword({ page }) {
 		<div className='w-full bg-dark-100 text-white relative z-[50]' id='hero-section'>
 			<div className="max-w-7xl 2xl:max-w-[1440px] m-auto pt-[40px] md:pt-[40px] pb-[20px] md:py-[40px] px-4 xl:px-0">
 				<div className="max-w-5xl 2xl:max-w-6xl m-auto">
-					<div className="keywords-content" dangerouslySetInnerHTML={{ __html: page.keywordsParagraph || '' }} />
+					<div className="keywords-content" dangerouslySetInnerHTML={{ __html: sanitizeHttpLinks(page.keywordsParagraph || '') }} />
 				</div>
 				<div>
 					{page.sections && page.sections.length > 0 && (
@@ -87,7 +88,7 @@ export default function AboutKeyword({ page }) {
 
 											<div 
 												className="text-white/80 section-content text-md leading-normal sf-inter-paragraph"
-												dangerouslySetInnerHTML={{ __html: section.description || '' }}
+												dangerouslySetInnerHTML={{ __html: sanitizeHttpLinks(section.description || '') }}
 											/>
 
 										</motion.div>

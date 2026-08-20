@@ -376,11 +376,12 @@ export default function ContactPopup({ isOpen, onClose }) {
             <div className="flex items-center justify-center gap-6 pt-4 border-t border-gray-200/60">
               {/* LinkedIn: Solid blue square with white "in" */}
               <a
-                href="https://www.linkedin.com/in/jeromebrandguru/"
+                href="https://www.linkedin.com/in/jeromebrandguru"
                 target="_blank"
                 rel="noreferrer"
                 className="hover:scale-110 transition-transform"
                 title="LinkedIn"
+                aria-label="Dr Jerome Joseph on LinkedIn"
               >
                 <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none">
                   <rect width="24" height="24" rx="4" fill="#0066CC"/>
@@ -395,6 +396,7 @@ export default function ContactPopup({ isOpen, onClose }) {
                 rel="noreferrer"
                 className="hover:scale-110 transition-transform"
                 title="Instagram"
+                aria-label="Dr Jerome Joseph on Instagram"
               >
                 <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none">
                   <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="#E1306C" strokeWidth="2.2"/>
@@ -410,6 +412,7 @@ export default function ContactPopup({ isOpen, onClose }) {
                 rel="noreferrer"
                 className="hover:scale-110 transition-transform"
                 title="Facebook"
+                aria-label="Dr Jerome Joseph on Facebook"
               >
                 <svg className="w-6 h-6" viewBox="0 0 24 24">
                   <circle cx="12" cy="12" r="12" fill="#1877F2"/>
@@ -419,11 +422,12 @@ export default function ContactPopup({ isOpen, onClose }) {
 
               {/* X: Standalone X logo */}
               <a
-                href="https://twitter.com/jeromejoseph"
+                href="https://x.com/jeromejoseph"
                 target="_blank"
                 rel="noreferrer"
                 className="hover:scale-110 transition-transform"
                 title="X"
+                aria-label="Dr Jerome Joseph on X"
               >
                 <svg className="w-6 h-6" viewBox="0 0 24 24">
                   <path fill="#000000" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
@@ -437,6 +441,7 @@ export default function ContactPopup({ isOpen, onClose }) {
                 rel="noreferrer"
                 className="hover:scale-110 transition-transform"
                 title="YouTube"
+                aria-label="Dr Jerome Joseph on YouTube"
               >
                 <svg className="w-6 h-6" viewBox="0 0 24 24">
                   <path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/>

@@ -182,6 +182,8 @@ export default function Header({user, profile, setProfile}) {
                   width={240}
                   height={64}
                   decoding="async"
+                  loading="eager"
+                  fetchPriority="high"
                 />
               </Link>
             </div>
@@ -504,7 +506,7 @@ export default function Header({user, profile, setProfile}) {
                       </div>
                     )} */}
                     <div className="flex items-center gap-6 pt-6 pb-2">
-                      <a target="_blank" rel="noreferrer" href="https://www.instagram.com/jeromebrandguy/">
+                      <a target="_blank" rel="noreferrer" href="https://www.instagram.com/jeromebrandguy/" aria-label="Dr Jerome Joseph on Instagram">
                         <img
                             src="/svg/insta.svg"
                             alt="Dr. Jerome Joseph Instagram"
@@ -513,7 +515,7 @@ export default function Header({user, profile, setProfile}) {
                             style={{ width: "24px", height: "24px" }}
                         />
                       </a>
-                      <a target="_blank" rel="noreferrer" href="https://www.tiktok.com/@drjeromejoseph">
+                      <a target="_blank" rel="noreferrer" href="https://www.tiktok.com/@drjeromejoseph" aria-label="Dr Jerome Joseph on TikTok">
                         <img
                           src="/svg/tiktok.svg"
                           alt="Dr. Jerome Joseph TikTok"
@@ -522,7 +524,7 @@ export default function Header({user, profile, setProfile}) {
                           style={{ width: "24px", height: "24px" }}
                         />
                       </a>
-                      <a target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/jeromebrandguru/">
+                      <a target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/jeromebrandguru" aria-label="Dr Jerome Joseph on LinkedIn">
                         <img
                           src="/svg/linkedin.svg"
                           alt="Dr. Jerome Joseph LinkedIn"
@@ -531,7 +533,7 @@ export default function Header({user, profile, setProfile}) {
                           style={{ width: "24px", height: "24px" }}
                         />
                       </a>
-                      <a target="_blank" rel="noreferrer" href="https://www.facebook.com/jeromejoseph">
+                      <a target="_blank" rel="noreferrer" href="https://www.facebook.com/jeromejoseph" aria-label="Dr Jerome Joseph on Facebook">
                         <img
                           src="/svg/facebook.svg"
                           alt="Dr. Jerome Joseph Facebook"

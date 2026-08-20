@@ -1,4 +1,5 @@
 export default function LogoMarquee({ items, getAlt, reverse = false, duration = "120s" }) {
+	// Two copies only (seamless CSS loop). Do not add srcset ?w= query params — the origin ignores them.
 	const track = [...items, ...items];
 	return (
 		<div className={`logo-marquee ${reverse ? "logo-marquee-reverse" : ""}`}>

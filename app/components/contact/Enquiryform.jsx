@@ -301,7 +301,7 @@ const Enquiryform = () => {
                         {/* <div className="mb-4">Stay connected and updated on the latest insights and events:</div> */}
                         <div className="mb-4 text-white font-semibold">Follow Dr. Jerome Joseph on his social channels for powerful insights, strategies, and inspiration.</div>
                         <div className="flex gap-8 opacity-80">
-                        <a  target="_blank" rel="noreferrer" href="https://www.instagram.com/jeromebrandguy/">
+                        <a  target="_blank" rel="noreferrer" href="https://www.instagram.com/jeromebrandguy/" aria-label="Dr Jerome Joseph on Instagram">
                         <img
                             src="/svg/insta.svg"
                             alt="Dr. Jerome Joseph Instagram"
@@ -310,7 +310,7 @@ const Enquiryform = () => {
                             style={{ width: "24px", height: "24px" }}
                         />
                         </a>
-                        <a target="_blank" rel="noreferrer" href="https://www.tiktok.com/@drjeromejoseph">
+                        <a target="_blank" rel="noreferrer" href="https://www.tiktok.com/@drjeromejoseph" aria-label="Dr Jerome Joseph on TikTok">
                         <img
                             src="/svg/tiktok.svg"
                             alt="Dr. Jerome Joseph TikTok"
@@ -319,7 +319,7 @@ const Enquiryform = () => {
                             style={{ width: "24px", height: "24px" }}
                         />
                         </a>
-                        <a  target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/jeromebrandguru/">
+                        <a  target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/jeromebrandguru" aria-label="Dr Jerome Joseph on LinkedIn">
                         <img
                             src="/svg/linkedin.svg"
                             alt="Dr. Jerome Joseph LinkedIn"
@@ -328,7 +328,7 @@ const Enquiryform = () => {
                             style={{ width: "24px", height: "24px" }}
                         />
                         </a>
-                        <a target="_blank" rel="noreferrer" href="https://www.facebook.com/jeromejoseph">
+                        <a target="_blank" rel="noreferrer" href="https://www.facebook.com/jeromejoseph" aria-label="Dr Jerome Joseph on Facebook">
                         <img
                             src="/svg/facebook.svg"
                             alt="Dr. Jerome Joseph Facebook"
@@ -337,7 +337,7 @@ const Enquiryform = () => {
                             style={{ width: "24px", height: "24px" }}
                         />
                         </a>
-                        <a target="_blank" rel="noreferrer" href="https://www.youtube.com/jeromejoseph">
+                        <a target="_blank" rel="noreferrer" href="https://www.youtube.com/jeromejoseph" aria-label="Dr Jerome Joseph on YouTube">
                         <img
                             src="/svg/youtube.svg"
                             alt="Dr. Jerome Joseph YouTube"
@@ -587,7 +587,7 @@ const Enquiryform = () => {
                         <div className="mb-4 text-white font-semibold">Follow Dr. Jerome Joseph on his social channels for powerful insights, strategies, and inspiration.</div>
                         {/* <div className="mb-4">Stay connected and updated on the latest insights and events:</div> */}
                         <div className="flex gap-6 opacity-80">
-                        <a  target="_blank" rel="noreferrer" href="https://www.instagram.com/jeromebrandguy/">
+                        <a  target="_blank" rel="noreferrer" href="https://www.instagram.com/jeromebrandguy/" aria-label="Dr Jerome Joseph on Instagram">
                         <img
                                 src="/svg/insta.svg"
                                 alt="Dr. Jerome Joseph Instagram"
@@ -596,7 +596,7 @@ const Enquiryform = () => {
                                 style={{ width: "24px", height: "24px" }}
                             />
                         </a>
-                        <a target="_blank" rel="noreferrer" href="https://www.tiktok.com/@drjeromejoseph">
+                        <a target="_blank" rel="noreferrer" href="https://www.tiktok.com/@drjeromejoseph" aria-label="Dr Jerome Joseph on TikTok">
                         <img
                                 src="/svg/tiktok.svg"
                                 alt="Dr. Jerome Joseph TikTok"
@@ -605,7 +605,7 @@ const Enquiryform = () => {
                                 style={{ width: "24px", height: "24px" }}
                             />
                         </a>
-                        <a  target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/jeromebrandguru/">
+                        <a  target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/jeromebrandguru" aria-label="Dr Jerome Joseph on LinkedIn">
                         <img
                             src="/svg/linkedin.svg"
                             alt="Dr. Jerome Joseph LinkedIn"
@@ -614,7 +614,7 @@ const Enquiryform = () => {
                             style={{ width: "24px", height: "24px" }}
                         />
                         </a>
-                        <a target="_blank" rel="noreferrer" href="https://www.facebook.com/jeromejoseph">
+                        <a target="_blank" rel="noreferrer" href="https://www.facebook.com/jeromejoseph" aria-label="Dr Jerome Joseph on Facebook">
                         <img
                             src="/svg/facebook.svg"
                             alt="Dr. Jerome Joseph Facebook"
@@ -623,7 +623,7 @@ const Enquiryform = () => {
                             style={{ width: "24px", height: "24px" }}
                         />
                         </a>
-                        <a target="_blank" rel="noreferrer" href="https://www.youtube.com/jeromejoseph">
+                        <a target="_blank" rel="noreferrer" href="https://www.youtube.com/jeromejoseph" aria-label="Dr Jerome Joseph on YouTube">
                         <img
                             src="/svg/youtube.svg"
                             alt="Dr. Jerome Joseph YouTube"
