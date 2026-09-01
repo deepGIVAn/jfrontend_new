@@ -43,6 +43,7 @@ export default function AdminGBATemplatesTwoPostPage({ template = null }) {
 	const [heroLabel, setHeroLabel] = useState(template?.heroLabel || "");
 	const [heroBgImageFile, setHeroBgImageFile] = useState(null);
 	const [heroBgImageUrl, setHeroBgImageUrl] = useState(template?.heroBgImage || "");
+	const [heroInputKey, setHeroInputKey] = useState(0);
 	const [heroCtaText1, setHeroCtaText1] = useState(template?.heroCtaText1 || "");
 	const [heroCtaLink1, setHeroCtaLink1] = useState(template?.heroCtaLink1 || "");
 	const [heroCtaText2, setHeroCtaText2] = useState(template?.heroCtaText2 || "");
@@ -65,6 +66,7 @@ export default function AdminGBATemplatesTwoPostPage({ template = null }) {
 				]
 	);
 	const [roiCardImageFiles, setRoiCardImageFiles] = useState([null, null, null]);
+	const [roiInputKeys, setRoiInputKeys] = useState([0, 0, 0]);
 
 	// Training Challenges states
 	const [challengesTitle, setChallengesTitle] = useState(template?.challengesTitle || "");
@@ -85,6 +87,7 @@ export default function AdminGBATemplatesTwoPostPage({ template = null }) {
 				]
 	);
 	const [challengeCardImageFiles, setChallengeCardImageFiles] = useState([null, null, null, null, null, null]);
+	const [challengeInputKeys, setChallengeInputKeys] = useState([0, 0, 0, 0, 0, 0]);
 
 	const [pathwaysTitle, setPathwaysTitle] = useState(template?.pathwaysTitle || "");
 	const [pathwaysSubtitle, setPathwaysSubtitle] = useState(template?.pathwaysSubtitle || "");
@@ -99,6 +102,7 @@ export default function AdminGBATemplatesTwoPostPage({ template = null }) {
 				]
 	);
 	const [pathwayImageFiles, setPathwayImageFiles] = useState([null, null]);
+	const [pathwayInputKeys, setPathwayInputKeys] = useState([0, 0]);
 
 	// Programmes Section states (Dynamic list)
 	const [programmesTitle, setProgrammesTitle] = useState(template?.programmesTitle || "");
@@ -106,7 +110,8 @@ export default function AdminGBATemplatesTwoPostPage({ template = null }) {
 	const [programmes, setProgrammes] = useState(
 		template?.programmes?.length ? template.programmes : [emptyProgramme()]
 	);
-	const [programmeImageFiles, setProgrammeImageFiles] = useState([]);
+	const [programmeImageFiles, setProgrammeImageFiles] = useState(() => (template?.programmes?.length ? template.programmes.map(() => null) : [null]));
+	const [programmeInputKeys, setProgrammeInputKeys] = useState(() => (template?.programmes?.length ? template.programmes.map(() => 0) : [0]));
 
 	// About Jerome states
 	const [aboutTitle, setAboutTitle] = useState(template?.aboutTitle || "");
@@ -201,17 +206,25 @@ export default function AdminGBATemplatesTwoPostPage({ template = null }) {
 				formData['page_id'] = template._id;
 			}
 
-			// Add files
+			// Add files and image states
 			if (heroBgImageFile) {
 				formData['hero_bg_image'] = heroBgImageFile;
+			} else if (!heroBgImageUrl) {
+				formData['heroBgImage'] = "";
+				formData['remove_hero_bg_image'] = "1";
+			} else {
+				formData['heroBgImage'] = heroBgImageUrl;
 			}
 
 			// Add ROI cards
 			roiCards.forEach((card, index) => {
 				formData[`roiCards[${index}][title]`] = card.title;
 				formData[`roiCards[${index}][description]`] = card.description;
+				formData[`roiCards[${index}][iconUrl]`] = card.iconUrl || "";
 				if (roiCardImageFiles[index]) {
 					formData[`roi_card_images_${index}`] = roiCardImageFiles[index];
+				} else if (!card.iconUrl) {
+					formData[`remove_roi_card_image_${index}`] = "1";
 				}
 			});
 
@@ -221,9 +234,12 @@ export default function AdminGBATemplatesTwoPostPage({ template = null }) {
 				formData[`pathways[${index}][subtitle]`] = pathway.subtitle;
 				formData[`pathways[${index}][ctaText]`] = pathway.ctaText;
 				formData[`pathways[${index}][ctaLink]`] = pathway.ctaLink;
+				formData[`pathways[${index}][imageUrl]`] = pathway.imageUrl || "";
 				
 				if (pathwayImageFiles[index]) {
 					formData[`pathway_images_${index}`] = pathwayImageFiles[index];
+				} else if (!pathway.imageUrl) {
+					formData[`remove_pathway_image_${index}`] = "1";
 				}
 
 				// Add Pathway Courses
@@ -239,9 +255,12 @@ export default function AdminGBATemplatesTwoPostPage({ template = null }) {
 				.forEach((prog, index) => {
 					formData[`programmes[${index}][title]`] = prog.title;
 					formData[`programmes[${index}][description]`] = prog.description;
+					formData[`programmes[${index}][imageUrl]`] = prog.imageUrl || "";
 					
 					if (programmeImageFiles[index]) {
 						formData[`programme_images_${index}`] = programmeImageFiles[index];
+					} else if (!prog.imageUrl) {
+						formData[`remove_programme_image_${index}`] = "1";
 					}
 
 					// Add Bullets
@@ -263,8 +282,11 @@ export default function AdminGBATemplatesTwoPostPage({ template = null }) {
 				formData[`challengesCards[${index}][num]`] = card.num;
 				formData[`challengesCards[${index}][title]`] = card.title;
 				formData[`challengesCards[${index}][desc]`] = card.desc;
+				formData[`challengesCards[${index}][iconUrl]`] = card.iconUrl || "";
 				if (challengeCardImageFiles[index]) {
 					formData[`challenge_card_images_${index}`] = challengeCardImageFiles[index];
+				} else if (!card.iconUrl) {
+					formData[`remove_challenge_card_image_${index}`] = "1";
 				}
 			});
 
@@ -293,6 +315,13 @@ export default function AdminGBATemplatesTwoPostPage({ template = null }) {
 		}
 	};
 
+	// Hero image removal
+	const handleRemoveHeroBgImage = () => {
+		setHeroBgImageFile(null);
+		setHeroBgImageUrl("");
+		setHeroInputKey((prev) => prev + 1);
+	};
+
 	// ROI state updates
 	const updateRoiCard = (index, field, value) => {
 		setRoiCards(roiCards.map((c, i) => i === index ? { ...c, [field]: value } : c));
@@ -301,6 +330,13 @@ export default function AdminGBATemplatesTwoPostPage({ template = null }) {
 		const newFiles = [...roiCardImageFiles];
 		newFiles[index] = file;
 		setRoiCardImageFiles(newFiles);
+	};
+	const handleRemoveRoiImage = (index) => {
+		const newFiles = [...roiCardImageFiles];
+		newFiles[index] = null;
+		setRoiCardImageFiles(newFiles);
+		setRoiCards(roiCards.map((c, i) => i === index ? { ...c, iconUrl: "" } : c));
+		setRoiInputKeys((prev) => prev.map((k, i) => (i === index ? k + 1 : k)));
 	};
 
 	// Challenge Cards state updates
@@ -312,6 +348,13 @@ export default function AdminGBATemplatesTwoPostPage({ template = null }) {
 		newFiles[index] = file;
 		setChallengeCardImageFiles(newFiles);
 	};
+	const handleRemoveChallengeImage = (index) => {
+		const newFiles = [...challengeCardImageFiles];
+		newFiles[index] = null;
+		setChallengeCardImageFiles(newFiles);
+		setChallengesCards(challengesCards.map((c, i) => i === index ? { ...c, iconUrl: "" } : c));
+		setChallengeInputKeys((prev) => prev.map((k, i) => (i === index ? k + 1 : k)));
+	};
 
 	// Pathways state updates
 	const updatePathway = (index, field, value) => {
@@ -321,6 +364,13 @@ export default function AdminGBATemplatesTwoPostPage({ template = null }) {
 		const newFiles = [...pathwayImageFiles];
 		newFiles[index] = file;
 		setPathwayImageFiles(newFiles);
+	};
+	const handleRemovePathwayImage = (index) => {
+		const newFiles = [...pathwayImageFiles];
+		newFiles[index] = null;
+		setPathwayImageFiles(newFiles);
+		setPathways(pathways.map((p, i) => i === index ? { ...p, imageUrl: "" } : p));
+		setPathwayInputKeys((prev) => prev.map((k, i) => (i === index ? k + 1 : k)));
 	};
 	const addPathwayCourse = (pIndex) => {
 		setPathways(pathways.map((p, i) => i === pIndex ? { ...p, courses: [...p.courses, emptyCourse()] } : p));
@@ -349,20 +399,29 @@ export default function AdminGBATemplatesTwoPostPage({ template = null }) {
 	const addProgrammeItem = () => {
 		setProgrammes([...programmes, emptyProgramme()]);
 		setProgrammeImageFiles([...programmeImageFiles, null]);
+		setProgrammeInputKeys([...programmeInputKeys, 0]);
 	};
 	const removeProgrammeItem = (index) => {
 		if (programmes.length > 1) {
 			setProgrammes(programmes.filter((_, i) => i !== index));
 			setProgrammeImageFiles(programmeImageFiles.filter((_, i) => i !== index));
+			setProgrammeInputKeys(programmeInputKeys.filter((_, i) => i !== index));
 		}
-	};
-	const updateProgrammeItem = (index, field, value) => {
-		setProgrammes(programmes.map((p, i) => i === index ? { ...p, [field]: value } : p));
 	};
 	const handleProgrammeImageChange = (index, file) => {
 		const newFiles = [...programmeImageFiles];
 		newFiles[index] = file;
 		setProgrammeImageFiles(newFiles);
+	};
+	const handleRemoveProgrammeImage = (index) => {
+		const newFiles = [...programmeImageFiles];
+		newFiles[index] = null;
+		setProgrammeImageFiles(newFiles);
+		setProgrammes(programmes.map((p, i) => i === index ? { ...p, imageUrl: "" } : p));
+		setProgrammeInputKeys((prev) => prev.map((k, i) => (i === index ? k + 1 : k)));
+	};
+	const updateProgrammeItem = (index, field, value) => {
+		setProgrammes(programmes.map((p, i) => i === index ? { ...p, [field]: value } : p));
 	};
 	const addProgrammeBullet = (pIndex) => {
 		setProgrammes(programmes.map((p, i) => i === pIndex ? { ...p, bullets: [...p.bullets, ""] } : p));
@@ -519,13 +578,28 @@ export default function AdminGBATemplatesTwoPostPage({ template = null }) {
 						<div>
 							<label className="block text-sm font-medium text-gray-700 mb-1">Hero Background Image</label>
 							<input
+								key={heroInputKey}
 								type="file"
 								accept="image/*"
-								onChange={(e) => setHeroBgImageFile(e.target.files[0])}
+								onChange={(e) => setHeroBgImageFile(e.target.files[0] || null)}
 								className="w-full px-4 py-1.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm"
 							/>
-							{heroBgImageUrl && !heroBgImageFile && (
-								<img src={heroBgImageUrl} alt="Hero BG" className="mt-2 w-24 h-16 object-cover rounded border" />
+							{(heroBgImageFile || heroBgImageUrl) && (
+								<div className="mt-2 flex items-center gap-3">
+									<img
+										src={heroBgImageFile ? URL.createObjectURL(heroBgImageFile) : heroBgImageUrl}
+										alt="Hero BG"
+										className="w-24 h-16 object-cover rounded border border-gray-300 shadow-sm"
+									/>
+									<button
+										type="button"
+										onClick={handleRemoveHeroBgImage}
+										className="px-2.5 py-1 text-xs text-red-600 hover:text-red-800 hover:bg-red-50 border border-red-200 rounded-md flex items-center gap-1 transition-colors font-medium cursor-pointer"
+										title="Remove Image"
+									>
+										<IconTrash size={14} /> Remove
+									</button>
+								</div>
 							)}
 						</div>
 					</div>
@@ -666,13 +740,28 @@ export default function AdminGBATemplatesTwoPostPage({ template = null }) {
 										<div>
 											<label className="block text-xs text-gray-600 mb-1">Icon Upload</label>
 											<input
+												key={roiInputKeys[idx]}
 												type="file"
 												accept="image/*"
-												onChange={(e) => handleRoiImageChange(idx, e.target.files[0])}
+												onChange={(e) => handleRoiImageChange(idx, e.target.files[0] || null)}
 												className="w-full text-xs"
 											/>
-											{card.iconUrl && !roiCardImageFiles[idx] && (
-												<img src={card.iconUrl} alt="Card Icon" className="mt-2 w-8 h-8 object-contain rounded" />
+											{(roiCardImageFiles[idx] || card.iconUrl) && (
+												<div className="mt-2 flex items-center gap-2">
+													<img
+														src={roiCardImageFiles[idx] ? URL.createObjectURL(roiCardImageFiles[idx]) : card.iconUrl}
+														alt="Card Icon"
+														className="w-8 h-8 object-contain rounded border border-gray-200 p-0.5 bg-white shadow-sm"
+													/>
+													<button
+														type="button"
+														onClick={() => handleRemoveRoiImage(idx)}
+														className="px-2 py-0.5 text-[11px] text-red-600 hover:text-red-800 hover:bg-red-50 border border-red-200 rounded flex items-center gap-0.5 transition-colors cursor-pointer"
+														title="Remove Icon"
+													>
+														<IconTrash size={12} /> Remove
+													</button>
+												</div>
 											)}
 										</div>
 									</div>
@@ -788,13 +877,28 @@ export default function AdminGBATemplatesTwoPostPage({ template = null }) {
 										<div>
 											<label className="block text-xs text-gray-600 mb-1">Icon Upload</label>
 											<input
+												key={challengeInputKeys[idx]}
 												type="file"
 												accept="image/*"
-												onChange={(e) => handleChallengeImageChange(idx, e.target.files[0])}
+												onChange={(e) => handleChallengeImageChange(idx, e.target.files[0] || null)}
 												className="w-full text-xs"
 											/>
-											{card.iconUrl && !challengeCardImageFiles[idx] && (
-												<img src={card.iconUrl} alt="Card Icon" className="mt-2 w-8 h-8 object-contain rounded" />
+											{(challengeCardImageFiles[idx] || card.iconUrl) && (
+												<div className="mt-2 flex items-center gap-2">
+													<img
+														src={challengeCardImageFiles[idx] ? URL.createObjectURL(challengeCardImageFiles[idx]) : card.iconUrl}
+														alt="Card Icon"
+														className="w-8 h-8 object-contain rounded border border-gray-200 p-0.5 bg-white shadow-sm"
+													/>
+													<button
+														type="button"
+														onClick={() => handleRemoveChallengeImage(idx)}
+														className="px-2 py-0.5 text-[11px] text-red-600 hover:text-red-800 hover:bg-red-50 border border-red-200 rounded flex items-center gap-0.5 transition-colors cursor-pointer"
+														title="Remove Icon"
+													>
+														<IconTrash size={12} /> Remove
+													</button>
+												</div>
 											)}
 										</div>
 									</div>
@@ -895,13 +999,28 @@ export default function AdminGBATemplatesTwoPostPage({ template = null }) {
 										<div>
 											<label className="block text-xs text-gray-600 mb-1">Banner Image</label>
 											<input
+												key={pathwayInputKeys[pIdx]}
 												type="file"
 												accept="image/*"
-												onChange={(e) => handlePathwayImageChange(pIdx, e.target.files[0])}
+												onChange={(e) => handlePathwayImageChange(pIdx, e.target.files[0] || null)}
 												className="w-full text-xs"
 											/>
-											{pathway.imageUrl && !pathwayImageFiles[pIdx] && (
-												<img src={pathway.imageUrl} alt="Banner" className="mt-2 w-24 h-16 object-cover rounded border" />
+											{(pathwayImageFiles[pIdx] || pathway.imageUrl) && (
+												<div className="mt-2 flex items-center gap-2">
+													<img
+														src={pathwayImageFiles[pIdx] ? URL.createObjectURL(pathwayImageFiles[pIdx]) : pathway.imageUrl}
+														alt="Banner"
+														className="w-24 h-16 object-cover rounded border border-gray-300 shadow-sm"
+													/>
+													<button
+														type="button"
+														onClick={() => handleRemovePathwayImage(pIdx)}
+														className="px-2 py-1 text-xs text-red-600 hover:text-red-800 hover:bg-red-50 border border-red-200 rounded-md flex items-center gap-1 transition-colors cursor-pointer"
+														title="Remove Banner"
+													>
+														<IconTrash size={12} /> Remove
+													</button>
+												</div>
 											)}
 										</div>
 
@@ -1050,13 +1169,28 @@ export default function AdminGBATemplatesTwoPostPage({ template = null }) {
 												<div>
 													<label className="block text-xs text-gray-600 mb-1">Background Image</label>
 													<input
+														key={programmeInputKeys[idx] || 0}
 														type="file"
 														accept="image/*"
-														onChange={(e) => handleProgrammeImageChange(idx, e.target.files[0])}
+														onChange={(e) => handleProgrammeImageChange(idx, e.target.files[0] || null)}
 														className="w-full text-xs"
 													/>
-													{prog.imageUrl && !programmeImageFiles[idx] && (
-														<img src={prog.imageUrl} alt="Card BG" className="mt-2 w-24 h-16 object-cover rounded border" />
+													{(programmeImageFiles[idx] || prog.imageUrl) && (
+														<div className="mt-2 flex items-center gap-2">
+															<img
+																src={programmeImageFiles[idx] ? URL.createObjectURL(programmeImageFiles[idx]) : prog.imageUrl}
+																alt="Card BG"
+																className="w-24 h-16 object-cover rounded border border-gray-300 shadow-sm"
+															/>
+															<button
+																type="button"
+																onClick={() => handleRemoveProgrammeImage(idx)}
+																className="px-2 py-1 text-xs text-red-600 hover:text-red-800 hover:bg-red-50 border border-red-200 rounded-md flex items-center gap-1 transition-colors cursor-pointer"
+																title="Remove Image"
+															>
+																<IconTrash size={12} /> Remove
+															</button>
+														</div>
 													)}
 												</div>
 											</div>

@@ -29,6 +29,12 @@ server {
         proxy_connect_timeout 60s;
         proxy_send_timeout 60s;
         proxy_read_timeout 60s;
+
+        add_header Cache-Control "public, max-age=0, must-revalidate";
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        add_header X-Frame-Options "SAMEORIGIN" always;
+        add_header X-XSS-Protection "1; mode=block" always;
+        add_header X-Content-Type-Options "nosniff" always;
     }
 
     location /.well-known/acme-challenge/ {
@@ -74,3 +80,13 @@ server {
 
     return 301 https://jeromejoseph.com$request_uri;
 }
+
+# ── Deploy checklist (Fix 19) ──────────────────────────
+# Reload live nginx from this file. Do not add HSTS preload or includeSubDomains.
+# After reload, confirm:
+#   curl -sI https://jeromejoseph.com/ | grep -iE 'cache-control|strict-transport'
+#     -> Cache-Control: public, max-age=0, must-revalidate
+#     -> Strict-Transport-Security: max-age=31536000
+#   curl -sI https://jeromejoseph.com/assets/root-*.css | grep -i cache-control
+#     -> hashed assets must still return max-age=31536000, immutable
+
