@@ -1,7 +1,6 @@
 import { useLoaderData } from "@remix-run/react";
 import Contactpage from "../pages/Contactpage";
 import { API_URL } from "../env";
-import { generateLocalBusinessSchema } from "../utils/schema";
 
 export const meta = () => {
 	const title = "Book Dr. Jerome Joseph | Keynotes, AI Training & Advisory";
@@ -44,10 +43,6 @@ export default function Contactus() {
 	const { faqs } = useLoaderData();
 	return (
 		<>
-			<script
-				type="application/ld+json"
-				dangerouslySetInnerHTML={{ __html: JSON.stringify(generateLocalBusinessSchema()) }}
-			/>
 			<Contactpage faqs={faqs} />
 		</>
 	)

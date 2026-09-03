@@ -2,6 +2,7 @@ import { useState, useEffect, lazy, Suspense } from "react";
 import Expertise from "../components/homepage/Expertise";
 import Globalranked from "../components/homepage/Globalranked";
 import Herosection from "../components/homepage/Herosection";
+import HomepageSeoCopy from "../components/homepage/HomepageSeoCopy";
 import Whychoose from "../components/homepage/Whychoose";
 import WebLayout from "../layouts/WebLayout";
 import useDeviceType from "../lib/device";
@@ -96,6 +97,7 @@ export default function Homepage({ blogs , testimonials }) {
         </BelowFold>
         <Globalranked />
         <Whychoose />
+        {/* <HomepageSeoCopy /> */}
         {isDesktop && (
           <BelowFold>
             <Globalpresence />

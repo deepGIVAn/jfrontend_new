@@ -197,7 +197,8 @@ export default function Header({user, profile, setProfile}) {
                         return (
                           <Link
                             key={`header_desktop2_${index}`}
-                            // to={nav.link}
+                            to={nav.link}
+                            prefetch="intent"
                             onMouseEnter={() => {
                               clearTimeout(timeoutId);
                               setHoverIndex(index);
@@ -454,12 +455,18 @@ export default function Header({user, profile, setProfile}) {
                       if (index == 2 || index == 3) {
                         return (
                           <div key={`header_mobile2_${index}`} className="opacity-80 text-[14px] leading-[28px] py-[12px] border-b-2 border-b-white/10">
-                            <button
-                              onClick={() => toggleAccordion(index)}
-                              className="w-full flex justify-between items-center">
-                              {nav.name}
-                              <IconCircleChevronDownFilled size={20} className={`transition-transform duration-300 ${openIndices.includes(index) ? "rotate-180" : "rotate-0"}`} />
-                            </button>
+                            <div className="w-full flex justify-between items-center gap-3">
+                              <Link to={nav.link} prefetch="intent" className="flex-1">
+                                {nav.name}
+                              </Link>
+                              <button
+                                type="button"
+                                onClick={() => toggleAccordion(index)}
+                                aria-label={`Toggle ${nav.name} menu`}
+                              >
+                                <IconCircleChevronDownFilled size={20} className={`transition-transform duration-300 ${openIndices.includes(index) ? "rotate-180" : "rotate-0"}`} />
+                              </button>
+                            </div>
                             <div className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${openIndices.includes(index) ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
                               {index == 2 && (
                                 <div className="overflow-hidden pt-1">
@@ -644,11 +651,11 @@ const navItems = [
   },
   {
     name: "Expertise",
-    link: null,
+    link: Routespath.keynotes,
   },
   {
     name: "Knowledge hub",
-    link: null,
+    link: Routespath.blogs,
   },
   {
     name: "Online Academy",

@@ -1,4 +1,5 @@
 import Keynotespage from "../pages/Keynotespage";
+import { generateKeynoteServiceSchema } from "../utils/schema";
 
 export const meta = () => {
   const title = "Global Keynote Speaker on AI & Branding | Dr. Jerome Joseph";
@@ -26,6 +27,10 @@ export const meta = () => {
 export default function Keynotes() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(generateKeynoteServiceSchema()) }}
+      />
       <Keynotespage />
     </>
   )

@@ -1023,6 +1023,11 @@ input[type="date"]::-moz-calendar-picker-indicator {
 	animation: logo-marquee 120s linear infinite;
 }
 
+.logo-marquee-set {
+	display: flex;
+	flex-shrink: 0;
+}
+
 .logo-marquee-reverse .logo-marquee-track {
 	animation-direction: reverse;
 }

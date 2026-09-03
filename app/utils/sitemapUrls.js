@@ -23,6 +23,7 @@ const MAIN_SITEMAP_PATHS = [
 	"/strategic-advisory",
 	"/videos",
 	"/site-index",
+	"/keynote-speaker-singapore",
 	"/courses/the-linkedin-personal-branding-masterclass",
 	"/courses/global-brand-trends-mini-course",
 	"/courses/brand-playbook-course",

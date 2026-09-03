@@ -2,8 +2,9 @@ export function generatePersonSchema() {
 	return {
 		"@context": "https://schema.org",
 		"@type": "Person",
+		"@id": "https://jeromejoseph.com/#person",
 		"name": "Dr. Jerome Joseph",
-		"alternateName": ["Dr. Jerome Joseph", "Dr. Jerome Joseph", "The Brand Guru"],
+		"alternateName": ["Jerome Joseph", "Dr Jerome Joseph", "The Brand Guru"],
 		"url": "https://jeromejoseph.com",
 		"image": "https://jeromejoseph.com/images/og-image.png",
 		"description": "Dr. Jerome Joseph is a globally recognised keynote speaker, brand strategist, AI thought leader, corporate trainer and bestselling author based in Singapore. He is ranked No. 2 Global Brand Thought Leader by Global Gurus (2020 and 2022), inducted into the Speaker Hall of Fame by Asia Professional Speakers Singapore, and has delivered keynotes and masterclasses in over 40 countries to more than 1.2 million people.",
@@ -19,9 +20,13 @@ export function generatePersonSchema() {
 			"addressLocality": "Singapore"
 		},
 		"sameAs": [
-			"https://www.linkedin.com/in/jeromejoseph/",
-			"https://www.youtube.com/@DrJeromeJoseph",
-			"https://jeromejoseph.com"
+			"https://www.linkedin.com/in/jeromebrandguru",
+			"https://www.youtube.com/jeromejoseph",
+			"https://www.instagram.com/jeromebrandguy/",
+			"https://www.facebook.com/jeromejoseph",
+			"https://x.com/jeromejoseph",
+			"https://www.tiktok.com/@drjeromejoseph",
+			"https://open.spotify.com/show/5QfQitEu5hjcuvQUL9fdd6"
 		],
 		"knowsAbout": [
 			"Personal Branding",
@@ -261,27 +266,25 @@ export function generateOrganizationSchema() {
 	return {
 		"@context": "https://schema.org",
 		"@type": "ProfessionalService",
-		"name": "Dr. Jerome Joseph Consulting",
-		"description": "Expert branding, marketing, and AI consulting services with over 30 years of experience across 1,000+ brands in 40 countries.",
+		"@id": "https://jeromejoseph.com/#organisation",
+		"name": "Dr Jerome Joseph",
+		"description": "Global keynote speaker, corporate trainer and brand strategist based in Singapore, delivering keynotes, masterclasses, coaching and strategic advisory worldwide.",
 		"url": "https://jeromejoseph.com",
 		"logo": "https://jeromejoseph.com/images/logo.png",
-		"image": "https://jeromejoseph.com/images/logo.png",
+		"image": "https://jeromejoseph.com/images/og-image.png",
 		"telephone": "+65-9271-6973",
 		"email": "jerome@jeromejoseph.com",
-		"priceRange": "$$",
-		"openingHours": "Mo-Fr 09:00-18:00",
+		"priceRange": "$$$",
 		"address": getBusinessAddress(),
 		"geo": getBusinessGeo(),
-		"sameAs": getBusinessSameAs(),
 		"founder": {
-			"@type": "Person",
-			"name": "Dr. Jerome Joseph"
+			"@id": "https://jeromejoseph.com/#person"
 		},
-		"areaServed": {
-			"@type": "Place",
-			"name": "Worldwide"
-		},
-		"hasOfferCatalog": getConsultingOfferCatalog()
+		"areaServed": [
+			{ "@type": "Country", "name": "Singapore" },
+			{ "@type": "Place", "name": "Asia Pacific" },
+			{ "@type": "Place", "name": "Worldwide" }
+		]
 	};
 }
 
@@ -341,11 +344,6 @@ export function generateWebsiteSchema() {
 		"author": {
 			"@type": "Person",
 			"name": "Dr. Jerome Joseph"
-		},
-		"potentialAction": {
-			"@type": "SearchAction",
-			"target": "https://jeromejoseph.com/search?q={search_term_string}",
-			"query-input": "required name=search_term_string"
 		}
 	};
 }
@@ -500,6 +498,55 @@ export function generateLocalBusinessSchema() {
 			"AI Innovation Speaker Singapore"
 		],
 		"hasOfferCatalog": getConsultingOfferCatalog()
+	};
+}
+
+export function generateKeynoteServiceSchema() {
+	return {
+		"@context": "https://schema.org",
+		"@type": "Service",
+		"serviceType": "Keynote Speaking",
+		"name": "Keynote Speaking by Dr Jerome Joseph",
+		"description": "Customised keynote presentations on branding, artificial intelligence, leadership, culture, customer experience and sales for corporate conferences and leadership events.",
+		"provider": { "@id": "https://jeromejoseph.com/#organisation" },
+		"areaServed": [
+			{ "@type": "Country", "name": "Singapore" },
+			{ "@type": "Place", "name": "Asia Pacific" },
+			{ "@type": "Place", "name": "Worldwide" }
+		],
+		"audience": {
+			"@type": "BusinessAudience",
+			"audienceType": "Corporate event organisers, senior leadership teams, sales organisations"
+		},
+		"hasOfferCatalog": {
+			"@type": "OfferCatalog",
+			"name": "Keynote Series",
+			"itemListElement": [
+				{ "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Brand Transformation Keynote" } },
+				{ "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Personal Branding Keynote" } },
+				{ "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Culture and Leadership Transformation Keynote" } },
+				{ "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Customer Experience Keynote" } },
+				{ "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sales Keynote" } },
+				{ "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI and Digital Keynote" } },
+				{ "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Motivation Keynote" } }
+			]
+		}
+	};
+}
+
+export function generateSingaporeKeynoteFaqSchema(faqs) {
+	const items = faqs || [];
+	return {
+		"@context": "https://schema.org",
+		"@type": "FAQPage",
+		"mainEntity": items.map((item) => ({
+			"@type": "Question",
+			"name": item.question,
+			"acceptedAnswer": {
+				"@type": "Answer",
+				"text": item.answer
+			}
+		}))
 	};
 }
 

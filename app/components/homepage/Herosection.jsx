@@ -211,6 +211,11 @@ export default function Herosection() {
 									</h1>
 								</div>
 
+								<p className="hero-line hero-line-delay-1 text-sm md:text-base 2xl:text-lg text-white/80 font-medium max-w-2xl leading-6 md:leading-7">
+									Dr Jerome Joseph is a global keynote speaker and corporate trainer based in Singapore, with 1,000+ brands
+									across 40 countries.
+								</p>
+
 								<div className="hero-line hero-line-delay-1 text-sm md:text-xl 2xl:text-2xl text-white/80 font-medium">
 									Elevating Brands through Keynotes, Workshops,
 									<br /> Coaching, and Advisory.

@@ -2,6 +2,17 @@
 import SectionTitle from "../SectionTitle"
 import LogoMarquee from "../common/LogoMarquee"
 
+const CLIENT_LOGO_ALTS = {
+	"3_m.png": "Prudential logo",
+	"4_m.png": "OCBC logo",
+	"6_m.png": "TikTok logo",
+};
+
+function clientLogoAlt(imagePath) {
+	const filename = String(imagePath || "").split("/").pop();
+	return CLIENT_LOGO_ALTS[filename] || "Client logo";
+}
+
 const Brands = ({ page }) => {
   return (
     <div className='w-full bg-dark-100 text-white relative z-[50]' id='hero-section'>
@@ -123,35 +134,17 @@ const Marquee = () => {
     "/images/5_m.png",
   ]
 
-  const logoKeywords = [
-    "Corporate trainer Singapore logo",
-    "AI courses for beginners logo",
-    "Keynote Speaker Singapore logo",
-    "AI training Singapore logo",
-    "AI Marketing course logo",
-    "Best keynote speakers logo",
-    "Brand management course logo",
-    "Conference keynote speaker logo",
-    "Marketing Keynote Speaker logo",
-    "Personal branding coaching logo",
-    "Best corporate trainer logo",
-    "Branding courses online logo",
-    "Inspirational speakers logo",
-    "AI Innovation Speaker Singapore logo",
-    "AI Keynote Speaker Singapore logo"
-  ];
-
   return (
     <div>
       <LogoMarquee
         items={upperMarquee}
-        getAlt={(index) => logoKeywords[index % logoKeywords.length]}
+        getAlt={(index) => clientLogoAlt(upperMarquee[index])}
       />
       <div className="mt-6 md:mt-12">
         <LogoMarquee
           items={lowerMarquee}
           reverse
-          getAlt={(index) => logoKeywords[(index + 5) % logoKeywords.length]}
+          getAlt={(index) => clientLogoAlt(lowerMarquee[index])}
         />
       </div>
     </div>

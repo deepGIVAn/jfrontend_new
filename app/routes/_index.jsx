@@ -1,12 +1,11 @@
 import { useLoaderData } from "@remix-run/react";
 import Homepage from "../pages/Homepage";
 import { API_URL } from "../env";
-import { generateLocalBusinessSchema } from "../utils/schema";
 import { toBlogListItems } from "../utils/blogListing";
 
 export const meta = () => {
-  const title = "Dr. Jerome Joseph | Global AI Keynote Speaker & Corporate Trainer";
-  const description = "Dr. Jerome Joseph is a global AI keynote speaker, corporate trainer and brand strategist delivering keynotes, workshops, coaching and advisory worldwide.";
+  const title = "Dr Jerome Joseph | Global Keynote Speaker and AI Trainer in Singapore";
+  const description = "Dr Jerome Joseph is a global keynote speaker and AI trainer based in Singapore. Hall of Fame speaker, ranked No. 2 Global Brand Thought Leader, 1,000+ brands across 40 countries. Book him for your event.";
   return [
     { title },
     { name: "description", content: description },
@@ -56,10 +55,6 @@ export default function Index() {
   const { blogs, testimonials } = useLoaderData();
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(generateLocalBusinessSchema()) }}
-      />
       <Homepage blogs={blogs} testimonials={testimonials} />
       {/* Home */}
     </>

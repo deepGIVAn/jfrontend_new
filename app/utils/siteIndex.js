@@ -17,6 +17,7 @@ export const MAIN_PAGES = {
 	"/": "Home",
 	"/about": "About Dr Jerome Joseph",
 	"/keynotes": "Keynotes",
+	"/keynote-speaker-singapore": "Keynote Speaker in Singapore",
 	"/corporate-training": "Corporate Training",
 	"/ai": "AI Programmes",
 	"/personal-brand-coaching": "Personal Brand Coaching",

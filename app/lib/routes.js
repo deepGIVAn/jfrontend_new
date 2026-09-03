@@ -2,6 +2,7 @@ export const Routespath = {
 	home:"/",
 	about:"/about",
 	keynotes:"/keynotes",
+	keynoteSpeakerSingapore: "/keynote-speaker-singapore",
 	masterclasses: "/corporate-training",
 	corporateTraining: "/corporate-training",
 	strategicadvisory: "/strategic-advisory",

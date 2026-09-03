@@ -1,8 +1,8 @@
 const AI_LANDING = "/ai-keynote-speaker-singapore";
 const SALES_PAGE = "/sales-training-singapore";
-const HOME = "/";
 const CORPORATE_TRAINING = "/corporate-training";
 const AI_ADOPTION = "/ai-adoption-training-for-organisations";
+const SG_KEYNOTE = "/keynote-speaker-singapore";
 
 const MERGED_AI_TRAINER_SECTIONS = `
 <h2>Training Programmes That Go Beyond Inspiration</h2>
@@ -66,6 +66,11 @@ function mapHtmlFields(blog, mapper) {
 	};
 }
 
+function linkSingaporeKeynote(html, sentence) {
+	if ((html || "").includes(`href="${SG_KEYNOTE}"`)) return html || "";
+	return injectAfterFirstParagraph(html || "", sentence);
+}
+
 const FIXES = {
 	"leadership-coaching-skills-singapore": {
 		metatitle: "Leadership Coaching Skills Singapore HR Leaders Need",
@@ -92,9 +97,17 @@ const FIXES = {
 		metadescription:
 			"How the right keynote speaker turns a conference session into lasting corporate learning, brand leadership and behaviour change across the business.",
 		transform(blog) {
-			return mapHtmlFields(blog, (html) =>
-				wrapFirstPhrase(html, "keynote speaker in Singapore", HOME)
+			let next = mapHtmlFields(blog, (html) =>
+				wrapFirstPhrase(html, "keynote speaker in Singapore", SG_KEYNOTE)
 			);
+			next = {
+				...next,
+				content: linkSingaporeKeynote(
+					next.content || "",
+					`<p>For corporate events, see the dedicated page for a <a href="${SG_KEYNOTE}">keynote speaker in Singapore</a>.</p>`
+				),
+			};
+			return next;
 		},
 	},
 	"corporate-training-in-singapore-how-to-choose-the-right-program-for-maximum-business-impact": {
@@ -185,6 +198,94 @@ const FIXES = {
 				{ ...blog, content: injectAfterFirstParagraph(blog.content || "", link) },
 				promoteH3ToH2
 			);
+		},
+	},
+	"top-keynote-speakers-in-singapore": {
+		transform(blog) {
+			return {
+				...blog,
+				content: linkSingaporeKeynote(
+					blog.content || "",
+					`<p>To book a <a href="${SG_KEYNOTE}">keynote speaker in Singapore</a> for a corporate event or conference, see the dedicated speaking page.</p>`
+				),
+			};
+		},
+	},
+	"keynote-speaker-in-singapore": {
+		transform(blog) {
+			return {
+				...blog,
+				content: linkSingaporeKeynote(
+					blog.content || "",
+					`<p>Event organisers can <a href="${SG_KEYNOTE}">book Dr Jerome for a Singapore event</a> directly from his keynote speaking page.</p>`
+				),
+			};
+		},
+	},
+	"global-keynote-speaker-singapore": {
+		transform(blog) {
+			return {
+				...blog,
+				content: linkSingaporeKeynote(
+					blog.content || "",
+					`<p>Formats, topics and booking details are on <a href="${SG_KEYNOTE}">his Singapore keynote page</a>.</p>`
+				),
+			};
+		},
+	},
+	"global-keynote-speaker-singapore-leadership-sales-speaker": {
+		transform(blog) {
+			return {
+				...blog,
+				content: linkSingaporeKeynote(
+					blog.content || "",
+					`<p>See the full range of <a href="${SG_KEYNOTE}">keynote speaking services</a> for leadership, sales and brand events.</p>`
+				),
+			};
+		},
+	},
+	"what-makes-a-great-keynote-speaker-and-how-to-choose-one": {
+		transform(blog) {
+			return {
+				...blog,
+				content: linkSingaporeKeynote(
+					blog.content || "",
+					`<p>When you are ready to compare topics and formats, <a href="${SG_KEYNOTE}">see the full range of keynote topics</a>.</p>`
+				),
+			};
+		},
+	},
+	"mistakes-when-hiring-a-keynote-speaker": {
+		transform(blog) {
+			return {
+				...blog,
+				content: linkSingaporeKeynote(
+					blog.content || "",
+					`<p>Avoid those mistakes by reviewing how to book a <a href="${SG_KEYNOTE}">keynote speaker in Singapore</a> before you send a brief.</p>`
+				),
+			};
+		},
+	},
+	"keynote-speaker-guest-speaker-difference": {
+		transform(blog) {
+			return {
+				...blog,
+				content: linkSingaporeKeynote(
+					blog.content || "",
+					`<p>If you need a keynote rather than a guest slot, <a href="${SG_KEYNOTE}">book Dr Jerome for a Singapore event</a>.</p>`
+				),
+			};
+		},
+	},
+	"why-the-right-keynote-speaker-can-change-everything": {
+		transform(blog) {
+			return {
+				...blog,
+				content: linkSingaporeKeynote(
+					blog.content || "",
+					`<p>Details of topics, preparation and booking are on <a href="${SG_KEYNOTE}">his Singapore keynote page</a>.</p>`
+				),
+			};
 		},
 	},
 };
