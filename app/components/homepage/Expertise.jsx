@@ -23,9 +23,10 @@ const Expertise = () => {
 						containerClass="!uppercase !text-white !sf-inter-heading !text-center !font-bold !text-md md:text-2xl !mb-4 !leading-none"
 					/>
 					<div className="text-sm md:text-lg text-white/80 font-medium text-center mb-6 md:mb-10">
-						Explore the breadth of Dr. Jerome&apos;s years of expertise through
+						Explore Dr Jerome's work as a keynote speaker and corporate trainer in Singapore, across keynotes, masterclasses, personal brand coaching and strategic advisory.
+						{/* Explore the breadth of Dr. Jerome&apos;s years of expertise through
 						keynotes, masterclasses, personal brand coaching, and strategic
-						advisory services.
+						advisory services. */}
 					</div>
 				</div>
 				<div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-7xl 2xl:max-w-[1600px] mx-auto mt-[0.5rem] md:mt-[1rem]">

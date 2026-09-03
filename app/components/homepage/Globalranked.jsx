@@ -26,7 +26,7 @@ const Globalranked = () => {
         className="w-full h-full object-cover absolute bottom-0 md:left-[-0.94rem]" 
       />
       <div className="max-w-6xl 2xl:max-w-[1440px] m-auto py-[150px] relative z-20 px-4 xl:px-0">
-        <div className="max-w-2xl m-auto">
+        <div className="max-w-4xl m-auto">
           <SectionTitle
             text="ranked #2"
             className="uppercase text-white sf-inter-heading text-center text-3xl md:text-5xl font-bold pb-2"
@@ -35,11 +35,14 @@ const Globalranked = () => {
             title="Global Brand Thought Leader"
             containerClass="!uppercase !text-white !sf-inter-heading !text-center !font-bold !text-md md:text-2xl !mb-4 !leading-none"
           />
-          <div className="text-sm md:text-lg text-white/80 font-medium text-center mb-10">
+          <div className="text-sm md:text-lg text-white/80 font-medium text-center mb-4 max-w-2xl m-auto">
             Recognised in 2020 & 2022 for Excellence in Branding and Thought
             Leadership—Inspiring Global Brands to Stand Out and Succeed
           </div>
-          <div className="flex justify-center pt-3">
+          <p className="hero-line hero-line-delay-1 text-sm md:text-base 2xl:text-lg text-white/80 font-medium max-w-4xl text-center">
+            Dr Jerome Joseph is a global keynote speaker and corporate trainer based in Singapore. Over thirty years he has worked with more than 1,000 brands across 40 countries, delivering keynotes and masterclasses to over 1.2 million people. He is the youngest-ever inductee into the Asia Speaker Hall of Fame, was ranked the No. 2 Global Brand Thought Leader in 2020 and 2022, and is the author of 14 best-selling books.
+          </p>
+          <div className="flex justify-center pt-3 mt-10">
             <Link to={`${Routespath.ai}`} prefetch="intent">
               <Button text="Experience His Energy" size="large" />
             </Link>

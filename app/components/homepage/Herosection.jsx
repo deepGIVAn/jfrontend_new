@@ -8,11 +8,8 @@ import useDeviceType from "../../lib/device";
 const ContactPopup = lazy(() => import("../ContactPopup"));
 
 const REEL_POSTER = "/images/reel-poster-720.avif";
-const headings = [
-	"Dr. Jerome Joseph - Global AI Keynote Speaker, Brand Thought Leader and Strategic Advisor",
-	"CREATING LASTING IMPACT.",
-	"TRANSFORMING BUSINESSES.",
-];
+const HERO_HEADING =
+	"Dr. Jerome Joseph - Global Keynote Speaker based in Singapore, Ranked #2 Global Brand Thought Leader.";
 
 export default function Herosection() {
 	const [currentIndex, setCurrentIndex] = useState(1);
@@ -24,16 +21,8 @@ export default function Herosection() {
 	const nextVdRef = useRef(null);
 	const videoContainerRef = useRef(null);
 	const popupVideoRef = useRef(null);
-	const [currentHeading, setCurrentHeading] = useState(0);
 	const [currentVideoPopup, setCurrentVideoPopup] = useState(null);
 	const { isDesktop } = useDeviceType();
-
-	useEffect(() => {
-		const interval = setInterval(() => {
-			setCurrentHeading((prev) => (prev + 1) % headings.length);
-		}, 15000);
-		return () => clearInterval(interval);
-	}, []);
 
 	useEffect(() => {
 		const handleUserInteraction = () => setCanUnmute(true);
@@ -202,23 +191,16 @@ export default function Herosection() {
 							{/* Hero copy paints from SSR — CSS only, never opacity:0 from JS */}
 							<div className="min-h-[76vh] flex flex-col gap-4 md:gap-8 mt-28 justify-end md:justify-center px-4 xl:px-0">
 								<div className="h-auto overflow-hidden bg-transparent relative">
-									<h1
-										key={currentHeading}
-										className="hero-line uppercase heading-class sf-inter-heading text-start xl:text-left text-2xl md:text-3xl 2xl:text-4xl font-bold relative"
-									>
-										{headings[currentHeading]}
+									<h1 className="hero-line heading-class sf-inter-heading text-start xl:text-left text-2xl md:text-3xl 2xl:text-4xl font-bold relative max-w-3xl leading-tight md:leading-snug">
+										{HERO_HEADING}
 										<span className="hero-underline absolute -bottom-2 left-0 w-full h-1 bg-white block" />
 									</h1>
 								</div>
 
-								<p className="hero-line hero-line-delay-1 text-sm md:text-base 2xl:text-lg text-white/80 font-medium max-w-2xl leading-6 md:leading-7">
-									Dr Jerome Joseph is a global keynote speaker and corporate trainer based in Singapore, with 1,000+ brands
-									across 40 countries.
-								</p>
-
 								<div className="hero-line hero-line-delay-1 text-sm md:text-xl 2xl:text-2xl text-white/80 font-medium">
-									Elevating Brands through Keynotes, Workshops,
-									<br /> Coaching, and Advisory.
+									Elevating brands through keynotes, AI training, coaching and advisory. Based in Singapore, delivered in 40 countries.
+									{/* Elevating Brands through Keynotes, Workshops,
+									<br /> Coaching, and Advisory. */}
 								</div>
 
 								<div className="hero-line hero-line-delay-2 flex flex-wrap items-center gap-4">

@@ -9,7 +9,7 @@ import { Routespath } from "../../lib/routes";
 const Features = [
   {
     title: "Global Expertise",
-    description: "30 years working with over 1,000 brands in 40 countries.",
+    description: "30 years working with over 1,000 brands in 40 countries, from a Singapore base.",
     icon: <img src="/svg/vaadin_globe.svg" alt="Dr. Jerome Joseph - Global Corporate Branding Trainer Singapore" title="Dr. Jerome Joseph - Global Corporate Branding Trainer Singapore" width={72} height={72} className="w-18 aspect-square" />,
   },
   {
@@ -99,8 +99,9 @@ const Whychoose = ({discoverMore = true}) => {
             containerClass="!uppercase !text-white !sf-inter-heading !text-center !font-bold !text-md md:text-2xl !mb-4 !leading-none"
           />
           <div className="text-sm md:text-lg text-white/80 font-medium text-center mb-4">
-            From electrifying keynotes to strategic boardroom insights, discover
-            why leading global brands trust Dr. Jerome Joseph.{" "}
+            From electrifying keynotes to strategic boardroom insights, discover why leading brands in Singapore and across 40 countries trust Dr Jerome Joseph.
+            {/* From electrifying keynotes to strategic boardroom insights, discover
+            why leading global brands trust Dr. Jerome Joseph.{" "} */}
           </div>
         </div>
         <div className="mb-4 max-w-6xl 2xl:max-w-[1440px]">
