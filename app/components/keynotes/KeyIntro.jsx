@@ -3,7 +3,6 @@
 // import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { headingShadowSecondStyle } from "../../lib/utils";
 import AnimatedText from "../common/AnimatedText"
-import { Link } from "@remix-run/react";
 
 // gsap.registerPlugin(ScrollTrigger);
 
@@ -53,13 +52,6 @@ const KeyIntro = () => {
                   className="text-md leading-5 xl:leading-8 xl:text-[1.3rem] font-medium"
                 />
               ))}
-              <p className="text-md leading-5 xl:leading-8 xl:text-[1.3rem] font-medium mt-6">
-                For corporate events and conferences in Singapore, see his{" "}
-                <Link to="/keynote-speaker-singapore" prefetch="intent" className="underline underline-offset-2 text-white">
-                  keynote speaker in Singapore
-                </Link>{" "}
-                page.
-              </p>
             </div>
         </div>
       </div>

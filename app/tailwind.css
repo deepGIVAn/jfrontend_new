@@ -802,15 +802,15 @@ input[type="date"]::-moz-calendar-picker-indicator {
 	}
 
 	h1 {
-		@apply text-2xl md:text-[32px] font-bold text-black mb-4 md:mb-6 mt-8 md:mt-12;
+		@apply text-2xl md:text-[32px] font-bold mb-4 md:mb-6 mt-8 md:mt-12;
 	}
 
 	h2 {
-		@apply text-xl md:text-[28px] font-semibold text-black mb-4 md:mb-5 mt-6 md:mt-10 leading-tight md:leading-[36px];
+		@apply text-xl md:text-[28px] font-semibold mb-4 md:mb-5 mt-6 md:mt-10 leading-tight md:leading-[36px];
 	}
 
 	h3 {
-		@apply text-[19px] md:text-2xl font-semibold text-black mb-3 md:mb-4 mt-6 md:mt-8;
+		@apply text-[19px] md:text-2xl font-semibold mb-3 md:mb-4 mt-6 md:mt-8;
 	}
 
 	ul {
@@ -830,7 +830,7 @@ input[type="date"]::-moz-calendar-picker-indicator {
 	}
 
 	strong {
-		@apply font-bold text-black;
+		@apply font-bold;
 	}
 }
 

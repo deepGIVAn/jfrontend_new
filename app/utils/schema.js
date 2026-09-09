@@ -534,22 +534,6 @@ export function generateKeynoteServiceSchema() {
 	};
 }
 
-export function generateSingaporeKeynoteFaqSchema(faqs) {
-	const items = faqs || [];
-	return {
-		"@context": "https://schema.org",
-		"@type": "FAQPage",
-		"mainEntity": items.map((item) => ({
-			"@type": "Question",
-			"name": item.question,
-			"acceptedAnswer": {
-				"@type": "Answer",
-				"text": item.answer
-			}
-		}))
-	};
-}
-
 /**
  * Parse admin-pasted JSON-LD: raw JSON string or a full script tag wrapper.
  * Returns a parsed object or null if empty/invalid.

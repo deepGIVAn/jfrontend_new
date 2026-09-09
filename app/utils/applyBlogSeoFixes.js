@@ -2,7 +2,6 @@ const AI_LANDING = "/ai-keynote-speaker-singapore";
 const SALES_PAGE = "/sales-training-singapore";
 const CORPORATE_TRAINING = "/corporate-training";
 const AI_ADOPTION = "/ai-adoption-training-for-organisations";
-const SG_KEYNOTE = "/keynote-speaker-singapore";
 
 const MERGED_AI_TRAINER_SECTIONS = `
 <h2>Training Programmes That Go Beyond Inspiration</h2>
@@ -66,11 +65,6 @@ function mapHtmlFields(blog, mapper) {
 	};
 }
 
-function linkSingaporeKeynote(html, sentence) {
-	if ((html || "").includes(`href="${SG_KEYNOTE}"`)) return html || "";
-	return injectAfterFirstParagraph(html || "", sentence);
-}
-
 const FIXES = {
 	"leadership-coaching-skills-singapore": {
 		metatitle: "Leadership Coaching Skills Singapore HR Leaders Need",
@@ -97,17 +91,9 @@ const FIXES = {
 		metadescription:
 			"How the right keynote speaker turns a conference session into lasting corporate learning, brand leadership and behaviour change across the business.",
 		transform(blog) {
-			let next = mapHtmlFields(blog, (html) =>
-				wrapFirstPhrase(html, "keynote speaker in Singapore", SG_KEYNOTE)
+			return mapHtmlFields(blog, (html) =>
+				wrapFirstPhrase(html, "keynote speaker in Singapore", "/keynotes")
 			);
-			next = {
-				...next,
-				content: linkSingaporeKeynote(
-					next.content || "",
-					`<p>For corporate events, see the dedicated page for a <a href="${SG_KEYNOTE}">keynote speaker in Singapore</a>.</p>`
-				),
-			};
-			return next;
 		},
 	},
 	"corporate-training-in-singapore-how-to-choose-the-right-program-for-maximum-business-impact": {

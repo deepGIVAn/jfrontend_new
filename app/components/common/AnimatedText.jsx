@@ -2,7 +2,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 
 const Word = ({children, progress, range}) => {
-  const opacity = useTransform(progress, range, [0, 1]);
+  const opacity = useTransform(progress, range, [0.2, 1]);
   return (
     <span className="relative mr-2">
       <motion.span style={{opacity: opacity}}>{children}</motion.span>
