@@ -4,7 +4,6 @@ import { useLoaderData, isRouteErrorResponse, useRouteError } from "@remix-run/r
 import NotFoundPage from "../pages/NotFoundPage";
 import StructuredDataScripts from "../components/common/StructuredDataScripts";
 import { loadRedirects } from "../utils/redirects";
-import { applyBlogSeoFixes } from "../utils/applyBlogSeoFixes";
 import { toBlogListItems } from "../utils/blogListing";
 
 const FALLBACK_DESCRIPTION =
@@ -62,7 +61,7 @@ export async function loader({ request, params }) {
 			},
 		});
 		const data = await response.json();
-		blog = applyBlogSeoFixes(data?.data || null);
+		blog = data?.data || null;
 	} catch (error) {
 		console.log("Error fetching blogs:", error);
 	}
