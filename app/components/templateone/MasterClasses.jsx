@@ -53,8 +53,8 @@ export default function MasterClasses({ page }) {
 											<div className="">
 												<img 
 													src={item.imageUrl} 
-													alt={`${item.title} - AI Training Programs Singapore`}
-													title={`${item.title} - AI Training Programs Singapore`}
+													alt={item.imageAlt || `${item.title} - AI Training Programs`}
+													title={item.imageAlt || `${item.title} - AI Training Programs`}
 													className="w-full h-44 object-cover hover:scale-105 transition-transform duration-500 ease-in-out"
 												/>
 												{/* <div className="absolute inset-0 bg-gradient-to-t from-[#0A0B11] via-transparent to-transparent"></div> */}

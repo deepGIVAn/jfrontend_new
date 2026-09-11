@@ -18,7 +18,7 @@ const AiHeroSection = () => {
             <div className="absolute top-[40vh] inset-0 bg-gradient-to-t z-10 from-dark-100 to-transparent block md:hidden h-[20vh]"></div>
           </div>
         </div>
-      <img src="/images/ai_left_hero.svg" alt="Dr. Jerome Joseph AI Strategy" title="Dr. Jerome Joseph AI Strategy" className="absolute right-0 z-0 bottom-0 translate-y-[36%]" />
+      <img src="/images/ai_left_hero.svg" alt="" className="absolute right-0 z-0 bottom-0 translate-y-[36%]" />
       <div className="relative !z-30 max-w-6xl 2xl:max-w-[1440px] m-auto text-white h-screen">
         <div className="flex justify-between items-end md:items-center h-screen px-4 xl:px-0">
             <div className="flex flex-col gap-[16px] md:gap-8 mb-12 md:mb-0">

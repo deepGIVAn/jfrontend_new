@@ -67,7 +67,8 @@ export default function AboutKeyword({ page }) {
 													whileHover={{ scale: 1.05 }}
 													transition={{ duration: 0.8 }}
 													src={section.imageUrl || "/images/placeholder.jpg"}
-													alt={section.title}
+													alt={section.imageAlt || section.title}
+													title={section.imageAlt || section.title}
 													className="w-full aspect-video object-cover"
 												/>
 											</div>
@@ -133,7 +134,7 @@ export default function AboutKeyword({ page }) {
 					</a>
 				</div>
 			</div>
-			<img src="/images/about_brand.png" alt="Keynote Speaker branding and Personal Branding Speaker" title="Keynote Speaker branding and Personal Branding Speaker" className="absolute right-0 -top-52" />
+			<img src="/images/about_brand.png" alt="" className="absolute right-0 -top-52" />
 		</div>
 	)
 }

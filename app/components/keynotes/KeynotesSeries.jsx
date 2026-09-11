@@ -172,7 +172,7 @@ const KeynotesSeries = () => {
 					</div>
 				</div>
 				</div>
-				<img src="/images/key_ellipse.png" alt="Keynote Decor" title="Keynote Decor" className="absolute right-0 top-[-10rem] z-[15]" />
+				<img src="/images/key_ellipse.png" alt="" className="absolute right-0 top-[-10rem] z-[15]" />
 			</div>
 
 			<div className="w-full bg-dark-100 text-white relative">
@@ -461,8 +461,8 @@ const KeynotesSeries = () => {
 					</div>
 			</PopupOverlay>
 			
-				<img src="/images/choose_left.png" alt="Keynote Decor" title="Keynote Decor" className="absolute left-0 top-[-10rem] z-[17]" />
-				<img src="/images/choose_right.png" alt="Keynote Decor" title="Keynote Decor" className="absolute right-0 top-0" />
+				<img src="/images/choose_left.png" alt="" className="absolute left-0 top-[-10rem] z-[17]" />
+				<img src="/images/choose_right.png" alt="" className="absolute right-0 top-0" />
 				<div className={`${isVisible ? "hidden" : "hidden md:block"} sticky bottom-0 w-full z-50`}>
 					<div className="m-auto w-fit py-6 max-w-[1300px] overflow-visible px-6 rounded-full relative">
 						<div className="flex justify-center flex-wrap relative z-20 gap-4">

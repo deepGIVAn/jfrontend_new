@@ -44,8 +44,8 @@ export default function Keynotes({ page }) {
 											<div className="">
 												<img 
 													src={item.imageUrl} 
-													alt={`${item.title} - AI Keynote Speaker Singapore`}
-													title={`${item.title} - AI Keynote Speaker Singapore`}
+													alt={item.imageAlt || `${item.title} - AI Keynote Speaker`}
+													title={item.imageAlt || `${item.title} - AI Keynote Speaker`}
 													className="w-full h-44 object-cover hover:scale-105 transition-transform duration-500 ease-in-out"
 												/>
 												{/* <div className="absolute inset-0 bg-gradient-to-t from-[#0A0B11] via-transparent to-transparent"></div> */}
@@ -82,8 +82,8 @@ export default function Keynotes({ page }) {
 				</div>
 				
 				{/* Background Elements */}
-				<img src="/images/key_ellipse.png" alt="AI Keynote speaker in Singapore" title="AI Keynote speaker in Singapore" className="absolute right-0 top-[-10rem] z-[1]" />
-				<img src="/images/choose_left.png" alt="Personal branding coaching & Branded Keynote Speaker" title="Personal branding coaching & Branded Keynote Speaker" className="absolute left-0 top-[-5rem] z-[1]" />
+				<img src="/images/key_ellipse.png" alt="" className="absolute right-0 top-[-10rem] z-[1]" />
+				<img src="/images/choose_left.png" alt="" className="absolute left-0 top-[-5rem] z-[1]" />
 			</div>
 
 			{/* Popup */}

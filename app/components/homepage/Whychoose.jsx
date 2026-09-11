@@ -118,8 +118,8 @@ const Whychoose = ({discoverMore = true}) => {
           </div>
         }
       </div>
-      <img src="/images/star_1.png" alt="Dr. Jerome Joseph Branding Decor Star" title="Dr. Jerome Joseph Branding Decor Star" className="absolute z-0 right-0 top-[40%]" />
-      <img src="/images/star_2.png" alt="Dr. Jerome Joseph Branding Decor Star" title="Dr. Jerome Joseph Branding Decor Star" className="absolute z-0 left-0 top-[10%]" />
+      <img src="/images/star_1.png" alt="" className="absolute z-0 right-0 top-[40%]" />
+      <img src="/images/star_2.png" alt="" className="absolute z-0 left-0 top-[10%]" />
     </motion.div>
   );
 };

@@ -171,7 +171,7 @@ const Testimonials = ({ testimonials }) => {
 					</Link>
 				</div>
 			</div>
-			<img src="/images/ecc.avif" alt="Trusted by Brands Worldwide - Global Keynote Speaker Singapore" title="Trusted by Brands Worldwide - Global Keynote Speaker Singapore" className="absolute -top-96 left-0 -z-1" />
+			<img src="/images/ecc.avif" alt="" className="absolute -top-96 left-0 -z-1" />
 		</div>
 	);
 };

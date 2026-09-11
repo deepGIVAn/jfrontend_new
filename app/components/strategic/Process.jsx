@@ -68,8 +68,7 @@ const Process = () => {
 								<img
 									src="/images/ai_interact_vector.png"
 									className="absolute top-0 left-[100%] hidden md:block"
-									alt="Strategic Process Flow"
-									title="Strategic Process Flow"
+									alt=""
 								/>
 							</>
 						)}
@@ -98,7 +97,7 @@ const Process = () => {
 				</a>
 			</div>
 			</div>
-			<img src="/images/strat_process_bottom.svg" alt="Strategic Process Decor" title="Strategic Process Decor" className="absolute top-0 right-0 z-[2]" />
+			<img src="/images/strat_process_bottom.svg" alt="" className="absolute top-0 right-0 z-[2]" />
 		</div>
 	)
 }

@@ -227,7 +227,7 @@ const OurPackages = () => {
 					</a>
 				</div>
 			</div>
-			<img src="/images/strat_package_left.svg" alt="Strategic Advisory Package Decor" title="Strategic Advisory Package Decor" className='absolute left-0 top-[-10rem]' />
+			<img src="/images/strat_package_left.svg" alt="" className='absolute left-0 top-[-10rem]' />
 		</div>
 	)
 }

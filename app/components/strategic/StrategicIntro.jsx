@@ -29,18 +29,18 @@ const StrategicIntro = () => {
       </div>
       <div className="w-full relative md:h-[44rem] bg-dark-100 overflow-hidden">
         <img src="/images/startegic_intro_image.avif" alt="Dr. Jerome Joseph - Trusted Strategic Advisor and Global Brand Expert" title="Dr. Jerome Joseph - Trusted Strategic Advisor and Global Brand Expert" className="absolute left-0 w-[52%] !max-w-[52%] xl:w-[46%] z-[10] md:min-h-[30rem] max-h-[44rem] xl:h-auto object-cover hidden md:block" />
-        <img src="/images/ai_left_top.svg" alt="Strategic Advisory Intro Decor" title="Strategic Advisory Intro Decor" className="absolute  left-0 w-[80%] h-auto top-0 translate-y-[-80%] z-[11] hidden md:block" />
-        <img src="/images/ai_left_bottom.svg" alt="Strategic Advisory Intro Decor" title="Strategic Advisory Intro Decor" className="absolute  left-0 w-[80%] h-auto bottom-40 xl:bottom-0 translate-y-[45%] z-[11] hidden md:block" />
-        <img src="/images/ai_right.svg" alt="Strategic Advisory Intro Decor" title="Strategic Advisory Intro Decor" className="absolute  right-[2%] w-[80%] h-[64rem] top-0 translate-y-[-20%] z-[11] hidden md:block" />
-        <img src="/images/master_intro_right.png" alt="Strategic Advisory Intro Decor" title="Strategic Advisory Intro Decor" className="absolute right-0 top-[-20rem] z-[11] hidden xl:block" />
+        <img src="/images/ai_left_top.svg" alt="" className="absolute  left-0 w-[80%] h-auto top-0 translate-y-[-80%] z-[11] hidden md:block" />
+        <img src="/images/ai_left_bottom.svg" alt="" className="absolute  left-0 w-[80%] h-auto bottom-40 xl:bottom-0 translate-y-[45%] z-[11] hidden md:block" />
+        <img src="/images/ai_right.svg" alt="" className="absolute  right-[2%] w-[80%] h-[64rem] top-0 translate-y-[-20%] z-[11] hidden md:block" />
+        <img src="/images/master_intro_right.png" alt="" className="absolute right-0 top-[-20rem] z-[11] hidden xl:block" />
         <div className="max-w-6xl 2xl:max-w-[1440px] m-auto h-auto xl:h-full relative z-[20] flex justify-between flex-col md:flex-row text-white">
             <div>
               <div className='relative block md:hidden'>
                 <img src="/images/startegic_intro_image.avif" alt="Dr. Jerome Joseph - Trusted Strategic Advisor and Global Brand Expert" title="Dr. Jerome Joseph - Trusted Strategic Advisor and Global Brand Expert" className='w-full' />
-                <img src="/svg/ecs_top.svg" alt="Strategic Advisory Intro Decor" title="Strategic Advisory Intro Decor" className='absolute top-0 -translate-y-1/2' />
-                <img src="/svg/ecs_bottom.svg" alt="Strategic Advisory Intro Decor" title="Strategic Advisory Intro Decor" className='absolute bottom-0 translate-y-1/2' />
-                <img src="/svg/ecs_left.svg" alt="Strategic Advisory Intro Decor" title="Strategic Advisory Intro Decor" className='absolute left-0 -translate-y-1/2 -translate-x-1/3' />
-                <img src="/svg/ecs_right.svg" alt="Strategic Advisory Intro Decor" title="Strategic Advisory Intro Decor" className='absolute right-0 -translate-y-1/2' />
+                <img src="/svg/ecs_top.svg" alt="" className='absolute top-0 -translate-y-1/2' />
+                <img src="/svg/ecs_bottom.svg" alt="" className='absolute bottom-0 translate-y-1/2' />
+                <img src="/svg/ecs_left.svg" alt="" className='absolute left-0 -translate-y-1/2 -translate-x-1/3' />
+                <img src="/svg/ecs_right.svg" alt="" className='absolute right-0 -translate-y-1/2' />
               </div>
             </div>
             <div className="w-[100%] !text-justify md:w-[50%] mt-16 md:mt-40 mb-8 md:mb-0 px-4 xl:px-0">

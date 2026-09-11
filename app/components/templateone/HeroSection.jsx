@@ -196,8 +196,8 @@ export default function HeroSection({ page }) {
 								<source srcSet="/images/1a_obl8fe.avif" type="image/avif" />
 								<img
 									src="/images/1a_obl8fe.jpg"
-									alt="Dr. Jerome Joseph - Global Keynote Speaker & Corporate Trainer Singapore"
-									title="Dr. Jerome Joseph - Global Keynote Speaker & Corporate Trainer Singapore"
+									alt={page?.heroImageAlt || "Dr. Jerome Joseph - Global Keynote Speaker & Corporate Trainer"}
+									title={page?.heroImageAlt || "Dr. Jerome Joseph - Global Keynote Speaker & Corporate Trainer"}
 									className="w-full h-full object-cover"
 									fetchPriority="high"
 									decoding="async"
@@ -365,8 +365,7 @@ export default function HeroSection({ page }) {
 					animate={{ opacity: 1, y: 1 }}
 					transition={{ duration: 1.2, ease: "easeOut", delay: 0.6 }}
 					src="/svg/home_hero_btm.svg"
-					alt="Best AI Motivational Speaker for Events Singapore"
-					title="Best AI Motivational Speaker for Events Singapore"
+					alt=""
 					className="absolute bottom-[-1rem] left-0 w-full z-10"
 				/>
 	

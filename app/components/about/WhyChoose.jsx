@@ -61,8 +61,8 @@ const WhyChoose = () => {
           </div>
         </div>
       </div>
-      <img src="/images/choose_left.png" alt="Accolades - Best AI Keynote Speaker for Events in Middle east" title="Accolades - Best AI Keynote Speaker for Events in Middle east" className="absolute left-0 top-[-10rem]" />
-      <img src="/images/choose_right.png" alt="Decor" title="Decor" className="absolute right-0 top-0" />
+      <img src="/images/choose_left.png" alt="" className="absolute left-0 top-[-10rem]" />
+      <img src="/images/choose_right.png" alt="" className="absolute right-0 top-0" />
     </div>
   )
 }

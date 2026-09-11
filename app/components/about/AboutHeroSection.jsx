@@ -11,11 +11,11 @@ const AboutHeroSection = () => {
 
 	return (
 		<div className="h-[100vh] w-full bg-dark-100 relative !overflow-hidden">
-			<img src="/svg/about_svg.svg" alt="Dr. Jerome Joseph - About Global Brand Guru and Keynote Speaker" title="Dr. Jerome Joseph - About Global Brand Guru and Keynote Speaker" className="absolute !z-10 w-[120vh] hidden md:block" />
-			<img src="/svg/about1.svg" alt="AI Speaker Trainer Programs Singapore" title="AI Speaker Trainer Programs Singapore" className="absolute !z-20 top-[9vh] w-[20%] hidden md:block"  />
-			<img src="/svg/about2.svg" alt="AI Keynote speaker Singapore and Branding Expert" title="AI Keynote speaker Singapore and Branding Expert" className="absolute !z-20 w-[15%] hidden md:block" />
-			<img src="/svg/about_vector1.svg" alt="Keynote Speaker Asia - Dr. Jerome Joseph" title="Keynote Speaker Asia - Dr. Jerome Joseph" className="absolute !z-20 w-[30%] hidden md:block" />
-			<img src="/svg/about_vector2.svg" alt="Personal branding keynote and AI Innovation" title="Personal branding keynote and AI Innovation" className="absolute !z-20 top-[9vh] w-[40%] hidden md:block" />
+			<img src="/svg/about_svg.svg" alt="" className="absolute !z-10 w-[120vh] hidden md:block" />
+			<img src="/svg/about1.svg" alt="" className="absolute !z-20 top-[9vh] w-[20%] hidden md:block"  />
+			<img src="/svg/about2.svg" alt="" className="absolute !z-20 w-[15%] hidden md:block" />
+			<img src="/svg/about_vector1.svg" alt="" className="absolute !z-20 w-[30%] hidden md:block" />
+			<img src="/svg/about_vector2.svg" alt="" className="absolute !z-20 top-[9vh] w-[40%] hidden md:block" />
 
 			<div className="absolute !z-0 !top-0 !right-0 w-full md:w-auto max-h-[100vh] md:max-h-[90vh]">
 				<div className="relative w-full h-full">
@@ -29,8 +29,8 @@ const AboutHeroSection = () => {
 
 			{/* <AdvancedImage cldImg={about_hero} loading="lazy" className="absolute !z-0 !top-0 !right-0 max-h-[100vh]" /> */}
 
-			<img src="/svg/about_left_down.svg" alt="Dr. Jerome Joseph Branding Legacy and Global Success" title="Dr. Jerome Joseph Branding Legacy and Global Success" className="absolute !z-20 left-0 bottom-0 w-[90%] translate-y-[40%]" />
-			<img src="/svg/about_right_down.svg" alt="Dr. Jerome Joseph - Impacting 1.2 Million Lives Worldwide" title="Dr. Jerome Joseph - Impacting 1.2 Million Lives Worldwide" className="absolute !z-20 right-0 xl:right-[-20rem] 2xl:right-[-20rem] bottom-0 w-[92%] h-auto translate-y-[48%]" />
+			<img src="/svg/about_left_down.svg" alt="" className="absolute !z-20 left-0 bottom-0 w-[90%] translate-y-[40%]" />
+			<img src="/svg/about_right_down.svg" alt="" className="absolute !z-20 right-0 xl:right-[-20rem] 2xl:right-[-20rem] bottom-0 w-[92%] h-auto translate-y-[48%]" />
 			<div className="relative !z-30 max-w-6xl 2xl:max-w-[1440px] m-auto text-white h-screen">
 				<div className="flex justify-between items-end md:items-center h-screen px-4 xl:px-0">
 					<div className="flex flex-col gap-[16px] md:gap-8 mb-12 md:mb-0">

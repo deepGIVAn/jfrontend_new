@@ -56,7 +56,7 @@ const Technical = () => {
 					</a>
 				</div>
 			</div>
-			<img src="/images/meeting_technical.png" alt="Technical Requirements Background Decor" title="Technical Requirements Background Decor" className="absolute top-[-13rem] left-0" />
+			<img src="/images/meeting_technical.png" alt="" className="absolute top-[-13rem] left-0" />
 		</div>
 	)
 }

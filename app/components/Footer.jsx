@@ -14,7 +14,7 @@ export default function Footer() {
           backgroundImage: `url(${footer_bg})`,
         }}
     >
-      <img src="/svg/footer_top.svg" alt="Footer Top Decor" title="Footer Top Decor" className="absolute top-0 w-[100%] !-z-1" />
+      <img src="/svg/footer_top.svg" alt="" className="absolute top-0 w-[100%] !-z-1" />
       
       <div className="py-[0px] md:py-[100px] bg-cover bg-center"
         style={{

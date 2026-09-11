@@ -38,7 +38,7 @@ const MasterHeroSection = () => {
 				<div className="absolute inset-0 bg-gradient-to-r z-10 from-dark-100 to-transparent hidden md:block"></div>
 			</div>
 		</div>
-		<img src="/images/meeting_right_bottom.svg" alt="Masterclass Decor" title="Masterclass Decor" className="absolute right-0 z-0 bottom-[2vh] translate-y-[50%]" />
+		<img src="/images/meeting_right_bottom.svg" alt="" className="absolute right-0 z-0 bottom-[2vh] translate-y-[50%]" />
 		<div className="relative !z-30 max-w-6xl 2xl:max-w-[1440px] m-auto text-white h-screen">
 			<div className="flex justify-between items-end md:items-center h-screen px-4 xl:px-0">
 					<div className="flex flex-col gap-[16px] md:gap-8 mb-12 md:mb-0">

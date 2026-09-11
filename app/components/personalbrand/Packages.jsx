@@ -155,8 +155,8 @@ const Packages = () => {
 					</a>
 				</div>
 			</div>
-			<img src="/images/package_ellipse_right.png" alt="Personal Brand Package Decor" title="Personal Brand Package Decor" className="absolute right-0 top-[-20rem] z-[1]"/>
-			<img src="/images/package_ellipse_left.png" alt="Personal Brand Package Decor" title="Personal Brand Package Decor" className="absolute left-0 top-0 z-[1]"/>
+			<img src="/images/package_ellipse_right.png" alt="" className="absolute right-0 top-[-20rem] z-[1]"/>
+			<img src="/images/package_ellipse_left.png" alt="" className="absolute left-0 top-0 z-[1]"/>
 		</div>
 	)
 }

@@ -47,7 +47,7 @@ const KeyHeroSection = () => {
           background: 'linear-gradient(to right, #0a0b11 0%, #0a0b11 40%, transparent 100%)',
         }}
       ></div> */}
-      <img src="/images/keyheroleft.svg" className='absolute right-0 bottom-0 z-10 translate-y-[44%]' alt="Dr. Jerome Joseph Keynote Speaker Decor" title="Dr. Jerome Joseph Keynote Speaker Decor" />
+      <img src="/images/keyheroleft.svg" className='absolute right-0 bottom-0 z-10 translate-y-[44%]' alt="" />
       <div className="relative !z-30 max-w-6xl 2xl:max-w-[1440px] m-auto text-white h-screen">
         <div className="flex justify-between items-end md:items-center h-screen px-4 xl:px-0">
           <div className="flex flex-col gap-[16px] md:gap-8 mb-12 md:mb-0">

@@ -117,8 +117,8 @@ const Whychoose = ({discoverMore = true}) => {
           </div>
         }
       </div>
-      <img src="/images/star_1.png" alt="Keynote speaker personal branding decorative star" title="Keynote speaker personal branding decorative star" className="absolute z-0 right-0 top-[40%]" />
-      <img src="/images/star_2.png" alt="Personal brand training decorative star" title="Personal brand training decorative star" className="absolute z-0 left-0 top-[10%]" />
+      <img src="/images/star_1.png" alt="" className="absolute z-0 right-0 top-[40%]" />
+      <img src="/images/star_2.png" alt="" className="absolute z-0 left-0 top-[10%]" />
     </motion.div>
   );
 };

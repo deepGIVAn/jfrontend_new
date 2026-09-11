@@ -33,16 +33,16 @@ const PersonalIntro = () => {
       </div>
       <div className="w-full bg-dark-100 relative xl:h-[44rem] overflow-hidden">
         <img src="/images/aboutjerome_ktckyv.avif" alt="Dr. Jerome Joseph - Expert Personal Branding Coach" title="Dr. Jerome Joseph - Expert Personal Branding Coach" className="absolute !z-[15] left-0 !max-w-[52%] h-[44rem] object-cover hidden md:block" />
-        <img src="/images/aboutrec.svg" className="absolute !z-[18] left-[4rem] w-[110%] h-auto -top-36 hidden md:block" alt="Personal Brand Coaching Decor" title="Personal Brand Coaching Decor" />
-        <img src="/images/about_je.svg" className="absolute !z-[18] left-0 bottom-0 translate-y-[50%] hidden md:block" alt="Personal Brand Coaching Decor" title="Personal Brand Coaching Decor" />
+        <img src="/images/aboutrec.svg" className="absolute !z-[18] left-[4rem] w-[110%] h-auto -top-36 hidden md:block" alt="" />
+        <img src="/images/about_je.svg" className="absolute !z-[18] left-0 bottom-0 translate-y-[50%] hidden md:block" alt="" />
         <div className="max-w-6xl 2xl:max-w-[1440px] m-auto h-auto xl:h-full relative z-[20] flex justify-between items-center flex-col md:flex-row text-white">
             <div>
               <div className='relative block md:hidden'>
                 <img src="/images/aboutjerome_ktckyv.avif" alt="Dr. Jerome Joseph - Expert Personal Branding Coach" title="Dr. Jerome Joseph - Expert Personal Branding Coach" className="w-full" />
-                <img src="/svg/ecs_top.svg" alt="Personal Brand Coaching Decor" title="Personal Brand Coaching Decor" className='absolute top-0 -translate-y-1/2' />
-                <img src="/svg/ecs_bottom.svg" alt="Personal Brand Coaching Decor" title="Personal Brand Coaching Decor" className='absolute bottom-0 translate-y-1/2' />
-                <img src="/svg/ecs_left.svg" alt="Personal Brand Coaching Decor" title="Personal Brand Coaching Decor" className='absolute left-0 -translate-y-1/2 -translate-x-1/3' />
-                <img src="/svg/ecs_right.svg" alt="Personal Brand Coaching Decor" title="Personal Brand Coaching Decor" className='absolute right-0 -translate-y-1/2' />
+                <img src="/svg/ecs_top.svg" alt="" className='absolute top-0 -translate-y-1/2' />
+                <img src="/svg/ecs_bottom.svg" alt="" className='absolute bottom-0 translate-y-1/2' />
+                <img src="/svg/ecs_left.svg" alt="" className='absolute left-0 -translate-y-1/2 -translate-x-1/3' />
+                <img src="/svg/ecs_right.svg" alt="" className='absolute right-0 -translate-y-1/2' />
               </div>
             </div>
             <div className="w-[100%] !text-justify md:w-[50%] mt-16 md:mt-40 mb-16 xl:mb-auto px-4 xl:px-0">

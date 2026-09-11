@@ -171,7 +171,7 @@ const Testimonials = ({ testimonials }) => {
 					</Link>
 				</div>
 			</div>
-			<img src="/images/ecc.avif" alt="Dr. Jerome Joseph Testimonials and Client Reviews - Global Brand Guru" title="Dr. Jerome Joseph Testimonials and Client Reviews - Global Brand Guru" className="absolute -top-96 left-0 -z-1" />
+			<img src="/images/ecc.avif" alt="" className="absolute -top-96 left-0 -z-1" />
 		</div>
 	);
 };

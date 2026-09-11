@@ -29,7 +29,7 @@ const LearnAboutProgram = () => {
 
 	return (
 		<div className='w-full bg-dark-100 relative'>
-			<img src="/images/strat_program_light.svg" className='absolute top-[-10rem] left-0 z-20' alt="Personal Brand Program Decor" title="Personal Brand Program Decor" />
+			<img src="/images/strat_program_light.svg" className='absolute top-[-10rem] left-0 z-20' alt="" />
 			<div className='max-w-6xl 2xl:max-w-[1440px] m-auto relative z-30 px-4 xl:px-0'>
 				<div className="text-sm md:text-lg text-white/60 font-medium text-center mb-6 md:mb-10">
 					Combining his proprietary 5D Personal Branding Framework with cutting-edge AI insights, Dr. Jerome helps individuals:

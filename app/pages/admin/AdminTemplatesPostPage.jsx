@@ -28,6 +28,7 @@ export default function AdminTemplatesPostPage({ template = null }) {
   // Hero Section states
   const [heroTitle, setHeroTitle] = useState(template?.heroTitle || "");
   const [heroSubtitle, setHeroSubtitle] = useState(template?.heroSubtitle || "");
+  const [heroImageAlt, setHeroImageAlt] = useState(template?.heroImageAlt || "");
 
   // Brands states
   const [brandsTitle, setBrandsTitle] = useState(template?.brandsTitle || "");
@@ -37,6 +38,7 @@ export default function AdminTemplatesPostPage({ template = null }) {
   const [aboutTitle, setAboutTitle] = useState(template?.aboutTitle || "");
   const [aboutSubtitle, setAboutSubtitle] = useState(template?.aboutSubtitle || "");
   const [aboutContent, setAboutContent] = useState(template?.aboutContent || "");
+  const [aboutImageAlt, setAboutImageAlt] = useState(template?.aboutImageAlt || "");
 
   // Jerome Keywords states
   const [keywordsTitle, setKeywordsTitle] = useState(template?.keywordsTitle || "");
@@ -45,12 +47,12 @@ export default function AdminTemplatesPostPage({ template = null }) {
   // Keynotes states
   const [keynotesTitle, setKeynotesTitle] = useState(template?.keynotesTitle || "");
   const [keynotesSubtitle, setKeynotesSubtitle] = useState(template?.keynotesSubtitle || "");
-  const [keynotes, setKeynotes] = useState(template?.keynotes || [{ imageUrl: "", title: "", subtitle: "", description: "" }]);
+  const [keynotes, setKeynotes] = useState(template?.keynotes || [{ imageUrl: "", imageAlt: "", title: "", subtitle: "", description: "" }]);
 
   // Masterclass states
   const [masterclassTitle, setMasterclassTitle] = useState(template?.masterclassTitle || "");
   const [masterclassSubtitle, setMasterclassSubtitle] = useState(template?.masterclassSubtitle || "");
-  const [masterclasses, setMasterclasses] = useState(template?.masterclasses || [{ imageUrl: "", title: "", subtitle: "", description: "" }]);
+  const [masterclasses, setMasterclasses] = useState(template?.masterclasses || [{ imageUrl: "", imageAlt: "", title: "", subtitle: "", description: "" }]);
 
   // FAQ states
   const [faqTitle, setFaqTitle] = useState(template?.faqTitle || "");
@@ -58,7 +60,7 @@ export default function AdminTemplatesPostPage({ template = null }) {
   const [faqs, setFaqs] = useState(template?.faqs || [{ question: "", answer: "" }]);
 
   // Dynamic Sections states
-  const [sections, setSections] = useState(template?.sections || [{ title: "", description: "", imageUrl: "" }]);
+  const [sections, setSections] = useState(template?.sections || [{ title: "", description: "", imageUrl: "", imageAlt: "" }]);
 
   const [articleSchema, setArticleSchema] = useState(template?.articleSchema || "");
   const [faqSchema, setFaqSchema] = useState(template?.faqSchema || "");
@@ -95,11 +97,13 @@ export default function AdminTemplatesPostPage({ template = null }) {
         'metakeywords': metakeywords,
         'heroTitle': heroTitle,
         'heroSubtitle': heroSubtitle,
+        'heroImageAlt': heroImageAlt,
         'brandsTitle': brandsTitle,
         'brandsSubtitle': brandsSubtitle,
         'aboutTitle': aboutTitle,
         'aboutSubtitle': aboutSubtitle,
         'aboutContent': aboutContent,
+        'aboutImageAlt': aboutImageAlt,
         'keywordsTitle': keywordsTitle,
         'keywordsParagraph': keywordsParagraph,
         'keynotesTitle': keynotesTitle,
@@ -119,6 +123,7 @@ export default function AdminTemplatesPostPage({ template = null }) {
         formData[`keynotes[${index}][title]`] = keynote.title;
         formData[`keynotes[${index}][subtitle]`] = keynote.subtitle;
         formData[`keynotes[${index}][description]`] = keynote.description;
+        formData[`keynotes[${index}][imageAlt]`] = keynote.imageAlt || "";
         if (keynote.image && keynote.image instanceof File) {
           formData[`keynote_images_${index}`] = keynote.image;
         }
@@ -129,6 +134,7 @@ export default function AdminTemplatesPostPage({ template = null }) {
         formData[`masterclasses[${index}][title]`] = masterclass.title;
         formData[`masterclasses[${index}][subtitle]`] = masterclass.subtitle;
         formData[`masterclasses[${index}][description]`] = masterclass.description;
+        formData[`masterclasses[${index}][imageAlt]`] = masterclass.imageAlt || "";
         if (masterclass.image && masterclass.image instanceof File) {
           formData[`masterclass_images_${index}`] = masterclass.image;
         }
@@ -144,6 +150,7 @@ export default function AdminTemplatesPostPage({ template = null }) {
       sections.forEach((section, index) => {
         formData[`sections[${index}][title]`] = section.title;
         formData[`sections[${index}][description]`] = section.description;
+        formData[`sections[${index}][imageAlt]`] = section.imageAlt || "";
         if (section.image && section.image instanceof File) {
           formData[`section_images_${index}`] = section.image;
         }
@@ -167,7 +174,7 @@ export default function AdminTemplatesPostPage({ template = null }) {
   };
 
   const addKeynote = () => {
-    setKeynotes([...keynotes, { imageUrl: "", title: "", subtitle: "", description: "" }]);
+    setKeynotes([...keynotes, { imageUrl: "", imageAlt: "", title: "", subtitle: "", description: "" }]);
   };
 
   const removeKeynote = (index) => {
@@ -184,7 +191,7 @@ export default function AdminTemplatesPostPage({ template = null }) {
   };
 
   const addMasterclass = () => {
-    setMasterclasses([...masterclasses, { imageUrl: "", title: "", subtitle: "", description: "" }]);
+    setMasterclasses([...masterclasses, { imageUrl: "", imageAlt: "", title: "", subtitle: "", description: "" }]);
   };
 
   const removeMasterclass = (index) => {
@@ -218,7 +225,7 @@ export default function AdminTemplatesPostPage({ template = null }) {
   };
 
   const addSection = () => {
-    setSections([...sections, { title: "", description: "", imageUrl: "" }]);
+    setSections([...sections, { title: "", description: "", imageUrl: "", imageAlt: "" }]);
   };
 
   const removeSection = (index) => {
@@ -350,6 +357,16 @@ export default function AdminTemplatesPostPage({ template = null }) {
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
               />
             </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Hero Background Image Alt Text</label>
+              <input
+                type="text"
+                value={heroImageAlt}
+                onChange={(e) => setHeroImageAlt(e.target.value)}
+                placeholder="Enter hero background image alt text"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
+              />
+            </div>
           </div>
         </div>
 
@@ -412,6 +429,16 @@ export default function AdminTemplatesPostPage({ template = null }) {
                 placeholder="Enter about Jerome content"
                 rows={6}
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors resize-none"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">About Background Image Alt Text</label>
+              <input
+                type="text"
+                value={aboutImageAlt}
+                onChange={(e) => setAboutImageAlt(e.target.value)}
+                placeholder="Enter about background image alt text"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
               />
             </div>
           </div>
@@ -514,6 +541,16 @@ export default function AdminTemplatesPostPage({ template = null }) {
                   )}
                 </div>
                 <div>
+                  <label className="block text-xs text-gray-600 mb-1">Image Alt Text</label>
+                  <input
+                    type="text"
+                    value={keynote.imageAlt || ""}
+                    onChange={(e) => updateKeynote(index, 'imageAlt', e.target.value)}
+                    placeholder="Enter keynote image alt text"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm"
+                  />
+                </div>
+                <div>
                   <label className="block text-xs text-gray-600 mb-1">Title</label>
                   <input
                     type="text"
@@ -533,7 +570,7 @@ export default function AdminTemplatesPostPage({ template = null }) {
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm"
                   />
                 </div>
-                <div>
+                <div className="md:col-span-2">
                   <label className="block text-xs text-gray-600 mb-1">Description</label>
                   <textarea
                     value={keynote.description}
@@ -615,6 +652,16 @@ export default function AdminTemplatesPostPage({ template = null }) {
                   )}
                 </div>
                 <div>
+                  <label className="block text-xs text-gray-600 mb-1">Image Alt Text</label>
+                  <input
+                    type="text"
+                    value={masterclass.imageAlt || ""}
+                    onChange={(e) => updateMasterclass(index, 'imageAlt', e.target.value)}
+                    placeholder="Enter masterclass image alt text"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm"
+                  />
+                </div>
+                <div>
                   <label className="block text-xs text-gray-600 mb-1">Title</label>
                   <input
                     type="text"
@@ -634,7 +681,7 @@ export default function AdminTemplatesPostPage({ template = null }) {
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm"
                   />
                 </div>
-                <div>
+                <div className="md:col-span-2">
                   <label className="block text-xs text-gray-600 mb-1">Description</label>
                   <textarea
                     value={masterclass.description}
@@ -788,6 +835,16 @@ export default function AdminTemplatesPostPage({ template = null }) {
                   {section.imageUrl && !section.image && (
                     <img src={section.imageUrl} alt="Section" className="mt-2 w-32 h-20 object-cover rounded" />
                   )}
+                </div>
+                <div className="md:col-span-2">
+                  <label className="block text-xs text-gray-600 mb-1">Image Alt Text</label>
+                  <input
+                    type="text"
+                    value={section.imageAlt || ""}
+                    onChange={(e) => updateSection(index, 'imageAlt', e.target.value)}
+                    placeholder="Enter section image alt text"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm"
+                  />
                 </div>
               </div>
             </div>

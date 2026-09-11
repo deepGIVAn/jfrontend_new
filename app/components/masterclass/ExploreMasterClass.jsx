@@ -171,7 +171,7 @@ const ExploreMasterClass = () => {
 						</div>
 					</div>
 				</div>
-				<img src="/images/key_ellipse.png" alt="Masterclass Decor" title="Masterclass Decor" className="absolute right-0 top-[-10rem] z-[15]" />
+				<img src="/images/key_ellipse.png" alt="" className="absolute right-0 top-[-10rem] z-[15]" />
 			</div>
 			<div className="w-full bg-dark-100 text-white relative mt-[-4rem]">
 				<div className="max-w-6xl 2xl:max-w-[1440px] m-auto xl:mt-[60px] pb-[40px] relative z-[25]">
@@ -458,8 +458,8 @@ const ExploreMasterClass = () => {
 						</div>
 				</PopupOverlay>
 				
-				<img src="/images/choose_left.png" alt="Masterclass Decor" title="Masterclass Decor" className="absolute left-0 top-[-10rem] z-[20]" />
-				<img src="/images/choose_right.png" alt="Masterclass Decor" title="Masterclass Decor" className="absolute right-0 top-0" />
+				<img src="/images/choose_left.png" alt="" className="absolute left-0 top-[-10rem] z-[20]" />
+				<img src="/images/choose_right.png" alt="" className="absolute right-0 top-0" />
 			
 				<div className={`${isVisible ? "hidden" : "hidden md:block"} sticky bottom-0 w-full z-50`}>
 					<div className="m-auto w-fit py-6 max-w-[1260px] overflow-visible px-6 rounded-full relative">

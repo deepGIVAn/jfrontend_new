@@ -320,8 +320,7 @@ export default function Herosection() {
 
 			<img
 				src="/svg/home_hero_btm.svg"
-				alt="Dr. Jerome Joseph Brand Shaping"
-				title="Dr. Jerome Joseph Brand Shaping"
+				alt=""
 				width={1920}
 				height={120}
 				className="absolute bottom-[-1rem] left-0 w-full z-10"

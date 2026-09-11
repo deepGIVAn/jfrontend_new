@@ -59,7 +59,8 @@ const DynamicSections = ({ page }) => {
                     whileHover={{ scale: 1.05 }}
                     transition={{ duration: 1.2, ease: "easeOut" }}
                     src={section.imageUrl || "/images/placeholder.jpg"}
-                    alt={section.title}
+                    alt={section.imageAlt || section.title}
+                    title={section.imageAlt || section.title}
                     className="w-full aspect-[4/5] md:aspect-[4/3] object-cover"
                   />
                   {/* Subtle Overlay */}
