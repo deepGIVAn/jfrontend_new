@@ -249,3 +249,5 @@ sudo ln -s /etc/nginx/sites-available/salestraining.jeromejoseph.com /etc/nginx/
 sudo certbot --nginx -d salestraining.jeromejoseph.com -d www.salestraining.jeromejoseph.com
 
 -------------------------------------------------
+
+deploy test
