@@ -10,7 +10,7 @@ const Features = [
   {
     title: "Global Expertise",
     description: "30 years working with over 1,000 brands in 40 countries.",
-    icon: <img src="/svg/vaadin_globe.svg" alt="Global Keynote Speaker Singapore Expertise" title="Global Keynote Speaker Singapore Expertise" className="w-18" />,
+    icon: <img src="/svg/vaadin_globe.svg" alt="Global Keynote Speaker Expertise" title="Global Keynote Speaker Expertise" className="w-18" />,
   },
   {
     title: "Thought Leadership",
@@ -22,13 +22,13 @@ const Features = [
     title: "Dynamic Speaker",
     description:
       "Captivating audiences with compelling stories and actionable insights.",
-    icon: <img src="/svg/lsicon_microphone-filled.svg" alt="Inspirational Speakers Singapore" title="Inspirational Speakers Singapore" className="w-18" />,
+    icon: <img src="/svg/lsicon_microphone-filled.svg" alt="Inspirational Speakers" title="Inspirational Speakers" className="w-18" />,
   },
   {
     title: "AI Innovator",
     description:
       "Pioneering AI-driven solutions in branding, sales, and marketing.",
-    icon: <img src="/svg/ri_speak-ai-fill.svg" alt="AI Innovation Speaker Singapore" title="AI Innovation Speaker Singapore" className="w-18" />,
+    icon: <img src="/svg/ri_speak-ai-fill.svg" alt="AI Innovation Speaker" title="AI Innovation Speaker" className="w-18" />,
   },
   {
     title: "Real Transformation",
@@ -36,8 +36,8 @@ const Features = [
     icon: (
       <img
         src="/svg/fluent_people-team-32-filled.svg"
-        alt="Corporate Training for AI Singapore Transformation"
-        title="Corporate Training for AI Singapore Transformation"
+        alt="Corporate Training for AI Transformation"
+        title="Corporate Training for AI Transformation"
       className="w-18" />
     ),
   },
@@ -47,8 +47,8 @@ const Features = [
     icon: (
       <img
         src="/svg/material-symbols_award-star-rounded.svg"
-        alt="Famous Keynote Speaker Singapore Hall of Fame"
-        title="Famous Keynote Speaker Singapore Hall of Fame"
+        alt="Famous Keynote Speaker Hall of Fame"
+        title="Famous Keynote Speaker Hall of Fame"
       className="w-18" />
     ),
   },
@@ -71,8 +71,8 @@ const Features = [
     icon: (
       <img
         src="/svg/streamline_graduation-cap-solid.svg"
-        alt="Learn AI Online Singapore Academic Excellence"
-        title="Learn AI Online Singapore Academic Excellence"
+        alt="Learn AI Online Academic Excellence"
+        title="Learn AI Online Academic Excellence"
       className="w-18" />
     ),
   },

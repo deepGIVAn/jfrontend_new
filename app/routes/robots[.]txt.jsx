@@ -3,7 +3,6 @@ export function loader({ request }) {
 Disallow: /admin/
 Disallow: /build/
 Disallow: /demo/
-Disallow: /fonts/
 Disallow: /web/
 Disallow: /404
 Disallow: /404.html

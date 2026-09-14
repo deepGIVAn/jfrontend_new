@@ -31,7 +31,7 @@ const JeromeInAction = () => {
 				<div className="pt-[1rem] md:pt-[2rem] px-4 xl:px-0">
 					<div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
 						<BorderWrapper>
-							<img src="/images/jerome_action_one.jpg" alt="AI Keynote Speaker Singapore - Dr. Jerome Joseph in Action" title="AI Keynote Speaker Singapore - Dr. Jerome Joseph in Action" className="h-full w-full rounded-lg md:rounded-xl object-cover" loading="lazy" decoding="async" />
+							<img src="/images/jerome_action_one.jpg" alt="AI Keynote Speaker - Dr. Jerome Joseph in Action" title="AI Keynote Speaker - Dr. Jerome Joseph in Action" className="h-full w-full rounded-lg md:rounded-xl object-cover" loading="lazy" decoding="async" />
 							<div className="absolute top-[50%] left-[50%] transform translate-x-[-50%] translate-y-[-50%]">
 								<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-4 md:p-5" onClick={()=>openPopup('https://www.backend.jeromejoseph.com/uploads/reels/DR._JEROME_JOSEPH_SHOWREEL_20231_f8igp4.mp4')} >
 									<IconPlayerPlayFilled className="text-black hidden md:block" size={24} />
@@ -42,7 +42,7 @@ const JeromeInAction = () => {
 						<div className="grid grid-cols-2 gap-4 md:gap-8">
 							<div className="relative group">
 								<BorderWrapper>
-									<img src="/images/reels/tesla_car.jpg" alt="AI Trends Keynote Speaker Singapore" title="AI Trends Keynote Speaker Singapore" className="h-full w-full rounded-lg md:rounded-xl object-cover" loading="lazy" decoding="async" />
+									<img src="/images/reels/tesla_car.jpg" alt="AI Trends Keynote Speaker" title="AI Trends Keynote Speaker" className="h-full w-full rounded-lg md:rounded-xl object-cover" loading="lazy" decoding="async" />
 									<div className="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] z-50">
 										<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-2 md:p-3  transition-all duration-300 ease-in-out opacity-0 transform group-hover:opacity-100 translate-y-2 group-hover:translate-y-0" onClick={()=>openPopup('/media/tesla_car.mp4')} >
 											<IconPlayerPlayFilled className="text-black hidden md:block" size={20} />
@@ -75,7 +75,7 @@ const JeromeInAction = () => {
 							</div>
 							<div className="relative group">
 								<BorderWrapper>
-									<img src="/images/reels/chatgpt_wife.jpg" alt="Generative AI Keynote Speaker Singapore" title="Generative AI Keynote Speaker Singapore" className="h-full w-full rounded-lg md:rounded-xl object-cover" loading="lazy" decoding="async" />
+									<img src="/images/reels/chatgpt_wife.jpg" alt="Generative AI Keynote Speaker" title="Generative AI Keynote Speaker" className="h-full w-full rounded-lg md:rounded-xl object-cover" loading="lazy" decoding="async" />
 									<div className="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] z-50">
 										<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-2 md:p-3  transition-all duration-300 ease-in-out opacity-0 transform group-hover:opacity-100 translate-y-2 group-hover:translate-y-0" onClick={()=>openPopup('/media/chatgpt_wife.mp4')} >
 											<IconPlayerPlayFilled className="text-black hidden md:block" size={20} />
@@ -124,8 +124,8 @@ const JeromeInAction = () => {
 						<a  target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/jeromebrandguru" aria-label="Dr Jerome Joseph on LinkedIn">
 							<img
 								src="/svg/linkedin.svg"
-								alt="LinkedIn - Dr. Jerome Joseph Global Keynote Speaker Singapore"
-								title="LinkedIn - Dr. Jerome Joseph Global Keynote Speaker Singapore"
+								alt="LinkedIn - Dr. Jerome Joseph Global Keynote Speaker"
+								title="LinkedIn - Dr. Jerome Joseph Global Keynote Speaker"
 								className="hover:opacity-100 hover:scale-[1.1] transition-all duration-300 ease-in-out relative hover:top-[-1px]"
 								style={{ minWidth: "34px", maxWidth: "34px", maxHeight: "34px", alignSelf: "center" }}
 							/>
