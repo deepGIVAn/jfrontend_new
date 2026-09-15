@@ -337,7 +337,7 @@ export default function BlogDetailPage({blog, blogs}) {
 													</h2>
 													<div className="text-gray-600 blog-content"
 														dangerouslySetInnerHTML={{
-															__html: ensureImageAlts(section.description || "", imageAltFallback),
+															__html: processHtml(section.description || "", imageAltFallback),
 														}}
 													/>
 												</div>
@@ -379,7 +379,7 @@ export default function BlogDetailPage({blog, blogs}) {
 											</button>
 											<button
 												onClick={shareOnTwitter}
-												aria-label="Share on Twitter"
+												aria-label="Share on X (Twitter)"
 												className="w-10 h-10 rounded-full bg-black border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-black hover:border-white transition-all cursor-pointer shadow-sm"
 											>
 												<IconBrandX size={16} />
@@ -499,32 +499,24 @@ export default function BlogDetailPage({blog, blogs}) {
 									<div className="mt-5 pt-5 border-t border-gray-200/70 flex flex-col gap-3.5 text-gray-700 text-[14px] md:text-[15px] leading-[1.7] font-normal">
 										<p>
 											Dr. Jerome Joseph is a Singapore-based global 
-											{" "}<a href={Routespath.keynotes} 
-												target="_blank"
-												rel="noreferrer"
+											{" "}<Link to={Routespath.keynotes} 
 												className="text-[#1E5AAD] underline font-medium hover:text-blue-800 transition-colors"
-											>keynote speaker</a>,{" "}
-											<a href={Routespath.corporateTraining} 
-												target="_blank"
-												rel="noreferrer"
+											>keynote speaker</Link>,{" "}
+											<Link to={Routespath.corporateTraining} 
 												className="text-[#1E5AAD] underline font-medium hover:text-blue-800 transition-colors"
-											>corporate trainer</a>,{" "}
-											<a href={Routespath.strategicadvisory} 
-												target="_blank"
-												rel="noreferrer"
+											>corporate trainer</Link>,{" "}
+											<Link to={Routespath.strategicadvisory} 
 												className="text-[#1E5AAD] underline font-medium hover:text-blue-800 transition-colors"
-											>brand strategist</a>, AI and business transformation expert, and best-selling author.
+											>brand strategist</Link>, AI and business transformation expert, and best-selling author.
 										</p>
 										<p>
 											With more than 30 years of experience, he has worked with over 1,000 brands across 41 countries, helping leaders, organisations and professionals strengthen their brands, embrace AI and improve business performance.
 										</p>
 										<p>
 											Ranked No. 2 in the world as a Global Brand Thought Leader in 2020 and 2022, Dr. Jerome is a former CEO and Board Member of a publicly listed brand agency, the author of 
-											{" "}<a href={Routespath.books}
-												target="_blank"
-												rel="noreferrer"
+											{" "}<Link to={Routespath.books}
 												className="text-[#1E5AAD] underline font-medium hover:text-blue-800 transition-colors"
-											>14 books</a>
+											>14 books</Link>
 											, a Certified Speaking Professional (CSP), Global Speaking Fellow (GSF), and the youngest inductee into the Asia Speaker Hall of Fame.
 										</p>
 										<p>
@@ -532,14 +524,12 @@ export default function BlogDetailPage({blog, blogs}) {
 										</p>
 										<p className="text-gray-800 pt-1">
 											Explore Dr. Jerome Joseph&apos;s keynotes, training and advisory programmes at{" "}
-											<a
-												href="https://jeromejoseph.com"
-												target="_blank"
-												rel="noreferrer"
+											<Link
+												to={Routespath.home}
 												className="text-[#1E5AAD] underline font-medium hover:text-blue-800 transition-colors"
 											>
 												website
-											</a>.
+											</Link>.
 										</p>
 									</div>
 								</div>
