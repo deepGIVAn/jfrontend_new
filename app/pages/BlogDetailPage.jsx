@@ -545,16 +545,20 @@ export default function BlogDetailPage({blog, blogs}) {
 
 							{/* Right-Side Speaker Profile Card */}
 							<aside className="w-full lg:w-[310px] xl:w-[330px] flex-shrink-0 lg:sticky lg:top-28 xl:top-32 self-start pb-8 lg:pb-0">
-								<div className="bg-white rounded-2xl md:rounded-[24px] border border-gray-200/80 p-5 md:p-6 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col gap-4">
+								<div className="bg-white rounded-2xl md:rounded-[24px] border border-gray-200/80 p-5 md:p-6 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col gap-4 relative overflow-hidden">
+									{/* Top-Right Concentric Decorative Circles */}
+									<div className="absolute top-0 right-0 w-24 h-24 rounded-full border border-dark-100/20 pointer-events-none translate-x-1/3 -translate-y-1/3" />
+									<div className="absolute top-0 right-0 w-32 h-32 rounded-full border border-dark-100/20 pointer-events-none translate-x-1/3 -translate-y-1/3" />
+
 									{/* Label */}
-									<div className="flex items-center gap-2">
+									<div className="flex items-center gap-2 relative z-10">
 										<span className="text-[11px] font-bold text-[#1E5AAD] uppercase">
 											WHO AM I
 										</span>
 									</div>
 
 									{/* Headline */}
-									<h3 className="text-gray-900 text-[16px] md:text-[17px] font-bold leading-snug">
+									<h3 className="text-gray-900 text-[16px] md:text-[22px] font-bold leading-snug relative z-10">
 										Global brand thought leader and award-winning keynote speaker,{" "}
 										<span className="text-gray-500 font-normal">
 											helping brands thrive in the age of AI.
@@ -562,14 +566,14 @@ export default function BlogDetailPage({blog, blogs}) {
 									</h3>
 
 									{/* Subtitle / Credential */}
-									<p className="text-[13px] text-gray-600 leading-relaxed">
+									<p className="text-[13px] text-gray-600 leading-relaxed relative z-10">
 										Ranked No. 2 globally, with 30+ years of experience across 41 countries.
 									</p>
 
 									{/* Video Thumbnail */}
 									<div
 										onClick={() => setIsVideoPopupOpen(true)}
-										className="w-full rounded-xl overflow-hidden relative group cursor-pointer border border-gray-100 shadow-sm bg-black"
+										className="w-full rounded-xl overflow-hidden relative group cursor-pointer border border-gray-100 shadow-sm bg-black z-10"
 									>
 										<img
 											src="/images/contact-card.jpeg"
@@ -595,12 +599,14 @@ export default function BlogDetailPage({blog, blogs}) {
 									</div>
 
 									{/* Contact Button */}
-									<Button
-										text="Contact Me"
-										size="large"
-										onClick={() => setIsContactPopupOpen(true)}
-										customclassName="w-full text-center !bg-dark-100 !text-white !border-dark-100 hover:!bg-dark-100 hover:!text-white hover:!border-dark-100 shadow-md"
-									/>
+									<div className="relative z-10">
+										<Button
+											text="Contact Me"
+											size="large"
+											onClick={() => setIsContactPopupOpen(true)}
+											customclassName="w-full text-center !bg-dark-100 !text-white !border-dark-100 hover:!bg-dark-100 hover:!text-white hover:!border-dark-100 shadow-md"
+										/>
+									</div>
 								</div>
 							</aside>
 						</div>
