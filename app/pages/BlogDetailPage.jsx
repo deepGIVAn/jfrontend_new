@@ -408,7 +408,7 @@ export default function BlogDetailPage({blog, blogs}) {
 								</div>
 
 								{/* Author Profile Card */}
-								<div className="bg-[#F8FAFC] border border-gray-200/90 rounded-2xl md:rounded-[28px] p-6 md:p-8 mt-2 mb-6 shadow-sm">
+								<div className="bg-[#F8FAFC] border border-gray-200/90 rounded-2xl md:rounded-[28px] p-6 md:p-8 mt-2 shadow-sm">
 									<div className="flex flex-col sm:flex-row items-start gap-5 md:gap-6">
 										{/* Author Avatar */}
 										<div className="w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden border border-gray-200 shadow-sm flex-shrink-0 bg-white">
