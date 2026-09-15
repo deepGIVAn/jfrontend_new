@@ -12,6 +12,7 @@ import { BlogCard } from "../components/blogs/AllBlogs";
 import { format, parseISO } from "date-fns";
 import PopupOverlay from "../components/common/PopupOverlay";
 import Button from "../components/Button";
+import DownloadAiBookModal from "../components/common/DownloadAiBookModal";
 
 const ContactPopup = lazy(() => import("../components/ContactPopup"));
 
@@ -92,6 +93,7 @@ export default function BlogDetailPage({blog, blogs}) {
 	const [copied, setCopied] = useState(false);
 	const [isContactPopupOpen, setIsContactPopupOpen] = useState(false);
 	const [isVideoPopupOpen, setIsVideoPopupOpen] = useState(false);
+	const [isDownloadModalOpen, setIsDownloadModalOpen] = useState(false);
 
 	const imageAltFallback = stripTags(blog?.title) || "Blog image";
 	const processedContent = processHtml(blog?.content, imageAltFallback);
@@ -608,6 +610,55 @@ export default function BlogDetailPage({blog, blogs}) {
 										/>
 									</div>
 								</div>
+
+								{/* Free AI Guide Book Card */}
+								<div className="mt-6 rounded-2xl md:rounded-[24px] border border-white/10 bg-gradient-to-br from-[#0A0B11] to-[#141624] p-5 md:p-6 shadow-xl flex flex-col gap-4 relative overflow-hidden text-white group hover:border-[#86B6FF]/30 transition-all duration-300">
+									{/* Top-Right Decorative Glow */}
+									<div className="absolute top-0 right-0 w-36 h-36 bg-[#71A3EE]/10 rounded-full blur-2xl pointer-events-none -translate-y-1/2 translate-x-1/2" />
+									{/* Top-Right Concentric Decorative Circles */}
+									<div className="absolute top-0 right-0 w-20 h-20 rounded-full border border-[#71A3EE] pointer-events-none translate-x-1/3 -translate-y-1/3" />
+									<div className="absolute top-0 right-0 w-28 h-28 rounded-full border border-[#71A3EE] pointer-events-none translate-x-1/3 -translate-y-1/3" />
+
+									{/* Eyebrow Badge */}
+									<div className="flex items-center gap-2 relative z-10">
+										<span className="text-[11px] font-bold text-[#71A3EE] uppercase">
+											FREE AI GUIDE
+										</span>
+									</div>
+
+									{/* Title & Subtitle */}
+									<div className="relative z-10 space-y-1.5">
+										<h3 className="text-white text-[16px] md:text-[20px] font-bold leading-snug">
+											101 Ways to Use AI to Grow Your Business
+										</h3>
+										<p className="text-[12.5px] text-white/70 leading-relaxed">
+											A practical guide for business owners, teams and organisations to save time, work smarter and scale faster.
+										</p>
+									</div>
+
+									{/* Book Cover Image */}
+									<div 
+										onClick={() => setIsDownloadModalOpen(true)}
+										className="w-full flex justify-center items-center py-2 relative z-10 cursor-pointer"
+									>
+										<img
+											src="/images/101_ai_use.webp"
+											alt="101 Ways to Use AI to Grow Your Business - Free Guide"
+											title="101 Ways to Use AI to Grow Your Business"
+											className="max-h-[220px] w-auto object-contain rounded-lg drop-shadow-[0_15px_25px_rgba(0,0,0,0.6)] group-hover:scale-105 transition-transform duration-500"
+										/>
+									</div>
+
+									{/* Download Button */}
+									<div className="relative z-10 mt-1">
+										<Button
+											text="Download Free"
+											size="large"
+											onClick={() => setIsDownloadModalOpen(true)}
+											customclassName="w-full text-center shadow-lg"
+										/>
+									</div>
+								</div>
 							</aside>
 						</div>
 					</div>
@@ -699,6 +750,11 @@ export default function BlogDetailPage({blog, blogs}) {
 					<ContactPopup isOpen={isContactPopupOpen} onClose={() => setIsContactPopupOpen(false)} />
 				</Suspense>
 			)}
+
+			<DownloadAiBookModal
+				isOpen={isDownloadModalOpen}
+				onClose={() => setIsDownloadModalOpen(false)}
+			/>
 		</WebLayout>
 	);
 }
