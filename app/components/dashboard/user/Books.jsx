@@ -145,11 +145,13 @@ export default function Books({openPopup, user, purchasedBooks}) {
 												{/* <Link to={`/order/${item._id}`} prefetch="intent">
 													<Button text="Buy now" size="small" nohover={true} />
 												</Link> */}
-												{item?.title.includes('Ultimate Personal Brand Checklist') ? <>
+												{(item?._id === "101-ways-to-use-ai" || item?.title?.includes("101 Ways to Use AI")) ? (
 													<Button text="Download for free" size="small" onClick={() => openPopup(item)} />
-												</> : <>
+												) : item?.title.includes('Ultimate Personal Brand Checklist') ? (
+													<Button text="Download for free" size="small" onClick={() => openPopup(item)} />
+												) : (
 													<Button text="Buy now" size="small" onClick={() => openPopup(item)} />
-												</>}
+												)}
 												{/* <Button text="Buy now" size="small" nohover={true} onClick={() => openPopup(item)} /> */}
 											</>}
 											{item?.soldOut ? <>

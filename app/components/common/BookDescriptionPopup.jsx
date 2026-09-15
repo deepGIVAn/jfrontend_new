@@ -2,7 +2,7 @@ import { Link } from "@remix-run/react";
 import Button from "../Button";
 import { Routespath } from "../../lib/routes";
 
-export default function BookDescriptionPopup({book}) {
+export default function BookDescriptionPopup({book, onDownloadFree}) {
   return (
 		<div className="w-full max-w-4xl m-auto h-full text-white">
 			<div className="bg-[#0A0B11] rounded-lg xl:rounded-2xl py-5 xl:py-8 px-4 xl:px-8">
@@ -29,13 +29,20 @@ export default function BookDescriptionPopup({book}) {
 						</div>
 					))}
 				</div>
-				<div className="relative flex items-center gap-3 flex-row">
+				<div className="relative flex items-center gap-3 flex-row flex-wrap">
 					{(book?.price != null && book?.price != 0) && (
 						<Link to={`/order/${book._id}`} prefetch="intent">
 							<Button text="Buy e-book (PDF)" size="small" />
 						</Link>
 					)}
-					{(book.title == "Ultimate Personal Brand Checklist") && (
+					{(book?._id === "101-ways-to-use-ai" || book?.title?.includes("101 Ways to Use AI")) && (
+						<Button 
+							text="Download for free" 
+							size="small" 
+							onClick={() => onDownloadFree && onDownloadFree(book)} 
+						/>
+					)}
+					{(book?.title == "Ultimate Personal Brand Checklist") && (
 						<Link to={`${Routespath.personalbrandcoaching}?download_checklist=true`} prefetch="intent">
 							<Button text="Download for free" size="small" />
 						</Link>
@@ -45,7 +52,6 @@ export default function BookDescriptionPopup({book}) {
 							<Button size="small">
 								<img src="/images/amazon_icon.png" alt="Amazon" className="h-4 mr-1 inline-block rounded-full" /> Buy on Amazon (Paperback)
 							</Button>
-							{/* <Button text="Buy on Amazon (Paperback)" size="small" /> */}
 						</a>
 					)}
 				</div>

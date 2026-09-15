@@ -14,6 +14,7 @@ import { CourseListData } from '../../data/courses';
 import { Link } from '@remix-run/react';
 import PopupOverlay from '../common/PopupOverlay';
 import BookDescriptionPopup from '../common/BookDescriptionPopup';
+import DownloadAiBookModal from '../common/DownloadAiBookModal';
 import { Routespath } from '../../lib/routes';
 
 const data = BooksData;
@@ -31,6 +32,7 @@ const ThoughtLeadership = () => {
 	
 	const [popupData, setPopupData] = useState(false);
 	const [isPopupOpen, setIsPopupOpen] = useState(false);
+	const [isDownloadModalOpen, setIsDownloadModalOpen] = useState(false);
 
 	const openPopup = (book) => {
 		if (!book) return;
@@ -41,6 +43,15 @@ const ThoughtLeadership = () => {
 	const closePopup = () => {
 		setPopupData(false)
 		setIsPopupOpen(false);
+	}
+
+	const openDownloadModal = () => {
+		setIsPopupOpen(false);
+		setIsDownloadModalOpen(true);
+	}
+
+	const closeDownloadModal = () => {
+		setIsDownloadModalOpen(false);
 	}
 	
 	useEffect(() => {
@@ -140,7 +151,7 @@ const ThoughtLeadership = () => {
 							{listdata.map((item, index) => {
 								return (
 									<div key={`inpiration11_${index}`}>
-										<CardItem item={item} index={index} activeButton={activeButton} openPopup={openPopup} />
+										<CardItem item={item} index={index} activeButton={activeButton} openPopup={openPopup} openDownloadModal={openDownloadModal} />
 									</div>
 								);
 							})}
@@ -148,8 +159,9 @@ const ThoughtLeadership = () => {
 					</div>
 				</div>
 			<PopupOverlay isOpen={isPopupOpen} onClose={() => closePopup()}>
-				<BookDescriptionPopup book={popupData} />
+				<BookDescriptionPopup book={popupData} onDownloadFree={openDownloadModal} />
 			</PopupOverlay>
+			<DownloadAiBookModal isOpen={isDownloadModalOpen} onClose={closeDownloadModal} />
 			</div>
 		);
 	}
@@ -255,7 +267,7 @@ const ThoughtLeadership = () => {
 							>
 								{listdata.map((item, index) => (
 									<SwiperSlide key={`course_${index}`}>
-										<CardItem item={item} index={index} activeButton={activeButton} openPopup={openPopup} />
+										<CardItem item={item} index={index} activeButton={activeButton} openPopup={openPopup} openDownloadModal={openDownloadModal} />
 									</SwiperSlide>
 								))}
 							</Swiper>
@@ -264,15 +276,16 @@ const ThoughtLeadership = () => {
 				</div>
 			</div>
 			<PopupOverlay isOpen={isPopupOpen} onClose={() => closePopup()}>
-				<BookDescriptionPopup book={popupData} />
+				<BookDescriptionPopup book={popupData} onDownloadFree={openDownloadModal} />
 			</PopupOverlay>
+			<DownloadAiBookModal isOpen={isDownloadModalOpen} onClose={closeDownloadModal} />
 		</>
 	);
 }
 
 export default ThoughtLeadership;
 
-const CardItem = ({item, index, activeButton, openPopup}) => {
+const CardItem = ({item, index, activeButton, openPopup, openDownloadModal}) => {
 	return (
 		<>
 			<div
@@ -317,11 +330,13 @@ const CardItem = ({item, index, activeButton, openPopup}) => {
 								<Button text="Buy now" size="small" customclassName="opacity-50 cursor-not-allowed disabled no-pointer-events" />
 							</>:<>
 								{activeButton == 'book' ? <>
-									{item?.title.includes('Ultimate Personal Brand Checklist') ? <>
+									{(item?._id === "101-ways-to-use-ai" || item?.title?.includes("101 Ways to Use AI")) ? (
+										<Button text="Download for free" size="small" onClick={() => (openDownloadModal ? openDownloadModal(item) : openPopup(item))} />
+									) : item?.title.includes('Ultimate Personal Brand Checklist') ? (
 										<Button text="Download for free" size="small" onClick={() => openPopup(item)} />
-									</> : <>
+									) : (
 										<Button text="Buy now" size="small" onClick={() => openPopup(item)} />
-									</> }
+									)}
 								</>: 
 								<>
 									<Link to={`/order/${item._id}`} prefetch="intent">

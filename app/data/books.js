@@ -68,6 +68,49 @@ export const BooksData = [
 		]
 	},
 	{
+		_id: "101-ways-to-use-ai",
+		title: "101 Ways to Use AI to Grow Your Business",
+		subtitle: "A Practical Guide for Business Owners, Teams and Organisations Who Want to Save Time, Work Smarter and Scale Faster",
+		price: 0.00,
+		soldOut: false,
+		amazonLink: null,
+		imgSrc: "/images/101_ai_use.webp",
+		isFreeGuide: true,
+		downloadType: "ai_use_cases",
+		pdfUrl: "/assets/101-ways-ai-book-by-dr-jerome-joseph.pdf",
+		description: [
+			{
+				type: "para",
+				data: "A Practical Guide for Business Owners, Teams and Organisations Who Want to Save Time, Work Smarter and Scale Faster."
+			},
+			{
+				type: "para",
+				data: "Discover practical AI use cases across strategy, sales, marketing, productivity, leadership, customer experience and innovation."
+			},
+			{
+				type: "para",
+				data: "Inside 101 Ways to Use AI to Grow Your Business, you will discover practical AI use cases to help you:"
+			},
+			{
+				type: "list",
+				data: [
+					"Improve business planning and decision-making",
+					"Create better sales messages, proposals and follow-ups",
+					"Build stronger marketing content and campaigns",
+					"Analyse customer needs, feedback and opportunities",
+					"Save time on everyday tasks and repetitive work",
+					"Improve leadership communication and team productivity",
+					"Strengthen customer experience and service quality",
+					"Identify new ways to innovate and grow"
+				]
+			},
+			{
+				type: "para",
+				data: "Whether you are leading an enterprise, growing an SME, or looking to supercharge your daily workflow, this practical guide gives you actionable AI strategies you can implement immediately."
+			}
+		]
+	},
+	{
 		_id: "685f89aee7a09d831c3e02f1",
 		title: "The Brand Playbook: 88 Game-Changing Strategies and Ideas To Win in the Marketplace",
 		price: 25.00,
