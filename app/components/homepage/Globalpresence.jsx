@@ -168,7 +168,7 @@ const Globalpresence = () => {
           />
           <div className="text-lg text-white/80 font-medium text-center mb-10">
             Dr. Jerome Joseph has spoken in <br />
-            <RedDot /> 40 countries live in-person <BlueDot /> 60 countries
+            <RedDot /> 41 countries live in-person <BlueDot /> 60 countries
             virtually
           </div>
         </div>
@@ -176,8 +176,8 @@ const Globalpresence = () => {
           <div className="relative w-full" ref={mapRef}>
             <img
               src="/svg/Vector.avif"
-              alt="Dr. Jerome Joseph Global Speaking Presence - 40 Countries Live, 60 Virtually"
-              title="Dr. Jerome Joseph Global Speaking Presence - 40 Countries Live, 60 Virtually"
+              alt="Dr. Jerome Joseph Global Speaking Presence - 41 Countries Live, 60 Virtually"
+              title="Dr. Jerome Joseph Global Speaking Presence - 41 Countries Live, 60 Virtually"
               className="w-full"
             />
 

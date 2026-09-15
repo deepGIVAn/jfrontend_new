@@ -9,7 +9,7 @@ import { Routespath } from "../../lib/routes";
 const Features = [
   {
     title: "Global Expertise",
-    description: "30 years working with over 1,000 brands in 40 countries.",
+    description: "30 years working with over 1,000 brands in 41 countries.",
     icon: <img src="/svg/vaadin_globe.svg" alt="Global Keynote Speaker Expertise" title="Global Keynote Speaker Expertise" className="w-18" />,
   },
   {

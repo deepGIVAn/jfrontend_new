@@ -7,7 +7,7 @@ export function generatePersonSchema() {
 		"alternateName": ["Jerome Joseph", "Dr Jerome Joseph", "The Brand Guru"],
 		"url": "https://jeromejoseph.com",
 		"image": "https://jeromejoseph.com/images/og-image.png",
-		"description": "Dr. Jerome Joseph is a globally recognised keynote speaker, brand strategist, AI thought leader, corporate trainer and bestselling author based in Singapore. He is ranked No. 2 Global Brand Thought Leader by Global Gurus (2020 and 2022), inducted into the Speaker Hall of Fame by Asia Professional Speakers Singapore, and has delivered keynotes and masterclasses in over 40 countries to more than 1.2 million people.",
+		"description": "Dr. Jerome Joseph is a globally recognised keynote speaker, brand strategist, AI thought leader, corporate trainer and bestselling author based in Singapore. He is ranked No. 2 Global Brand Thought Leader by Global Gurus (2020 and 2022), inducted into the Speaker Hall of Fame by Asia Professional Speakers Singapore, and has delivered keynotes and masterclasses in over 41 countries to more than 1.2 million people.",
 		"jobTitle": "Global Keynote Speaker, Brand Strategist & AI Thought Leader",
 		"honorificPrefix": "Dr.",
 		"nationality": {

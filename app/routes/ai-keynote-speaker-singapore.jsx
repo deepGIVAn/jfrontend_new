@@ -36,7 +36,7 @@ const faqSchema = {
       "name": "Has Dr. Jerome Joseph spoken at major conferences and events in Singapore?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Dr. Jerome Joseph has delivered keynotes and training across Singapore and in over 40 countries to more than 1.2 million people. His Singapore engagements span financial services firms including Prudential Singapore and AIA, technology companies including TikTok, telecommunications leaders including Singtel, pharmaceutical organisations, government-linked bodies and major industry association conferences. He has delivered AI keynotes to audiences of over 3,000 professionals at regional events."
+        "text": "Yes. Dr. Jerome Joseph has delivered keynotes and training across Singapore and in over 41 countries to more than 1.2 million people. His Singapore engagements span financial services firms including Prudential Singapore and AIA, technology companies including TikTok, telecommunications leaders including Singtel, pharmaceutical organisations, government-linked bodies and major industry association conferences. He has delivered AI keynotes to audiences of over 3,000 professionals at regional events."
       }
     },
     {

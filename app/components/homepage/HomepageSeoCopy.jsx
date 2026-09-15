@@ -5,7 +5,7 @@ export default function HomepageSeoCopy() {
 				<div className="max-w-4xl m-auto flex flex-col gap-10 md:gap-14">
 					<p className="text-sm md:text-lg text-white/80 font-medium leading-7 md:leading-8">
 						Dr Jerome Joseph is a global keynote speaker and corporate trainer based in Singapore. Over thirty years he
-						has worked with more than 1,000 brands across 40 countries, delivering keynotes and masterclasses to over
+						has worked with more than 1,000 brands across 41 countries, delivering keynotes and masterclasses to over
 						1.2 million people. He is the youngest-ever inductee into the Asia Speaker Hall of Fame, was ranked the No. 2
 						Global Brand Thought Leader in 2020 and 2022, and is the author of 14 best-selling books.
 					</p>

@@ -40,7 +40,7 @@ const AboutHeroSection = () => {
 							About Dr. Jerome Joseph - Global AI Keynote Speaker, AI Innovator and Global Brand Thought Leader
 						</h1>
 						<div className="text-sm md:text-xl text-white/60 font-normal max-w-[60rem]">
-							Global Brand Expert | Hall of Fame Speaker | Author of 12 Bestsellers
+							Global Brand Expert | Hall of Fame Speaker | Author of 14 Bestsellers
 						</div>
 						<div>
 							<Link to={`${Routespath.contact}`} prefetch="intent">

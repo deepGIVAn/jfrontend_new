@@ -5,7 +5,7 @@ const Workdata = [
 	{
 		icon: <img src="/svg/vaadin_globe.svg" className="h-10" alt="Global Expertise Icon" title="Global Expertise Icon" />,
 		title: "Global Expertise",
-		description: "Worked with over 1,000 brands across 40 countries.",
+		description: "Worked with over 1,000 brands across 41 countries.",
 	},
 	{
 		icon: <img src="/svg/fluent-person-filled.svg" className="h-10" alt="Proven Impact Icon" title="Proven Impact Icon" />,

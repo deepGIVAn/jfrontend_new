@@ -10,7 +10,7 @@ import AnimatedText from "../common/AnimatedText"
 const AboutJoremSection = () => {
   // const about_je = getCldImage('images/aboutjerome_ktckyv',2500);
   const para1 = [
-    "Dr. Jerome Joseph ranks among the world's top thought leaders in branding, recognized as the No. 2 Global Brand Guru in 2020 and 2022. As a Hall of Fame speaker and best-selling author of 14 books, he brings over 30 years of expertise, having worked with over 1,000 brands, including Fortune 500 companies, across 40 countries. Dr. Jerome's journey from CEO of a publicly listed brand agency to global speaker has allowed him to impact over 1.2 million people with his unique insights focusing on Brand and looking at how that impacts Strategy, AI, Internal Branding, Sales/Marketing, Customer experience, and Leadership."
+    "Dr. Jerome Joseph ranks among the world's top thought leaders in branding, recognized as the No. 2 Global Brand Guru in 2020 and 2022. As a Hall of Fame speaker and best-selling author of 14 books, he brings over 30 years of expertise, having worked with over 1,000 brands, including Fortune 500 companies, across 41 countries. Dr. Jerome's journey from CEO of a publicly listed brand agency to global speaker has allowed him to impact over 1.2 million people with his unique insights focusing on Brand and looking at how that impacts Strategy, AI, Internal Branding, Sales/Marketing, Customer experience, and Leadership."
   ];
 
   return (

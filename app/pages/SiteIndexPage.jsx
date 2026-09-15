@@ -12,7 +12,7 @@ export default function SiteIndexPage({ groups }) {
 						</h1>
 						<p className="site-index__intro text-white/70 max-w-3xl mb-12 md:mb-16">
 							Every page on jeromejoseph.com, organised by topic. Dr Jerome Joseph
-							delivers keynotes, corporate training and strategic advisory across 40
+							delivers keynotes, corporate training and strategic advisory across 41
 							countries.
 						</p>
 						{groups.map((group) => (

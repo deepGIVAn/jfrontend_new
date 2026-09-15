@@ -55,7 +55,7 @@ export const BooksData = [
 			},
 			{
 				type: "para",
-				data: "Dr. Jerome Joseph, ranked No. 2 in the world for branding (2020 & 2022), has helped thousands build personal brands in 40 countries. Now, he shares his proven system to help you stand out, build authority, and lead with impact."
+				data: "Dr. Jerome Joseph, ranked No. 2 in the world for branding (2020 & 2022), has helped thousands build personal brands in 41 countries. Now, he shares his proven system to help you stand out, build authority, and lead with impact."
 			},
 			{
 				type: "para",

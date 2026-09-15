@@ -198,7 +198,7 @@ export default function Herosection() {
 								</div>
 
 								<div className="hero-line hero-line-delay-1 text-sm md:text-xl 2xl:text-2xl text-white/80 font-medium">
-									Elevating brands through keynotes, AI training, coaching and advisory. Based in Singapore, delivered in 40 countries.
+									Elevating brands through keynotes, AI training, coaching and advisory. Based in Singapore, delivered in 41 countries.
 									{/* Elevating Brands through Keynotes, Workshops,
 									<br /> Coaching, and Advisory. */}
 								</div>
