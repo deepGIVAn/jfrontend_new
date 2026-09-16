@@ -536,7 +536,10 @@ export default function BlogDetailPage({blog, blogs}) {
 							</div>
 
 							{/* Right-Side Speaker Profile Card */}
-							<aside className="w-full lg:w-[310px] xl:w-[330px] flex-shrink-0 lg:sticky lg:top-28 xl:top-32 self-start pb-8 lg:pb-0">
+							<aside 
+								className="w-full lg:w-[310px] xl:w-[330px] flex-shrink-0 lg:sticky lg:top-24 xl:top-28 self-start max-h-[calc(100vh-6.5rem)] xl:max-h-[calc(100vh-7.5rem)] overflow-y-auto overscroll-contain [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden pb-8 lg:pb-6"
+								data-lenis-prevent
+							>
 								<div className="bg-white rounded-2xl md:rounded-[24px] border border-gray-200/80 p-5 md:p-6 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col gap-4 relative overflow-hidden">
 									{/* Top-Right Concentric Decorative Circles */}
 									<div className="absolute top-0 right-0 w-24 h-24 rounded-full border border-dark-100/20 pointer-events-none translate-x-1/3 -translate-y-1/3" />
