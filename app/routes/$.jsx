@@ -3,7 +3,67 @@ import NotFoundPage from "../pages/NotFoundPage";
 import { API_URL } from "../env";
 import TemplatePageOne from "../pages/TemplatePageOne";
 import StructuredDataScripts from "../components/common/StructuredDataScripts";
+import WebLayout from "../layouts/WebLayout";
 import { loadRedirects } from "../utils/redirects";
+import fs from "fs/promises";
+import path from "path";
+
+async function getLocalHtmlPage(slug) {
+	const cleanSlug = slug.replace(/\/$/, "");
+	const possiblePaths = [
+		path.join(process.cwd(), "public", cleanSlug, "index.html"),
+		path.join(process.cwd(), "public", `${cleanSlug}.html`),
+		path.join(process.cwd(), "public", cleanSlug),
+	];
+
+	for (const filePath of possiblePaths) {
+		try {
+			const stat = await fs.stat(filePath);
+			if (stat.isFile()) {
+				let rawHtml = await fs.readFile(filePath, "utf-8");
+
+				// Extract title
+				const titleMatch = rawHtml.match(/<title[^>]*>([^<]+)<\/title>/i);
+				const title = titleMatch ? titleMatch[1] : undefined;
+
+				// Extract meta description
+				const descMatch = rawHtml.match(/<meta[^>]*name=["']description["'][^>]*content=["']([^"']*)["']/i);
+				const description = descMatch ? descMatch[1] : undefined;
+
+				// Rewrite relative asset paths
+				rawHtml = rawHtml.replace(/(src|href)=["'](?!\/|https?:\/\/|#|mailto:|tel:)([^"']+)["']/gi, (match, attr, relPath) => {
+					return `${attr}="/${cleanSlug}/${relPath}"`;
+				});
+
+				// Extract styles and link tags
+				const styles = (rawHtml.match(/<style[^>]*>[\s\S]*?<\/style>/gi) || []).join("\n");
+				const links = (rawHtml.match(/<link[^>]*rel=["']stylesheet["'][^>]*>/gi) || [])
+					.filter(link => !link.includes('gba-layout.css') && !link.includes('jerome-layout.css'))
+					.join("\n");
+
+				// Extract body
+				const bodyMatch = rawHtml.match(/<body[^>]*>([\s\S]*)<\/body>/i);
+				let bodyContent = bodyMatch ? bodyMatch[1] : rawHtml;
+
+				// Clean up any placeholder tags
+				bodyContent = bodyContent
+					.replace(/<div\s+id=["'](gba|jerome)-header["'][^>]*>\s*<\/div>/gi, "")
+					.replace(/<div\s+id=["'](gba|jerome)-footer["'][^>]*>\s*<\/div>/gi, "")
+					.replace(/<script[^>]*src=["'][^"']*(gba|jerome)-layout\.js["'][^>]*>\s*<\/script>/gi, "")
+					.replace(/<script[^>]*src=["'][^"']*tailwindcss\/browser[^"']*["'][^>]*>\s*<\/script>/gi, "");
+
+				return {
+					title,
+					description,
+					content: `${links}\n${styles}\n${bodyContent}`,
+				};
+			}
+		} catch {
+			// Continue searching
+		}
+	}
+	return null;
+}
 
 export async function loader({ request }) {
 	const url = new URL(request.url);
@@ -35,7 +95,7 @@ export async function loader({ request }) {
 	// Extract potential slug from pathname (e.g., /some-blog-post -> some-blog-post)
 	const slug = pathname.replace(/^\/+/, '');
 	
-	// Check if this could be a blog page
+	// 1. Check if this could be a CMS dynamic page
 	if (slug) {
 		try {
 			const apiResponse = await fetch(`${API_URL}/blogs/page/${slug}`);
@@ -52,18 +112,8 @@ export async function loader({ request }) {
 				});
 				const data2 = await response2.json();
 				const testimonials = data2?.data || [];
-				
-				// const response = await fetch(`${API_URL}/courses/get-faqs/contact`, {
-				// 	method: "GET",
-				// 	headers: {
-				// 		"Content-Type": "application/json",
-				// 	},
-				// });
-				// const data1 = await response.json();
-				// const faqs = data1?.data || [];
 				const faqs = [];
 				
-				// If blog exists, return the blog data with proper meta
 				return Response.json(
 					{ 
 						url: request.url,
@@ -80,7 +130,23 @@ export async function loader({ request }) {
 		}
 	}
 
-	// If not a blog or blog doesn't exist, return 404
+	// 2. Check if a local static HTML page exists in public folder
+	if (slug) {
+		const localHtml = await getLocalHtmlPage(slug);
+		if (localHtml) {
+			return Response.json(
+				{
+					url: request.url,
+					type: 'local-html',
+					htmlData: localHtml,
+					slug,
+				},
+				{ status: 200 }
+			);
+		}
+	}
+
+	// If not a blog or local page doesn't exist, return 404
 	return Response.json(
 		{ url: request.url, type: 'not-found' },
 		{ status: 404, statusText: "Not Found" }
@@ -104,6 +170,17 @@ export default function NotFound() {
 				/>
 				<TemplatePageOne pageData={data.blogData} testimonials={data.testimonials} faqs={data.faqs} />
 			</>
+		);
+	}
+
+	if (data.type === 'local-html' && data.htmlData) {
+		return (
+			<WebLayout bot={true}>
+				<div 
+					className="w-full min-h-screen pt-20"
+					dangerouslySetInnerHTML={{ __html: data.htmlData.content }} 
+				/>
+			</WebLayout>
 		);
 	}
 
@@ -131,6 +208,21 @@ export function meta({ data }) {
 			{ name: "twitter:title", content: title },
 			{ name: "twitter:description", content: description },
 			{ name: "twitter:image", content: ogImage },
+		];
+	}
+
+	if (data?.type === 'local-html' && data?.htmlData) {
+		const title = data.htmlData.title || `${data.slug?.replace(/-/g, " ")} | Dr. Jerome Joseph`;
+		const description = data.htmlData.description || "Dr. Jerome Joseph - Global Keynote Speaker, Corporate Trainer & Bestselling Author";
+		const canonical = `https://jeromejoseph.com/${data.slug || ""}`;
+		return [
+			{ title },
+			{ name: "description", content: description },
+			{ property: "og:title", content: title },
+			{ property: "og:description", content: description },
+			{ property: "og:url", content: canonical },
+			{ name: "twitter:title", content: title },
+			{ name: "twitter:description", content: description },
 		];
 	}
 

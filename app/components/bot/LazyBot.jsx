@@ -68,7 +68,15 @@ export default function LazyBot() {
 							aria-hidden="true"
 							className="w-6 2xl:w-7 h-auto flex-shrink-0 object-contain"
 						/>
-						<div className="bg-gradient-to-b from-[#ECF9FD] from-[12.87%] to-[#516DB1] to-[86.63%] bg-clip-text text-transparent text-sm md:text-base 2xl:text-xl font-bold whitespace-nowrap leading-none">
+						<div 
+							className="text-sm md:text-base 2xl:text-xl font-bold whitespace-nowrap leading-none"
+							style={{
+								background: "linear-gradient(180deg, #ECF9FD 12.87%, #516DB1 86.63%)",
+								WebkitBackgroundClip: "text",
+								WebkitTextFillColor: "transparent",
+								color: "#ECF9FD"
+							}}
+						>
 							CARA AI
 						</div>
 					</div>

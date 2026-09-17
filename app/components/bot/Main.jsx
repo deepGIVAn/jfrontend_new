@@ -435,7 +435,7 @@ const Main = () => {
 							<IconX />
 						</motion.div>
 						<motion.div
-							className="relative w-screen h-full"
+							className="relative w-screen md:w-auto h-full"
 							initial={{ opacity: 1, scale: 1, width: "100%", height: "100%" }}
 							animate={!chatWindowVisible ? { opacity: 0, scale: 0, width: 0, height: 0 } : { opacity: 1, scale: 1, width: "100%", height: "100%" }}
 							transition={{ duration: 0.4, ease: "easeInOut" }}
@@ -451,7 +451,7 @@ const Main = () => {
 								initial={{ opacity: 1, scale: 1, width: "100%", height: "100%" }}
 								animate={!chatWindowVisible ? { opacity: 0, scale: 0, width: "100%", height: 0 } : { opacity: 1, scale: 1, width: "100%", height: "100%" }}
 								transition={{ duration: 0.4, ease: "easeInOut" }}
-								className="md:overflow-hidden bg-dark-100 relative z-[2] md:rounded-3xl h-[90vh] max-w-screen min-w-screen md:!aspect-[424/615] md:h-[460px] md:min-h-[460px] xl:h-[560px] xl:min-h-[560px] 2xl:!h-[650px] 2xl:!min-h-[650px]"
+								className="md:overflow-hidden bg-dark-100 relative z-[2] md:rounded-3xl h-[90vh] max-w-screen min-w-screen md:min-w-0 md:max-w-none md:!aspect-[424/615] md:h-[460px] md:min-h-[460px] xl:h-[560px] xl:min-h-[560px] 2xl:!h-[650px] 2xl:!min-h-[650px]"
 							>
 								<div className="h-full w-full relative">
 									{/* first screen */}
@@ -758,7 +758,15 @@ const Main = () => {
 									style={{background: 'linear-gradient(215deg, #3B4F75 12.73%, #1B253E 40.36%, #101012 64.91%)'}}
 								>
 									<img src="/svg/chat.svg" alt="CARA AI - Talk to Dr. Jerome Joseph AI Assistant" title="CARA AI - Talk to Dr. Jerome Joseph AI Assistant" className='w-6 2xl:w-7 h-auto flex-shrink-0 object-contain' />
-								<div className='bg-gradient-to-b from-[#ECF9FD] from-[12.87%] to-[#516DB1] to-[86.63%] bg-clip-text text-transparent text-sm md:text-base 2xl:text-xl font-bold whitespace-nowrap leading-none'>
+								<div 
+									className='text-sm md:text-base 2xl:text-xl font-bold whitespace-nowrap leading-none'
+									style={{
+										background: "linear-gradient(180deg, #ECF9FD 12.87%, #516DB1 86.63%)",
+										WebkitBackgroundClip: "text",
+										WebkitTextFillColor: "transparent",
+										color: "#ECF9FD"
+									}}
+								>
 									CARA AI
 								</div>
 							</div>

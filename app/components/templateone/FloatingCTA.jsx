@@ -83,7 +83,15 @@ const FloatingCTA = () => {
                                 >
                                     <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
                                 </svg>
-                                <div className='bg-gradient-to-b from-[#ECF9FD] from-[12.87%] to-[#516DB1] to-[86.63%] bg-clip-text text-transparent text-sm md:text-[16px] font-bold sf-inter-heading uppercase tracking-wide text-center leading-normal'>
+                                <div 
+                                    className='text-sm md:text-[16px] font-bold sf-inter-heading uppercase tracking-wide text-center leading-normal'
+                                    style={{
+                                        background: "linear-gradient(180deg, #ECF9FD 12.87%, #516DB1 86.63%)",
+                                        WebkitBackgroundClip: "text",
+                                        WebkitTextFillColor: "transparent",
+                                        color: "#ECF9FD"
+                                    }}
+                                >
                                     Transform Your Growth Journey
                                 </div>
                             </div>
