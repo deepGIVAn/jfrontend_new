@@ -6,6 +6,7 @@ import PopupOverlayWhite from "../../components/common/PopupOverlayWhite";
 import { format, parseISO } from "date-fns";
 import { Link, useRouteLoaderData } from "@remix-run/react";
 import { Routespath } from "../../lib/routes";
+import { GBABlogCategories } from "../../utils/utils";
 
 export default function AdminGBABlogsPage() {
   const [blogs, setBlogs] = useState([]);
@@ -20,18 +21,6 @@ export default function AdminGBABlogsPage() {
   const [totalPages, setTotalPages] = useState(1);
   const [totalBlogs, setTotalBlogs] = useState(0);
   const limit = 10;
-
-  const GBABlogCategories = [
-    { name: "Brand Transformation", value: "brand_transformation" },
-    { name: "AI & Digital Transformation", value: "ai_digital_transformation" },
-    { name: "Sales Transformation Series", value: "sales_transformation_series" },
-    { name: "Leadership Transformation Series", value: "leadership_transformation_series" },
-    { name: "Culture Transformation Series", value: "culture_transformation_series" },
-    { name: "Motivation & Personal Development Series", value: "motivation_personal_development_series" },
-    { name: "Customer Experience Series", value: "customer_experience_series" },
-    { name: "Personal Branding Series", value: "personal_branding_series" },
-    { name: "Other", value: "other" },
-  ];
 
   const categories = GBABlogCategories;
   const { getAllGBABlogs, deleteGBABlog } = useBlogService();

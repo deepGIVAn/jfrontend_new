@@ -6,18 +6,7 @@ import { useBlogService } from "../../services/blogService";
 import { useNavigate, useRouteLoaderData } from "@remix-run/react";
 import { Routespath } from "../../lib/routes";
 import FieldCharCount from "../../components/admin/FieldCharCount";
-
-const GBABlogCategories = [
-    { name: "Brand Transformation", value: "brand_transformation" },
-    { name: "AI & Digital Transformation", value: "ai_digital_transformation" },
-    { name: "Sales Transformation Series", value: "sales_transformation_series" },
-    { name: "Leadership Transformation Series", value: "leadership_transformation_series" },
-    { name: "Culture Transformation Series", value: "culture_transformation_series" },
-    { name: "Motivation & Personal Development Series", value: "motivation_personal_development_series" },
-    { name: "Customer Experience Series", value: "customer_experience_series" },
-    { name: "Personal Branding Series", value: "personal_branding_series" },
-    { name: "Other", value: "other" },
-];
+import { GBABlogCategories } from "../../utils/utils";
 
 const categories = GBABlogCategories;
 
