@@ -18,17 +18,19 @@ const AnimatedBorderWrapper = ({
 		: `conic-gradient(${rayColor} 0deg, ${rayColor} 0deg, transparent ${gradientStrength}deg)`;
 
 	return (
-		<div className="relative overflow-hidden rounded-2xl bg-white/10">
-				{show && 
-					<div
-							className={`absolute z-[-1] left-[-32%] top-[-32%] h-[165%] w-[165%] ${animationClass} content-['']`}
-							style={{
-								background: gradientDirection,
-								animationDuration: `${speed}s`,
-							}}
-					>
-					</div>}
-				<div className="m-[1px] w-[100% - 2px] h-[100% - 2px] relative bg-dark-100 overflow-hidden rounded-2xl">
+		<div className="relative overflow-hidden rounded-2xl bg-white/10 h-full">
+				<div
+						className={`absolute z-[-1] left-[-32%] top-[-32%] h-[165%] w-[165%] ${animationClass} content-[''] transition-opacity duration-500 ease-out ${
+							show ? "opacity-100" : "opacity-0"
+						}`}
+						style={{
+							background: gradientDirection,
+							animationDuration: `${speed}s`,
+							animationPlayState: show ? "running" : "paused",
+						}}
+				>
+				</div>
+				<div className="m-[1px] relative bg-dark-100 overflow-hidden rounded-2xl h-[calc(100%-2px)] min-h-[calc(100%-2px)]">
 						{children}
 				</div>
 		</div>
