@@ -16,6 +16,7 @@ const MAIN_SITEMAP_PATHS = [
 	"/books",
 	"/contact-us",
 	"/corporate-training",
+	"/corporate-training-singapore",
 	"/keynotes",
 	"/meeting-planners",
 	"/online-academy",
@@ -47,7 +48,8 @@ function filterRedirected(urls, redirectsMap) {
 	return Array.from(new Set(urls)).filter((fullUrl) => {
 		const pathname = pathnameFromUrl(fullUrl);
 		if (!pathname) return true;
-		return redirectsMap[pathname] === undefined;
+		const dest = redirectsMap[pathname];
+		return dest === undefined || dest === pathname;
 	});
 }
 

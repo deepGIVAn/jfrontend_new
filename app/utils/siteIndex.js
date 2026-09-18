@@ -18,6 +18,7 @@ export const MAIN_PAGES = {
 	"/about": "About Dr Jerome Joseph",
 	"/keynotes": "Keynotes",
 	"/corporate-training": "Corporate Training",
+	"/corporate-training-singapore": "Corporate Training Singapore",
 	"/ai": "AI Programmes",
 	"/personal-brand-coaching": "Personal Brand Coaching",
 	"/strategic-advisory": "Strategic Advisory",
