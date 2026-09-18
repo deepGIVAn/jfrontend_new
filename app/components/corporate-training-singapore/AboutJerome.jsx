@@ -50,9 +50,13 @@ export default function AboutJerome() {
 							<span className={highlightClass}>1,000 brands</span> and previously
 							served as CEO of a publicly listed brand agency. His training
 							connects the skills people use at work with the organisation&apos;s{" "}
-							<a href="#brand-training" className={linkClass}>
+							<Link
+								to={Routespath.personalbrandcoaching}
+								prefetch="intent"
+								className={linkClass}
+							>
 								brand promise
-							</a>{" "}
+							</Link>{" "}
 							and business goals.
 						</p>
 						<p>
