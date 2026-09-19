@@ -80,7 +80,7 @@ export default function DeferredAnalytics() {
       document.head.appendChild(script);
     };
 
-    // 1. Google Tag Manager Main
+    // 1. Google Tag Manager Main (GTM-PRWQ29MN)
     injectScript(
       "gtm-script-main",
       null,
@@ -91,7 +91,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-PRWQ29MN');`
     );
 
-    // 2. Google Analytics GTAG Main
+    // 2. Google Tag Manager (GTM-53F669RP)
+    injectScript(
+      "gtm-script-53f669rp",
+      null,
+      `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-53F669RP');`
+    );
+
+    // 3. Google Analytics GTAG Main
     injectScript(
       "gtag-src-main",
       "https://www.googletagmanager.com/gtag/js?id=G-03NDM73CMX"
@@ -105,7 +116,7 @@ gtag('js', new Date());
 gtag('config', 'G-03NDM73CMX');`
     );
 
-    // 3. Google Ads Tag
+    // 4. Google Ads Tag
     injectScript(
       "gtag-src-ads",
       "https://www.googletagmanager.com/gtag/js?id=AW-1064080135"
@@ -170,5 +181,24 @@ gtag('config', 'G-L2MMETXY7B');`
     }
   }, [shouldLoad, isSalesTraining, isAiTraining]);
 
-  return null;
+  return (
+    <>
+      <noscript>
+        <iframe
+          src="https://www.googletagmanager.com/ns.html?id=GTM-PRWQ29MN"
+          height="0"
+          width="0"
+          style={{ display: "none", visibility: "hidden" }}
+        />
+      </noscript>
+      <noscript>
+        <iframe
+          src="https://www.googletagmanager.com/ns.html?id=GTM-53F669RP"
+          height="0"
+          width="0"
+          style={{ display: "none", visibility: "hidden" }}
+        />
+      </noscript>
+    </>
+  );
 }
