@@ -5,7 +5,12 @@ import Button from "../Button";
 export default function ProgrammeCard({ item, onKnowMore }) {
 	return (
 		<div className="group h-full min-h-[400px]">
-			<AnimatedBorderWrapper rayColor="#71A3EE" speed={14} gradientStrength={90}>
+			<AnimatedBorderWrapper
+				rayColor="#71A3EE"
+				speed={14}
+				gradientStrength={90}
+				fillHeight
+			>
 				<div className="bg-dark-100 bg-gradient-to-l from-[rgba(166,178,235,0.08)] to-[rgba(166,178,235,0.01)] overflow-hidden rounded-2xl h-full flex flex-col">
 					<div className="shrink-0">
 						<img
