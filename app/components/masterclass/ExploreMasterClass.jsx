@@ -280,6 +280,55 @@ const ExploreMasterClass = () => {
 																<div className="pt-2 text-sm text-white/60 md:inline hidden" dangerouslySetInnerHTML={{ __html: it.content.slice(0,188) + "..." }} />
 																<div className="pt-1 text-xs text-white/60 flex flex-col flex-wrap md:hidden" dangerouslySetInnerHTML={{ __html: it.content.slice(0,88) + "..." }} />
 																<button className="font-semibold text-white cursor-pointer inline text-xs md:text-[16px]" onClick={() => openPopup(it?.expandedContent)}> know more</button>
+																<div className="sr-only">
+																	{it?.expandedContent?.title && <h4>{it.expandedContent.title}</h4>}
+																	{it?.expandedContent?.synopsis && (
+																		<div>
+																			<h5>Synopsis</h5>
+																			<div dangerouslySetInnerHTML={{ __html: it.expandedContent.synopsis }} />
+																		</div>
+																	)}
+																	{it?.expandedContent?.outcomes_list && (
+																		<div>
+																			<h5>Key Learning Outcomes</h5>
+																			{it.expandedContent.outcomes_description && <p>{it.expandedContent.outcomes_description}</p>}
+																			<ul>
+																				{it.expandedContent.outcomes_list.map((outcome, oIdx) => (
+																					<li key={`mc_outcome_${index}_${i}_${oIdx}`}>
+																						{outcome.subject && <strong>{outcome.subject} </strong>}
+																						<span>{outcome.content}</span>
+																					</li>
+																				))}
+																			</ul>
+																		</div>
+																	)}
+																	{it?.expandedContent?.ideal_for && (
+																		<div>
+																			<h5>This program is ideal for</h5>
+																			<ul>
+																				{it.expandedContent.ideal_for.map((ideal, iIdx) => (
+																					<li key={`mc_ideal_${index}_${i}_${iIdx}`}>
+																						{ideal.subject && <strong>{ideal.subject} </strong>}
+																						<span>{ideal.content}</span>
+																					</li>
+																				))}
+																			</ul>
+																		</div>
+																	)}
+																	{it?.expandedContent?.target_audience && (
+																		<div>
+																			<h5>Target Audience</h5>
+																			<ul>
+																				{it.expandedContent.target_audience.map((aud, aIdx) => (
+																					<li key={`mc_aud_${index}_${i}_${aIdx}`}>
+																						{aud.subject && <strong>{aud.subject} </strong>}
+																						<span>{aud.content}</span>
+																					</li>
+																				))}
+																			</ul>
+																		</div>
+																	)}
+																</div>
 															</div>
 														</div>
 													</div>

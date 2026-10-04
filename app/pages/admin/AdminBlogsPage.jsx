@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { IconSearch, IconEdit, IconPlus, IconFilter, IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
 import clsx from "clsx";
 import { useBlogService } from "../../services/blogService";
-import { BlogCategories } from "../../utils/utils";
+import { BlogCategories, formatCategoryName } from "../../utils/utils";
 import PopupOverlayWhite from "../../components/common/PopupOverlayWhite";
 import { format, parseISO } from "date-fns";
 import { Link, useRouteLoaderData } from "@remix-run/react";
@@ -231,7 +231,7 @@ export default function AdminBlogsPage() {
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700 max-w-xs truncate">{blog.description}</td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700 max-w-xs truncate">{
-                        categories.find(c => c.value === blog.category)?.name || blog.category || 'N/A'
+                        formatCategoryName(blog.category) || 'N/A'
                       }</td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{formatDate(blog.createdAt)}</td>
                       <td className="px-6 py-4 whitespace-nowrap">

@@ -6,7 +6,7 @@ import PopupOverlayWhite from "../../components/common/PopupOverlayWhite";
 import { format, parseISO } from "date-fns";
 import { Link, useRouteLoaderData } from "@remix-run/react";
 import { Routespath } from "../../lib/routes";
-import { GBABlogCategories } from "../../utils/utils";
+import { GBABlogCategories, formatCategoryName } from "../../utils/utils";
 
 export default function AdminGBABlogsPage() {
   const [blogs, setBlogs] = useState([]);
@@ -225,7 +225,7 @@ export default function AdminGBABlogsPage() {
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700 max-w-xs truncate">{blog.description}</td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700 max-w-xs truncate">{
-                        categories.find(c => c.value === blog.category)?.name || blog.category || 'N/A'
+                        formatCategoryName(blog.category) || 'N/A'
                       }</td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{formatDate(blog.createdAt)}</td>
                       <td className="px-6 py-4 whitespace-nowrap">

@@ -6,7 +6,7 @@ import "swiper/css";
 import { IconChevronLeft, IconChevronRight, IconLink, IconCheck, IconBrandWhatsapp, IconBrandFacebook, IconBrandX, IconBrandLinkedin, IconPlayerPlayFilled } from "@tabler/icons-react";
 import { Routespath } from "../lib/routes";
 import { motion } from "framer-motion";
-import { BlogCategories } from "../utils/utils";
+import { BlogCategories, formatCategoryName } from "../utils/utils";
 import { stripNofollowFromHtml } from "../utils/stripNofollowFromHtml";
 import { BlogCard } from "../components/blogs/AllBlogs";
 import { format, parseISO } from "date-fns";
@@ -182,7 +182,7 @@ export default function BlogDetailPage({blog, blogs}) {
 							{blog?.category && (
 								<div className="flex items-center gap-1.5 mb-4 text-white/80 text-[15px] leading-[1.5] font-medium tracking-wide">
 									<span className="w-1.5 h-1.5 rounded-full bg-[#71A3EE]" />
-									{BlogCategories.find(c => c.value === blog.category)?.name || blog.category}
+									{formatCategoryName(blog.category)}
 								</div>
 							)}
 

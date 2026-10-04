@@ -13,6 +13,7 @@ import { useEffect, useRef, useState } from "react";
 import useDeviceType from "../../lib/device";
 import { Link } from "@remix-run/react";
 import { Routespath } from "../../lib/routes";
+import { formatCategoryName } from "../../utils/utils";
 // import { BlogsData } from "../../data/blogs";
 import VideoCard from "../VideoCard";
 // import { formatTimeDifference } from "../vlogs/AllVideos";
@@ -623,8 +624,8 @@ export const SwiperCardBlog = ({it, index}) => {
 						<div className="flex-1 flex flex-col">
 							{/* Category Badge */}
 							<div className="mb-2">
-								<span className="inline-block px-2 py-1 text-xs font-medium bg-white/10 text-white/80 rounded-full capitalize">
-									{it.category?.replace('_', ' ')}
+								<span className="inline-block px-2 py-1 text-xs font-medium bg-white/10 text-white/80 rounded-full">
+									{formatCategoryName(it.category)}
 								</span>
 							</div>
 							
