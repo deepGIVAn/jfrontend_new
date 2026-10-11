@@ -23,6 +23,7 @@ export const Routespath = {
 	admin: "/admin",
 	adminEnquiries: "/admin/enquiries",
 	adminGbaEnquiries: "/admin/gba-enquiries",
+	adminGsaEnquiries: "/admin/gsa-enquiries",
 	adminUsers: "/admin/users",
 	adminVideoLibrary: "/admin/video-library",
 	adminAllCourses: "/admin/all-courses",

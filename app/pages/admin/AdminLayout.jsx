@@ -34,6 +34,7 @@ const sidebarItemsAdmin = [
 		dropdown: [
 			{ label: 'Jerome Enquiries', to: Routespath.adminEnquiries },
 			{ label: 'GBA Enquiries', to: Routespath.adminGbaEnquiries },
+			{ label: 'GSA Enquiries', to: Routespath.adminGsaEnquiries },
 		]
 	},
 	{label: 'Users', icon: <IconUsers size={18} />, type: 'link' , to: Routespath.adminUsers },
