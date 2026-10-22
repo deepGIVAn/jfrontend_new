@@ -20,6 +20,7 @@ jobs:
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_KEY }}
           port: ${{ secrets.SSH_PORT }}
+          timeout: 120s
           script_stop: true
           command_timeout: 20m
           script: /root/jfrontend_new/deploy.sh
