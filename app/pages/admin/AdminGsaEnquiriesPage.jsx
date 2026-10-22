@@ -274,8 +274,17 @@ export default function AdminGsaEnquiriesPage() {
 							GSA
 						</span>
 					</div>
-					<p className="text-gray-600 mt-1 text-sm">
-						Manage and view all incoming enquiries from Global Sales Academy programmes and contact forms
+					<p className="text-gray-600 mt-1 text-sm flex items-center gap-1.5 flex-wrap">
+						<span>Manage and view all incoming enquiries from</span>
+						<a
+							href="https://theglobalsalesacademy.com"
+							target="_blank"
+							rel="noopener noreferrer"
+							className="text-blue-600 hover:text-blue-800 font-medium underline inline-flex items-center gap-1"
+						>
+							theglobalsalesacademy.com
+							<IconWorld size={14} />
+						</a>
 					</p>
 				</div>
 

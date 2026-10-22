@@ -9,11 +9,11 @@ import { API_URL } from "../../env";
 
 export default function AdminEnquiresPage() {
 	// Define enquiry type arrays first
-	const enquiryAll = ['default', 'enquiry', 'keynotes_form', 'masterclass_form', 'coaching_form', 'advisory_form', 'ultimate_brand_checklist', 'personal_brand_blueprint'];
+	const enquiryAll = ['default', 'enquiry', 'keynotes_form', 'masterclass_form', 'coaching_form', 'advisory_form', 'ultimate_brand_checklist', 'personal_brand_blueprint', 'ultimate_personal_brand_checklist'];
 	const enquiryContact = ['default'];
 	const enquiryMetting = ['enquiry'];
 	const enquiryCaraAi = ['keynotes_form', 'masterclass_form', 'coaching_form', 'advisory_form'];
-	const enquiryFreeGifts = ['ultimate_brand_checklist', 'personal_brand_blueprint'];
+	const enquiryFreeGifts = ['ultimate_brand_checklist', 'personal_brand_blueprint', 'ultimate_personal_brand_checklist'];
 
 	const LIMIT = 10;
 
