@@ -27,6 +27,7 @@ const sidebarItemsAdmin = [
 		dropdown: [
 			{ label: 'Jerome Blogs', to: Routespath.adminBlogs },
 			{ label: 'GBA Blogs', to: Routespath.adminGBABlogs },
+			{ label: 'GSA Blogs', to: Routespath.adminGsaBlogs },
 		]
 	},
 	{label: 'Testimonials', icon: <IconMessageChatbot size={18} />, type: 'link' , to: Routespath.adminTestimonials },
@@ -65,6 +66,7 @@ const sidebarItemsSeo = [
 		dropdown: [
 			{ label: 'Jerome Blogs', to: Routespath.adminBlogs },
 			{ label: 'GBA Blogs', to: Routespath.adminGBABlogs },
+			{ label: 'GSA Blogs', to: Routespath.adminGsaBlogs },
 		]
 	},
 ]

@@ -19,6 +19,22 @@ export function useBlogService() {
 		}
   };
 
+  const getAllGSABlogs = async (params = {}) => {
+		try {
+      const queryParams = new URLSearchParams();
+      if (params.page) queryParams.append("page", params.page);
+      if (params.limit) queryParams.append("limit", params.limit);
+      if (params.search) queryParams.append("search", params.search);
+      
+      const queryString = queryParams.toString() ? `?${queryParams.toString()}` : "";
+			const res = await httpservice.get(`/gsablogs/getall${queryString}`);
+			return res;
+		} catch (error) {
+			console.log(error);
+			return error;
+		}
+  };
+
   const getAllGBABlogs = async (params = {}) => {
 		try {
       const queryParams = new URLSearchParams();
@@ -50,6 +66,20 @@ export function useBlogService() {
     }
     return { status: 404 };
   };
+
+  const createGsaBlog = async({data, user}) => {
+		try {
+			const res = await httpservice.post(`/gsablogs/create`, data, {
+				headers: {
+					"Content-Type" : "multipart/form-data",
+					"Authorization" : user?.token ? `Bearer ${user.token}` : ''
+				}
+			});
+			return res;
+		} catch (error) {
+			return error;
+		}
+  }
 
   const createGbaBlog = async({data, user}) => {
 		try {
@@ -94,6 +124,20 @@ export function useBlogService() {
     }
   }
 
+  const deleteGSABlog = async ({data, user}) => {
+    try {
+      const res = await httpservice.delete(`/gsablogs/delete/${data.blogId}`, {
+				headers: {
+					"Authorization" : user?.token ? `Bearer ${user.token}` : ''
+				}
+			});
+      return res;
+    } catch (error) {
+      console.log(error);
+      return error;
+    }
+  }
+
   const deleteGBABlog = async ({data, user}) => {
     try {
       const res = await httpservice.delete(`/gbablogs/delete/${data.blogId}`, {
@@ -108,5 +152,5 @@ export function useBlogService() {
     }
   }
 
-  return { getAllBlogs, getAllGBABlogs, addBlog, updateBlog, createBlog, deleteBlog, deleteGBABlog, createGbaBlog };
+  return { getAllBlogs, getAllGBABlogs, getAllGSABlogs, addBlog, updateBlog, createBlog, deleteBlog, deleteGBABlog, deleteGSABlog, createGbaBlog, createGsaBlog };
 }
