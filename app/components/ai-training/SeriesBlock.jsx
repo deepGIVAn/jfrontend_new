@@ -88,7 +88,7 @@ export default function SeriesBlock({
 
 	return (
 		<>
-			<div className="w-full bg-dark-100 text-white relative overflow-x-hidden" id={id}>
+			<div className="w-full bg-dark-100 text-white relative overflow-x-clip" id={id}>
 				<div
 					className={`max-w-6xl 2xl:max-w-[1440px] m-auto pb-[20px] md:pb-[20px] px-4 xl:px-0 relative z-[5] ${
 						tightTop ? "pt-2 md:pt-3" : "pt-[10px] md:pt-[24px]"
@@ -111,7 +111,7 @@ export default function SeriesBlock({
 						) : null}
 					</div>
 				</div>
-				<div className="py-0 pb-[40px] md:py-[1rem] overflow-x-hidden md:pb-[50px] relative z-[5]">
+				<div className="py-0 pb-[40px] md:py-[1rem] md:pb-[50px] relative z-[5]">
 					<div className="max-w-6xl 2xl:max-w-[1440px] m-auto px-4 xl:px-0 relative">
 						<div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-x-4 gap-y-8 items-stretch">
 							{programs.map((item, index) => (

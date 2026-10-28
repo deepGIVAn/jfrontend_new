@@ -171,8 +171,8 @@ export default function HeroSection() {
 	};
 
 	return (
-		<div className="min-h-[100vh] relative bg-[#090B10] overflow-x-hidden">
-			<div className="w-full h-full overflow-hidden">
+		<div className="min-h-[100vh] relative bg-[#090B10] overflow-x-clip">
+			<div className="w-full h-full">
 				<div className="relative w-full min-h-screen">
 					<motion.div
 						initial={{ opacity: 0 }}
@@ -324,7 +324,7 @@ export default function HeroSection() {
 							>
 								{/* Fixed frame so reel swaps never change card size/position */}
 								<div
-									className="relative md:mt-20 w-full max-w-[20rem] mx-auto md:mx-0 md:w-80 xl:w-[43.33vh] xl:max-w-none xl:h-[65vh] rounded-3xl overflow-hidden z-50 xl:right-[-3.8rem] mt-3 mb-6 md:my-0 aspect-[384/576] xl:aspect-auto"
+									className="relative md:mt-20 w-full mx-auto md:mx-0 md:w-80 xl:w-[43.33vh] xl:max-w-none xl:h-[65vh] rounded-3xl overflow-hidden z-50 xl:right-[-3.8rem] mt-3 mb-6 md:my-0 aspect-[384/576] xl:aspect-auto"
 								>
 									<video
 										ref={nextVdRef}

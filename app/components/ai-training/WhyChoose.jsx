@@ -118,7 +118,7 @@ const WhyChoose = ({ discoverMore = true }) => {
 			initial={{ opacity: 1 }}
 			whileInView={{ opacity: 1 }}
 			transition={{ duration: 0.1 }}
-			className="bg-dark-100 text-white relative overflow-x-hidden"
+			className="bg-dark-100 text-white relative overflow-x-clip"
 		>
 			<div
 				className={`max-w-6xl 2xl:max-w-[1440px] m-auto px-4 xl:px-0 ${
@@ -169,7 +169,7 @@ export default WhyChoose;
 
 const FeaturesSection = () => {
 	return (
-		<div className="grid grid-cols-2 md:grid-cols-4 gap-0 py-6 w-full">
+		<div className="grid grid-cols-2 md:grid-cols-4 gap-0 py-6 w-full overflow-hidden">
 			{Features.map((feature, index) => (
 				<motion.div
 					key={`index_${index}`}
@@ -180,13 +180,9 @@ const FeaturesSection = () => {
 						delay: index * 0.1,
 						ease: "easeOut",
 					}}
-					whileHover={{
-						scale: 1.02,
-						transition: { duration: 0.2 },
-					}}
-					className={`py-9 border border-white/10 relative group ${
-						index % 4 !== 0 ? "md:border-l" : ""
-					} ${index >= 4 ? "md:border-t" : ""}`}
+					className={`py-9 relative group border-white/10 ${
+						index % 4 !== 0 ? "lg:border-l" : ""
+					} ${index >= 4 ? "lg:border-t" : ""}`}
 				>
 					<motion.div
 						className="absolute top-[50%] left-[50%] transform -translate-x-1/2 -translate-y-1/2"
@@ -252,11 +248,11 @@ const FeaturesSection = () => {
 
 const FeaturesSectionMobile = () => {
 	return (
-		<div className="grid grid-cols-2 md:grid-cols-4 gap-0 py-6 w-full">
+		<div className="grid grid-cols-2 md:grid-cols-4 gap-0 py-6 w-full overflow-hidden">
 			{Features.map((feature, index) => (
 				<div
 					key={index}
-					className={`py-9 border border-white/20 relative group ${
+					className={`py-9 relative group border-white/20 ${
 						index % 2 !== 0 ? "border-l" : ""
 					} ${index >= 2 ? "border-t" : ""}`}
 				>

@@ -25,10 +25,10 @@ export default function WebLayout({children, footer = true, user = null, bot = t
 	}, [location.pathname, lenis]);
 
 	return (
-		<div className="bg-dark-100 min-h-screen w-full max-w-full overflow-x-hidden">
+		<div className="bg-dark-100 min-h-screen w-full">
 			{header && <Header user={user} profile={profile} setProfile={setProfile} />}
-			<div className="min-h-screen w-full max-w-full overflow-x-hidden">
-				<main id="main-content" className="w-full max-w-full overflow-x-hidden">
+			<div className="min-h-screen">
+				<main id="main-content">
 					{children}
 				</main>
 				{footer && <Footer />}

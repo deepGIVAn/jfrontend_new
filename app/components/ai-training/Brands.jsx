@@ -61,7 +61,7 @@ const Brands = () => {
 		"AI training, AI keynote speaker sessions, and enterprise AI programmes delivered for leadership teams and organisations focused on practical artificial intelligence adoption and business transformation.";
 
 	return (
-		<div className="w-full bg-dark-100 text-white relative z-[50] overflow-x-hidden" id="brands">
+		<div className="w-full bg-dark-100 text-white relative z-[50] overflow-x-clip" id="brands">
 			<div className="max-w-6xl 2xl:max-w-[1440px] m-auto pt-[40px] md:pt-[30px] md:pb-[20px] md:py-[40px] px-4 xl:px-0">
 				<div className="max-w-5xl 2xl:max-w-6xl m-auto">
 					<SectionTitle
@@ -80,7 +80,7 @@ const Brands = () => {
 				loading="lazy"
 				decoding="async"
 			/>
-			<div className="py-0 pb-[40px] md:pb-[80px] md:pt-[1rem] overflow-x-hidden opacity-60">
+			<div className="py-0 pb-[40px] md:pb-[80px] md:pt-[1rem] opacity-60">
 				<Marquee />
 			</div>
 		</div>

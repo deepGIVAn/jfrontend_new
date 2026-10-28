@@ -17,7 +17,7 @@ import Faqs from "../components/ai-training/Faqs";
 export default function AITraining({ testimonials = [] }) {
 	return (
 		<WebLayout animate={true} bot={true}>
-			<div className="w-full overflow-x-hidden">
+			<div className="w-full">
 				<HeroSection />
 				<Brands />
 				<BusinessPriorities />
