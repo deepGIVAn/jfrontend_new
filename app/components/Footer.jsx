@@ -37,6 +37,7 @@ export default function Footer() {
                 <ul className="flex flex-col mt-[20px] text-sm md:text-sm gap-[10px] md:gap-[16px]">
                   <li><Link to={Routespath.keynotes} className="opacity-70 hover:opacity-100 capitalize">Keynotes</Link></li>
                   <li><Link to={Routespath.corporateTraining}  className="opacity-70 hover:opacity-100 capitalize">Masterclasses</Link></li>
+                  <li><Link to={Routespath.aiTraining} className="opacity-70 hover:opacity-100 capitalize">AI training</Link></li>
                   <li><Link to={Routespath.personalbrandcoaching}  className="opacity-70 hover:opacity-100 capitalize">Personal brand coaching</Link></li>
                   <li><Link to={Routespath.strategicadvisory}  className="opacity-70 hover:opacity-100 capitalize">Strategic advisory</Link></li>
                 </ul>

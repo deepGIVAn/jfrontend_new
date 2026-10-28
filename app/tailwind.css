@@ -16,8 +16,15 @@
 	box-sizing: border-box;
 }
 
+html {
+	overflow-x: hidden;
+	max-width: 100%;
+}
+
 body {
-	width: 100dvw;
+	/* 100dvw causes a white side gutter on tablet/Chrome device mode (scrollbar + viewport quirks). */
+	width: 100%;
+	max-width: 100%;
 	overflow-x: hidden;
 	background-color: var(--background);
 	font-family: "Inter Variable", "Inter Fallback", Inter, system-ui, sans-serif;

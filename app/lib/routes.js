@@ -4,6 +4,7 @@ export const Routespath = {
 	keynotes:"/keynotes",
 	masterclasses: "/corporate-training",
 	corporateTraining: "/corporate-training",
+	aiTraining: "/ai-training",
 	strategicadvisory: "/strategic-advisory",
 	personalbrandcoaching:"/personal-brand-coaching",
 	ai:"/ai",

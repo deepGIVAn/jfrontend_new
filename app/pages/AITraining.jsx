@@ -1,0 +1,38 @@
+import WebLayout from "../layouts/WebLayout";
+import HeroSection from "../components/ai-training/HeroSection";
+import Brands from "../components/ai-training/Brands";
+import BusinessPriorities from "../components/ai-training/BusinessPriorities";
+import WhoThisIsFor from "../components/ai-training/WhoThisIsFor";
+import TwoWaysSeries from "../components/ai-training/TwoWaysSeries";
+import CustomiseAiTraining from "../components/ai-training/CustomiseAiTraining";
+import WhyChoose from "../components/ai-training/WhyChoose";
+import AboutJerome from "../components/ai-training/AboutJerome";
+import WsqGbaCourses from "../components/ai-training/WsqGbaCourses";
+import CaseStudies from "../components/ai-training/CaseStudies";
+import Enquiryform from "../components/meeting/Enquiryform";
+import JeromeInAction from "../components/ai-training/JeromeInAction";
+import Testimonials from "../components/corporate-training-singapore/Testimonials";
+import Faqs from "../components/ai-training/Faqs";
+
+export default function AITraining({ testimonials = [] }) {
+	return (
+		<WebLayout animate={true} bot={true}>
+			<div className="w-full overflow-x-hidden">
+				<HeroSection />
+				<Brands />
+				<BusinessPriorities />
+				<WhoThisIsFor />
+				<TwoWaysSeries />
+				<CustomiseAiTraining />
+				<WhyChoose />
+				<AboutJerome />
+				<WsqGbaCourses />
+				<CaseStudies />
+				<Enquiryform title="Contact Dr. Jerome Joseph" />
+				<JeromeInAction />
+				<Testimonials testimonials={testimonials} />
+				<Faqs />
+			</div>
+		</WebLayout>
+	);
+}
