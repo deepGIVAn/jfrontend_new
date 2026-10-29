@@ -15,6 +15,7 @@ import Button from "../components/Button";
 import DownloadAiBookModal from "../components/common/DownloadAiBookModal";
 
 const ContactPopup = lazy(() => import("../components/ContactPopup"));
+const Enquiryform = lazy(() => import("../components/meeting/Enquiryform"));
 
 const formatDate = (dateString) => {
 	if (!dateString) return "";
@@ -655,6 +656,12 @@ export default function BlogDetailPage({blog, blogs}) {
 							</aside>
 						</div>
 					</div>
+				</div>
+
+				<div className="bg-dark-100 pt-14 md:pt-18">
+					<Suspense fallback={null}>
+						<Enquiryform title="Contact Dr. Jerome Joseph" />
+					</Suspense>
 				</div>
 
 				<div className="bg-dark-100">
