@@ -14,6 +14,7 @@ const AIAvatarSecond = lazy(() => import("../components/homepage/AIAvatarSecond"
 const ThoughtLeadership = lazy(() => import("../components/homepage/ThoughtLeadership"));
 const Inspiration = lazy(() => import("../components/homepage/Inspiration"));
 const Testimonials = lazy(() => import("../components/homepage/Testimonials"));
+const Enquiryform = lazy(() => import("../components/meeting/Enquiryform"));
 const WavingBot = lazy(() => import("../components/WavingBot"));
 const BookPopup = lazy(() => import("../components/BookPopup"));
 
@@ -114,6 +115,11 @@ export default function Homepage({ blogs , testimonials }) {
         </BelowFold>
         <BelowFold>
           <Inspiration blogs={blogs} />
+        </BelowFold>
+        <BelowFold>
+          <div className="bg-dark-100 pt-14 md:pt-20">
+            <Enquiryform title="Contact Dr. Jerome Joseph" />
+          </div>
         </BelowFold>
         <BelowFold>
           <Testimonials testimonials={testimonials} />
