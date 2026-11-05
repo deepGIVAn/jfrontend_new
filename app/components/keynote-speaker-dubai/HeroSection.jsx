@@ -1,0 +1,459 @@
+import { useRef, useState, useEffect, lazy, Suspense } from "react";
+import Button from "../Button";
+import { IconPlayerPlayFilled } from "@tabler/icons-react";
+import { motion } from "framer-motion";
+import PopupOverlay from "../common/PopupOverlay";
+import { useLenis } from "../LenisProvider";
+
+const ContactPopup = lazy(() => import("../ContactPopup"));
+
+export default function HeroSection() {
+	const heroEyebrow = "30+ YEARS EXPERIENCE | 1,000+ BRANDS | 41 COUNTRIES | 1.2M+ PEOPLE IMPACTED";
+	const heroTitle = "Keynote Speaker Dubai for Branding, Leadership and AI";
+	const heroParagraphs = [
+		"Looking for a keynote speaker Dubai audiences remember? Dr. Jerome Joseph speaks at conferences, leadership summits and company events in Dubai. His keynotes cover brand, sales, leadership and AI, with real examples and clear steps your people can use at work.",
+	];
+	const heroImageAlt =
+		"Dr. Jerome Joseph, keynote speaker Dubai for branding, leadership and AI events";
+
+	const lenis = useLenis();
+	const [currentIndex, setCurrentIndex] = useState(1);
+	const [isVideoPopupOpen, setIsVideoPopupOpen] = useState(false);
+	const [isContactPopupOpen, setIsContactPopupOpen] = useState(false);
+	const [canUnmute, setCanUnmute] = useState(false);
+	const nextVdRef = useRef(null);
+	const popupVideoRef = useRef(null);
+	const [currentVideoPopup, setCurrentVideoPopup] = useState(null);
+
+	useEffect(() => {
+		const handleUserInteraction = () => {
+			setCanUnmute(true);
+			document.removeEventListener("click", handleUserInteraction);
+			document.removeEventListener("keydown", handleUserInteraction);
+			document.removeEventListener("touchstart", handleUserInteraction);
+		};
+
+		document.addEventListener("click", handleUserInteraction, { once: true });
+		document.addEventListener("keydown", handleUserInteraction, { once: true });
+		document.addEventListener("touchstart", handleUserInteraction, { once: true });
+
+		return () => {
+			document.removeEventListener("click", handleUserInteraction);
+			document.removeEventListener("keydown", handleUserInteraction);
+			document.removeEventListener("touchstart", handleUserInteraction);
+		};
+	}, []);
+
+	useEffect(() => {
+		const handleVideoError = () => {
+			if (nextVdRef.current) {
+				setTimeout(() => {
+					if (nextVdRef.current) {
+						nextVdRef.current.load();
+						nextVdRef.current.play().catch(console.warn);
+					}
+				}, 1000);
+			}
+		};
+
+		const video = nextVdRef.current;
+		if (video) {
+			video.addEventListener("error", handleVideoError);
+			video.addEventListener("stalled", handleVideoError);
+
+			return () => {
+				video.removeEventListener("error", handleVideoError);
+				video.removeEventListener("stalled", handleVideoError);
+			};
+		}
+	}, [currentIndex]);
+
+	const getVideoSrc = (index) => `/media/reel_new_${index}.webm`;
+
+	useEffect(() => {
+		let videoTimer;
+		if (currentIndex == 1) {
+			videoTimer = setTimeout(() => {
+				setCurrentIndex((prev) => (prev % 3) + 1);
+			}, 24000);
+		} else if (currentIndex == 2) {
+			videoTimer = setTimeout(() => {
+				setCurrentIndex((prev) => (prev % 3) + 1);
+			}, 31000);
+		} else if (currentIndex == 3) {
+			videoTimer = setTimeout(() => {
+				setCurrentIndex((prev) => (prev % 3) + 1);
+			}, 34000);
+		}
+
+		return () => clearTimeout(videoTimer);
+	}, [currentIndex]);
+
+	const safeUnmute = async (videoElement) => {
+		if (!videoElement || !canUnmute) return false;
+
+		try {
+			videoElement.muted = false;
+			return !videoElement.muted;
+		} catch (error) {
+			console.warn("Could not unmute video:", error);
+			return false;
+		}
+	};
+
+	const safeMute = (videoElement) => {
+		if (!videoElement) return;
+		videoElement.muted = true;
+	};
+
+	const handlePlayClick = (index = 0) => {
+		setTimeout(() => {}, 1000);
+		let url = getVideoSrc(index);
+		setCurrentVideoPopup(url);
+		setIsVideoPopupOpen(true);
+		if (nextVdRef.current) {
+			nextVdRef.current.pause();
+		}
+	};
+
+	const closeVideoPopup = () => {
+		setIsVideoPopupOpen(false);
+		setCurrentVideoPopup(null);
+		if (nextVdRef.current) {
+			nextVdRef.current.play();
+		}
+		if (popupVideoRef.current) {
+			popupVideoRef.current.pause();
+			popupVideoRef.current.currentTime = 0;
+		}
+	};
+
+	const scrollToKeynoteSeries = (e) => {
+		e.preventDefault();
+		const element = document.getElementById("keynote-series");
+		if (!element) return;
+
+		if (lenis?.current) {
+			lenis.current.scrollTo(element, { offset: -100, duration: 2.2 });
+		} else {
+			element.scrollIntoView({ behavior: "smooth", block: "start" });
+		}
+	};
+
+	const containerVariants = {
+		hidden: { opacity: 0 },
+		visible: {
+			opacity: 1,
+			transition: {
+				staggerChildren: 0.2,
+				delayChildren: 0.3,
+			},
+		},
+	};
+
+	const itemVariants = {
+		hidden: {
+			opacity: 0,
+			y: 100,
+			rotate: -5,
+			scale: 0.8,
+		},
+		visible: {
+			opacity: 1,
+			y: 0,
+			rotate: 0,
+			scale: 1,
+			transition: {
+				type: "spring",
+				bounce: 0.4,
+				duration: 1.2,
+			},
+		},
+	};
+
+	return (
+		<div className="min-h-[100vh] relative bg-[#090B10] overflow-x-clip">
+			<div className="w-full h-full">
+				<div className="relative w-full min-h-screen">
+					<motion.div
+						initial={{ opacity: 0 }}
+						animate={{ opacity: 1 }}
+						transition={{ duration: 1.2, ease: "easeOut" }}
+						className="absolute inset-0 w-full h-full z-0 overflow-hidden"
+					>
+						<picture className="absolute inset-0 block w-full h-full md:static">
+							<source srcSet="/images/ai-training/1a_obl8fe.avif" type="image/avif" />
+							<img
+								src="/images/ai-training/1a_obl8fe.jpg"
+								alt={heroImageAlt}
+								title={heroImageAlt}
+								className="absolute left-0 top-0 w-full h-[145%] object-cover object-[center_28%] -translate-y-[22%] md:relative md:inset-auto md:h-full md:translate-y-0 md:object-center"
+								fetchPriority="high"
+								decoding="async"
+							/>
+						</picture>
+					</motion.div>
+
+					{/* Mobile hero bottom→top gradient (full bleed, above image) */}
+					<div
+						aria-hidden="true"
+						className="pointer-events-none absolute inset-x-0 bottom-0 z-[8] max-md:block hidden"
+						style={{
+							height: "55%",
+							background:
+								"linear-gradient(to top, #090B10 0%, rgba(9,11,16,0.97) 18%, rgba(9,11,16,0.75) 42%, rgba(9,11,16,0.35) 68%, rgba(9,11,16,0) 100%)",
+						}}
+					/>
+
+					<img
+						src="/svg/home_hero_btm.svg"
+						alt=""
+						width={1920}
+						height={120}
+						className="absolute bottom-[-1rem] left-0 w-full z-[5] pointer-events-none"
+						decoding="async"
+					/>
+
+					<div className="w-full max-w-6xl 2xl:max-w-[1440px] m-auto text-white min-h-screen relative z-[15]">
+						<div className="w-full min-h-screen flex justify-between items-stretch md:items-center flex-col md:flex-row gap-0 md:gap-4 lg:gap-0 bg-transparent px-0 md:px-6 xl:px-0 min-w-0">
+							<motion.div
+								variants={containerVariants}
+								initial="hidden"
+								animate="visible"
+								className="relative min-h-[100svh] md:min-h-[76vh] w-full md:max-w-[52%] xl:max-w-[50%] min-w-0 flex flex-col gap-4 md:gap-8 mt-0 md:mt-28 justify-end md:justify-center px-4 xl:px-0 pt-[46vh] md:pt-0 pb-8 md:pb-0 md:overflow-hidden"
+							>
+								{/* Mobile: gradient tied to text block so it always shows under copy */}
+								<div
+									aria-hidden="true"
+									className="pointer-events-none absolute inset-x-0 bottom-0 top-[38%] z-0 max-md:block hidden"
+									style={{
+										background:
+											"linear-gradient(to top, #090B10 0%, rgba(9,11,16,0.92) 35%, rgba(9,11,16,0.45) 70%, rgba(9,11,16,0) 100%)",
+									}}
+								/>
+								{/* Desktop only: soft blur wash behind text */}
+								<div
+									aria-hidden="true"
+									className="pointer-events-none absolute z-0 left-[-8%] top-[8%] w-[115%] h-[84%] hidden md:block"
+									style={{
+										background:
+											"radial-gradient(ellipse 70% 65% at 28% 48%, rgba(9,11,16,0.88) 0%, rgba(9,11,16,0.55) 38%, rgba(9,11,16,0.2) 62%, rgba(9,11,16,0) 78%)",
+										filter: "blur(48px)",
+										transform: "scale(1.15)",
+									}}
+								/>
+								<div className="relative z-10 flex flex-col gap-4 md:gap-8">
+									<motion.p
+										variants={itemVariants}
+										className="text-[13px] md:text-[15px] font-semibold uppercase text-white/70"
+									>
+										{heroEyebrow}
+									</motion.p>
+
+									<motion.div
+										variants={itemVariants}
+										className="h-auto w-full max-w-3xl overflow-hidden perspective-[2000px] bg-transparent relative"
+									>
+										<motion.h1
+											key={0}
+											initial={{
+												rotateX: -90,
+												scale: 0.9,
+												filter: "blur(10px)",
+											}}
+											animate={{
+												rotateX: 0,
+												scale: 1,
+												filter: "blur(0px)",
+												transition: {
+													duration: 0.8,
+													ease: [0.4, 0, 0.2, 1],
+												},
+											}}
+											exit={{
+												rotateX: 90,
+												scale: 0.9,
+												filter: "blur(10px)",
+											}}
+											className="uppercase heading-class sf-inter-heading text-start text-2xl md:text-3xl xl:text-4xl font-bold relative max-w-2xl leading-tight md:leading-snug break-words"
+										>
+											{heroTitle}
+											<motion.div
+												className="absolute -bottom-2 left-0 w-full h-1 bg-white"
+												initial={{ scaleX: 0 }}
+												animate={{ scaleX: 1 }}
+												transition={{ duration: 0.8, delay: 0.2 }}
+											/>
+										</motion.h1>
+									</motion.div>
+
+									<motion.div
+										variants={itemVariants}
+										className="flex flex-col gap-3 md:gap-4 text-sm md:text-lg 2xl:text-xl text-white/60 font-medium max-w-2xl"
+									>
+										{heroParagraphs.map((paragraph) => (
+											<p key={paragraph.slice(0, 32)}>{paragraph}</p>
+										))}
+									</motion.div>
+
+									<motion.div
+										variants={itemVariants}
+										className="flex flex-wrap items-center gap-4"
+									>
+										<Button
+											text="Schedule a Call"
+											size="large"
+											onClick={() => setIsContactPopupOpen(true)}
+										/>
+										<a href="#keynote-series" onClick={scrollToKeynoteSeries}>
+											<Button text="Explore the Keynote Series" size="large" />
+										</a>
+									</motion.div>
+								</div>
+							</motion.div>
+							<motion.div
+								initial={{ opacity: 0, x: 40 }}
+								animate={{
+									opacity: 1,
+									x: 0,
+									transition: {
+										duration: 0.8,
+										ease: "easeOut",
+									},
+								}}
+								className="relative z-20 w-full md:w-auto md:shrink-0 min-w-0 px-4 md:px-0 bg-[#090B10] md:bg-transparent"
+							>
+								{/* Fixed frame so reel swaps never change card size/position */}
+								<div
+									className="relative md:mt-20 w-full mx-auto md:mx-0 md:w-80 xl:w-[43.33vh] xl:max-w-none xl:h-[65vh] rounded-3xl overflow-hidden z-50 xl:right-[-3.8rem] mt-3 mb-6 md:my-0 aspect-[384/576] xl:aspect-auto"
+								>
+									<video
+										ref={nextVdRef}
+										key={`hero_reel_${currentIndex}`}
+										src={getVideoSrc(currentIndex)}
+										loop={false}
+										autoPlay
+										muted
+										preload="auto"
+										playsInline
+										onMouseEnter={async () => {
+											if (nextVdRef.current && canUnmute) {
+												const unmuted = await safeUnmute(nextVdRef.current);
+												if (!unmuted) {
+													try {
+														await nextVdRef.current.play();
+													} catch (error) {
+														console.warn("Video play failed:", error);
+													}
+												}
+											}
+										}}
+										onMouseLeave={() => {
+											if (nextVdRef.current) {
+												safeMute(nextVdRef.current);
+											}
+										}}
+										onEnded={() => setCurrentIndex((prev) => (prev % 3) + 1)}
+										className="absolute inset-0 h-full w-full object-cover"
+									/>
+
+									{/* Story Progress Bars */}
+									<div className="absolute top-4 w-full z-10">
+										<div className="grid grid-cols-3 mx-4 gap-1 overflow-hidden">
+											{[...Array(3)].map((_, index) => (
+												<button
+													key={index}
+													className="w-full h-1 bg-white/30 rounded-full overflow-hidden"
+													type="button"
+													onClick={() => setCurrentIndex(index + 1)}
+												>
+													{index + 1 <= currentIndex - 1 && (
+														<div className="w-full h-full bg-white" />
+													)}
+													{index + 1 === currentIndex && (
+														<div
+															className={`w-full h-full bg-white animate-progress-bar${index + 1}`}
+														/>
+													)}
+												</button>
+											))}
+										</div>
+									</div>
+
+									{/* Play Button */}
+									<button
+										onClick={() => handlePlayClick(currentIndex)}
+										className="absolute bottom-5 md:bottom-8 w-full z-20 hover:opacity-80 transition-opacity"
+									>
+										<div className="mx-5 md:mx-6">
+											<div className="flex items-center gap-4 md:gap-5">
+												<div className="rounded-full p-3 2xl:p-4 bg-white">
+													<IconPlayerPlayFilled
+														className="text-black hidden 2xl:block"
+														size={18}
+													/>
+													<IconPlayerPlayFilled
+														className="text-black 2xl:hidden"
+														size={16}
+													/>
+												</div>
+												<div className="flex flex-col items-start gap-0.5 md:gap-1">
+													<div className="uppercase font-medium text-sm 2xl:text-lg text-white">
+														Watch Dr. Jerome{" "}
+													</div>
+													<div className="uppercase text-xl md:text-2xl 2xl:text-3xl heading-class font-black">
+														in action
+													</div>
+												</div>
+											</div>
+										</div>
+									</button>
+
+									<div
+										aria-hidden="true"
+										className="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#090B10] via-[#090B10]/25 to-transparent md:from-dark-200 md:via-transparent md:to-dark-200"
+									/>
+									<div
+										aria-hidden="true"
+										className="absolute inset-x-0 bottom-0 h-[45%] pointer-events-none md:hidden"
+										style={{
+											background:
+												"linear-gradient(to top, rgba(9,11,16,0.95) 0%, rgba(9,11,16,0.55) 55%, rgba(9,11,16,0) 100%)",
+										}}
+									/>
+								</div>
+							</motion.div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<PopupOverlay isOpen={isVideoPopupOpen} onClose={() => closeVideoPopup()}>
+				<div className="w-full flex items-center justify-center">
+					<div className="max-w-4xl aspect-video">
+						<video
+							ref={popupVideoRef}
+							src={currentVideoPopup}
+							controls
+							autoPlay
+							className="h-full w-full object-contain"
+							preload="metadata"
+							crossOrigin="anonymous"
+						>
+							<track kind="captions" srcLang="en" label="English" default />
+						</video>
+					</div>
+				</div>
+			</PopupOverlay>
+
+			{isContactPopupOpen && (
+				<Suspense fallback={null}>
+					<ContactPopup
+						isOpen={isContactPopupOpen}
+						onClose={() => setIsContactPopupOpen(false)}
+					/>
+				</Suspense>
+			)}
+		</div>
+	);
+}
