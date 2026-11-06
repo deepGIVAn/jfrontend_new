@@ -8,13 +8,15 @@ import { format, parseISO, startOfDay, endOfDay, startOfWeek, endOfWeek, startOf
 import { API_URL } from "../../env";
 
 export default function AdminGbaEnquiresPage() {
-	const formTypeAll = ['brand_mastery', 'contact', 'ai_driven_digital', 'future_of_leadership', 'ai_sales_mastery', 'ai_infused_content'];
+	const formTypeAll = ['brand_mastery', 'contact', 'ai_driven_digital', 'future_of_leadership', 'ai_sales_mastery', 'ai_infused_content', 'corporate_training_singapore', 'sales_training_singapore'];
 	const formTypeBrandMastery = ['brand_mastery'];
 	const formTypeContact = ['contact'];
 	const formTypeAiDrivenDigital = ['ai_driven_digital'];
 	const formTypeFutureOfLeadership = ['future_of_leadership'];
 	const formTypeAiSalesMastery = ['ai_sales_mastery'];
 	const formTypeAiInfusedContent = ['ai_infused_content'];
+	const formTypeCorporateTrainingSingapore = ['corporate_training_singapore'];
+	const formTypeSalesTrainingSingapore = ['sales_training_singapore'];
 
 	const LIMIT = 10;
 
@@ -72,6 +74,8 @@ export default function AdminGbaEnquiresPage() {
 		{ value: formTypeFutureOfLeadership, label: "Future of Leadership" },
 		{ value: formTypeAiSalesMastery, label: "AI Sales Mastery" },
 		{ value: formTypeAiInfusedContent, label: "AI Infused Content" },
+		{ value: formTypeCorporateTrainingSingapore, label: "Corporate Training Singapore" },
+		{ value: formTypeSalesTrainingSingapore, label: "Sales Training Singapore" },
 	];
 
 	const dateFilterOptions = [
@@ -166,7 +170,9 @@ export default function AdminGbaEnquiresPage() {
 			"ai_driven_digital": "bg-purple-100 text-purple-800",
 			"future_of_leadership": "bg-green-100 text-green-800",
 			"ai_sales_mastery": "bg-orange-100 text-orange-800",
-			"ai_infused_content": "bg-indigo-100 text-indigo-800"
+			"ai_infused_content": "bg-indigo-100 text-indigo-800",
+			"corporate_training_singapore": "bg-emerald-100 text-emerald-800",
+			"sales_training_singapore": "bg-sky-100 text-sky-800"
 		};
 		return colors[type?.toLowerCase()] || "bg-gray-100 text-gray-800";
 	};

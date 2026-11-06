@@ -9,11 +9,11 @@ import { API_URL } from "../../env";
 
 export default function AdminEnquiresPage() {
 	// Define enquiry type arrays first
-	const enquiryAll = ['default', 'enquiry', 'keynotes_form', 'masterclass_form', 'coaching_form', 'advisory_form', 'ultimate_brand_checklist', 'personal_brand_blueprint', 'ultimate_personal_brand_checklist'];
+	const enquiryAll = ['default', 'enquiry', 'keynotes_form', 'masterclass_form', 'coaching_form', 'advisory_form', 'ultimate_brand_checklist', 'personal_brand_blueprint', 'ai_use_cases', 'ai_use_cases_landing', 'ultimate_personal_brand_checklist', 'ultimate_personal_brand_checklist_landing'];
 	const enquiryContact = ['default'];
 	const enquiryMetting = ['enquiry'];
 	const enquiryCaraAi = ['keynotes_form', 'masterclass_form', 'coaching_form', 'advisory_form'];
-	const enquiryFreeGifts = ['ultimate_brand_checklist', 'personal_brand_blueprint', 'ultimate_personal_brand_checklist'];
+	const enquiryFreeGifts = ['ultimate_brand_checklist', 'personal_brand_blueprint', 'ai_use_cases', 'ai_use_cases_landing', 'ultimate_personal_brand_checklist', 'ultimate_personal_brand_checklist_landing'];
 
 	const LIMIT = 10;
 
@@ -208,7 +208,11 @@ export default function AdminEnquiresPage() {
 			"coaching": "bg-green-100 text-green-800",
 			"strategic advisory": "bg-orange-100 text-orange-800",
 			"meeting": "bg-indigo-100 text-indigo-800",
-			"others": "bg-gray-100 text-gray-800"
+			"others": "bg-gray-100 text-gray-800",
+			"ai_use_cases": "bg-blue-100 text-blue-800",
+			"ai_use_cases_landing": "bg-amber-100 text-amber-800",
+			"ultimate_personal_brand_checklist": "bg-blue-100 text-blue-800",
+			"ultimate_personal_brand_checklist_landing": "bg-amber-100 text-amber-800"
 		};
 		return colors[type?.toLowerCase()] || "bg-gray-100 text-gray-800";
 	};
