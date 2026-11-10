@@ -137,90 +137,66 @@ const faqSchema = {
 	mainEntity: [
 		{
 			"@type": "Question",
-			name: "What is the difference between the AI Keynote Series and AI Masterclass Series?",
+			name: "What is AI training for corporates in Singapore?",
 			acceptedAnswer: {
 				"@type": "Answer",
-				text: "A keynote is a focused talk for an event audience. A masterclass gives a team more time for interactive learning around a selected topic. The format and programme scope are agreed before the programme is finalised.",
+				text: "AI training for corporates in Singapore helps organisations and teams understand the business impact of artificial intelligence and apply it responsibly across functions.",
 			},
 		},
 		{
 			"@type": "Question",
-			name: "What does the AI training cover?",
+			name: "Who should attend corporate AI training?",
 			acceptedAnswer: {
 				"@type": "Answer",
-				text: "The topic depends on the selected programme. AI training Singapore covers AI Mastery, AI and the Future of Work, AI-Driven Marketing, AI-Driven Sales, AI-Driven Branding, AI-Driven Content Marketing, AI-Driven Personal Branding and The Future of Selling™.",
+				text: "This training is suitable for corporate leaders, managers, teams, and decision-makers across industries.",
 			},
 		},
 		{
 			"@type": "Question",
-			name: "Who should attend?",
+			name: "How is corporate AI training different from technical AI courses?",
 			acceptedAnswer: {
 				"@type": "Answer",
-				text: "The programmes are for business leaders, managers, teams and organisations that want to connect AI with their work and business priorities.",
+				text: "Corporate AI training focuses on business understanding and practical application, while technical courses focus on tools, coding, or development.",
 			},
 		},
 		{
 			"@type": "Question",
-			name: "Is this a technical AI course?",
+			name: "Is this AI training suitable for non-technical corporate teams?",
 			acceptedAnswer: {
 				"@type": "Answer",
-				text: "No. This is business-focused corporate AI training for leaders and teams. It is not a coding, engineering or technical certification course.",
+				text: "Yes. The training is designed for non-technical professionals and focuses on clarity and real-world business relevance.",
 			},
 		},
 		{
 			"@type": "Question",
-			name: "Will participants use AI tools or complete hands-on exercises?",
+			name: "What business areas does AI training for companies cover?",
 			acceptedAnswer: {
 				"@type": "Answer",
-				text: "That depends on the selected programme. Tools, activities and participant outputs are confirmed in the agreed scope. Not every keynote or masterclass includes the same practical exercises.",
+				text: "The training covers decision-making, productivity, customer experience, leadership alignment, and organisational readiness.",
 			},
 		},
 		{
 			"@type": "Question",
-			name: "Do participants need prior AI experience?",
+			name: "Why is AI training important for companies in Singapore?",
 			acceptedAnswer: {
 				"@type": "Answer",
-				text: "Prerequisites depend on the selected programme. The expected level is confirmed when the programme is scoped.",
+				text: "AI is reshaping how businesses operate in Singapore. Organisations need AI understanding to remain competitive and future-ready.",
 			},
 		},
 		{
 			"@type": "Question",
-			name: "How long is the training?",
+			name: "Does this AI training help with organisational transformation?",
 			acceptedAnswer: {
 				"@type": "Answer",
-				text: "Duration depends on the programme and scope. The proposed length is confirmed with the organisation; there is no single duration for every AI programme.",
+				text: "Yes. The training supports responsible AI adoption and helps teams align technology with business strategy.",
 			},
 		},
 		{
 			"@type": "Question",
-			name: "Can the programme be tailored?",
+			name: "Is this AI training relevant for multinational companies based in Singapore?",
 			acceptedAnswer: {
 				"@type": "Answer",
-				text: "Yes. The learning focus can be shaped around your objectives, participant roles and business context. The final scope is agreed before delivery.",
-			},
-		},
-		{
-			"@type": "Question",
-			name: "Is this WSQ or SkillsFuture-funded?",
-			acceptedAnswer: {
-				"@type": "Answer",
-				text: "Jerome Joseph’s corporate AI programmes on this page are separate from Global Brand Academy’s scheduled WSQ courses. For official course titles, references and current dates or funding eligibility, see the GBA course pages: AI-Driven Digital Marketing: Mastering the Future — TGS-2024041327 (16.25 hours, 2 days) https://theglobalbrandacademy.com/ai-digital-marketing-course-singapore and AI-Infused Content Marketing – From Concept to Execution — TGS-2024051330 (16 hours, 2 days) https://theglobalbrandacademy.com/ai-content-marketing-course-singapore",
-			},
-		},
-		{
-			"@type": "Question",
-			name: "Is the training available in Singapore?",
-			acceptedAnswer: {
-				"@type": "Answer",
-				text: "Yes. AI training Singapore is available for organisations. Delivery location, format and availability are confirmed for each engagement.",
-			},
-		},
-		{
-			"@type": "Question",
-			name: "How do we choose a programme?",
-			acceptedAnswer: {
-				"@type": "Answer",
-				text: "Start with the business priority and the people who need to learn. Share these with the team to discuss a suitable programme and format.",
+				text: "Yes. The training is designed for organisations operating in Singapore as well as across regional and global markets.",
 			},
 		},
 	],

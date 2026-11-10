@@ -9,6 +9,7 @@ import WhyChoose from "../components/ai-training/WhyChoose";
 import AboutJerome from "../components/ai-training/AboutJerome";
 import WsqGbaCourses from "../components/ai-training/WsqGbaCourses";
 import CaseStudies from "../components/ai-training/CaseStudies";
+import ContentSections from "../components/ai-training/ContentSections";
 import Enquiryform from "../components/meeting/Enquiryform";
 import JeromeInAction from "../components/ai-training/JeromeInAction";
 import Testimonials from "../components/corporate-training-singapore/Testimonials";
@@ -24,14 +25,15 @@ export default function AITraining({ testimonials = [] }) {
 				<WhoThisIsFor />
 				<TwoWaysSeries />
 				<CustomiseAiTraining />
+				<ContentSections />
 				<WhyChoose />
 				<AboutJerome />
 				<WsqGbaCourses />
 				<CaseStudies />
 				<Enquiryform title="Contact Dr. Jerome Joseph" />
 				<JeromeInAction />
-				<Testimonials testimonials={testimonials} />
 				<Faqs />
+				<Testimonials testimonials={testimonials} />
 			</div>
 		</WebLayout>
 	);

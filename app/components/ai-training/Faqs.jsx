@@ -3,65 +3,48 @@ import SectionTitle from "../SectionTitle";
 import { IconChevronDown } from "@tabler/icons-react";
 import { sanitizeHttpLinks } from "../../utils/sanitizeHttpLinks";
 
-const GBA_LINK_CLASS =
-	"text-[#8DC8FF] hover:underline underline-offset-2 font-medium";
-
 const faqs = [
 	{
-		question:
-			"What is the difference between the AI Keynote Series and AI Masterclass Series?",
+		question: "What is AI training for corporates in Singapore?",
 		answer:
-			"A keynote is a focused talk for an event audience. A masterclass gives a team more time for interactive learning around a selected topic. The format and programme scope are agreed before the programme is finalised.",
+			"AI training for corporates in Singapore helps organisations and teams understand the business impact of artificial intelligence and apply it responsibly across functions.",
 	},
 	{
-		question: "What does the AI training cover?",
+		question: "Who should attend corporate AI training?",
 		answer:
-			"The topic depends on the selected programme. AI training Singapore covers AI Mastery, AI and the Future of Work, AI-Driven Marketing, AI-Driven Sales, AI-Driven Branding, AI-Driven Content Marketing, AI-Driven Personal Branding and The Future of Selling™.",
-	},
-	{
-		question: "Who should attend?",
-		answer:
-			"The programmes are for business leaders, managers, teams and organisations that want to connect AI with their work and business priorities.",
-	},
-	{
-		question: "Is this a technical AI course?",
-		answer:
-			"No. This is business-focused corporate AI training for leaders and teams. It is not a coding, engineering or technical certification course.",
+			"This training is suitable for corporate leaders, managers, teams, and decision-makers across industries.",
 	},
 	{
 		question:
-			"Will participants use AI tools or complete hands-on exercises?",
+			"How is corporate AI training different from technical AI courses?",
 		answer:
-			"That depends on the selected programme. Tools, activities and participant outputs are confirmed in the agreed scope. Not every keynote or masterclass includes the same practical exercises.",
+			"Corporate AI training focuses on business understanding and practical application, while technical courses focus on tools, coding, or development.",
 	},
 	{
-		question: "Do participants need prior AI experience?",
+		question: "Is this AI training suitable for non-technical corporate teams?",
 		answer:
-			"Prerequisites depend on the selected programme. The expected level is confirmed when the programme is scoped.",
+			"Yes. The training is designed for non-technical professionals and focuses on clarity and real-world business relevance.",
 	},
 	{
-		question: "How long is the training?",
+		question: "What business areas does AI training for companies cover?",
 		answer:
-			"Duration depends on the programme and scope. The proposed length is confirmed with the organisation; there is no single duration for every AI programme.",
+			"The training covers decision-making, productivity, customer experience, leadership alignment, and organisational readiness.",
 	},
 	{
-		question: "Can the programme be tailored?",
+		question: "Why is AI training important for companies in Singapore?",
 		answer:
-			"Yes. The learning focus can be shaped around your objectives, participant roles and business context. The final scope is agreed before delivery.",
+			"AI is reshaping how businesses operate in Singapore. Organisations need AI understanding to remain competitive and future-ready.",
 	},
 	{
-		question: "Is this WSQ or SkillsFuture-funded?",
-		answer: `Jerome Joseph’s corporate AI programmes on this page are separate from Global Brand Academy’s scheduled WSQ courses. For official course titles, references and current dates or funding eligibility, see the GBA course pages below.<br/><br/><a class="${GBA_LINK_CLASS}" href="https://theglobalbrandacademy.com/ai-digital-marketing-course-singapore" target="_blank" rel="noopener noreferrer">AI-Driven Digital Marketing: Mastering the Future</a> — TGS-2024041327 (16.25 hours, 2 days)<br/><br/><a class="${GBA_LINK_CLASS}" href="https://theglobalbrandacademy.com/ai-content-marketing-course-singapore" target="_blank" rel="noopener noreferrer">AI-Infused Content Marketing – From Concept to Execution</a> — TGS-2024051330 (16 hours, 2 days)`,
+		question: "Does this AI training help with organisational transformation?",
+		answer:
+			"Yes. The training supports responsible AI adoption and helps teams align technology with business strategy.",
 	},
 	{
-		question: "Is the training available in Singapore?",
+		question:
+			"Is this AI training relevant for multinational companies based in Singapore?",
 		answer:
-			"Yes. AI training Singapore is available for organisations. Delivery location, format and availability are confirmed for each engagement.",
-	},
-	{
-		question: "How do we choose a programme?",
-		answer:
-			"Start with the business priority and the people who need to learn. Share these with the team to discuss a suitable programme and format.",
+			"Yes. The training is designed for organisations operating in Singapore as well as across regional and global markets.",
 	},
 ];
 
@@ -81,9 +64,18 @@ const Faqs = () => {
 			<div className="max-w-6xl 2xl:max-w-[1440px] m-auto py-[40px] md:py-[60px] px-4 xl:px-0 relative z-10">
 				<div className="max-w-5xl 2xl:max-w-6xl m-auto">
 					<SectionTitle
-						text="Frequently Asked Questions"
-						className="uppercase text-white sf-inter-heading text-center text-2xl md:text-4xl font-bold mb-8 md:mb-12"
+						text="Frequently Asked Questions (FAQs)"
+						className="uppercase text-white sf-inter-heading text-center text-2xl md:text-4xl font-bold mb-3 md:mb-4"
 					/>
+					<p className="uppercase text-white/80 text-center text-sm md:text-base font-semibold tracking-wide mb-4 md:mb-6">
+						Answers to Your Most Common Queries
+					</p>
+					<div className="text-sm md:text-lg text-white/60 font-medium text-center mb-6 md:mb-10">
+						See what drives his passion for branding and customer
+						experience, and his core values that guides his work that
+						helps organizations and individuals elevate their brand
+						presence and give a human touch.
+					</div>
 				</div>
 				<div className="w-full max-w-7xl 2xl:max-w-[1600px] mx-auto" id="faqs">
 					{faqs.map((item, index) => (

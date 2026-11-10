@@ -13,7 +13,6 @@ const MAIN_SITEMAP_PATHS = [
 	"/about",
 	"/ai",
 	"/ai-training",
-	"/ai-training-for-corporates-singapore",
 	"/ai-keynote-speaker-singapore",
 	"/blogs",
 	"/books",
