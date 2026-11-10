@@ -5,6 +5,7 @@ import TemplatePageOne from "../pages/TemplatePageOne";
 import StructuredDataScripts from "../components/common/StructuredDataScripts";
 import WebLayout from "../layouts/WebLayout";
 import { loadRedirects } from "../utils/redirects";
+import { isSearchCrawler } from "../utils/isSearchCrawler";
 import fs from "fs/promises";
 import path from "path";
 
@@ -120,7 +121,8 @@ export async function loader({ request }) {
 						type: 'blog',
 						blogData,
 						testimonials,
-						faqs
+						faqs,
+						isCrawler: isSearchCrawler(request),
 					},
 					{ status: 200 }
 				);
@@ -168,7 +170,7 @@ export default function NotFound() {
 					faqSchema={data.blogData?.faqSchema}
 					howToSchema={data.blogData?.howToSchema}
 				/>
-				<TemplatePageOne pageData={data.blogData} testimonials={data.testimonials} faqs={data.faqs} />
+				<TemplatePageOne pageData={data.blogData} testimonials={data.testimonials} faqs={data.faqs} isCrawler={data.isCrawler} />
 			</>
 		);
 	}

@@ -1,7 +1,6 @@
 import { useRef, useState, useEffect, lazy, Suspense } from "react";
 import Button from "../Button";
 import { IconPlayerPlayFilled } from "@tabler/icons-react";
-import { motion } from "framer-motion";
 import PopupOverlay from "../common/PopupOverlay";
 import { useLenis } from "../LenisProvider";
 
@@ -139,47 +138,11 @@ export default function HeroSection() {
 		}
 	};
 
-	const containerVariants = {
-		hidden: { opacity: 0 },
-		visible: {
-			opacity: 1,
-			transition: {
-				staggerChildren: 0.2,
-				delayChildren: 0.3,
-			},
-		},
-	};
-
-	const itemVariants = {
-		hidden: {
-			opacity: 0,
-			y: 100,
-			rotate: -5,
-			scale: 0.8,
-		},
-		visible: {
-			opacity: 1,
-			y: 0,
-			rotate: 0,
-			scale: 1,
-			transition: {
-				type: "spring",
-				bounce: 0.4,
-				duration: 1.2,
-			},
-		},
-	};
-
 	return (
 		<div className="min-h-[100vh] relative bg-[#090B10] overflow-x-clip">
 			<div className="w-full h-full">
 				<div className="relative w-full min-h-screen">
-					<motion.div
-						initial={{ opacity: 0 }}
-						animate={{ opacity: 1 }}
-						transition={{ duration: 1.2, ease: "easeOut" }}
-						className="absolute inset-0 w-full h-full z-0 overflow-hidden"
-					>
+					<div className="absolute inset-0 w-full h-full z-0 overflow-hidden">
 						<picture className="absolute inset-0 block w-full h-full md:static">
 							<source srcSet="/images/ai-training/1a_obl8fe.avif" type="image/avif" />
 							<img
@@ -191,7 +154,7 @@ export default function HeroSection() {
 								decoding="async"
 							/>
 						</picture>
-					</motion.div>
+					</div>
 
 					{/* Mobile hero bottom→top gradient (full bleed, above image) */}
 					<div
@@ -215,12 +178,7 @@ export default function HeroSection() {
 
 					<div className="w-full max-w-6xl 2xl:max-w-[1440px] m-auto text-white min-h-screen relative z-[15]">
 						<div className="w-full min-h-screen flex justify-between items-stretch md:items-center flex-col md:flex-row gap-0 md:gap-4 lg:gap-0 bg-transparent px-0 md:px-6 xl:px-0 min-w-0">
-							<motion.div
-								variants={containerVariants}
-								initial="hidden"
-								animate="visible"
-								className="relative min-h-[100svh] md:min-h-[76vh] w-full md:max-w-[52%] xl:max-w-[50%] min-w-0 flex flex-col gap-4 md:gap-8 mt-0 md:mt-28 justify-end md:justify-center px-4 xl:px-0 pt-[46vh] md:pt-0 pb-8 md:pb-0 md:overflow-hidden"
-							>
+							<div className="relative min-h-[100svh] md:min-h-[76vh] w-full md:max-w-[52%] xl:max-w-[50%] min-w-0 flex flex-col gap-4 md:gap-8 mt-0 md:mt-28 justify-end md:justify-center px-4 xl:px-0 pt-[46vh] md:pt-0 pb-8 md:pb-0 md:overflow-hidden">
 								{/* Mobile: gradient tied to text block so it always shows under copy */}
 								<div
 									aria-hidden="true"
@@ -242,63 +200,23 @@ export default function HeroSection() {
 									}}
 								/>
 								<div className="relative z-10 flex flex-col gap-4 md:gap-8">
-									<motion.p
-										variants={itemVariants}
-										className="text-[13px] md:text-[15px] font-semibold uppercase text-white/70"
-									>
+									<p className="text-[13px] md:text-[15px] font-semibold uppercase text-white/70">
 										{heroEyebrow}
-									</motion.p>
+									</p>
 
-									<motion.div
-										variants={itemVariants}
-										className="h-auto w-full max-w-3xl overflow-hidden perspective-[2000px] bg-transparent relative"
-									>
-										<motion.h1
-											key={0}
-											initial={{
-												rotateX: -90,
-												scale: 0.9,
-												filter: "blur(10px)",
-											}}
-											animate={{
-												rotateX: 0,
-												scale: 1,
-												filter: "blur(0px)",
-												transition: {
-													duration: 0.8,
-													ease: [0.4, 0, 0.2, 1],
-												},
-											}}
-											exit={{
-												rotateX: 90,
-												scale: 0.9,
-												filter: "blur(10px)",
-											}}
-											className="uppercase heading-class sf-inter-heading text-start text-2xl md:text-3xl xl:text-4xl font-bold relative max-w-2xl leading-tight md:leading-snug break-words"
-										>
+									<div className="h-auto w-full max-w-3xl bg-transparent relative">
+										<h1 className="uppercase heading-class sf-inter-heading text-start text-2xl md:text-3xl xl:text-4xl font-bold relative max-w-2xl leading-tight md:leading-snug break-words">
 											{heroTitle}
-											<motion.div
-												className="absolute -bottom-2 left-0 w-full h-1 bg-white"
-												initial={{ scaleX: 0 }}
-												animate={{ scaleX: 1 }}
-												transition={{ duration: 0.8, delay: 0.2 }}
-											/>
-										</motion.h1>
-									</motion.div>
+										</h1>
+									</div>
 
-									<motion.div
-										variants={itemVariants}
-										className="flex flex-col gap-3 md:gap-4 text-sm md:text-lg 2xl:text-xl text-white/60 font-medium max-w-2xl"
-									>
+									<div className="flex flex-col gap-3 md:gap-4 text-sm md:text-lg 2xl:text-xl text-white/60 font-medium max-w-2xl">
 										{heroParagraphs.map((paragraph) => (
 											<p key={paragraph.slice(0, 32)}>{paragraph}</p>
 										))}
-									</motion.div>
+									</div>
 
-									<motion.div
-										variants={itemVariants}
-										className="flex flex-wrap items-center gap-4"
-									>
+									<div className="flex flex-wrap items-center gap-4">
 										<Button
 											text="Schedule a Call"
 											size="large"
@@ -307,21 +225,10 @@ export default function HeroSection() {
 										<a href="#ai-masterclass-series" onClick={scrollToMasterclassSeries}>
 											<Button text="Explore the AI Masterclass Series" size="large" />
 										</a>
-									</motion.div>
+									</div>
 								</div>
-							</motion.div>
-							<motion.div
-								initial={{ opacity: 0, x: 40 }}
-								animate={{
-									opacity: 1,
-									x: 0,
-									transition: {
-										duration: 0.8,
-										ease: "easeOut",
-									},
-								}}
-								className="relative z-20 w-full md:w-auto md:shrink-0 min-w-0 px-4 md:px-0 bg-[#090B10] md:bg-transparent"
-							>
+							</div>
+							<div className="relative z-20 w-full md:w-auto md:shrink-0 min-w-0 px-4 md:px-0 bg-[#090B10] md:bg-transparent">
 								{/* Fixed frame so reel swaps never change card size/position */}
 								<div
 									className="relative md:mt-20 w-full mx-auto md:mx-0 md:w-80 xl:w-[43.33vh] xl:max-w-none xl:h-[65vh] rounded-3xl overflow-hidden z-50 xl:right-[-3.8rem] mt-3 mb-6 md:my-0 aspect-[384/576] xl:aspect-auto"
@@ -421,7 +328,7 @@ export default function HeroSection() {
 										}}
 									/>
 								</div>
-							</motion.div>
+							</div>
 						</div>
 					</div>
 				</div>

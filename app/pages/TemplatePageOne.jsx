@@ -13,27 +13,34 @@ import Testimonials from "../components/templateone/Testimonials";
 import WhyChoose from "../components/templateone/WhyChoose";
 import FloatingCTA from "../components/templateone/FloatingCTA";
 import WebLayout from "../layouts/WebLayout";
+import { MotionConfig } from "framer-motion";
 
-export default function TemplatePageOne({ testimonials, pageData, faqs }) {
+export default function TemplatePageOne({
+	testimonials,
+	pageData,
+	faqs,
+}) {
 	return (
-		<WebLayout animate={true} bot={true}>
-			<div>
-				<FloatingCTA />
-				<HeroSection page={pageData} />
-				<Brands page={pageData} />
-				<Keynotes page={pageData} />
-				<MasterClasses page={pageData} />
-				<AboutJerome page={pageData} />
-				<WhyChoose />
-				{/* rectangular boxes */}
-				<AboutKeyword page={pageData} />
-				<StageImages page={pageData} /> 
-				<MeetAi />
-				<JeromeInAction />
-				<Enquiryform title="Contact Dr. Jerome Joseph" />
-				<Faqs faqs={faqs} page={pageData} />
-				<Testimonials testimonials={testimonials} />
-			</div>
-		</WebLayout>
-	)
+		<MotionConfig reducedMotion="always">
+			<WebLayout animate={false} bot={true}>
+				<div>
+					<FloatingCTA />
+					<HeroSection page={pageData} />
+					<Brands page={pageData} />
+					<Keynotes page={pageData} />
+					<MasterClasses page={pageData} />
+					<AboutJerome page={pageData} />
+					<WhyChoose />
+					{/* rectangular boxes */}
+					<AboutKeyword page={pageData} />
+					<StageImages page={pageData} />
+					<MeetAi />
+					<JeromeInAction />
+					<Enquiryform title="Contact Dr. Jerome Joseph" />
+					<Faqs faqs={faqs} page={pageData} />
+					<Testimonials testimonials={testimonials} />
+				</div>
+			</WebLayout>
+		</MotionConfig>
+	);
 }

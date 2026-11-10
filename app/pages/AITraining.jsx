@@ -14,27 +14,30 @@ import Enquiryform from "../components/meeting/Enquiryform";
 import JeromeInAction from "../components/ai-training/JeromeInAction";
 import Testimonials from "../components/corporate-training-singapore/Testimonials";
 import Faqs from "../components/ai-training/Faqs";
+import { MotionConfig } from "framer-motion";
 
 export default function AITraining({ testimonials = [] }) {
 	return (
-		<WebLayout animate={true} bot={true}>
-			<div className="w-full">
-				<HeroSection />
-				<Brands />
-				<BusinessPriorities />
-				<WhoThisIsFor />
-				<TwoWaysSeries />
-				<CustomiseAiTraining />
-				<ContentSections />
-				<WhyChoose />
-				<AboutJerome />
-				<WsqGbaCourses />
-				<CaseStudies />
-				<Enquiryform title="Contact Dr. Jerome Joseph" />
-				<JeromeInAction />
-				<Faqs />
-				<Testimonials testimonials={testimonials} />
-			</div>
-		</WebLayout>
+		<MotionConfig reducedMotion="always">
+			<WebLayout animate={false} bot={true}>
+				<div className="w-full">
+					<HeroSection />
+					<Brands />
+					<BusinessPriorities />
+					<WhoThisIsFor />
+					<TwoWaysSeries />
+					<CustomiseAiTraining />
+					<ContentSections />
+					<WhyChoose />
+					<AboutJerome />
+					<WsqGbaCourses />
+					<CaseStudies />
+					<Enquiryform title="Contact Dr. Jerome Joseph" />
+					<JeromeInAction />
+					<Faqs />
+					<Testimonials testimonials={testimonials} />
+				</div>
+			</WebLayout>
+		</MotionConfig>
 	);
 }

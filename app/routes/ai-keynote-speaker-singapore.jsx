@@ -2,6 +2,7 @@ import { useLoaderData, isRouteErrorResponse, useRouteError } from "@remix-run/r
 import { API_URL } from "../env";
 import TemplatePageOne from "../pages/TemplatePageOne";
 import NotFoundPage from "../pages/NotFoundPage";
+import { isSearchCrawler } from "../utils/isSearchCrawler";
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -85,7 +86,7 @@ export const meta = () => {
   ];
 };
 
-export async function loader() {
+export async function loader({ request }) {
   const slug = "ai-keynote-speaker-singapore";
   try {
     const apiResponse = await fetch(`${API_URL}/blogs/page/${slug}`);
@@ -102,7 +103,11 @@ export async function loader() {
     const data2 = await response2.json();
     const testimonials = data2?.data || [];
 
-    return Response.json({ blogData, testimonials });
+    return Response.json({
+      blogData,
+      testimonials,
+      isCrawler: isSearchCrawler(request),
+    });
   } catch (error) {
     console.error("Error loading ai-keynote-speaker-singapore page:", error);
     throw new Response("Not Found", { status: 404 });
@@ -110,7 +115,7 @@ export async function loader() {
 }
 
 export default function AIKeynoteSpeakerSingapore() {
-  const { blogData, testimonials } = useLoaderData();
+  const { blogData, testimonials, isCrawler } = useLoaderData();
   const faqs = [];
 
   return (
@@ -119,7 +124,12 @@ export default function AIKeynoteSpeakerSingapore() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <TemplatePageOne pageData={blogData} testimonials={testimonials} faqs={faqs} />
+      <TemplatePageOne
+        pageData={blogData}
+        testimonials={testimonials}
+        faqs={faqs}
+        isCrawler={isCrawler}
+      />
     </>
   );
 }
