@@ -559,3 +559,76 @@ export function parseStructuredDataSchema(raw) {
 		return null;
 	}
 }
+
+const SITE_ORIGIN = "https://jeromejoseph.com";
+
+const HTML_ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+
+function htmlToPlainText(html) {
+	return String(html ?? "")
+		.replace(/<br\s*\/?>/gi, " ")
+		.replace(/<\/(p|div|li|h[1-6])>/gi, " ")
+		.replace(/<[^>]*>/g, "")
+		.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (match, entity) => {
+			const lower = entity.toLowerCase();
+			if (lower.startsWith("#x")) return String.fromCodePoint(parseInt(lower.slice(2), 16));
+			if (lower.startsWith("#")) return String.fromCodePoint(parseInt(lower.slice(1), 10));
+			return HTML_ENTITIES[lower] ?? match;
+		})
+		.replace(/\s+/g, " ")
+		.trim();
+}
+
+// Same rule as the <link rel="canonical"> built in app/root.jsx
+export function buildCanonicalUrl(pathname) {
+	let cleanPath = String(pathname || "/").toLowerCase().replace(/\/+/g, "/");
+	if (cleanPath !== "/" && cleanPath.endsWith("/")) cleanPath = cleanPath.slice(0, -1);
+	return `${SITE_ORIGIN}${cleanPath}`;
+}
+
+export function buildFaqSchema(faqs) {
+	const mainEntity = (Array.isArray(faqs) ? faqs : [])
+		.map((faq) => ({ question: htmlToPlainText(faq?.question), answer: htmlToPlainText(faq?.answer) }))
+		.filter((faq) => faq.question && faq.answer)
+		.map((faq) => ({
+			"@type": "Question",
+			name: faq.question,
+			acceptedAnswer: { "@type": "Answer", text: faq.answer },
+		}));
+	if (!mainEntity.length) return null;
+	return { "@context": "https://schema.org", "@type": "FAQPage", mainEntity };
+}
+
+export function buildBreadcrumbSchema({ title, url }) {
+	return {
+		"@context": "https://schema.org",
+		"@type": "BreadcrumbList",
+		itemListElement: [
+			{ "@type": "ListItem", position: 1, name: "Home", item: `${SITE_ORIGIN}/` },
+			{ "@type": "ListItem", position: 2, name: title, item: url },
+		],
+	};
+}
+
+// generateWebsiteSchema() has no @id, so isPartOf is omitted
+export function buildWebPageSchema({ title, description, url }) {
+	return {
+		"@context": "https://schema.org",
+		"@type": "WebPage",
+		"@id": `${url}#webpage`,
+		name: title,
+		...(description ? { description } : {}),
+		url,
+		about: { "@id": `${SITE_ORIGIN}/#person` },
+		inLanguage: "en",
+	};
+}
+
+// True if a parsed JSON-LD value (object, array or @graph) contains the given @type
+export function schemaHasType(schema, type) {
+	if (!schema || typeof schema !== "object") return false;
+	if (Array.isArray(schema)) return schema.some((item) => schemaHasType(item, type));
+	const types = Array.isArray(schema["@type"]) ? schema["@type"] : [schema["@type"]];
+	if (types.includes(type)) return true;
+	return Array.isArray(schema["@graph"]) && schema["@graph"].some((item) => schemaHasType(item, type));
+}

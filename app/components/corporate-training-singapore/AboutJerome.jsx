@@ -61,7 +61,7 @@ export default function AboutJerome() {
 						</p>
 						<p>
 							He brings more than 30 years of experience, with programmes
-							delivered in 40 countries. He is a Certified Speaking Professional, a
+							delivered in 41 countries. He is a Certified Speaking Professional, a
 							Global Speaking Fellow and a 2022 inductee into the Asia Professional
 							Speakers Singapore Hall of Fame, the author of 14 books including The
 							Brand Playbook and Internal Branding, and the founder of{" "}

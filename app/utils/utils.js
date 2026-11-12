@@ -30,6 +30,8 @@ export const GSABlogCategories = [
 	{ name: "Customer Retention & Account Growth", value: "customer_retention_account_growth" },
 ];
 
+export const STSBlogCategories = GSABlogCategories;
+
 export const GBABlogCategories = [
 	{ name: "Corporate Training", value: "corporate_training" },
 	{ name: "Brand & Marketing Transformation", value: "brand_marketing_transformation" },

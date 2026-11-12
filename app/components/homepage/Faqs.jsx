@@ -73,10 +73,10 @@ export default function Faqs() {
 				</div>
 				<div className="w-full max-w-7xl 2xl:max-w-[1600px] mx-auto mt-6 md:mt-12" id="faqs">
 					{faqs.map((item, index) => (
-						<div key={`mfaq_${index}`} className="px-5 md:px-8 py-4 md:py-6 bg-gradient-to-r to-[#7985CA]/[0.04] from-[#7985CA]/[0.03] border-[1.5px] border-white/10 mb-4 md:mb-7 rounded-xl md:rounded-2xl">
+						<div key={`mfaq_${index}`} className="bg-gradient-to-r to-[#7985CA]/[0.04] from-[#7985CA]/[0.03] border-[1.5px] border-white/10 mb-4 md:mb-7 rounded-xl md:rounded-2xl">
 						<button
 							onClick={() => toggleAccordion(index)}
-							className="w-full text-left text-sm md:text-md flex justify-between items-start gap-4"
+							className={`w-full px-5 md:px-8 pt-4 md:pt-6 ${openIndices.includes(index) ? "" : "pb-4 md:pb-6"} transition-[padding] duration-300 text-left text-sm md:text-md flex justify-between items-start gap-4`}
 						>
 							{item?.title}
 							<div className="min-w-5">
@@ -86,8 +86,8 @@ export default function Faqs() {
 							</div>
 						</button>
 						<div
-							className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${
-								openIndices.includes(index) ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+							className={`grid transition-[grid-template-rows,padding] duration-300 ease-in-out px-5 md:px-8 ${
+								openIndices.includes(index) ? "grid-rows-[1fr] pb-4 md:pb-6" : "grid-rows-[0fr]"
 							}`}
 						>
 							<div className="overflow-hidden">

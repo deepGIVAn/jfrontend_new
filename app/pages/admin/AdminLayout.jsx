@@ -28,6 +28,7 @@ const sidebarItemsAdmin = [
 			{ label: 'Jerome Blogs', to: Routespath.adminBlogs },
 			{ label: 'GBA Blogs', to: Routespath.adminGBABlogs },
 			{ label: 'GSA Blogs', to: Routespath.adminGsaBlogs },
+			{ label: 'STS Blogs', to: Routespath.adminStsBlogs },
 		]
 	},
 	{label: 'Testimonials', icon: <IconMessageChatbot size={18} />, type: 'link' , to: Routespath.adminTestimonials },
@@ -67,6 +68,7 @@ const sidebarItemsSeo = [
 			{ label: 'Jerome Blogs', to: Routespath.adminBlogs },
 			{ label: 'GBA Blogs', to: Routespath.adminGBABlogs },
 			{ label: 'GSA Blogs', to: Routespath.adminGsaBlogs },
+			{ label: 'STS Blogs', to: Routespath.adminStsBlogs },
 		]
 	},
 ]

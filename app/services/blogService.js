@@ -35,6 +35,22 @@ export function useBlogService() {
 		}
   };
 
+  const getAllSTSBlogs = async (params = {}) => {
+		try {
+      const queryParams = new URLSearchParams();
+      if (params.page) queryParams.append("page", params.page);
+      if (params.limit) queryParams.append("limit", params.limit);
+      if (params.search) queryParams.append("search", params.search);
+      
+      const queryString = queryParams.toString() ? `?${queryParams.toString()}` : "";
+			const res = await httpservice.get(`/stsblogs/getall${queryString}`);
+			return res;
+		} catch (error) {
+			console.log(error);
+			return error;
+		}
+  };
+
   const getAllGBABlogs = async (params = {}) => {
 		try {
       const queryParams = new URLSearchParams();
@@ -70,6 +86,20 @@ export function useBlogService() {
   const createGsaBlog = async({data, user}) => {
 		try {
 			const res = await httpservice.post(`/gsablogs/create`, data, {
+				headers: {
+					"Content-Type" : "multipart/form-data",
+					"Authorization" : user?.token ? `Bearer ${user.token}` : ''
+				}
+			});
+			return res;
+		} catch (error) {
+			return error;
+		}
+  }
+
+  const createStsBlog = async({data, user}) => {
+		try {
+			const res = await httpservice.post(`/stsblogs/create`, data, {
 				headers: {
 					"Content-Type" : "multipart/form-data",
 					"Authorization" : user?.token ? `Bearer ${user.token}` : ''
@@ -138,6 +168,20 @@ export function useBlogService() {
     }
   }
 
+  const deleteSTSBlog = async ({data, user}) => {
+    try {
+      const res = await httpservice.delete(`/stsblogs/delete/${data.blogId}`, {
+				headers: {
+					"Authorization" : user?.token ? `Bearer ${user.token}` : ''
+				}
+			});
+      return res;
+    } catch (error) {
+      console.log(error);
+      return error;
+    }
+  }
+
   const deleteGBABlog = async ({data, user}) => {
     try {
       const res = await httpservice.delete(`/gbablogs/delete/${data.blogId}`, {
@@ -152,5 +196,5 @@ export function useBlogService() {
     }
   }
 
-  return { getAllBlogs, getAllGBABlogs, getAllGSABlogs, addBlog, updateBlog, createBlog, deleteBlog, deleteGBABlog, deleteGSABlog, createGbaBlog, createGsaBlog };
+  return { getAllBlogs, getAllGBABlogs, getAllGSABlogs, getAllSTSBlogs, addBlog, updateBlog, createBlog, deleteBlog, deleteGBABlog, deleteGSABlog, deleteSTSBlog, createGbaBlog, createGsaBlog, createStsBlog };
 }

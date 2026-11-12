@@ -268,16 +268,16 @@ const KeynotesSeries = () => {
 											</div>
 											<div className="relative z-10">
 												{item.faqs.map((it, i) => (
-													<div key={`${index}_${i}`} className={`p-4 md:p-6 ${i == item.faqs.length - 1 ? 'mb-0' : 'mb-4' } rounded-2xl bg-gradient-to-r to-[#A6B2EB]/[0.04] from-[#A6B2EB]/[0.01] bg-dark-100 border-[1px] border-white/10`}>
+													<div key={`${index}_${i}`} className={`${i == item.faqs.length - 1 ? 'mb-0' : 'mb-4' } rounded-2xl bg-gradient-to-r to-[#A6B2EB]/[0.04] from-[#A6B2EB]/[0.01] bg-dark-100 border-[1px] border-white/10`}>
 														<button
 															onClick={()=>toggleAccordion(`${index}_${i}`)}
-															className="w-full text-left text-sm flex justify-between items-start gap-2"
+															className={`w-full px-4 md:px-6 pt-4 md:pt-6 ${openIndices.includes(`${index}_${i}`) ? "" : "pb-4 md:pb-6"} transition-[padding] duration-300 text-left text-sm flex justify-between items-start gap-2`}
 														>
 															{it.title}
 															<IconChevronDown className={`min-w-7 max-w-7 text-white/20 transition-transform duration-300 ${openIndices.includes(`${index}_${i}`) ? "rotate-180" : "rotate-0"}`} />
 														</button>
 														<div
-															className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${openIndices.includes(`${index}_${i}`) ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+															className={`grid transition-[grid-template-rows,padding] duration-300 ease-in-out px-4 md:px-6 ${openIndices.includes(`${index}_${i}`) ? "grid-rows-[1fr] pb-4 md:pb-6" : "grid-rows-[0fr]"}`}
 														>
 															<div className="overflow-hidden">
 																<div className="pt-2 text-sm text-white/60 md:inline hidden" dangerouslySetInnerHTML={{ __html: it.content.slice(0,188) + "..." }} />

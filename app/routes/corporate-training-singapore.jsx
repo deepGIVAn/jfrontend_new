@@ -177,7 +177,7 @@ const faqSchema = {
 			name: "Do you work with teams outside Singapore?",
 			acceptedAnswer: {
 				"@type": "Answer",
-				text: "Yes. Dr. Jerome is based in Singapore and has delivered programmes in 40 countries. Regional programmes can be adapted for different markets and delivered in person or online.",
+				text: "Yes. Dr. Jerome is based in Singapore and has delivered programmes in 41 countries. Regional programmes can be adapted for different markets and delivered in person or online.",
 			},
 		},
 	],

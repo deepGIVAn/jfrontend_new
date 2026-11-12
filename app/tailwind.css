@@ -992,6 +992,10 @@ input[type="date"]::-moz-calendar-picker-indicator {
 	@apply overflow-hidden bg-white border border-white text-black py-3 2xl:py-4 px-5 2xl:px-7 rounded-full font-semibold text-xs 2xl:text-[14px] transition-all duration-100 hover:text-white hover:bg-dark-100/30 hover:backdrop-blur-md hover:border-white/15 disabled:opacity-50 disabled:cursor-not-allowed inline-block no-underline mt-4;
 }
 
+.section-content-text-only li a {
+	@apply inline bg-transparent border-0 p-0 m-0 rounded-none text-base md:text-lg font-medium text-[#71A3EE] underline underline-offset-4 hover:text-[#5b8ddb] hover:bg-transparent hover:backdrop-blur-none;
+}
+
 .image-frame {
 	overflow: hidden;
 }

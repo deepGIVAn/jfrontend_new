@@ -43,7 +43,32 @@ export default function AboutKeyword({ page }) {
 						<div className="mb-16 md:mb-24 space-y-28 md:space-y-24">
 							{page.sections.map((section, index) => {
 								const isImageLeft = index % 2 === 0;
-								
+								const hasImage = Boolean(section.imageUrl?.trim());
+
+								if (!hasImage) {
+									return (
+										<motion.div
+											key={index}
+											variants={containerVariants}
+											initial="hidden"
+											whileInView="visible"
+											viewport={{ once: true, margin: "-100px" }}
+											className="max-w-5xl 2xl:max-w-6xl mx-auto"
+										>
+											<motion.div variants={itemVariants} className="w-full space-y-4 md:space-y-6">
+												<SectionTitle
+													text={section.title}
+													className="uppercase text-white sf-inter-heading text-xl md:text-3xl font-bold pb-2"
+												/>
+												<div
+													className="text-white/80 section-content section-content-text-only text-md leading-normal sf-inter-paragraph"
+													dangerouslySetInnerHTML={{ __html: sanitizeHttpLinks(section.description || '') }}
+												/>
+											</motion.div>
+										</motion.div>
+									);
+								}
+
 								return (
 									<motion.div
 										key={index}

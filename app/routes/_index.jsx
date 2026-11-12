@@ -4,8 +4,8 @@ import { API_URL } from "../env";
 import { toBlogListItems } from "../utils/blogListing";
 
 export const meta = () => {
-  const title = "Dr Jerome Joseph | Global Keynote Speaker and AI Trainer in Singapore";
-  const description = "Dr. Jerome Joseph is a global keynote speaker & AI trainer in Singapore. Hall of Fame speaker, #2 Global Brand Thought Leader. 1,000+ brands, 41 countries.";
+  const title = "Dr Jerome Joseph | Keynote Speaker Singapore & AI Trainer";
+  const description = "Book Dr Jerome Joseph, Hall of Fame keynote speaker in Singapore. 1,000+ brands, 41 countries. Check availability for your event date.";
   return [
     { title },
     { name: "description", content: description },

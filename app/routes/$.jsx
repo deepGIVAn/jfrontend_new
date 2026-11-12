@@ -1,10 +1,18 @@
-import { useLoaderData } from "@remix-run/react";
+import { useLoaderData, useLocation } from "@remix-run/react";
 import NotFoundPage from "../pages/NotFoundPage";
 import { API_URL } from "../env";
 import TemplatePageOne from "../pages/TemplatePageOne";
 import StructuredDataScripts from "../components/common/StructuredDataScripts";
 import WebLayout from "../layouts/WebLayout";
 import { loadRedirects } from "../utils/redirects";
+import {
+	buildBreadcrumbSchema,
+	buildCanonicalUrl,
+	buildFaqSchema,
+	buildWebPageSchema,
+	parseStructuredDataSchema,
+	schemaHasType,
+} from "../utils/schema";
 import { isSearchCrawler } from "../utils/isSearchCrawler";
 import fs from "fs/promises";
 import path from "path";
@@ -155,8 +163,26 @@ export async function loader({ request }) {
 	);
 }
 
+function TemplatePageSchema({ blogData, pathname }) {
+	const backendSchemas = [blogData?.articleSchema, blogData?.faqSchema, blogData?.howToSchema].map(parseStructuredDataSchema);
+	const hasBackendFaq = backendSchemas.some((schema) => schemaHasType(schema, "FAQPage"));
+	const url = buildCanonicalUrl(pathname);
+	const title = blogData?.title || blogData?.metatitle;
+
+	const schemas = [
+		hasBackendFaq ? null : buildFaqSchema(blogData?.faqs),
+		title ? buildBreadcrumbSchema({ title, url }) : null,
+		title ? buildWebPageSchema({ title, description: blogData?.metadescription, url }) : null,
+	].filter(Boolean);
+
+	return schemas.map((schema) => (
+		<script key={schema["@type"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+	));
+}
+
 export default function NotFound() {
 	const data = useLoaderData();
+	const location = useLocation();
 
 	if (!data) {
 		return <NotFoundPage />;
@@ -170,6 +196,7 @@ export default function NotFound() {
 					faqSchema={data.blogData?.faqSchema}
 					howToSchema={data.blogData?.howToSchema}
 				/>
+				<TemplatePageSchema blogData={data.blogData} pathname={location.pathname} />
 				<TemplatePageOne pageData={data.blogData} testimonials={data.testimonials} faqs={data.faqs} isCrawler={data.isCrawler} />
 			</>
 		);

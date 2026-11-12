@@ -2,6 +2,7 @@ import { useState, useEffect, lazy, Suspense } from "react";
 import Expertise from "../components/homepage/Expertise";
 import Globalranked from "../components/homepage/Globalranked";
 import Herosection from "../components/homepage/Herosection";
+import HomepageFaq from "../components/homepage/HomepageFaq";
 import HomepageSeoCopy from "../components/homepage/HomepageSeoCopy";
 import Whychoose from "../components/homepage/Whychoose";
 import WebLayout from "../layouts/WebLayout";
@@ -121,6 +122,7 @@ export default function Homepage({ blogs , testimonials }) {
             <Enquiryform title="Contact Dr. Jerome Joseph" />
           </div>
         </BelowFold>
+        <HomepageFaq />
         <BelowFold>
           <Testimonials testimonials={testimonials} />
         </BelowFold>

@@ -32,6 +32,8 @@ export const Routespath = {
 	adminBlogs: "/admin/seo/blogs",
 	adminGBABlogs: "/admin/seo/gba-blogs",
 	adminGsaBlogs: "/admin/seo/gsa-blogs",
+	adminStsBlogs: "/admin/seo/sts-blogs",
+	adminStsAddBlog: "/admin/seo/sts-add-blog",
 	adminAddBlog: "/admin/seo/add-blog",
 	adminGBAAddBlog: "/admin/seo/gba-add-blog",
 	adminGsaAddBlog: "/admin/seo/gsa-add-blog",

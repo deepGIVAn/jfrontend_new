@@ -1,4 +1,4 @@
-import { useMemo, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Button from "../Button";
 import { useGSAP } from "@gsap/react";
 import clsx from "clsx";
@@ -54,12 +54,18 @@ const VerticalMarquee = ({ isReversed = false, className, ELEMENTS }) => {
 		});
 	};
 
-	const list = useMemo(
-		() => (
-			<div className={clsx("flex-col w-full items-center gap-5 bg-transparent", className)}>
-				{ELEMENTS.map((item, index) => (
+	// Each card is rendered once on the server; the copies that make the scroll endless
+	// are added after hydration so crawlers see every testimonial a single time.
+	const [showClones, setShowClones] = useState(false);
+	useEffect(() => setShowClones(true), []);
+
+	const listClass = clsx("flex-col w-full items-center gap-5 bg-transparent", className);
+
+	const renderCards = (keyPrefix, isClone) =>
+				ELEMENTS.map((item, index) => (
 					<div
-						key={index}
+						key={`${keyPrefix}-${index}`}
+						aria-hidden={isClone ? "true" : undefined}
 						className={clsx(
 							"relative w-full max-w-full rounded-2xl border border-gray-600 px-4 py-4 last:mb-5 text-white bg-white/10 backdrop-blur-3xl  border-white/15"
 						)}
@@ -96,11 +102,7 @@ const VerticalMarquee = ({ isReversed = false, className, ELEMENTS }) => {
 							</div>
 						</blockquote>
 					</div>
-				))}
-			</div>
-		),
-		[]
-	);
+				));
 
 	return (
 		<>
@@ -114,8 +116,16 @@ const VerticalMarquee = ({ isReversed = false, className, ELEMENTS }) => {
 				}}
 			>
 				<div ref={movingContainer} className="flex flex-col w-full">
-					{list}
-					{list}
+					<div className={listClass}>
+						{renderCards("a", false)}
+						{showClones && renderCards("b", true)}
+					</div>
+					{showClones && (
+						<div className={listClass}>
+							{renderCards("c", true)}
+							{renderCards("d", true)}
+						</div>
+					)}
 				</div>
 			</div>
 		</>
@@ -159,9 +169,9 @@ const Testimonials = ({ testimonials }) => {
 									"radial-gradient(circle at bottom right, #0A0B11, transparent)",
 							}}
 						>
-							<VerticalMarquee className={'hidden md:flex'} ELEMENTS={[...CARDS1, ...CARDS1]} />
-							<VerticalMarquee isReversed className={'flex'} ELEMENTS={[...CARDS2, ...CARDS2]} />
-							<VerticalMarquee className={'hidden xl:flex'} ELEMENTS={[...CARDS3, ...CARDS3]} />
+							<VerticalMarquee className={'hidden md:flex'} ELEMENTS={CARDS1} />
+							<VerticalMarquee isReversed className={'flex'} ELEMENTS={CARDS2} />
+							<VerticalMarquee className={'hidden xl:flex'} ELEMENTS={CARDS3} />
 						</div>
 					</div>
 				</div>
