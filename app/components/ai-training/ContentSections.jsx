@@ -74,9 +74,7 @@ export default function ContentSections() {
 						<motion.div
 							key={index}
 							variants={containerVariants}
-							initial="hidden"
-							whileInView="visible"
-							viewport={{ once: true, margin: "-100px" }}
+							initial={false}
 							className={`flex flex-col md:flex-row items-center gap-10 md:gap-16 ${
 								!section.imageLeft ? "md:flex-row-reverse" : ""
 							}`}
@@ -131,7 +129,7 @@ export default function ContentSections() {
 					>
 						<Button size="largein">
 							<div className="flex gap-2 items-center">
-								<img
+								<img loading="lazy" decoding="async"
 									src="/svg/mail.svg"
 									alt="Contact Corporate trainer Singapore"
 									title="Contact Corporate trainer Singapore"
@@ -143,7 +141,7 @@ export default function ContentSections() {
 					</a>
 					<Button size="largein" onClick={gotoContact}>
 						<div className="flex gap-2 items-center">
-							<img
+							<img loading="lazy" decoding="async"
 								src="/svg/call.svg"
 								alt="Schedule ai training singapore"
 								title="Schedule ai training singapore"
@@ -159,7 +157,7 @@ export default function ContentSections() {
 					>
 						<Button size="largein">
 							<div className="flex gap-2 items-center">
-								<img
+								<img loading="lazy" decoding="async"
 									src="/svg/whatsapp.svg"
 									alt="WhatsApp Inquiry for AI Training Singapore"
 									title="WhatsApp Inquiry for AI Training Singapore"

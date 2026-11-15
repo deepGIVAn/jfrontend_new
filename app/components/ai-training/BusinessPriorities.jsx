@@ -9,22 +9,22 @@ const BusinessPriorities = () => {
 
 	return (
 		<div className="w-full bg-dark-100 relative md:min-h-[44rem] md:h-auto overflow-hidden">
-			<img
+			<img loading="lazy" decoding="async"
 				src="/images/ai-training/ai_left_top.svg"
 				alt=""
 				className="absolute left-0 w-[80%] h-auto top-0 translate-y-[-49%]"
 			/>
-			<img
+			<img loading="lazy" decoding="async"
 				src="/images/ai-training/ai_left_bottom.svg"
 				alt=""
 				className="absolute left-0 w-[80%] h-auto bottom-0 translate-y-[45%]"
 			/>
-			<img
+			<img loading="lazy" decoding="async"
 				src="/images/ai-training/ai_right.svg"
 				alt=""
 				className="absolute xl:right-[2%] w-[80%] h-auto top-0 translate-y-[-20%] block md:hidden"
 			/>
-			<img
+			<img loading="lazy" decoding="async"
 				src="/images/ai-training/aboutjerome_ktckyv.avif"
 				alt="Dr. Jerome Joseph - Corporate AI training connected to business priorities"
 				title="Dr. Jerome Joseph - Corporate AI training connected to business priorities"
@@ -35,12 +35,12 @@ const BusinessPriorities = () => {
 				aria-hidden="true"
 				className="pointer-events-none absolute inset-y-0 left-0 z-[16] hidden md:block xl:hidden w-[60%] bg-[linear-gradient(90deg,transparent_0%,transparent_38%,rgba(10,11,17,0.2)_52%,rgba(10,11,17,0.55)_68%,rgba(10,11,17,0.88)_84%,#0A0B11_100%)]"
 			/>
-			<img
+			<img loading="lazy" decoding="async"
 				src="/images/ai-training/aboutrec.svg"
 				className="absolute !z-[18] right-[-10rem] xl:right-[-5rem] 2xl:right-[0rem] w-[110%] h-auto xl:-top-40 hidden xl:block"
 				alt=""
 			/>
-			<img
+			<img loading="lazy" decoding="async"
 				src="/images/ai-training/about_je.svg"
 				className="absolute !z-[18] left-0 bottom-0 translate-y-[50%] hidden xl:block"
 				alt=""
@@ -48,28 +48,28 @@ const BusinessPriorities = () => {
 			<div className="max-w-6xl 2xl:max-w-[1440px] m-auto relative z-[20] flex justify-between flex-col md:flex-row text-white">
 				<div>
 					<div className="relative block md:hidden">
-						<img
+						<img loading="lazy" decoding="async"
 							src="/images/ai-training/aboutjerome_ktckyv.avif"
 							alt="Dr. Jerome Joseph - Corporate AI training connected to business priorities"
 							title="Dr. Jerome Joseph - Corporate AI training connected to business priorities"
 							className="w-full"
 						/>
-						<img
+						<img loading="lazy" decoding="async"
 							src="/images/ai-training/ecs_top.svg"
 							alt=""
 							className="absolute top-0 -translate-y-1/2"
 						/>
-						<img
+						<img loading="lazy" decoding="async"
 							src="/images/ai-training/ecs_bottom.svg"
 							alt=""
 							className="absolute bottom-0 translate-y-1/2"
 						/>
-						<img
+						<img loading="lazy" decoding="async"
 							src="/images/ai-training/ecs_left.svg"
 							alt=""
 							className="absolute left-0 -translate-y-1/2 -translate-x-1/3"
 						/>
-						<img
+						<img loading="lazy" decoding="async"
 							src="/images/ai-training/ecs_right.svg"
 							alt=""
 							className="absolute right-0 -translate-y-1/2"

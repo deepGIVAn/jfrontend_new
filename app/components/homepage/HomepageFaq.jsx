@@ -1,3 +1,7 @@
+import { useState } from "react";
+import SectionTitle from "../SectionTitle";
+import { IconChevronDown } from "@tabler/icons-react";
+
 const FAQS = [
 	{
 		q: "What should I include when I enquire?",
@@ -36,38 +40,63 @@ const faqSchema = {
 };
 
 export default function HomepageFaq() {
-	return (
-		<section id="faq" aria-labelledby="homepage-faq-heading" className="bg-dark-100 text-white relative">
-			<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-			<div className="max-w-6xl 2xl:max-w-[1440px] m-auto pt-[60px] md:pt-[90px] px-4 xl:px-0">
-				<div className="max-w-4xl m-auto">
-					<h2
-						id="homepage-faq-heading"
-						className="heading-class sf-inter-heading text-center text-3xl md:text-5xl font-bold mb-8 md:mb-12"
-					>
-						Planning an event starts here
-					</h2>
+	const [openIndices, setOpenIndices] = useState([]);
 
-					<div className="flex flex-col gap-3 md:gap-4">
-						{FAQS.map((f, i) => (
-							<details
-								key={f.q}
-								open={i === 0}
-								className="group bg-gradient-to-r to-[#7985CA]/[0.04] from-[#7985CA]/[0.03] border-[1.5px] border-white/10 rounded-xl md:rounded-2xl transition-colors duration-300 hover:border-white/25 open:border-white/25"
+	const toggleAccordion = (index) => {
+		setOpenIndices((prev) =>
+			prev.includes(index) ? prev.filter((i) => i !== index) : [...prev, index],
+		);
+	};
+
+	return (
+		<section id="faq" aria-labelledby="homepage-faq-heading" className="text-white bg-dark-100 relative">
+			<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+			<div className="max-w-6xl 2xl:max-w-[1440px] m-auto py-[40px] md:py-[60px] px-4 xl:px-0 relative z-10">
+				<div className="max-w-5xl 2xl:max-w-6xl m-auto">
+					<SectionTitle
+						id="homepage-faq-heading"
+						text="Planning an event starts here"
+						className="uppercase text-white sf-inter-heading text-center text-2xl md:text-4xl font-bold mb-8 md:mb-12"
+					/>
+				</div>
+				<div className="w-full max-w-7xl 2xl:max-w-[1600px] mx-auto" id="faqs">
+					{FAQS.map((item, index) => (
+						<div
+							key={item.q}
+							className="bg-gradient-to-r to-[#7985CA]/[0.04] from-[#7985CA]/[0.03] border-[1.5px] border-white/10 mb-4 md:mb-7 rounded-xl md:rounded-2xl"
+						>
+							<button
+								type="button"
+								onClick={() => toggleAccordion(index)}
+								aria-expanded={openIndices.includes(index)}
+								className={`w-full px-5 md:px-8 pt-4 md:pt-6 ${openIndices.includes(index) ? "" : "pb-4 md:pb-6"} transition-[padding] duration-300 text-left text-sm md:text-md flex justify-between items-start gap-4`}
 							>
-								<summary className="cursor-pointer list-none flex justify-between items-center gap-4 px-5 md:px-7 py-4 md:py-5 text-sm md:text-base font-semibold [&::-webkit-details-marker]:hidden">
-									<h3 className="font-semibold">{f.q}</h3>
-									<span
+								{item.q}
+								<div className="min-w-5">
+									<IconChevronDown
+										size={20}
 										aria-hidden="true"
-										className="shrink-0 grid place-items-center w-7 h-7 rounded-full border border-white/20 text-white/70 text-lg leading-none transition-transform duration-300 group-open:rotate-45"
-									>
-										+
-									</span>
-								</summary>
-								<p className="-mt-1 md:-mt-2 px-5 md:px-7 pb-4 md:pb-5 text-sm md:text-base text-white/70 font-medium leading-7">{f.a}</p>
-							</details>
-						))}
-					</div>
+										className={`transition-transform duration-300 ${
+											openIndices.includes(index) ? "rotate-180" : "rotate-0"
+										}`}
+									/>
+								</div>
+							</button>
+							<div
+								className={`grid transition-[grid-template-rows,padding] duration-300 ease-in-out px-5 md:px-8 ${
+									openIndices.includes(index)
+										? "grid-rows-[1fr] pb-4 md:pb-6"
+										: "grid-rows-[0fr]"
+								}`}
+							>
+								<div className="overflow-hidden">
+									<p className="pt-2 md:pt-4 text-white/60 text-xs md:text-[14px] leading-relaxed">
+										{item.a}
+									</p>
+								</div>
+							</div>
+						</div>
+					))}
 				</div>
 			</div>
 		</section>

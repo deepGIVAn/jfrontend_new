@@ -171,7 +171,15 @@ const Testimonials = ({ testimonials }) => {
 					</Link>
 				</div>
 			</div>
-			<img src="/images/ecc.avif" alt="" className="absolute -top-96 left-0 -z-1" />
+			<div
+				aria-hidden="true"
+				className="pointer-events-none absolute inset-x-0 bottom-0 h-24 md:h-32 z-[1]"
+				style={{
+					background:
+						"linear-gradient(to bottom, rgba(10,11,17,0) 0%, #0A0B11 100%)",
+				}}
+			/>
+			<img loading="lazy" decoding="async" src="/images/ecc.avif" alt="" className="absolute -top-96 left-0 -z-1" />
 		</div>
 	);
 };

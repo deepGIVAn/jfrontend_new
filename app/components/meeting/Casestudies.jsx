@@ -6,12 +6,12 @@ import SectionTitle from "../SectionTitle"
 
 const CaseStudy = [
 	{
-		icon: <img src="/svg/vaadin_globe.svg" alt="Client Testimonials Icon" title="Client Testimonials Icon" className="h-10" />,
+		icon: <img loading="lazy" decoding="async" src="/svg/vaadin_globe.svg" alt="Client Testimonials Icon" title="Client Testimonials Icon" className="h-10" />,
 		title: "Client Testimonials",
 		description: "Hear from organizations and individuals who've experienced Jerome's expertise firsthand.",
 	},
 	{
-		icon: <img src="/svg/fluent-person-filled.svg" alt="Case Studies Icon" title="Case Studies Icon" className="h-10" />,
+		icon: <img loading="lazy" decoding="async" src="/svg/fluent-person-filled.svg" alt="Case Studies Icon" title="Case Studies Icon" className="h-10" />,
 		title: "Case Studies",
 		description: "Discover how events were tailored to achieve exceptional outcomes.",
 	}

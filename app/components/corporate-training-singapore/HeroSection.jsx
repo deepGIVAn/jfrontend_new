@@ -3,6 +3,7 @@ import Button from "../Button";
 import { IconPlayerPlayFilled } from "@tabler/icons-react";
 import { motion } from "framer-motion";
 import PopupOverlay from "../common/PopupOverlay";
+import useAfterPageLoad from "../../hooks/useAfterPageLoad";
 // import { Link } from "@remix-run/react";
 // import { Routespath } from "../../lib/routes";
 
@@ -19,6 +20,8 @@ export default function HeroSection() {
 		const [canUnmute, setCanUnmute] = useState(false);
 		const nextVdRef = useRef(null);
 		const popupVideoRef = useRef(null);
+		// Showreel is held back until the page has loaded so it does not delay the hero text and image
+		const videoReady = useAfterPageLoad();
 
 		const [currentVideoPopup, setCurrentVideoPopup] = useState(null);
 
@@ -76,6 +79,7 @@ export default function HeroSection() {
 		// Add useEffect to handle video transitions
 		useEffect(() => {
 			// console.log(`Current Index: ${currentIndex}`);
+			if (!videoReady) return;
 			let videoTimer;
 			if (currentIndex == 1) {
 				videoTimer = setTimeout(() => {
@@ -92,7 +96,7 @@ export default function HeroSection() {
 			}
 	
 			return () => clearTimeout(videoTimer);
-		}, [currentIndex]);
+		}, [currentIndex, videoReady]);
 
 		// Safe unmute function
 		const safeUnmute = async (videoElement, index) => {
@@ -184,7 +188,7 @@ export default function HeroSection() {
 				<div className="w-full h-full overflow-hidden">
 					<div className="relative w-full min-h-screen">
 						<motion.div
-							initial={{ opacity: 0 }}
+							initial={false}
 							animate={{ opacity: 1 }}
 							transition={{ duration: 1.2, ease: "easeOut" }}
 							className="absolute inset-0 w-full h-full z-0 overflow-hidden"
@@ -227,7 +231,7 @@ export default function HeroSection() {
 							<div className="w-full min-h-screen flex justify-between items-stretch md:items-center flex-col md:flex-row gap-0 md:gap-0 bg-transparent px-0 md:px-6 xl:px-0">
 								<motion.div 
 									variants={containerVariants}
-									initial="hidden"
+									initial={false}
 									animate="visible"
 									className="relative min-h-[100svh] md:min-h-[76vh] w-full md:max-w-[52%] xl:max-w-[50%] flex flex-col gap-4 md:gap-8 mt-0 md:mt-28 justify-end md:justify-center px-4 xl:px-0 pt-[46vh] md:pt-0 pb-8 md:pb-0 md:overflow-hidden"
 								>
@@ -258,11 +262,7 @@ export default function HeroSection() {
 									>
 										<motion.h1
 											key={0}
-											initial={{ 
-												rotateX: -90,
-												scale: 0.9,
-												filter: "blur(10px)"
-											}}
+											initial={false}
 											animate={{ 
 												rotateX: 0,
 												scale: 1,
@@ -282,7 +282,7 @@ export default function HeroSection() {
 											{heroTitle}
 											<motion.div
 												className="absolute -bottom-2 left-0 w-full h-1 bg-white"
-												initial={{ scaleX: 0 }}
+												initial={false}
 												animate={{ scaleX: 1 }}
 												transition={{ duration: 0.8, delay: 0.2 }}
 											/>
@@ -307,7 +307,7 @@ export default function HeroSection() {
 									</div>
 								</motion.div>
 								<motion.div
-									initial={{ opacity: 0, x: 100, rotate: 5 }}
+									initial={false}
 									animate={{ 
 										opacity: 1, 
 										x: 0, 
@@ -328,11 +328,12 @@ export default function HeroSection() {
 									>
 										<video
 											ref={nextVdRef}
-											src={getVideoSrc(currentIndex)}
+											src={videoReady ? getVideoSrc(currentIndex) : undefined}
+											poster="/images/reel-poster-720.avif"
 											loop={false}
 											autoPlay
 											muted
-											preload="metadata"
+											preload="none"
 											playsInline
 											onMouseEnter={async () => {
 												if (nextVdRef.current && canUnmute) {

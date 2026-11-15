@@ -141,7 +141,7 @@ export default function AllBlogs({ blogs: initialBlogs, pagination: initialPagin
 							>
 								<div className="flex flex-row items-center gap-6">
 									<div className="opacity-60 text-sm">Filter</div>
-									<img
+									<img loading="lazy" decoding="async"
 										src="/svg/filter_icon.svg"
 										alt="Filter Dr. Jerome Joseph Blogs"
 										title="Filter Dr. Jerome Joseph Blogs"

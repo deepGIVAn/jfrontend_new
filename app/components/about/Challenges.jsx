@@ -140,7 +140,7 @@ const Challenges = () => {
           <div className="sticky top-[20vh] w-[60%] h-[420px] 2xl:h-[520px] max-h-[78vh] aspect-video object-cover pr-16 hidden md:block">
             <div className="relative w-full h-full rounded-3xl overflow-hidden">
               {challenges.map((challenge, index) => (
-                  <img
+                  <img loading="lazy" decoding="async"
                     key={index}
                     src={challenge.image}
                     alt={`${challenge.title} - AI Speaker Trainer Programs Singapore`}

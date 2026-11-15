@@ -50,7 +50,7 @@ export default function CustomiseKeynote() {
 				aria-hidden="true"
 				className="pointer-events-none absolute inset-y-0 right-0 hidden md:block w-[62%] lg:w-[58%] xl:w-[54%] z-0"
 			>
-				<img
+				<img loading="lazy" decoding="async"
 					src={imageSrc}
 					alt="Customised keynote speaker Dubai session built around your event"
 					title="Customised keynote speaker Dubai session built around your event"

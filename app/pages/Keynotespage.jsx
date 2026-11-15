@@ -4,9 +4,31 @@ import KeyHeroSection from '../components/keynotes/KeyHeroSection';
 import KeyIntro from '../components/keynotes/KeyIntro';
 import KeynotesSeries from '../components/keynotes/KeynotesSeries';
 // import KeyTransformation from '../components/keynotes/KeyTransformation';
+import RelatedLinks from '../components/common/RelatedLinks';
 import WebLayout from '../layouts/WebLayout';
 import { useSearchParams } from "@remix-run/react";
 import { useLenis } from '../components/LenisProvider';
+
+const keynoteLinkGroups = [
+  {
+    heading: "By topic",
+    links: [
+      { title: "AI keynote speaker", link: "/ai-keynote-speaker-asia" },
+      { title: "Leadership keynote speaker", link: "/leadership-keynote-speaker" },
+      { title: "Internal branding speaker", link: "/internal-branding-speaker" },
+      { title: "AI speaker for financial services", link: "/ai-speaker-for-financial-services" },
+    ],
+  },
+  {
+    heading: "By region",
+    links: [
+      { title: "AI keynote speaker in Singapore", link: "/ai-keynote-speaker-singapore" },
+      { title: "Keynote speaker in Asia", link: "/best-keynote-speaker-asia" },
+      { title: "Keynote speaker in Malaysia", link: "/best-keynote-speaker-in-malaysia" },
+      { title: "Keynote speaker in Dubai", link: "/keynote-speaker-dubai" },
+    ],
+  },
+];
 
 const Keynotespage = () => {
   const lenis = useLenis();
@@ -56,6 +78,11 @@ const Keynotespage = () => {
         <KeyIntro />
         {/* <KeyTransformation /> */}
         <KeynotesSeries />
+        <RelatedLinks
+          title="Keynote speaking by topic and region"
+          intro="Find the keynote page that matches your event."
+          groups={keynoteLinkGroups}
+        />
         <JeromeInAction />
       </div>
     </WebLayout>

@@ -29,7 +29,7 @@ const LearnAboutProgram = () => {
 
 	return (
 		<div className='w-full bg-dark-100 relative'>
-			<img src="/images/strat_program_light.svg" className='absolute top-[-10rem] left-0 z-20' alt="" />
+			<img loading="lazy" decoding="async" src="/images/strat_program_light.svg" className='absolute top-[-10rem] left-0 z-20' alt="" />
 			<div className='max-w-6xl 2xl:max-w-[1440px] m-auto relative z-30 px-4 xl:px-0'>
 				<div className="text-sm md:text-lg text-white/60 font-medium text-center mb-6 md:mb-10">
 					Combining his proprietary 5D Personal Branding Framework with cutting-edge AI insights, Dr. Jerome helps individuals:
@@ -43,7 +43,7 @@ const LearnAboutProgram = () => {
 									background: 'linear-gradient(270deg, rgba(166, 178, 235, 0.08) 10.3%, rgba(166, 178, 235, 0.01) 89.7%)'
 								}}
 							>
-							<img src={elem.image} alt={elem.discription} title={elem.discription} className='h-10 xl:h-12' />
+							<img loading="lazy" decoding="async" src={elem.image} alt={elem.discription} title={elem.discription} className='h-10 xl:h-12' />
 							<p className='text-center font-medium text-white text-xs md:text-sm'>{elem.discription}</p>
 						</div>
 					</div>

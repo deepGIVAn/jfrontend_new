@@ -27,7 +27,7 @@ export default function StageImages() {
 						</div>
 				</div>
 			</div>
-			<img src="/images/about_brand.png" alt="" className="absolute right-0 -top-52" />
+			<img loading="lazy" decoding="async" src="/images/about_brand.png" alt="" className="absolute right-0 -top-52" />
 			<div className="py-0 md:py-[1rem] overflow-x-hidden">
 				<Marquee />
 			</div>
@@ -37,7 +37,7 @@ export default function StageImages() {
 						size="largein"
 					>
 						<div className="flex gap-2 items-center">
-							<img src="/svg/mail.svg" alt="Contact for Corporate Trainer Singapore" title="Contact for Corporate Trainer Singapore" className="h-5"/>
+							<img loading="lazy" decoding="async" src="/svg/mail.svg" alt="Contact for Corporate Trainer Singapore" title="Contact for Corporate Trainer Singapore" className="h-5"/>
 							Email Us
 						</div>
 					</Button>
@@ -47,7 +47,7 @@ export default function StageImages() {
 					onClick={gotoContact}
 				>
 					<div className="flex gap-2 items-center">
-						<img src="/svg/call.svg" alt="Schedule Keynote Speaker Singapore" title="Schedule Keynote Speaker Singapore" className="h-5"/>
+						<img loading="lazy" decoding="async" src="/svg/call.svg" alt="Schedule Keynote Speaker Singapore" title="Schedule Keynote Speaker Singapore" className="h-5"/>
 						Schedule a Call
 					</div>
 				</Button>
@@ -56,7 +56,7 @@ export default function StageImages() {
 						size="largein"
 					>
 						<div className="flex gap-2 items-center">
-							<img src="/svg/whatsapp.svg" alt="WhatsApp Inquiry for AI courses for beginners" title="WhatsApp Inquiry for AI courses for beginners" className="h-5"/>
+							<img loading="lazy" decoding="async" src="/svg/whatsapp.svg" alt="WhatsApp Inquiry for AI courses for beginners" title="WhatsApp Inquiry for AI courses for beginners" className="h-5"/>
 							WhatsApp Inquiry
 						</div>
 					</Button>

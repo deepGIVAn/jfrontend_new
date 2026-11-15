@@ -9,42 +9,42 @@ import { motion } from "framer-motion";
 const GrowthModelPartOne = [
   {
     title:"Strategy",
-    icon: <img src="/svg/strategic_advisory.svg" className="h-10 md:h-14" alt="Branding Strategy Advisory" title="Branding Strategy Advisory" />,
+    icon: <img loading="lazy" decoding="async" src="/svg/strategic_advisory.svg" className="h-10 md:h-14" alt="Branding Strategy Advisory" title="Branding Strategy Advisory" />,
     description: "Crafting a brand-centered strategy that aligns with long-term business goals, ensuring brand positioning fuels every decision.",
   },
   {
     title:"Culture",
-    icon: <img src="/svg/vaadin_globe.svg" className="h-10 md:h-14" alt="Global Branded Culture" title="Global Branded Culture" />,
+    icon: <img loading="lazy" decoding="async" src="/svg/vaadin_globe.svg" className="h-10 md:h-14" alt="Global Branded Culture" title="Global Branded Culture" />,
     description: "Building a branded culture that permeates every level of the organization, where employees embody and champion the brand's values.",
   },
   {
     title:"Leadership",
-    icon: <img src="/svg/books.svg" className="h-10 md:h-14" alt="Brand Leadership Training" title="Brand Leadership Training" />,
+    icon: <img loading="lazy" decoding="async" src="/svg/books.svg" className="h-10 md:h-14" alt="Brand Leadership Training" title="Brand Leadership Training" />,
     description: "Developing leaders who align personal purpose with brand purpose, driving consistency and authenticity at every touchpoint.",
   },
   {
     title:"AI",
-    icon: <img src="/svg/ri_speak-ai-fill.svg" className="h-10 md:h-14" alt="Generative AI Keynote speakers Singapore" title="Generative AI Keynote speakers Singapore" />,
+    icon: <img loading="lazy" decoding="async" src="/svg/ri_speak-ai-fill.svg" className="h-10 md:h-14" alt="Generative AI Keynote speakers Singapore" title="Generative AI Keynote speakers Singapore" />,
     description: "AI is a driver for brand growth and influencing and impacting the way to lead, sell, brand, market and engage.",
   },
   {
     title:"Personal Branding",
-    icon: <img src="/svg/fluent_people-team-32-filled.svg" className="h-10 md:h-14" alt="Personal branding speaker and coach" title="Personal branding speaker and coach" />,
+    icon: <img loading="lazy" decoding="async" src="/svg/fluent_people-team-32-filled.svg" className="h-10 md:h-14" alt="Personal branding speaker and coach" title="Personal branding speaker and coach" />,
     description: "Empowering individuals to strengthen their personal brands, fueling engagement, loyalty, and professional growth.",
   },
   {
     title:"Customer Experience",
-    icon: <img src="/svg/fluent-person-filled.svg" className="h-10 md:h-14" alt="Branded Customer Experience" title="Branded Customer Experience" />,
+    icon: <img loading="lazy" decoding="async" src="/svg/fluent-person-filled.svg" className="h-10 md:h-14" alt="Branded Customer Experience" title="Branded Customer Experience" />,
     description: "Designing branded experiences that resonate with customers, turning transactions into transformative interactions that build loyalty. ",
   },
   {
     title:"Sales",
-    icon: <img src="/svg/sales_icon.svg" className="h-10 md:h-14" alt="Sales Trainer Singapore" title="Sales Trainer Singapore" />,
+    icon: <img loading="lazy" decoding="async" src="/svg/sales_icon.svg" className="h-10 md:h-14" alt="Sales Trainer Singapore" title="Sales Trainer Singapore" />,
     description: "Integrating brand into every step of the sales journey, enhancing trust, and converting prospects into long-term advocates.",
   },
   {
     title:"Marketing",
-    icon: <img src="/svg/carbon_network_icon.svg" className="h-10 md:h-14" alt="AI Marketing Course Singapore" title="AI Marketing Course Singapore" />,
+    icon: <img loading="lazy" decoding="async" src="/svg/carbon_network_icon.svg" className="h-10 md:h-14" alt="AI Marketing Course Singapore" title="AI Marketing Course Singapore" />,
     description: "Embedding brand strategy into every marketing touchpoint—boosting visibility, building emotional connection, and driving engagement that attracts and nurtures loyal customers.",
   },
 ]
@@ -54,8 +54,7 @@ const BrandDrivenGrowth = () => {
 
   return (
     <motion.div 
-    initial={{ opacity: 1 }}
-    whileInView={{ opacity: 1 }}
+    initial={false}
     transition={{ duration: 0.8 }}
     className="w-full bg-dark-100 text-white relative"
     >
@@ -76,8 +75,7 @@ const BrandDrivenGrowth = () => {
                 key={`growth1_${index}`} 
                 className={`relative`} >
                 <motion.div 
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={false}
                   transition={{ 
                     duration: 0.5,
                     delay: index * 0.1,
@@ -154,8 +152,8 @@ const BrandDrivenGrowth = () => {
         </div>
       </div>
       {/* <img src="/svg/brand_growth_left.svg" alt="" className="absolute left-0 bottom-[-10rem] z-[10]" /> */}
-      <img src="/images/brand_driven_right.png" alt="Keynote speaker personal branding and corporate trainer" title="Keynote speaker personal branding and corporate trainer" className="absolute right-0 -top-[10rem] z-[5]" />
-      <img src="/images/brand_driven_left.png" alt="Keynote speaker AI and Innovation Singapore" title="Keynote speaker AI and Innovation Singapore" className="absolute left-0 top-[30rem]" />
+      <img loading="lazy" decoding="async" src="/images/brand_driven_right.png" alt="Keynote speaker personal branding and corporate trainer" title="Keynote speaker personal branding and corporate trainer" className="absolute right-0 -top-[10rem] z-[5]" />
+      <img loading="lazy" decoding="async" src="/images/brand_driven_left.png" alt="Keynote speaker AI and Innovation Singapore" title="Keynote speaker AI and Innovation Singapore" className="absolute left-0 top-[30rem]" />
     </motion.div>
   )
 }

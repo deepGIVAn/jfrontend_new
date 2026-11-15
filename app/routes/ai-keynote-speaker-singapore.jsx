@@ -1,4 +1,5 @@
 import { useLoaderData, isRouteErrorResponse, useRouteError } from "@remix-run/react";
+import { buildServiceSchema } from "../utils/schema";
 import { API_URL } from "../env";
 import TemplatePageOne from "../pages/TemplatePageOne";
 import NotFoundPage from "../pages/NotFoundPage";
@@ -123,6 +124,16 @@ export default function AIKeynoteSpeakerSingapore() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildServiceSchema({
+          name: "AI Keynote Speaker in Singapore: Dr Jerome Joseph",
+          serviceType: "AI Keynote Speaking",
+          description: "AI keynote presentations and masterclasses for conferences and leadership events in Singapore.",
+          url: "https://jeromejoseph.com/ai-keynote-speaker-singapore",
+          areaServed: [{ "@type": "Country", name: "Singapore" }],
+        })) }}
       />
       <TemplatePageOne
         pageData={blogData}

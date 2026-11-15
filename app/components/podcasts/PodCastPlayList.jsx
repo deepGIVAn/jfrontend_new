@@ -218,7 +218,7 @@ function PodcastPage({ playFirstPodcast, setPlayFirstPodcast }) {
 					<div className="bg-[#1A1B1E] rounded-xl p-4 mb-6">
 						<div className="flex gap-4">
 							<div className="relative w-24 h-24 flex-shrink-0">
-								<img 
+								<img loading="lazy" decoding="async" 
 									src="/images/brand_playbook.jpg" 
 									alt={currentEpisode.title}
 									className="w-full h-full object-cover rounded-lg" 
@@ -283,7 +283,7 @@ function PodcastPage({ playFirstPodcast, setPlayFirstPodcast }) {
 
 						<div className="p-4 py-6 flex items-center justify-between">
 							<div className="flex items-center gap-4 w-1/2 md:w-1/3">
-								<img 
+								<img loading="lazy" decoding="async" 
 									src="/images/brand_playbook.jpg" 
 									alt={currentEpisode.title}
 									title={currentEpisode.title}
@@ -367,7 +367,7 @@ function EpisodeCard({
 			<div className="flex gap-4">
 				{/* Thumbnail */}
 				<div className="relative w-16 md:w-24 h-16 md:h-24 flex-shrink-0">
-					<img 
+					<img loading="lazy" decoding="async" 
 						src={thumbnailPath} 
 						alt={title} 
 						title={title}

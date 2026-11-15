@@ -68,17 +68,17 @@ const WhoThisIsFor = () => {
 			className="w-full bg-dark-100 relative md:min-h-[44rem] md:h-auto overflow-hidden"
 			id="who-this-keynote-is-for"
 		>
-			<img
+			<img loading="lazy" decoding="async"
 				src="/images/ai-training/ai_left_top.svg"
 				alt=""
 				className="absolute right-0 w-[80%] h-auto top-0 translate-y-[-49%] scale-x-[-1]"
 			/>
-			<img
+			<img loading="lazy" decoding="async"
 				src="/images/ai-training/ai_left_bottom.svg"
 				alt=""
 				className="absolute right-0 w-[80%] h-auto bottom-0 translate-y-[45%] scale-x-[-1]"
 			/>
-			<img
+			<img loading="lazy" decoding="async"
 				src="/images/ai-training/ai_right.svg"
 				alt=""
 				className="absolute left-[2%] w-[80%] h-auto top-0 translate-y-[-20%] block md:hidden scale-x-[-1]"
@@ -86,7 +86,7 @@ const WhoThisIsFor = () => {
 
 			{/* Desktop photo — soft edge fades only, no solid black fill */}
 			<div className="absolute inset-y-0 right-0 z-[15] hidden md:block w-[48%] pointer-events-none">
-				<img
+				<img loading="lazy" decoding="async"
 					src={AUDIENCE_IMAGE}
 					alt={AUDIENCE_IMAGE_ALT}
 					title={AUDIENCE_IMAGE_ALT}
@@ -111,7 +111,7 @@ const WhoThisIsFor = () => {
 			<div className="max-w-6xl 2xl:max-w-[1440px] m-auto relative z-[20] flex justify-between flex-col md:flex-row-reverse text-white">
 				<div>
 					<div className="relative block md:hidden">
-						<img
+						<img loading="lazy" decoding="async"
 							src={AUDIENCE_IMAGE_MOBILE}
 							alt={AUDIENCE_IMAGE_ALT}
 							title={AUDIENCE_IMAGE_ALT}

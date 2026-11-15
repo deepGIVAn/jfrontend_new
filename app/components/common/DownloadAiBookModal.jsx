@@ -237,7 +237,7 @@ export default function DownloadAiBookModal({ isOpen, onClose }) {
 				</div>
 
 				<div className="hidden md:flex justify-center items-center w-80 shrink-0">
-					<img
+					<img loading="lazy" decoding="async"
 						src="/images/101_ai_use.webp"
 						alt="101 Ways to Use AI to Grow Your Business"
 						title="101 Ways to Use AI to Grow Your Business"

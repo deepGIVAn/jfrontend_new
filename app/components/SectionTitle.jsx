@@ -1,12 +1,11 @@
 import { motion } from "framer-motion";
 
-const SectionTitle = ({ text, className }) => {
+const SectionTitle = ({ text, className, id }) => {
   return (
     <motion.h2
-      initial={{ opacity: 0, y: 50, filter: "blur(6px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      id={id}
+      initial={false}
       transition={{ duration: 0.8, ease: "easeOut" }}
-      viewport={{ once: true, amount: 0.2 }}
       className={`${className} heading-class`}
       style={{
         textShadow: `

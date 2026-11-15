@@ -205,7 +205,7 @@ export default function CheckoutPage({order_id, order, user, checked}) {
 						<div className="mx-auto w-full max-w-md">
 							<h2 className="text-2xl font-bold text-gray-900 mb-6">Order Summary</h2>
 							<div className="space-y-4">
-								<div className="flex justify-center"><img src={order?.imgSrc} alt={order?.title} className="rounded-lg max-h-72" /></div>
+								<div className="flex justify-center"><img loading="lazy" decoding="async" src={order?.imgSrc} alt={order?.title} className="rounded-lg max-h-72" /></div>
 								<h1 className="font-semibold text-xl">{order?.title}</h1>
 			
 								<div>

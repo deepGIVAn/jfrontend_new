@@ -101,10 +101,10 @@ const Packages = () => {
 									<div className='rounded-2xl border bg-gradient-to-r from-[rgba(166,178,235,0.06)] to-[rgba(166,178,235,0.01)] py-5 px-4 h-full relative overflow-hidden'
 										style={{borderColor:`${item.color}`}}
 									>
-										<img src={`${item.backimg}`} alt={item.title} title={item.title} className='absolute top-0 left-0 w-full h-full object-cover' />
+										<img loading="lazy" decoding="async" src={`${item.backimg}`} alt={item.title} title={item.title} className='absolute top-0 left-0 w-full h-full object-cover' />
 										<div className='relative z-[2] h-full w-full py-[0rem] flex justify-between flex-col gap-1'>
 											<div>
-												<img src={`${item.icon}`} alt={item.title} title={item.title} className='h-10 mb-5' />
+												<img loading="lazy" decoding="async" src={`${item.icon}`} alt={item.title} title={item.title} className='h-10 mb-5' />
 												<div className='opacity-60 text-sm font-medium mb-1'>{item.intro}</div>
 												<div className='text-xl font-semibold mb-4'>{item.title}</div>
 												<div className='text-sm opacity-60'>{item.description}</div>
@@ -155,8 +155,8 @@ const Packages = () => {
 					</a>
 				</div>
 			</div>
-			<img src="/images/package_ellipse_right.png" alt="" className="absolute right-0 top-[-20rem] z-[1]"/>
-			<img src="/images/package_ellipse_left.png" alt="" className="absolute left-0 top-0 z-[1]"/>
+			<img loading="lazy" decoding="async" src="/images/package_ellipse_right.png" alt="" className="absolute right-0 top-[-20rem] z-[1]"/>
+			<img loading="lazy" decoding="async" src="/images/package_ellipse_left.png" alt="" className="absolute left-0 top-0 z-[1]"/>
 		</div>
 	)
 }

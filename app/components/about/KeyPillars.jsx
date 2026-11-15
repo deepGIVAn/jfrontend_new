@@ -2,27 +2,27 @@ import SectionTitle from "../SectionTitle"
 
 const BrandData = [
   {
-    icon: <img src="/svg/brand_champion.svg" className='h-10 md:h-14' alt="Creating Brand Champions" title="Creating Brand Champions" />,
+    icon: <img loading="lazy" decoding="async" src="/svg/brand_champion.svg" className='h-10 md:h-14' alt="Creating Brand Champions" title="Creating Brand Champions" />,
     title: "Creating Brand Champions",
     description: "Empowering brands from the inside out by inspiring employees and leaders to advocate and embody brand values."
   },
   {
-    icon: <img src="/svg/brand_transform.svg" className='h-10 md:h-14' alt="Brand Transformation Expert" title="Brand Transformation Expert" />,
+    icon: <img loading="lazy" decoding="async" src="/svg/brand_transform.svg" className='h-10 md:h-14' alt="Brand Transformation Expert" title="Brand Transformation Expert" />,
     title: "Transforming Brands",
     description: "Leveraging cutting-edge strategies that redefine customer engagement, loyalty, and brand positioning."
   },
   {
-    icon: <img src="/svg/brand_growth.svg" className='h-10 md:h-14' alt="Driving Brand Growth" title="Driving Brand Growth" />,
+    icon: <img loading="lazy" decoding="async" src="/svg/brand_growth.svg" className='h-10 md:h-14' alt="Driving Brand Growth" title="Driving Brand Growth" />,
     title: "Driving Growth",
     description: "Enabling brands to scale through insights on market differentiation, experience design, and AI-driven strategies."
   },
   {
-    icon: <img src="/svg/brand_building.svg" className='h-10 md:h-14' alt="Building Brand Legacy" title="Building Brand Legacy" />,
+    icon: <img loading="lazy" decoding="async" src="/svg/brand_building.svg" className='h-10 md:h-14' alt="Building Brand Legacy" title="Building Brand Legacy" />,
     title: "Building Brand Legacy",
     description: "Fostering enduring brand identities that leave a positive, lasting impact on consumers and industries."
   },
   {
-    icon: <img src="/svg/brand_transform.svg" className='h-10 md:h-14' alt="Future-Ready Brand Mindset" title="Future-Ready Brand Mindset" />,
+    icon: <img loading="lazy" decoding="async" src="/svg/brand_transform.svg" className='h-10 md:h-14' alt="Future-Ready Brand Mindset" title="Future-Ready Brand Mindset" />,
     title: "Future-Ready Mindset",
     description: "Preparing brands to anticipate and adapt to change by fostering innovation, agility, and forward-thinking strategies that ensure long-term resilience and relevance in evolving markets."
   },
@@ -63,9 +63,9 @@ const KeyPillars = () => {
           </div>
         </div>
       </div>
-      <img src="/images/brand_ellipse.svg" alt="Pillar Decor" title="Pillar Decor" className="absolute top-0 w-full z-[5] translate-y-[-50%]" />
-      <img src="/images/brand_ellipse.svg" alt="Pillar Decor" title="Pillar Decor" className="absolute bottom-0 w-full z-[5] translate-y-[50%]" />
-      <img src="/images/brand_pillars.png" alt="Dr. Jerome Joseph Brand Pillars" title="Dr. Jerome Joseph Brand Pillars" className="absolute bottom-0 opacity-60 w-full bg-dark-100" />
+      <img loading="lazy" decoding="async" src="/images/brand_ellipse.svg" alt="Pillar Decor" title="Pillar Decor" className="absolute top-0 w-full z-[5] translate-y-[-50%]" />
+      <img loading="lazy" decoding="async" src="/images/brand_ellipse.svg" alt="Pillar Decor" title="Pillar Decor" className="absolute bottom-0 w-full z-[5] translate-y-[50%]" />
+      <img loading="lazy" decoding="async" src="/images/brand_pillars.png" alt="Dr. Jerome Joseph Brand Pillars" title="Dr. Jerome Joseph Brand Pillars" className="absolute bottom-0 opacity-60 w-full bg-dark-100" />
       <div className="absolute inset-0 bg-gradient-to-t from-dark-100 to-dark-100 opacity-60"></div>
     </div>
   )

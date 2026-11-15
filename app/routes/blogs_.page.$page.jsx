@@ -1,7 +1,8 @@
 import { isRouteErrorResponse, useLoaderData, useRouteError } from "@remix-run/react";
 import BlogPage from "../pages/BlogPage";
 import NotFoundPage from "../pages/NotFoundPage";
-import { blogListingMeta, loadBlogListing, parsePositiveInt } from "../utils/blogListing";
+import { blogListingMeta, blogsPagePath, parsePositiveInt } from "../utils/blogListing";
+import { loadBlogListing } from "../utils/blogListing.server";
 
 export const meta = blogListingMeta;
 
@@ -34,8 +35,13 @@ export async function loader({ request, params }) {
 	const result = await loadBlogListing({ page });
 	const totalPages = result.pagination?.pages || 1;
 	const total = result.pagination?.total || 0;
+	// The listing got shorter when redirected posts were removed. Old page numbers past the
+	// end go to the last page instead of returning 404.
 	if (total > 0 && page > totalPages) {
-		throw new Response("Blog page not found", { status: 404 });
+		return new Response(null, {
+			status: 301,
+			headers: { Location: blogsPagePath(totalPages) },
+		});
 	}
 
 	return result;

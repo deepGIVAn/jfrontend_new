@@ -133,8 +133,8 @@ export default function AiTraining() {
 					</div>
 				</div>
 
-				<img src="/images/key_ellipse.png" alt="" className="absolute right-0 top-[-10rem] z-[1]" />
-				<img src="/images/choose_left.png" alt="" className="absolute left-0 top-[-5rem] z-[1]" />
+				<img loading="lazy" decoding="async" src="/images/key_ellipse.png" alt="" className="absolute right-0 top-[-10rem] z-[1]" />
+				<img loading="lazy" decoding="async" src="/images/choose_left.png" alt="" className="absolute left-0 top-[-5rem] z-[1]" />
 			</div>
 
 			<ProgrammeDetailPopup

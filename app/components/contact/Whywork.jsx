@@ -3,17 +3,17 @@ import SectionTitle from "../SectionTitle"
 
 const Workdata = [
 	{
-		icon: <img src="/svg/vaadin_globe.svg" className="h-10" alt="Global Expertise Icon" title="Global Expertise Icon" />,
+		icon: <img loading="lazy" decoding="async" src="/svg/vaadin_globe.svg" className="h-10" alt="Global Expertise Icon" title="Global Expertise Icon" />,
 		title: "Global Expertise",
 		description: "Worked with over 1,000 brands across 41 countries.",
 	},
 	{
-		icon: <img src="/svg/fluent-person-filled.svg" className="h-10" alt="Proven Impact Icon" title="Proven Impact Icon" />,
+		icon: <img loading="lazy" decoding="async" src="/svg/fluent-person-filled.svg" className="h-10" alt="Proven Impact Icon" title="Proven Impact Icon" />,
 		title: "Proven impact",
 		description: "Inspiring leaders and organizations to achieve extraordinary results.",
 	},
 	{
-		icon: <img src="/svg/star_horizon.svg" className="h-10" alt="Seamless Experience Icon" title="Seamless Experience Icon" />,
+		icon: <img loading="lazy" decoding="async" src="/svg/star_horizon.svg" className="h-10" alt="Seamless Experience Icon" title="Seamless Experience Icon" />,
 		title: "Seamless Experience",
 		description: "Dedicated support for all your event needs",
 	},

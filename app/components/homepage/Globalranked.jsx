@@ -19,7 +19,7 @@ const Globalranked = () => {
       //   backgroundPosition: "center",
       // }}
     >
-      <img 
+      <img loading="lazy" decoding="async" 
         src="/images/global_background_t3bmkkk.avif" 
         alt="Dr. Jerome Joseph - Ranked #2 Global Brand Thought Leader" 
         title="Dr. Jerome Joseph - Ranked #2 Global Brand Thought Leader"
@@ -49,7 +49,7 @@ const Globalranked = () => {
           </div>
         </div>
       </div>
-      <img 
+      <img loading="lazy" decoding="async" 
         src="/images/global_ranked_btm.svg" 
         alt="" 
         className="absolute bottom-0 left-0 w-full !h-[160px]" 

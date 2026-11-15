@@ -28,7 +28,7 @@ export default function MeetAi() {
 					</div>
 				</div>
 				<div className="overflow-hidden rounded-xl md:rounded-3xl p-1.5 md:p-2.5 relative max-w-xl m-auto">
-					<img src="/images/jerome_animation.avif" alt="AI Trainer - Generative AI Keynote speakers" title="AI Trainer - Generative AI Keynote speakers" className="w-full h-full object-cover m-auto rounded-lg md:rounded-2xl md:opacity-90" />
+					<img loading="lazy" decoding="async" src="/images/jerome_animation.avif" alt="AI Trainer - Generative AI Keynote speakers" title="AI Trainer - Generative AI Keynote speakers" className="w-full h-full object-cover m-auto rounded-lg md:rounded-2xl md:opacity-90" />
 					{/* <div className="absolute top-[50%] left-[50%] transform translate-x-[-50%] translate-y-[-50%]">
 						<Button text="Ask Me Anything" size="large" onClick={()=>handleBotNavigate()} />
 					</div> */}

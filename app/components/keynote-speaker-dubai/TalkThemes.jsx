@@ -12,24 +12,24 @@ const TalkThemes = () => {
 
 	return (
 		<div className="w-full bg-dark-100 relative md:min-h-[44rem] md:h-auto overflow-hidden">
-			<img
+			<img loading="lazy" decoding="async"
 				src="/images/ai-training/ai_left_top.svg"
 				alt=""
 				className="absolute left-0 w-[80%] h-auto top-0 translate-y-[-49%]"
 			/>
-			<img
+			<img loading="lazy" decoding="async"
 				src="/images/ai-training/ai_left_bottom.svg"
 				alt=""
 				className="absolute left-0 w-[80%] h-auto bottom-0 translate-y-[45%]"
 			/>
-			<img
+			<img loading="lazy" decoding="async"
 				src="/images/ai-training/ai_right.svg"
 				alt=""
 				className="absolute xl:right-[2%] w-[80%] h-auto top-0 translate-y-[-20%] block md:hidden"
 			/>
 			{/* Desktop photo — soft edge fades only, no solid black fill */}
 			<div className="absolute inset-y-0 left-0 z-[15] hidden md:block w-[48%] pointer-events-none">
-				<img
+				<img loading="lazy" decoding="async"
 					src="/images/ai-training/aboutjerome_ktckyv.avif"
 					alt="Dr. Jerome Joseph, keynote speaker Dubai, on why Dubai events need action-driven talks"
 					title="Dr. Jerome Joseph, keynote speaker Dubai, on why Dubai events need action-driven talks"
@@ -54,7 +54,7 @@ const TalkThemes = () => {
 			<div className="max-w-6xl 2xl:max-w-[1440px] m-auto relative z-[20] flex justify-between flex-col md:flex-row text-white">
 				<div>
 					<div className="relative block md:hidden">
-						<img
+						<img loading="lazy" decoding="async"
 							src="/images/ai-training/aboutjerome_ktckyv.avif"
 							alt="Dr. Jerome Joseph, keynote speaker Dubai, on why Dubai events need action-driven talks"
 							title="Dr. Jerome Joseph, keynote speaker Dubai, on why Dubai events need action-driven talks"

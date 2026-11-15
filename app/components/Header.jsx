@@ -1,5 +1,4 @@
-import { IconCircleChevronDownFilled, IconMenu2, IconX, IconUser, IconLogout, IconSettings, IconBell } from "@tabler/icons-react";
-import { motion, AnimatePresence} from "framer-motion";
+import { IconCircleChevronDownFilled, IconArrowUpRight, IconMenu2, IconX, IconUser, IconLogout, IconSettings, IconBell } from "@tabler/icons-react";
 import { useEffect, useState, useRef } from "react";
 import { Routespath } from "../lib/routes";
 import { useLenis } from "./LenisProvider";
@@ -12,16 +11,51 @@ export default function Header({user, profile, setProfile}) {
   const location = useLocation();
   const isBlogDetailPage = location.pathname.startsWith("/blog/");
   const lenis = useLenis();
-  const [hoverIndex, setHoverIndex] = useState(null);
-  const [activeIndex, setActiveIndex] = useState(null);
+  const [openMenu, setOpenMenu] = useState(null);
+  const closeTimer = useRef(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
   // const [isNotificationOpen, setIsNotificationOpen] = useState(false);
   const [isLogoHovered, setIsLogoHovered] = useState(false);
   const profileMenuRef = useRef(null);
-  let timeoutId = null;
 
   const isAuthenticated = user;
+
+  const currentPath = location.pathname.replace(/\/+$/, "") || "/";
+  const isDropdownActive = (nav) =>
+    currentPath === nav.link || Boolean(dropdownActiveLinks[nav.dropdown]?.includes(currentPath));
+
+  const openDropdown = (key) => {
+    clearTimeout(closeTimer.current);
+    setOpenMenu(key);
+  };
+  const scheduleClose = () => {
+    clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setOpenMenu(null), 300);
+  };
+  useEffect(() => () => clearTimeout(closeTimer.current), []);
+  useEffect(() => {
+    setOpenMenu(null);
+    setIsMobileMenuOpen(false);
+  }, [location.pathname]);
+
+  const triggerRefs = useRef({});
+  const suppressFocusOpen = useRef(false);
+  useEffect(() => {
+    if (!openMenu) return;
+    const onKeyDown = (event) => {
+      if (event.key !== "Escape") return;
+      const trigger = triggerRefs.current[openMenu];
+      clearTimeout(closeTimer.current);
+      setOpenMenu(null);
+      if (trigger && trigger !== document.activeElement && trigger.parentElement?.contains(document.activeElement)) {
+        suppressFocusOpen.current = true;
+        trigger.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [openMenu]);
 
   const { getProfile } = useAuthService();
 
@@ -133,9 +167,8 @@ export default function Header({user, profile, setProfile}) {
   useEffect(() => {
     const handleClickOutside = (event) => {
       // Close navigation menus when clicking outside
-      if (!event.target.closest(".menu-container") && !event.target.closest(".nav-item")) {
-        setActiveIndex(null);
-        setHoverIndex(null);
+      if (!event.target.closest(".nav-dropdown")) {
+        setOpenMenu(null);
       }
 
       // Close profile menu when clicking outside
@@ -161,7 +194,7 @@ export default function Header({user, profile, setProfile}) {
     <>
     <header className="fixed top-0 left-0 w-full z-[80]">
       <div className="max-w-7xl 2xl:max-w-[1600px] m-auto px-2 xl:px-0">
-        <div className={`p-[12px] rounded-[68px] mt-[12px] xl:mt-[24px] border-[0.5px] border-white/10 ${
+        <div className={`relative p-[12px] rounded-[68px] mt-[12px] xl:mt-[24px] border-[0.5px] border-white/10 ${
           isBlogDetailPage 
             ? "bg-dark-100 shadow-2xl" 
             : "bg-dark-100/40 backdrop-blur-[44px]"
@@ -187,35 +220,22 @@ export default function Header({user, profile, setProfile}) {
                 />
               </Link>
             </div>
-            <nav aria-label="Main navigation" className="hidden lg:flex gap-[18px] items-center">
+            <nav aria-label="Main navigation" className="hidden xl:flex gap-[18px] items-center whitespace-nowrap">
               {!isAuthenticated || !isProtectedRoute() ? (
                 /* Navigation links for non-authenticated users */
                 <>
-                  <div className="flex gap-5">
+                  <div className="flex gap-3 xl:gap-5">
                     {navItems.map((nav, index) => {
-                      if (index == 2 || index == 3) {
-                        return (
-                          <Link
-                            key={`header_desktop2_${index}`}
-                            to={nav.link}
-                            prefetch="intent"
-                            onMouseEnter={() => {
-                              clearTimeout(timeoutId);
-                              setHoverIndex(index);
-                            }}
-                            onClick={(e) => {
-                              e.preventDefault();
-                              setActiveIndex(activeIndex == index ? null : index);
-                              setHoverIndex(activeIndex == index ? null : index);
-                            }}
-                            onMouseLeave={()=>{
-                              timeoutId = setTimeout(()=>{setHoverIndex(null)},1000)
-                            }}
-                            className={`nav-item group relative z-10 w-fit cursor-pointer overflow-hidden my-3  text-white hover:opacity-100 ${
-                              index === hoverIndex || index === activeIndex ? "opacity-100" : "opacity-80"
-                            } ${location.pathname == nav.link ? "!opacity-100" : ""} ${(expertiseItems.some(item => item.link === location.pathname) && nav.name == "Expertise" ) && "!opacity-100"}  `}
-                          >
-                            <span className={`relative inline-flex overflow-hidden font-normal text-xs 2xl:!text-[14px] ${(expertiseItems.some(item => item.link === location.pathname) && nav.name == "Expertise" ) && "!font-medium"}`}>
+                      if (nav.desktopHidden) return null;
+                      if (nav.dropdown) {
+                        const isOpen = openMenu === nav.dropdown;
+                        const isActive = isDropdownActive(nav);
+                        const triggerClass = `nav-item group relative z-10 w-fit cursor-pointer overflow-hidden my-3 text-white hover:opacity-100 ${
+                          isOpen || isActive ? "opacity-100" : "opacity-80"
+                        }`;
+                        const triggerContent = (
+                          <>
+                            <span className={`relative inline-flex overflow-hidden font-normal text-xs 2xl:!text-[14px] ${isActive ? "!font-medium" : ""}`}>
                               <div className="translate-y-0 skew-y-0 transition ease-in-out duration-500 group-hover:translate-y-[-160%] group-hover:skew-y-6">
                                 {nav.name}
                               </div>
@@ -223,26 +243,117 @@ export default function Header({user, profile, setProfile}) {
                                 {nav.name}
                               </div>
                             </span>
-                              <span className="ms-2">
-                                <IconCircleChevronDownFilled
-                                  className={`inline leading-none h-[20px] w-[20px] transition ease-in-out duration-500 ${
-                                    activeIndex === index || hoverIndex === index ? "rotate-180" : ""
-                                  }`}
-                                />
-                              </span>
-                          </Link>
+                            <span className="ms-2">
+                              <IconCircleChevronDownFilled
+                                className={`inline leading-none h-[20px] w-[20px] transition ease-in-out duration-500 ${isOpen ? "rotate-180" : ""}`}
+                              />
+                            </span>
+                          </>
+                        );
+                        return (
+                          <div
+                            key={`header_desktop_dropdown_${index}`}
+                            className="nav-dropdown flex"
+                            onMouseEnter={() => openDropdown(nav.dropdown)}
+                            onMouseLeave={scheduleClose}
+                            onFocus={() => {
+                              if (suppressFocusOpen.current) {
+                                suppressFocusOpen.current = false;
+                                return;
+                              }
+                              openDropdown(nav.dropdown);
+                            }}
+                            onBlur={(e) => {
+                              if (!e.currentTarget.contains(e.relatedTarget)) scheduleClose();
+                            }}
+                          >
+                            {nav.link ? (
+                              <Link
+                                ref={(el) => (triggerRefs.current[nav.dropdown] = el)}
+                                to={nav.link}
+                                prefetch="intent"
+                                aria-haspopup="true"
+                                aria-expanded={isOpen}
+                                aria-controls={`nav-menu-${nav.dropdown}`}
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  openDropdown(nav.dropdown);
+                                }}
+                                className={triggerClass}
+                              >
+                                {triggerContent}
+                              </Link>
+                            ) : (
+                              <button
+                                ref={(el) => (triggerRefs.current[nav.dropdown] = el)}
+                                type="button"
+                                aria-haspopup="true"
+                                aria-expanded={isOpen}
+                                aria-controls={`nav-menu-${nav.dropdown}`}
+                                onClick={() => openDropdown(nav.dropdown)}
+                                className={`${triggerClass} flex items-center`}
+                              >
+                                {triggerContent}
+                              </button>
+                            )}
+                            <div
+                              id={`nav-menu-${nav.dropdown}`}
+                              className={`absolute left-0 right-0 top-full mt-4 z-20 whitespace-normal rounded-[28px] border-[0.5px] border-white/10 transition-[opacity,transform,visibility] duration-300 ease-in-out before:absolute before:-top-6 before:left-0 before:right-0 before:h-6 before:content-[''] bg-dark-100 shadow-2xl ${isOpen ? "visible opacity-100 translate-y-0" : "invisible opacity-0 translate-y-4 pointer-events-none"}`}
+                            >
+                              {megaMenus[nav.dropdown] ? (
+                                <div className="grid grid-cols-4 gap-3 p-3">
+                                  {megaMenus[nav.dropdown].columns.map((column) => (
+                                    <div key={column.heading} className="min-w-0 rounded-[20px] bg-white/[0.03] p-4 xl:p-5">
+                                      <div className="px-3 pb-3 text-[12px] 2xl:text-[13px] font-medium text-white/50">
+                                        {column.heading}
+                                      </div>
+                                      <ul className="flex flex-col gap-0.5">
+                                        {column.links.map((item) => (
+                                          <li key={item.link}>
+                                            <Link
+                                              to={item.link}
+                                              prefetch="intent"
+                                              aria-current={currentPath === item.link ? "page" : undefined}
+                                              className={`group/item flex items-center justify-between gap-3 rounded-[14px] px-3 py-2.5 text-white transition-colors duration-200 ease-in-out hover:bg-white/10 ${
+                                                currentPath === item.link ? "bg-white/10" : ""
+                                              }`}
+                                            >
+                                              <span className="min-w-0">
+                                                <span className="block text-[14px] 2xl:text-[15px] font-medium leading-snug">{item.title}</span>
+                                                <span className="block text-[12px] 2xl:text-[13px] leading-snug text-white/50 group-hover/item:text-white/70">{item.desc}</span>
+                                              </span>
+                                              <IconArrowUpRight
+                                                aria-hidden="true"
+                                                className="h-4 w-4 shrink-0 text-white/0 transition-colors duration-200 group-hover/item:text-white/70"
+                                              />
+                                            </Link>
+                                          </li>
+                                        ))}
+                                      </ul>
+                                    </div>
+                                  ))}
+                                </div>
+                              ) : (
+                                <div className="grid gap-6 grid-cols-4 p-6">
+                                  {(cardMenus[nav.dropdown] || []).map((item) => (
+                                    <Link to={item.link} className="p-6 py-5 bg-white/10 hover:bg-white/20 transition-all duration-300 ease-in-out text-white rounded-[16px]" key={item.title}>
+                                      {item.icon}
+                                      <div className="text-md font-semibold mt-[12px] uppercase">{item.title}</div>
+                                    </Link>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          </div>
                         )
-                      } else if (index == 6) {
-                        return null;
                       } else {
                         return (
                           <Link
                             key={`header_desktop1_${index}`}
                             to={nav.link}
-                            onMouseEnter={() => setHoverIndex(null)}
                             className={`nav-item group relative z-10 w-fit cursor-pointer overflow-hidden my-3  text-white hover:opacity-100 ${
-                              index === hoverIndex || index === activeIndex ? "opacity-100" : "opacity-80"
-                            } ${location.pathname == nav.link ? "!opacity-100" : ""}  `}
+                              location.pathname == nav.link ? "!opacity-100" : "opacity-80"
+                            }`}
                           >
                             <span className={`relative inline-flex overflow-hidden font-normal text-xs 2xl:!text-[14px] ${location.pathname == nav.link ? "!font-medium" : ""}`}>
                               <div className="translate-y-0 skew-y-0 transition ease-in-out duration-500 group-hover:translate-y-[-160%] group-hover:skew-y-6">
@@ -262,7 +373,6 @@ export default function Header({user, profile, setProfile}) {
                       <Link
                         key="header_desktop_contact"
                         to={Routespath.contact}
-                        onMouseEnter={() => setHoverIndex(null)}
                         className="nav-item group relative z-10 w-fit cursor-pointer overflow-hidden my-3 text-white hover:opacity-100 opacity-80"
                       >
                         <span className="relative inline-flex overflow-hidden font-normal text-xs 2xl:!text-[14px]">
@@ -387,7 +497,7 @@ export default function Header({user, profile, setProfile}) {
                 </div>
               )}
             </nav>
-            <div className="block lg:hidden">
+            <div className="block xl:hidden">
               <button
                 className="p-3 rounded-full bg-white text-black cursor-pointer"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -404,46 +514,13 @@ export default function Header({user, profile, setProfile}) {
           </div>
         </div>
 
-        <AnimatePresence>
-          {(hoverIndex ==2 || hoverIndex == 3) && (
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: "easeInOut" }} exit={{ opacity: 0, y: 20 }} className={`menu-container grid gap-6 grid-cols-4 mt-4 p-6 rounded-[28px] border-[0.5px] border-white/10 ${
-              isBlogDetailPage 
-                ? "bg-dark-100 shadow-2xl" 
-                : "bg-dark-100/60 backdrop-blur-[44px]"
-            }`}
-              onMouseEnter={() => {
-                clearTimeout(timeoutId);
-              }}
-              onMouseLeave={()=>{
-                timeoutId = setTimeout(()=>{setHoverIndex(null)},1000)
-              }}
-            >
-              {hoverIndex == 2 ?
-              expertiseItems.map((item, index)=> (
-                <Link to={item.link} className="p-6 py-5 bg-white/10 hover:bg-white/20 transition-all duration-300 ease-in-out text-white rounded-[16px]" key={index}>
-                  {item.icon}
-                  <div className="text-md font-semibold mt-[12px] uppercase">{item.title}</div>
-                </Link>
-              )) : knowledgeHubItems.map((item, index)=> (
-                <Link to={item.link} className="p-6 py-5 bg-white/10 hover:bg-white/20 transition-all duration-300 ease-in-out text-white rounded-[16px]" key={index}>
-                  {item.icon}
-                  <div className="text-md font-semibold mt-[12px] uppercase">{item.title}</div>
-                </Link>
-              )) }
-            </motion.div>
-          )}
-      </AnimatePresence>
-
       </div>
     </header>
-    <AnimatePresence>
-      {isMobileMenuOpen && (
-        <motion.div
-          initial={{ x: "100%" }}
-          animate={{ x: 0 }}
-          exit={{ x: "100%" }}
-          transition={{ type: "tween", duration: 0.3 }}
-          className="fixed top-0 left-0 w-full h-full z-[70] bg-dark-100/60 backdrop-blur-[8px]"
+        <div
+          id="mobile-menu"
+          className={`xl:hidden fixed top-0 left-0 w-full h-full z-[70] bg-dark-100/60 backdrop-blur-[8px] transition-[transform,visibility] duration-300 ease-out ${
+            isMobileMenuOpen ? "translate-x-0 visible" : "translate-x-full invisible"
+          }`}
         >
           <div className="absolute top-0 left-0 z-20 w-full h-full text-white">
             <div className="pt-[96px] pb-[16px] container flex flex-col justify-between w-full h-full overflow-auto" data-lenis-prevent>
@@ -452,36 +529,71 @@ export default function Header({user, profile, setProfile}) {
                 <>
                   <nav aria-label="Main navigation">
                     {navItems.map((nav, index) => {
-                      if (index == 2 || index == 3) {
+                      if (nav.dropdown) {
+                        const isExpanded = openIndices.includes(nav.dropdown);
+                        const panelId = `mobile-nav-${nav.dropdown}`;
+                        const columns = megaMenus[nav.dropdown]?.columns;
                         return (
                           <div key={`header_mobile2_${index}`} className="opacity-80 text-[14px] leading-[28px] py-[12px] border-b-2 border-b-white/10">
                             <div className="w-full flex justify-between items-center gap-3">
-                              <Link to={nav.link} prefetch="intent" className="flex-1">
-                                {nav.name}
-                              </Link>
+                              {!nav.link ? (
+                                <button
+                                  type="button"
+                                  onClick={() => toggleAccordion(nav.dropdown)}
+                                  aria-expanded={isExpanded}
+                                  aria-controls={panelId}
+                                  className="flex-1 text-left"
+                                >
+                                  {nav.name}
+                                </button>
+                              ) : (
+                                <Link
+                                  to={nav.link}
+                                  prefetch="intent"
+                                  className="flex-1"
+                                  onClick={columns ? (e) => {
+                                    e.preventDefault();
+                                    toggleAccordion(nav.dropdown);
+                                  } : undefined}
+                                >
+                                  {nav.name}
+                                </Link>
+                              )}
                               <button
                                 type="button"
-                                onClick={() => toggleAccordion(index)}
+                                onClick={() => toggleAccordion(nav.dropdown)}
+                                aria-expanded={isExpanded}
+                                aria-controls={panelId}
                                 aria-label={`Toggle ${nav.name} menu`}
                               >
-                                <IconCircleChevronDownFilled size={20} className={`transition-transform duration-300 ${openIndices.includes(index) ? "rotate-180" : "rotate-0"}`} />
+                                <IconCircleChevronDownFilled size={20} className={`transition-transform duration-300 ${isExpanded ? "rotate-180" : "rotate-0"}`} />
                               </button>
                             </div>
-                            <div className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${openIndices.includes(index) ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
-                              {index == 2 && (
-                                <div className="overflow-hidden pt-1">
-                                  {expertiseItems.map((item, index)=>(
-                                    <div key={`expert_${index}`} className="py-[6px] capitalize ps-6">
-                                      <Link to={item.link} prefetch="intent">
-                                        {item.title}
-                                      </Link>
+                            <div
+                              id={panelId}
+                              className={`grid transition-[grid-template-rows,visibility] duration-300 ease-in-out ${isExpanded ? "grid-rows-[1fr] visible" : "grid-rows-[0fr] invisible"}`}
+                            >
+                              {columns && (
+                                <div className="overflow-hidden">
+                                  {columns.map((column) => (
+                                    <div key={column.heading} className="ps-6 pt-3">
+                                      <div className="text-[12px] leading-[20px] text-white/50 font-medium">
+                                        {column.heading}
+                                      </div>
+                                      {column.links.map((item) => (
+                                        <div key={item.link} className="py-[4px]">
+                                          <Link to={item.link} prefetch="intent">
+                                            {item.title}<span className="sr-only">: {item.desc}</span>
+                                          </Link>
+                                        </div>
+                                      ))}
                                     </div>
                                   ))}
                                 </div>
                               )}
-                              {index == 3 && (
+                              {cardMenus[nav.dropdown] && (
                                 <div className="overflow-hidden pt-1">
-                                  {knowledgeHubItems.map((item, index)=>(
+                                  {cardMenus[nav.dropdown].map((item, index)=>(
                                     <div key={`hub_${index}`} className="py-[6px] capitalize ps-6">
                                       <Link to={item.link} prefetch="intent">
                                         {item.title}
@@ -633,9 +745,7 @@ export default function Header({user, profile, setProfile}) {
           <div className="absolute bottom-0 right-0 z-10 w-full h-full">
             <img src="/svg/mobile_menu.svg" className="w-full h-full" alt="Mobile Menu Background" title="Mobile Menu Background" />
           </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+        </div>
   </>
   )
 }
@@ -652,10 +762,16 @@ const navItems = [
   {
     name: "Expertise",
     link: Routespath.keynotes,
+    dropdown: "expertise",
+  },
+  {
+    name: "Speaking & Training",
+    dropdown: "programmes",
   },
   {
     name: "Knowledge hub",
     link: Routespath.blogs,
+    dropdown: "knowledge",
   },
   {
     name: "Online Academy",
@@ -668,6 +784,7 @@ const navItems = [
   {
     name: "Contact Us",
     link: Routespath.contact,
+    desktopHidden: true,
   }
 ];
 
@@ -698,21 +815,81 @@ const expertiseItems = [
   {
     title:"Keynotes",
     icon: <img src="/svg/lsicon_microphone-filled.svg" alt="Dr. Jerome Joseph Keynote Speaking" title="Dr. Jerome Joseph Keynote Speaking" className="w-10 h-10" />,
-    link:Routespath.keynotes
+    link: Routespath.keynotes
   },
   {
     title:"Masterclasses",
     icon: <img src="/svg/masterclass.svg" alt="Dr. Jerome Joseph Corporate Training" title="Dr. Jerome Joseph Corporate Training" className="w-10 h-10" />,
-    link:Routespath.corporateTraining
+    link: Routespath.corporateTraining
   },
   {
     title:"Personal brand coaching",
     icon: <img src="/svg/personal_brand.svg" alt="Dr. Jerome Joseph Personal Brand Coaching" title="Dr. Jerome Joseph Personal Brand Coaching" className="w-10 h-10" />,
-    link:Routespath.personalbrandcoaching
+    link: Routespath.personalbrandcoaching
   },
   {
     title:"Strategic advisory",
     icon: <img src="/svg/strategic_advisory.svg" alt="Dr. Jerome Joseph Strategic Advisory" title="Dr. Jerome Joseph Strategic Advisory" className="w-10 h-10" />,
-    link:Routespath.strategicadvisory
+    link: Routespath.strategicadvisory
   },
 ]
+
+// The Speaking & Training menu. The column heading carries the category, so each link shows a
+// short word; the line under it says in full what the page is (and is part of the link text).
+const speakingTrainingMenu = {
+  columns: [
+    {
+      heading: "Keynotes by topic",
+      links: [
+        { title: "AI", desc: "AI keynote speaker for conferences and leadership events", link: "/ai-keynote-speaker-asia" },
+        { title: "Leadership", desc: "Leadership keynote speaker for future-ready teams", link: "/leadership-keynote-speaker" },
+        { title: "Internal Branding", desc: "Internal branding and culture speaker", link: "/internal-branding-speaker" },
+        { title: "Banking & Insurance", desc: "AI speaker for financial services", link: "/ai-speaker-for-financial-services" },
+      ],
+    },
+    {
+      heading: "Keynotes by region",
+      links: [
+        { title: "Singapore", desc: "AI keynote speaker in Singapore", link: "/ai-keynote-speaker-singapore" },
+        { title: "Asia", desc: "Keynote speaker across Asia", link: "/best-keynote-speaker-asia" },
+        { title: "Malaysia", desc: "Keynote speaker in Malaysia", link: "/best-keynote-speaker-in-malaysia" },
+        { title: "Dubai", desc: "Keynote speaker in Dubai and the UAE", link: "/keynote-speaker-dubai" },
+      ],
+    },
+    {
+      heading: "Training programmes",
+      links: [
+        { title: "AI Training", desc: "AI training for leaders and teams", link: "/ai-training" },
+        { title: "Sales Training", desc: "Corporate sales training programmes", link: "/sales-training" },
+        { title: "Corporate Training", desc: "Corporate training in Singapore", link: "/corporate-training-singapore" },
+      ],
+    },
+    {
+      heading: "Training for your team",
+      links: [
+        { title: "Singapore Sales Teams", desc: "Sales training in Singapore", link: "/sales-training-singapore" },
+        { title: "Banking & Insurance", desc: "Sales training for financial services", link: "/sales-training-for-financial-services" },
+        { title: "Insurance Agents", desc: "AI training for insurance agents", link: "/ai-training-for-insurance-agents" },
+      ],
+    },
+  ],
+}
+
+// Dropdowns shown as grouped text links
+const megaMenus = {
+  programmes: speakingTrainingMenu,
+}
+
+// Dropdowns shown as four icon cards
+const cardMenus = {
+  expertise: expertiseItems,
+  knowledge: knowledgeHubItems,
+}
+
+const columnLinks = (menu) => menu.columns.flatMap((column) => column.links.map((item) => item.link))
+
+// Pages that highlight each dropdown's top-level item
+const dropdownActiveLinks = {
+  expertise: expertiseItems.map((item) => item.link),
+  programmes: columnLinks(speakingTrainingMenu),
+}

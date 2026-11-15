@@ -33,7 +33,7 @@ const faqs = [
 	},
 	{
 		question: "How do we choose the right keynote?",
-		answer: `Tell us your audience, theme and goal. We will suggest the talk that fits. If your event is about AI, see his <a class="${LINK_CLASS}" href="/ai-keynote-speaker-dubai">AI keynote speaker Dubai</a> page. For teams that want to build AI skills, you can also read about his <a class="${LINK_CLASS}" href="/ai-training-for-corporates-dubai">AI training for corporates Dubai</a>.`,
+		answer: `Tell us your audience, theme and goal. We will suggest the talk that fits. If your event is about AI, see his <a class="${LINK_CLASS}" href="/ai-keynote-speaker-dubai">AI keynote speaker Dubai</a> page. For teams that want to build AI skills, you can also read about his <a class="${LINK_CLASS}" href="/ai-training">AI training for corporates Dubai</a>.`,
 	},
 	{
 		question: "How do we book, and what does it cost?",
@@ -52,7 +52,7 @@ const faqs = [
 	},
 	{
 		question: "Can he speak in other Gulf countries?",
-		answer: `Yes. Read about his work as a <a class="${LINK_CLASS}" href="/best-keynote-speaker-qatar">keynote speaker Qatar</a> and as an <a class="${LINK_CLASS}" href="/ai-keynote-speaker-in-saudi-arabia">AI keynote speaker Saudi Arabia</a>.`,
+		answer: `Yes. Read about his work as a keynote speaker Qatar and as an <a class="${LINK_CLASS}" href="/ai-keynote-speaker-in-saudi-arabia">AI keynote speaker Saudi Arabia</a>.`,
 	},
 ];
 

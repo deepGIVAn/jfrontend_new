@@ -144,7 +144,7 @@ export default function Brand() {
 							>
 								<Button size="largein">
 									<div className="flex gap-2 items-center">
-										<img
+										<img loading="lazy" decoding="async"
 											src="/svg/mail.svg"
 											alt="Email for brand training Singapore"
 											title="Email for brand training Singapore"
@@ -156,7 +156,7 @@ export default function Brand() {
 							</a>
 							<Button size="largein" onClick={() => setIsContactPopupOpen(true)}>
 								<div className="flex gap-2 items-center">
-									<img
+									<img loading="lazy" decoding="async"
 										src="/svg/call.svg"
 										alt="Schedule brand training consultation Singapore"
 										title="Schedule brand training consultation Singapore"
@@ -172,7 +172,7 @@ export default function Brand() {
 							>
 								<Button size="largein">
 									<div className="flex gap-2 items-center">
-										<img
+										<img loading="lazy" decoding="async"
 											src="/svg/whatsapp.svg"
 											alt="WhatsApp for brand training Singapore"
 											title="WhatsApp for brand training Singapore"
@@ -186,8 +186,8 @@ export default function Brand() {
 					</div>
 				</div>
 
-				<img src="/images/key_ellipse.png" alt="" className="absolute right-0 top-[-10rem] z-[1]" />
-				<img src="/images/choose_left.png" alt="" className="absolute left-0 top-[-5rem] z-[1]" />
+				<img loading="lazy" decoding="async" src="/images/key_ellipse.png" alt="" className="absolute right-0 top-[-10rem] z-[1]" />
+				<img loading="lazy" decoding="async" src="/images/choose_left.png" alt="" className="absolute left-0 top-[-5rem] z-[1]" />
 			</div>
 
 			<ProgrammeDetailPopup

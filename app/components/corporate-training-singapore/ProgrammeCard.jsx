@@ -13,7 +13,7 @@ export default function ProgrammeCard({ item, onKnowMore }) {
 			>
 				<div className="bg-dark-100 bg-gradient-to-l from-[rgba(166,178,235,0.08)] to-[rgba(166,178,235,0.01)] overflow-hidden rounded-2xl h-full flex flex-col">
 					<div className="shrink-0">
-						<img
+						<img loading="lazy" decoding="async"
 							src={item.imageUrl}
 							alt={item.imageAlt}
 							title={item.imageAlt}

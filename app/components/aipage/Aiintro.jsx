@@ -12,18 +12,18 @@ const Aiintro = () => {
 
   return (
     <div className="w-full bg-dark-100 relative md:h-[44rem]">
-      <img src="/images/ai_intro.png" alt="AI Twin Avatar - Dr. Jerome Joseph" title="AI Twin Avatar - Dr. Jerome Joseph" className="absolute left-0 w-[52%] !max-w-[52%] hidden md:block" />
-      <img src="/images/ai_left_top.svg" alt="" className="absolute left-0 w-[80%] h-auto top-0 translate-y-[-49%]" />
-      <img src="/images/ai_left_bottom.svg" alt="" className="absolute  left-0 w-[80%] h-auto bottom-0 translate-y-[45%]" />
-      <img src="/images/ai_right.svg" alt="" className="absolute  right-[2%] w-[80%] h-auto top-0 translate-y-[-20%]" />
+      <img loading="lazy" decoding="async" src="/images/ai_intro.png" alt="AI Twin Avatar - Dr. Jerome Joseph" title="AI Twin Avatar - Dr. Jerome Joseph" className="absolute left-0 w-[52%] !max-w-[52%] hidden md:block" />
+      <img loading="lazy" decoding="async" src="/images/ai_left_top.svg" alt="" className="absolute left-0 w-[80%] h-auto top-0 translate-y-[-49%]" />
+      <img loading="lazy" decoding="async" src="/images/ai_left_bottom.svg" alt="" className="absolute  left-0 w-[80%] h-auto bottom-0 translate-y-[45%]" />
+      <img loading="lazy" decoding="async" src="/images/ai_right.svg" alt="" className="absolute  right-[2%] w-[80%] h-auto top-0 translate-y-[-20%]" />
       <div className="max-w-6xl 2xl:max-w-[1440px] m-auto relative z-[20] flex justify-between flex-col md:flex-row text-white">
           <div className=''>
             <div className='relative block md:hidden'>
-              <img src="/images/ai_intro.png" alt="AI Twin Avatar - Dr. Jerome Joseph" title="AI Twin Avatar - Dr. Jerome Joseph" className='w-full' />
-              <img src="/svg/ecs_top.svg" alt="" className='absolute top-0 -translate-y-1/2' />
-              <img src="/svg/ecs_bottom.svg" alt="" className='absolute bottom-0 translate-y-1/2' />
-              <img src="/svg/ecs_left.svg" alt="" className='absolute left-0 -translate-y-1/2' />
-              <img src="/svg/ecs_right.svg" alt="" className='absolute right-0 -translate-y-1/2' />
+              <img loading="lazy" decoding="async" src="/images/ai_intro.png" alt="AI Twin Avatar - Dr. Jerome Joseph" title="AI Twin Avatar - Dr. Jerome Joseph" className='w-full' />
+              <img loading="lazy" decoding="async" src="/svg/ecs_top.svg" alt="" className='absolute top-0 -translate-y-1/2' />
+              <img loading="lazy" decoding="async" src="/svg/ecs_bottom.svg" alt="" className='absolute bottom-0 translate-y-1/2' />
+              <img loading="lazy" decoding="async" src="/svg/ecs_left.svg" alt="" className='absolute left-0 -translate-y-1/2' />
+              <img loading="lazy" decoding="async" src="/svg/ecs_right.svg" alt="" className='absolute right-0 -translate-y-1/2' />
             </div>
           </div>
           <div className="w-[100%] !text-justify md:w-[50%] mt-16 mb-16 md:mb-0 px-4 xl:px-0">

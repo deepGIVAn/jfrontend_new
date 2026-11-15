@@ -132,12 +132,12 @@ export default function SeriesBlock({
 					</div>
 				</div>
 
-				<img
+				<img loading="lazy" decoding="async"
 					src="/images/ai-training/key_ellipse.webp"
 					alt=""
 					className="absolute right-0 top-[-10rem] z-[1] max-w-[55%] lg:max-w-none pointer-events-none select-none"
 				/>
-				<img
+				<img loading="lazy" decoding="async"
 					src="/images/ai-training/choose_left.webp"
 					alt=""
 					className="absolute left-0 top-[-5rem] z-[1] max-w-[55%] lg:max-w-none pointer-events-none select-none"

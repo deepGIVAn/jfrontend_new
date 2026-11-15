@@ -19,7 +19,7 @@ export default function AIAvatarSecond() {
         //   </>
         // }
       >
-        <img
+        <img loading="lazy" decoding="async"
           src={`${FRONTEND_URL}/images/jerome_animation.avif`}
           alt="Dr. Jerome Joseph AI Twin - Global Brand Guru AI Motivational Speaker"
           title="Dr. Jerome Joseph AI Twin - Global Brand Guru AI Motivational Speaker"

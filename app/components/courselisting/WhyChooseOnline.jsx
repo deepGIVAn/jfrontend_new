@@ -4,22 +4,22 @@ import SectionTitle from "../SectionTitle"
 
 const Program = [
 	{
-		icon: <img src="/svg/fluent-person-filled.svg" className="h-10" alt="Expert Guidance Icon" title="Expert Guidance Icon" />,
+		icon: <img loading="lazy" decoding="async" src="/svg/fluent-person-filled.svg" className="h-10" alt="Expert Guidance Icon" title="Expert Guidance Icon" />,
 		title: "Expert Guidance",
 		description: "Learn directly from Dr. Jerome Joseph, a globally recognized global brand thought leader.",
 	},
 	{
-		icon: <img src="/svg/program_books.svg" className="h-10" alt="Flexible Learning Icon" title="Flexible Learning Icon" />,
+		icon: <img loading="lazy" decoding="async" src="/svg/program_books.svg" className="h-10" alt="Flexible Learning Icon" title="Flexible Learning Icon" />,
 		title: "Flexible Learning",
 		description: "Self-paced courses accessible anytime, anywhere.",
 	},
 	{
-		icon: <img src="/svg/program_document.svg" className="h-10" alt="Actionable Content Icon" title="Actionable Content Icon" />,
+		icon: <img loading="lazy" decoding="async" src="/svg/program_document.svg" className="h-10" alt="Actionable Content Icon" title="Actionable Content Icon" />,
 		title: "Actionable Content",
 		description: "Real-world strategies you can implement immediately.",
 	},
 	{
-		icon: <img src="/svg/program_money.svg" className="h-10" alt="Seamless Experience Icon" title="Seamless Experience Icon" />,
+		icon: <img loading="lazy" decoding="async" src="/svg/program_money.svg" className="h-10" alt="Seamless Experience Icon" title="Seamless Experience Icon" />,
 		title: "Seamless Experience",
 		description: "Dedicated support for all your event needs",
 	},

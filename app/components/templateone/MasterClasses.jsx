@@ -51,7 +51,7 @@ export default function MasterClasses({ page }) {
 										<div className="bg-gradient-to-l from-[rgba(166,178,235,0.08)] to-[rgba(166,178,235,0.01)] overflow-hidden rounded-2xl h-full relative">
 											{/* Background Image */}
 											<div className="">
-												<img 
+												<img loading="lazy" decoding="async" 
 													src={item.imageUrl} 
 													alt={item.imageAlt || `${item.title} - AI Training Programs`}
 													title={item.imageAlt || `${item.title} - AI Training Programs`}
@@ -94,7 +94,7 @@ export default function MasterClasses({ page }) {
 									size="largein"
 								>
 									<div className="flex gap-2 items-center">
-										<img src="/svg/mail.svg" alt="Contact AI Speaker Trainer Programs" title="Contact AI Speaker Trainer Programs" className="h-5"/>
+										<img loading="lazy" decoding="async" src="/svg/mail.svg" alt="Contact AI Speaker Trainer Programs" title="Contact AI Speaker Trainer Programs" className="h-5"/>
 										Email Us
 									</div>
 								</Button>
@@ -104,7 +104,7 @@ export default function MasterClasses({ page }) {
 								onClick={gotoContact}
 							>
 								<div className="flex gap-2 items-center">
-									<img src="/svg/call.svg" alt="Schedule AI Leadership Training Singapore" title="Schedule AI Leadership Training Singapore" className="h-5"/>
+									<img loading="lazy" decoding="async" src="/svg/call.svg" alt="Schedule AI Leadership Training Singapore" title="Schedule AI Leadership Training Singapore" className="h-5"/>
 									Schedule a Call
 								</div>
 							</Button>
@@ -115,7 +115,7 @@ export default function MasterClasses({ page }) {
 									size="largein"
 								>
 									<div className="flex gap-2 items-center">
-										<img src="/svg/whatsapp.svg" alt="WhatsApp for AI Marketing course Singapore" title="WhatsApp for AI Marketing course Singapore" className="h-5"/>
+										<img loading="lazy" decoding="async" src="/svg/whatsapp.svg" alt="WhatsApp for AI Marketing course Singapore" title="WhatsApp for AI Marketing course Singapore" className="h-5"/>
 										WhatsApp Inquiry
 									</div>
 								</Button>

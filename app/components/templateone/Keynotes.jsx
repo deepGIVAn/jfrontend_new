@@ -42,7 +42,7 @@ export default function Keynotes({ page }) {
 										<div className="bg-gradient-to-l from-[rgba(166,178,235,0.08)] to-[rgba(166,178,235,0.01)] overflow-hidden rounded-2xl h-full relative">
 											{/* Background Image */}
 											<div className="">
-												<img 
+												<img loading="lazy" decoding="async" 
 													src={item.imageUrl} 
 													alt={item.imageAlt || `${item.title} - AI Keynote Speaker`}
 													title={item.imageAlt || `${item.title} - AI Keynote Speaker`}
@@ -82,8 +82,8 @@ export default function Keynotes({ page }) {
 				</div>
 				
 				{/* Background Elements */}
-				<img src="/images/key_ellipse.png" alt="" className="absolute right-0 top-[-10rem] z-[1]" />
-				<img src="/images/choose_left.png" alt="" className="absolute left-0 top-[-5rem] z-[1]" />
+				<img loading="lazy" decoding="async" src="/images/key_ellipse.png" alt="" className="absolute right-0 top-[-10rem] z-[1]" />
+				<img loading="lazy" decoding="async" src="/images/choose_left.png" alt="" className="absolute left-0 top-[-5rem] z-[1]" />
 			</div>
 
 			{/* Popup */}

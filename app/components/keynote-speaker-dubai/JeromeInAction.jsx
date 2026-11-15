@@ -95,7 +95,7 @@ const JeromeInAction = () => {
 				</div>
 				<div className="flex gap-8 md:gap-16 justify-center mt-6 md:mt-8 items-center mb-6">
 						<a target="_blank" rel="noreferrer" href="https://www.tiktok.com/@drjeromejoseph" aria-label="Dr Jerome Joseph on TikTok">
-							<img
+							<img loading="lazy" decoding="async"
 								src="/svg/tiktok.svg"
 								alt="TikTok — follow keynote speaker Dubai Dr. Jerome Joseph"
 								title="TikTok — follow keynote speaker Dubai Dr. Jerome Joseph"
@@ -104,7 +104,7 @@ const JeromeInAction = () => {
 							/>
 						</a>
 						<a  target="_blank" rel="noreferrer" href="https://www.youtube.com/jeromejoseph" aria-label="Dr Jerome Joseph on YouTube">
-							<img
+							<img loading="lazy" decoding="async"
 								src="/svg/youtube.svg"
 								alt="YouTube — keynote speaker Dubai Dr. Jerome Joseph"
 								title="YouTube — keynote speaker Dubai Dr. Jerome Joseph"
@@ -113,7 +113,7 @@ const JeromeInAction = () => {
 							/>
 						</a>
 						<a  target="_blank" rel="noreferrer" href="https://www.instagram.com/jeromebrandguy/" aria-label="Dr Jerome Joseph on Instagram">
-							<img
+							<img loading="lazy" decoding="async"
 								src="/svg/insta.svg"
 								alt="Instagram — keynote speaker Dubai Dr. Jerome Joseph"
 								title="Instagram — keynote speaker Dubai Dr. Jerome Joseph"
@@ -122,7 +122,7 @@ const JeromeInAction = () => {
 							/>
 						</a>
 						<a  target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/jeromebrandguru" aria-label="Dr Jerome Joseph on LinkedIn">
-							<img
+							<img loading="lazy" decoding="async"
 								src="/svg/linkedin.svg"
 								alt="LinkedIn — keynote speaker Dubai Dr. Jerome Joseph"
 								title="LinkedIn — keynote speaker Dubai Dr. Jerome Joseph"

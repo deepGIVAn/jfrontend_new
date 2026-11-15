@@ -155,14 +155,14 @@ export default function BookPopup({ isOpen, onClose }) {
 
           {/* Left Side - Image */}
           <div className="w-full md:w-1/2 bg-[#06030A] relative overflow-hidden flex items-center justify-center p-6 md:p-8 min-h-[450px] md:min-h-[550px]">
-            <img
+            <img loading="lazy" decoding="async"
               src="/images/choose_left.png"
               alt=""
               aria-hidden="true"
               className="absolute left-0 top-[-10rem] z-10"
             />
             <div className="relative z-10 w-full h-full flex items-center justify-center">
-              <img
+              <img loading="lazy" decoding="async"
                 src="/images/jerome_book-400.avif"
                 alt="Free AI Guide Book Cover"
                 width={400}

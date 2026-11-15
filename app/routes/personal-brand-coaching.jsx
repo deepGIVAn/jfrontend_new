@@ -1,4 +1,5 @@
 // import React from 'react'
+import { buildServiceSchema } from "../utils/schema";
 import { useLoaderData } from "@remix-run/react";
 import Personalbrandcoaching from "../pages/Personalbrandcoaching";
 import { API_URL } from "../env";
@@ -95,6 +96,15 @@ export default function PersonalbrandcoachingPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildServiceSchema({
+          name: "Personal Brand Coaching by Dr Jerome Joseph",
+          serviceType: "Personal Branding Coaching",
+          description: "One-to-one personal branding coaching for leaders, executives and entrepreneurs.",
+          url: "https://jeromejoseph.com/personal-brand-coaching",
+        })) }}
       />
       <Personalbrandcoaching testimonials={testimonials} />
     </>

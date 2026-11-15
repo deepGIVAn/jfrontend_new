@@ -52,9 +52,7 @@ export default function AboutKeyword() {
 									<motion.div
 										key={index}
 										variants={containerVariants}
-										initial="hidden"
-										whileInView="visible"
-										viewport={{ once: true, margin: "-100px" }}
+										initial={false}
 										className={`flex flex-col md:flex-row items-center gap-10 md:gap-16 ${
 											!isImageLeft ? 'md:flex-row-reverse' : ''
 										}`}
@@ -67,7 +65,7 @@ export default function AboutKeyword() {
 											<div className="absolute -inset-2 bg-gradient-to-r from-blue-600/10 to-purple-600/10 rounded-[1.5rem] blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 											
 											<div className="relative rounded-[1rem] md:rounded-[1.5rem] overflow-hidden border border-white/10 shadow-xl z-10">
-												<motion.img
+												<motion.img loading="lazy" decoding="async"
 													whileHover={{ scale: 1.05 }}
 													transition={{ duration: 0.8 }}
 													src={section.imageUrl || "/images/placeholder.jpg"}
@@ -109,7 +107,7 @@ export default function AboutKeyword() {
 							size="largein"
 						>
 							<div className="flex gap-2 items-center">
-								<img src="/svg/mail.svg" alt="Contact Corporate trainer Singapore" title="Contact Corporate trainer Singapore" className="h-5"/>
+								<img loading="lazy" decoding="async" src="/svg/mail.svg" alt="Contact Corporate trainer Singapore" title="Contact Corporate trainer Singapore" className="h-5"/>
 								Email Us
 							</div>
 						</Button>
@@ -119,7 +117,7 @@ export default function AboutKeyword() {
 						onClick={gotoContact}
 					>
 						<div className="flex gap-2 items-center">
-							<img src="/svg/call.svg" alt="Schedule ai training singapore" title="Schedule ai training singapore" className="h-5"/>
+							<img loading="lazy" decoding="async" src="/svg/call.svg" alt="Schedule ai training singapore" title="Schedule ai training singapore" className="h-5"/>
 							Schedule a Call
 						</div>
 					</Button>
@@ -128,14 +126,14 @@ export default function AboutKeyword() {
 							size="largein"
 						>
 							<div className="flex gap-2 items-center">
-								<img src="/svg/whatsapp.svg" alt="WhatsApp Inquiry for AI Marketing Course" title="WhatsApp Inquiry for AI Marketing Course" className="h-5"/>
+								<img loading="lazy" decoding="async" src="/svg/whatsapp.svg" alt="WhatsApp Inquiry for AI Marketing Course" title="WhatsApp Inquiry for AI Marketing Course" className="h-5"/>
 								WhatsApp Inquiry
 							</div>
 						</Button>
 					</a>
 				</div>
 			</div>
-			<img src="/images/about_brand.png" alt="" className="absolute right-0 -top-52" />
+			<img loading="lazy" decoding="async" src="/images/about_brand.png" alt="" className="absolute right-0 -top-52" />
 		</div>
 	)
 }

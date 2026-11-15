@@ -232,7 +232,7 @@ export default function SignIn() {
                         onClick={handleGoogleLogin}
                         disabled={isGoogleLoading}
                       >
-                        <img src="/svg/google.svg" alt="Login with Google" title="Login with Google" className="w-5 h-5" />
+                        <img loading="lazy" decoding="async" src="/svg/google.svg" alt="Login with Google" title="Login with Google" className="w-5 h-5" />
                         {isGoogleLoading ? "Continue with Google..." : "Continue with Google"}
                       </button>
                     </div>

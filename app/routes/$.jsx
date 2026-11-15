@@ -5,10 +5,12 @@ import TemplatePageOne from "../pages/TemplatePageOne";
 import StructuredDataScripts from "../components/common/StructuredDataScripts";
 import WebLayout from "../layouts/WebLayout";
 import { loadRedirects } from "../utils/redirects";
+import { fixRedirectedLinks } from "../utils/internalLinks.server";
 import {
 	buildBreadcrumbSchema,
 	buildCanonicalUrl,
 	buildFaqSchema,
+	buildLandingServiceSchema,
 	buildWebPageSchema,
 	parseStructuredDataSchema,
 	schemaHasType,
@@ -111,7 +113,7 @@ export async function loader({ request }) {
 			
 			if (apiResponse.ok) {
 				const data = await apiResponse.json();
-				const blogData = data?.data;
+				const blogData = await fixRedirectedLinks(data?.data);
 				
 				const response2 = await fetch(`${API_URL}/courses/get-testis/homepage`, {
 					method: "GET",
@@ -166,6 +168,7 @@ export async function loader({ request }) {
 function TemplatePageSchema({ blogData, pathname }) {
 	const backendSchemas = [blogData?.articleSchema, blogData?.faqSchema, blogData?.howToSchema].map(parseStructuredDataSchema);
 	const hasBackendFaq = backendSchemas.some((schema) => schemaHasType(schema, "FAQPage"));
+	const hasBackendService = backendSchemas.some((schema) => schemaHasType(schema, "Service"));
 	const url = buildCanonicalUrl(pathname);
 	const title = blogData?.title || blogData?.metatitle;
 
@@ -173,6 +176,14 @@ function TemplatePageSchema({ blogData, pathname }) {
 		hasBackendFaq ? null : buildFaqSchema(blogData?.faqs),
 		title ? buildBreadcrumbSchema({ title, url }) : null,
 		title ? buildWebPageSchema({ title, description: blogData?.metadescription, url }) : null,
+		hasBackendService
+			? null
+			: buildLandingServiceSchema({
+					slug: pathname,
+					name: blogData?.heroTitle || title,
+					description: blogData?.metadescription,
+					url,
+			  }),
 	].filter(Boolean);
 
 	return schemas.map((schema) => (

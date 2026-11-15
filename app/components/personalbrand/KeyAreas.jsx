@@ -81,7 +81,7 @@ const KeyAreas = () => {
 											background: 'linear-gradient(270deg, rgba(166, 178, 235, 0.32) 10.3%, rgba(166, 178, 235, 0.04) 89.7%)'
 										}}
 									>
-										<img src={item.icon} alt={item.title} title={item.title} className='h-6 xl:h-8' />
+										<img loading="lazy" decoding="async" src={item.icon} alt={item.title} title={item.title} className='h-6 xl:h-8' />
 										<div className='font-medium text-md md:text-lg'>{item.title}</div>
 									</button>
 								))}

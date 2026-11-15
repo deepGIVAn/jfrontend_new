@@ -57,7 +57,7 @@ export default function NeedHelp() {
 				/>
 
 				{/* Portrait — full opacity, soft right fade so it merges (no hard divider) */}
-				<img
+				<img loading="lazy" decoding="async"
 					src="/images/aboutjerome_ktckyv.avif"
 					alt=""
 					aria-hidden="true"

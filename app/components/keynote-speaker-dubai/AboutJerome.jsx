@@ -17,7 +17,7 @@ export default function AboutJerome() {
 	return (
 		<>
 			<div className="w-full min-h-[110vh] md:min-h-[80vh] xl:min-h-[110vh] relative">
-				<img
+				<img loading="lazy" decoding="async"
 					src="/images/ai-training/global_background_t3bmkk.avif"
 					alt={aboutImageAlt}
 					title={aboutImageAlt}
@@ -62,7 +62,7 @@ export default function AboutJerome() {
 						/>
 					</div>
 				</div>
-				<img
+				<img loading="lazy" decoding="async"
 					src="/images/ai-training/global_ranked_btm.svg"
 					alt=""
 					className="absolute bottom-0 left-0 w-full !h-[160px]"

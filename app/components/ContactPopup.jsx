@@ -364,7 +364,7 @@ export default function ContactPopup({ isOpen, onClose }) {
 
               {/* Support Image */}
               <div className="rounded-2xl overflow-hidden border border-gray-200/80 shadow-sm bg-white mb-6">
-                <img
+                <img loading="lazy" decoding="async"
                   src="/images/customer_support.avif"
                   alt="Customer Support"
                   className="w-full h-44 object-cover"

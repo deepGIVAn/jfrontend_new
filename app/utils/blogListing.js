@@ -1,5 +1,3 @@
-import { API_URL } from "../env";
-
 export const BLOGS_PAGE_SIZE = 9;
 export const BLOGS_LISTING_TITLE = "AI, Branding, Sales & Culture Insights | Dr. Jerome Joseph";
 export const BLOGS_LISTING_DESCRIPTION =
@@ -44,58 +42,6 @@ export function toBlogListItem(blog) {
 export function toBlogListItems(blogs) {
 	if (!Array.isArray(blogs)) return [];
 	return blogs.map(toBlogListItem);
-}
-
-export async function loadBlogListing({ page, search = "", categories = "" }) {
-	let blogs = [];
-	let pagination = { total: 0, page, limit: BLOGS_PAGE_SIZE, pages: 1 };
-
-	try {
-		const params = new URLSearchParams({ page: String(page), limit: String(BLOGS_PAGE_SIZE) });
-		if (search) {
-			params.set("search", search);
-		} else if (categories) {
-			params.set("search", categories.split(",").join("|"));
-		}
-		const fetchUrl = `${API_URL}/blogs/getall?${params.toString()}`;
-		console.log(`[Loader] Fetching blogs from: ${fetchUrl}`);
-
-		const response = await fetch(fetchUrl, {
-			method: "GET",
-			headers: {
-				"Content-Type": "application/json",
-				Accept: "application/json",
-			},
-		});
-
-		if (!response.ok) {
-			const text = await response.text();
-			console.error(
-				`[Loader] HTTP error fetching blogs! Status: ${response.status} ${response.statusText}. Response body:`,
-				text.slice(0, 1000)
-			);
-			return { blogs, pagination, search, categories };
-		}
-
-		const responseText = await response.text();
-		let data;
-		try {
-			data = JSON.parse(responseText);
-		} catch (parseError) {
-			console.error(
-				`[Loader] JSON parse error fetching blogs! Status: ${response.status}. Response was not valid JSON. Response body snippet:`,
-				responseText.slice(0, 1000)
-			);
-			throw parseError;
-		}
-
-		blogs = toBlogListItems(data?.data || []);
-		if (data?.pagination) pagination = data.pagination;
-	} catch (error) {
-		console.error("[Loader] Error fetching blogs:", error);
-	}
-
-	return { blogs, pagination, search, categories };
 }
 
 export function blogListingMeta({ data }) {

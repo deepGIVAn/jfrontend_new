@@ -59,13 +59,13 @@ const Process = () => {
 					>
 						{index !== InteractSteps.length - 1 && (
 							<>
-								<img
+								<img loading="lazy" decoding="async"
 									src="/svg/arrow_down.svg"
 									className="absolute bottom-0 left-[50%] -translate-x-1/2 block md:hidden h-6 translate-y-1/2"
 									alt="Next Step"
 									title="Next Step"
 								/>
-								<img
+								<img loading="lazy" decoding="async"
 									src="/images/ai_interact_vector.png"
 									className="absolute top-0 left-[100%] hidden md:block"
 									alt=""
@@ -78,7 +78,7 @@ const Process = () => {
 									color: step.color
 								}}>{index+1}</span>
 							</div>
-							<img src={step.icon} alt={step.title} title={step.title} className="absolute top-0 left-[1.5rem] h-8" />
+							<img loading="lazy" decoding="async" src={step.icon} alt={step.title} title={step.title} className="absolute top-0 left-[1.5rem] h-8" />
 							<div className="">
 								<div className="font-semibold text-lg md:text-xl mb-5 ms-8">{step.title}</div>
 								<div className="opacity-70 pe-4 text-xs md:text-sm mb-2">{step.description1}</div>
@@ -97,7 +97,7 @@ const Process = () => {
 				</a>
 			</div>
 			</div>
-			<img src="/images/strat_process_bottom.svg" alt="" className="absolute top-0 right-0 z-[2]" />
+			<img loading="lazy" decoding="async" src="/images/strat_process_bottom.svg" alt="" className="absolute top-0 right-0 z-[2]" />
 		</div>
 	)
 }

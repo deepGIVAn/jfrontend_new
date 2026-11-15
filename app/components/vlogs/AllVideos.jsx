@@ -189,7 +189,7 @@ const ReelsCard = ({item, openPopup}) => {
 	return (
 		<div className="text-white w-full p-[1.5px] pb-0 rounded-2xl bg-gradient-to-t from-[rgba(55,58,77,0.12)] to-[#86B6FF]/30">
 			<div className="rounded-2xl p-0 md:p-0 2xl:p-0 bg-dark-100 bg-gradient-to-t from-[rgba(55,58,77,0.6)] to-dark-100 w-full relative">
-				<img 
+				<img loading="lazy" decoding="async" 
 					src={item.thumbnail || "https://via.placeholder.com/300x533/374155/ffffff?text=No+Thumbnail"} 
 					alt={item.name || "Reel"} 
 					title={item.name || "Reel"} 

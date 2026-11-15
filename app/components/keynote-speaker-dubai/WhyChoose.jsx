@@ -12,7 +12,7 @@ const Features = [
 		description:
 			"30+ years of experience, 1,000+ brands and programmes delivered in 41 countries.",
 		icon: (
-			<img
+			<img loading="lazy" decoding="async"
 				src="/svg/vaadin_globe.svg"
 				alt="Global expertise of keynote speaker Dubai Dr. Jerome Joseph"
 				title="Global expertise of keynote speaker Dubai Dr. Jerome Joseph"
@@ -24,7 +24,7 @@ const Features = [
 		title: "Thought Leadership",
 		description: "Author of 14 books on branding and business.",
 		icon: (
-			<img
+			<img loading="lazy" decoding="async"
 				src="/svg/books.svg"
 				alt="Thought leadership from keynote speaker Dubai Dr. Jerome Joseph"
 				title="Thought leadership from keynote speaker Dubai Dr. Jerome Joseph"
@@ -37,7 +37,7 @@ const Features = [
 		description:
 			"Captivating audiences with compelling stories and actionable insights.",
 		icon: (
-			<img
+			<img loading="lazy" decoding="async"
 				src="/svg/lsicon_microphone-filled.svg"
 				alt="Dynamic keynote speaker Dubai Dr. Jerome Joseph"
 				title="Dynamic keynote speaker Dubai Dr. Jerome Joseph"
@@ -50,7 +50,7 @@ const Features = [
 		description:
 			"Connects AI with leadership, branding, sales and marketing.",
 		icon: (
-			<img
+			<img loading="lazy" decoding="async"
 				src="/svg/ri_speak-ai-fill.svg"
 				alt="Business-focused AI perspective from keynote speaker Dubai"
 				title="Business-focused AI perspective from keynote speaker Dubai"
@@ -63,7 +63,7 @@ const Features = [
 		description:
 			"More than 1.2 million people impacted through his programmes.",
 		icon: (
-			<img
+			<img loading="lazy" decoding="async"
 				src="/svg/fluent_people-team-32-filled.svg"
 				alt="Programme reach of keynote speaker Dubai Dr. Jerome Joseph"
 				title="Programme reach of keynote speaker Dubai Dr. Jerome Joseph"
@@ -75,7 +75,7 @@ const Features = [
 		title: "Hall of Fame Speaker",
 		description: "Recognised as a Hall of Fame Speaker.",
 		icon: (
-			<img
+			<img loading="lazy" decoding="async"
 				src="/svg/material-symbols_award-star-rounded.svg"
 				alt="Hall of Fame keynote speaker Dubai Dr. Jerome Joseph"
 				title="Hall of Fame keynote speaker Dubai Dr. Jerome Joseph"
@@ -88,7 +88,7 @@ const Features = [
 		description:
 			"Former CEO of a publicly listed brand agency, bringing strategy and execution together.",
 		icon: (
-			<img
+			<img loading="lazy" decoding="async"
 				src="/svg/fluent_arrow-growth-20-filled.svg"
 				alt="CEO-level insights from keynote speaker Dubai"
 				title="CEO-level insights from keynote speaker Dubai"
@@ -100,7 +100,7 @@ const Features = [
 		title: "Academic Excellence",
 		description: "Doctoral research in brand, leadership and culture.",
 		icon: (
-			<img
+			<img loading="lazy" decoding="async"
 				src="/svg/streamline_graduation-cap-solid.svg"
 				alt="Academic excellence of keynote speaker Dubai in brand and leadership"
 				title="Academic excellence of keynote speaker Dubai in brand and leadership"
@@ -115,8 +115,7 @@ const WhyChoose = ({ discoverMore = true }) => {
 
 	return (
 		<motion.div
-			initial={{ opacity: 1 }}
-			whileInView={{ opacity: 1 }}
+			initial={false}
 			transition={{ duration: 0.1 }}
 			className="bg-dark-100 text-white relative overflow-x-clip"
 		>
@@ -151,12 +150,12 @@ const WhyChoose = ({ discoverMore = true }) => {
 					</div>
 				)}
 			</div>
-			<img
+			<img loading="lazy" decoding="async"
 				src="/images/ai-training/star_1.png"
 				alt=""
 				className="absolute z-0 right-0 top-[40%] max-w-[36%] lg:max-w-none pointer-events-none select-none"
 			/>
-			<img
+			<img loading="lazy" decoding="async"
 				src="/images/ai-training/star_2.png"
 				alt=""
 				className="absolute z-0 left-0 top-[10%] max-w-[36%] lg:max-w-none pointer-events-none select-none"
@@ -173,8 +172,7 @@ const FeaturesSection = () => {
 			{Features.map((feature, index) => (
 				<motion.div
 					key={`index_${index}`}
-					initial={{ opacity: 0, y: 20 }}
-					whileInView={{ opacity: 1, y: 0 }}
+					initial={false}
 					transition={{
 						duration: 0.5,
 						delay: index * 0.1,

@@ -3,10 +3,8 @@ import { motion } from "framer-motion";
 const SectionTitleH3 = ({ text, className }) => {
   return (
     <motion.h3
-      initial={{ opacity: 0, y: 50, filter: "blur(6px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      initial={false}
       transition={{ duration: 0.8, ease: "easeOut" }}
-      viewport={{ once: true, amount: 0.2 }}
       className={`${className} heading-class`}
       style={{
         textShadow: `

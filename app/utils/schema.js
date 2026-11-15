@@ -632,3 +632,92 @@ export function schemaHasType(schema, type) {
 	if (types.includes(type)) return true;
 	return Array.isArray(schema["@graph"]) && schema["@graph"].some((item) => schemaHasType(item, type));
 }
+
+const PERSON_ID = `${SITE_ORIGIN}/#person`;
+const DEFAULT_AREA_SERVED = [
+	{ "@type": "Country", name: "Singapore" },
+	{ "@type": "Place", name: "Asia Pacific" },
+	{ "@type": "Place", name: "Worldwide" },
+];
+
+// Place named in a landing page slug -> areaServed. Longer names first, so
+// "southeast-asia" is matched before "asia".
+const SLUG_AREAS = [
+	["southeast-asia", "Place", "Southeast Asia"],
+	["middle-east", "Place", "Middle East"],
+	["saudi-arabia", "Country", "Saudi Arabia"],
+	["south-korea", "Country", "South Korea"],
+	["philippines", "Country", "Philippines"],
+	["abu-dhabi", "City", "Abu Dhabi"],
+	["hong-kong", "AdministrativeArea", "Hong Kong"],
+	["singapore", "Country", "Singapore"],
+	["indonesia", "Country", "Indonesia"],
+	["australia", "Country", "Australia"],
+	["malaysia", "Country", "Malaysia"],
+	["maldives", "Country", "Maldives"],
+	["thailand", "Country", "Thailand"],
+	["vietnam", "Country", "Vietnam"],
+	["bahrain", "Country", "Bahrain"],
+	["europe", "Place", "Europe"],
+	["dubai", "City", "Dubai"],
+	["cairo", "City", "Cairo"],
+	["egypt", "Country", "Egypt"],
+	["india", "Country", "India"],
+	["japan", "Country", "Japan"],
+	["china", "Country", "China"],
+	["qatar", "Country", "Qatar"],
+	["oman", "Country", "Oman"],
+	["asia", "Place", "Asia"],
+	["uae", "Country", "United Arab Emirates"],
+	["usa", "Country", "United States"],
+	["uk", "Country", "United Kingdom"],
+];
+
+function slugHasWord(slug, word) {
+	return `-${slug}-`.includes(`-${word}-`);
+}
+
+function serviceTypeFromSlug(slug) {
+	const isAi = slugHasWord(slug, "ai");
+	if (/speaker|keynote/.test(slug)) return isAi ? "AI Keynote Speaking" : "Keynote Speaking";
+	if (/training|trainer|workshop/.test(slug)) {
+		if (/sales|selling/.test(slug)) return isAi ? "AI Sales Training" : "Sales Training";
+		if (isAi) return "AI Training";
+		if (/personal-branding/.test(slug)) return "Personal Branding Training";
+		return "Corporate Training";
+	}
+	if (/strategy/.test(slug)) return "Strategic Advisory";
+	return null;
+}
+
+function areaServedFromSlug(slug) {
+	const areas = SLUG_AREAS.filter(([word]) => slugHasWord(slug, word)).map(([, type, name]) => ({ "@type": type, name }));
+	if (areas.some((area) => area.name === "Dubai")) areas.push({ "@type": "Country", name: "United Arab Emirates" });
+	return areas.length ? areas : DEFAULT_AREA_SERVED;
+}
+
+// Service schema for a speaking or training page: what the service is, who provides it
+// (the site-wide Person record) and where it is offered.
+export function buildServiceSchema({ name, description, url, serviceType, areaServed }) {
+	return {
+		"@context": "https://schema.org",
+		"@type": "Service",
+		"@id": `${url}#service`,
+		name,
+		serviceType,
+		...(description ? { description } : {}),
+		url,
+		provider: { "@id": PERSON_ID },
+		areaServed: areaServed || DEFAULT_AREA_SERVED,
+	};
+}
+
+// Service schema for a CMS landing page, worked out from its slug. Returns null for pages
+// that are not a service (for example "how-to-..." guides).
+export function buildLandingServiceSchema({ slug, name, description, url }) {
+	const cleanSlug = String(slug || "").toLowerCase().replace(/^\/+|\/+$/g, "");
+	if (!cleanSlug || !name || cleanSlug.startsWith("how-to-")) return null;
+	const serviceType = serviceTypeFromSlug(cleanSlug);
+	if (!serviceType) return null;
+	return buildServiceSchema({ name, description, url, serviceType, areaServed: areaServedFromSlug(cleanSlug) });
+}

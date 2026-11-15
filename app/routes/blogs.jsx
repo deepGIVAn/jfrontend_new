@@ -1,6 +1,7 @@
 import { useLoaderData } from "@remix-run/react";
 import BlogPage from "../pages/BlogPage";
-import { blogListingMeta, blogsPagePath, loadBlogListing, parsePositiveInt } from "../utils/blogListing";
+import { blogListingMeta, blogsPagePath, parsePositiveInt } from "../utils/blogListing";
+import { loadBlogListing } from "../utils/blogListing.server";
 
 export const meta = blogListingMeta;
 

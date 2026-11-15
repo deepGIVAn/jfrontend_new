@@ -113,7 +113,8 @@ export default function BusinessExcellence() {
 		}
 	}, []);
 
-	const [isVisible, setIsVisible] = useState(false);
+	// Content is visible from the start (no scroll-in animation)
+	const [isVisible, setIsVisible] = useState(true);
 	const [hasAnimated, setHasAnimated] = useState(false);
 	const sectionRef = useRef(null);
 	const swiperRef = useRef(null);

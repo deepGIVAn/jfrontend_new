@@ -5,6 +5,7 @@ import NotFoundPage from "../pages/NotFoundPage";
 import StructuredDataScripts from "../components/common/StructuredDataScripts";
 import { loadRedirects } from "../utils/redirects";
 import { toBlogListItems } from "../utils/blogListing";
+import { fixRedirectedLinks } from "../utils/internalLinks.server";
 
 const FALLBACK_DESCRIPTION =
 	"Explore blogs by Dr. Jerome Joseph. Learn expert tips on branding, leadership, and business growth from Singapore's top keynote speaker.";
@@ -61,7 +62,7 @@ export async function loader({ request, params }) {
 			},
 		});
 		const data = await response.json();
-		blog = data?.data || null;
+		blog = await fixRedirectedLinks(data?.data || null);
 	} catch (error) {
 		console.log("Error fetching blogs:", error);
 	}
@@ -96,11 +97,13 @@ export default function BlogDetail() {
 
 	const author = {
 		"@type": "Person",
+		"@id": "https://jeromejoseph.com/#person",
 		"name": "Dr Jerome Joseph",
 		"url": "https://jeromejoseph.com/about"
 	};
 	const publisher = {
 		"@type": "Organization",
+		"@id": "https://jeromejoseph.com/#organisation",
 		"name": "Dr Jerome Joseph",
 		"logo": {
 			"@type": "ImageObject",

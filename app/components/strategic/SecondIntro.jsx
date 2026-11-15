@@ -10,11 +10,11 @@ const SecondIntro = () => {
    ]
   return (
     <div className='w-full relative h-[40rem] bg-dark-100'>
-      <img src="/images/startegic_intro_image_second.avif" alt="Dr. Jerome Joseph Strategic Advisory and Consultation Session" title="Dr. Jerome Joseph Strategic Advisory and Consultation Session" className='absolute top-16 right-0 !max-w-[52%]' />
-      <img src="/images/strategic_second_top_right.svg" alt="" className='absolute top-0 right-0 translate-y-[-50%]' />
-      <img src="/images/strategic_second_top_left.svg" alt="" className='absolute top-0 right-[18%]' />
-      <img src="/images/strategic_second_bottom_right.svg" alt="" className='absolute bottom-0 right-0 translate-y-[50%]' />
-      <img src="/images/strategic_second_bottom_left.svg" alt="" className='absolute top-0 left-0 z-10' />
+      <img loading="lazy" decoding="async" src="/images/startegic_intro_image_second.avif" alt="Dr. Jerome Joseph Strategic Advisory and Consultation Session" title="Dr. Jerome Joseph Strategic Advisory and Consultation Session" className='absolute top-16 right-0 !max-w-[52%]' />
+      <img loading="lazy" decoding="async" src="/images/strategic_second_top_right.svg" alt="" className='absolute top-0 right-0 translate-y-[-50%]' />
+      <img loading="lazy" decoding="async" src="/images/strategic_second_top_left.svg" alt="" className='absolute top-0 right-[18%]' />
+      <img loading="lazy" decoding="async" src="/images/strategic_second_bottom_right.svg" alt="" className='absolute bottom-0 right-0 translate-y-[50%]' />
+      <img loading="lazy" decoding="async" src="/images/strategic_second_bottom_left.svg" alt="" className='absolute top-0 left-0 z-10' />
       
       <div className="max-w-6xl 2xl:max-w-[1440px] m-auto h-full relative z-[20] flex justify-between items-center text-white">
           <div className="text-start w-[50%] mt-16">

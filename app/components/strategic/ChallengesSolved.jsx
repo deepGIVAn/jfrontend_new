@@ -6,27 +6,27 @@ import SectionTitle from '../SectionTitle'
 
 const BrandData = [
 	{
-		icon: <img src="/svg/brand_champion.svg" className='h-10 md:h-14' alt="Clarity Challenge Icon" title="Clarity Challenge Icon" />,
+		icon: <img loading="lazy" decoding="async" src="/svg/brand_champion.svg" className='h-10 md:h-14' alt="Clarity Challenge Icon" title="Clarity Challenge Icon" />,
 		title: "Clarity",
 		description: "Unclear brand positioning and fragmented messaging that confuse audiences"
 	},
 	{
-		icon: <img src="/svg/brand_transform.svg" className='h-10 md:h-14' alt="Alignment Challenge Icon" title="Alignment Challenge Icon" />,
+		icon: <img loading="lazy" decoding="async" src="/svg/brand_transform.svg" className='h-10 md:h-14' alt="Alignment Challenge Icon" title="Alignment Challenge Icon" />,
 		title: "Alignment",
 		description: "Disconnects between leadership vision, culture, and employee engagement"
 	},
 	{
-		icon: <img src="/svg/brand_growth.svg" className='h-10 md:h-14' alt="Performance Challenge Icon" title="Performance Challenge Icon" />,
+		icon: <img loading="lazy" decoding="async" src="/svg/brand_growth.svg" className='h-10 md:h-14' alt="Performance Challenge Icon" title="Performance Challenge Icon" />,
 		title: "Performance",
 		description: "Sales teams falling short of targets due to outdated strategies"
 	},
 	{
-		icon: <img src="/svg/brand_building.svg" className='h-10 md:h-14' alt="Relevance Challenge Icon" title="Relevance Challenge Icon" />,
+		icon: <img loading="lazy" decoding="async" src="/svg/brand_building.svg" className='h-10 md:h-14' alt="Relevance Challenge Icon" title="Relevance Challenge Icon" />,
 		title: "Relevance",
 		description: "Marketing efforts that fail to connect with the digital-first customer"
 	},
 	{
-		icon: <img src="/svg/subway_round_icon.svg" className='h-10 md:h-14' alt="Transformation Challenge Icon" title="Transformation Challenge Icon" />,
+		icon: <img loading="lazy" decoding="async" src="/svg/subway_round_icon.svg" className='h-10 md:h-14' alt="Transformation Challenge Icon" title="Transformation Challenge Icon" />,
 		title: "Transformation",
 		description: "Struggles to adapt to AI and digital evolution"
 	},

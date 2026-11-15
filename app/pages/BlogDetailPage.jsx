@@ -189,10 +189,8 @@ export default function BlogDetailPage({blog, blogs}) {
 
 							<motion.h1
 								id="blog-title"
-								initial={{ opacity: 0, y: 50, filter: "blur(6px)" }}
-								whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+								initial={false}
 								transition={{ duration: 0.8, ease: "easeOut" }}
-								viewport={{ once: true, amount: 0.2 }}
 								className="w-full text-[24px] md:text-[40px] font-bold uppercase heading-class leading-[1.2]"
 								dangerouslySetInnerHTML={{ __html: blog.title }}
 							/>
@@ -253,6 +251,8 @@ export default function BlogDetailPage({blog, blogs}) {
 								{/* Hero Banner Image */}
 								<div className="w-full aspect-video rounded-2xl md:rounded-[32px] overflow-hidden shadow-sm border border-gray-100 bg-black">
 									<img
+										fetchPriority="high"
+										decoding="async"
 										src={blog.imageUrl}
 										alt={imageAltFallback}
 										title={stripTags(blog.title) || imageAltFallback}
@@ -323,6 +323,8 @@ export default function BlogDetailPage({blog, blogs}) {
 													{section.imageUrl && (
 														<div className="rounded-xl md:rounded-2xl overflow-hidden shadow-md border border-gray-100 group aspect-square">
 															<img
+																loading="lazy"
+																decoding="async"
 																src={section.imageUrl}
 																alt={section.title}
 																className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
@@ -416,6 +418,8 @@ export default function BlogDetailPage({blog, blogs}) {
 										{/* Author Avatar */}
 										<div className="w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden border border-gray-200 shadow-sm flex-shrink-0 bg-white">
 											<img
+												loading="lazy"
+												decoding="async"
 												src="https://avatar.jeromejoseph.com/jerome.avif"
 												alt="Dr. Jerome Joseph - Recognized #2 Global Brand Guru"
 												title="Dr. Jerome Joseph"

@@ -137,7 +137,7 @@ export function TrainingAreaTopTabs({ activeButton, buttonClicked, topTabsRef })
 						gradientStrength={90}
 					>
 						<div className="bg-gradient-to-l from-[rgba(166,178,235,0.08)] to-[rgba(166,178,235,0.01)] overflow-hidden rounded-2xl py-4 px-6 lg:px-8 h-[5rem] flex gap-4 lg:gap-6 items-center min-w-[10.5rem]">
-							<img
+							<img loading="lazy" decoding="async"
 								src={item.icon}
 								alt={item.title}
 								title={item.title}
@@ -190,7 +190,7 @@ export function TrainingAreaStickyNav({ activeButton, buttonClicked, hideSticky 
 										speed={12}
 									>
 										<div className="bg-gradient-to-l from-[rgba(166,178,235,0.08)] to-[rgba(166,178,235,0.01)] overflow-hidden rounded-xl py-2 px-4 h-[3.8rem] flex items-center group">
-											<img
+											<img loading="lazy" decoding="async"
 												src={item.icon}
 												alt={item.title}
 												title={item.title}

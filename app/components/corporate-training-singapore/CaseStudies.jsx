@@ -311,7 +311,7 @@ export default function CaseStudies() {
 								}
 							>
 								<div className="relative z-10 h-10 flex items-center justify-center transition-all duration-500">
-									<img
+									<img loading="lazy" decoding="async"
 										src={logoSrc}
 										alt={company.name}
 										className="object-contain"
@@ -402,7 +402,7 @@ export default function CaseStudies() {
 											style={{ color: company.theme.contentTextColor }}
 										>
 											<div className="flex items-center gap-4 mb-6 lg:mb-8">
-												<img
+												<img loading="lazy" decoding="async"
 													src={company.cardLogo}
 													alt={company.name}
 													className="object-contain h-auto"

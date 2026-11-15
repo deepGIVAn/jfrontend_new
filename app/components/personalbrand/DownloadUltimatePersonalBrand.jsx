@@ -198,7 +198,7 @@ export default function DownloadUltimatePersonalBrand() {
 				<div className="opacity-60 mb-8 md:mb-10 text-sm md:text-lg text-center md:text-start"> Fill out the form to get your free copy instantly.</div>
 			</div>
 			<div className="flex justify-end items-center px-4 xl:px-0">
-				<img src="/images/Ultimate_Personal_Brand_Checklist.avif" alt="The Ultimate Personal Brand Checklist - Free Guide by Dr. Jerome Joseph" title="The Ultimate Personal Brand Checklist - Free Guide by Dr. Jerome Joseph" className="rounded-2xl max-w-sm w-full" />
+				<img loading="lazy" decoding="async" src="/images/Ultimate_Personal_Brand_Checklist.avif" alt="The Ultimate Personal Brand Checklist - Free Guide by Dr. Jerome Joseph" title="The Ultimate Personal Brand Checklist - Free Guide by Dr. Jerome Joseph" className="rounded-2xl max-w-sm w-full" />
 			</div>
 		</div>
 		<div className="flex justify-center max-w-6xl 2xl:max-w-[1440px] m-auto pb-[0px] px-4 xl:px-0 relative z-[20]">
@@ -287,7 +287,7 @@ export default function DownloadUltimatePersonalBrand() {
 					</Button>
 				</div>
 				<div className="hidden md:flex justify-end items-center">
-					<img src="/images/Ultimate_Personal_Brand_Checklist.avif" alt="The Ultimate Personal Brand Checklist - Free Guide by Dr. Jerome Joseph" title="The Ultimate Personal Brand Checklist - Free Guide by Dr. Jerome Joseph" className="rounded-2xl max-w-sm w-full" />
+					<img loading="lazy" decoding="async" src="/images/Ultimate_Personal_Brand_Checklist.avif" alt="The Ultimate Personal Brand Checklist - Free Guide by Dr. Jerome Joseph" title="The Ultimate Personal Brand Checklist - Free Guide by Dr. Jerome Joseph" className="rounded-2xl max-w-sm w-full" />
 				</div>
 			</div>
 		</PopupOverlay>

@@ -174,7 +174,7 @@ const Testimonials = ({ testimonials }) => {
 					/>
 				</div>
 			</div>
-			<img src="/images/ecc.avif" alt="" className="absolute -top-96 left-0 -z-1" />
+			<img loading="lazy" decoding="async" src="/images/ecc.avif" alt="" className="absolute -top-96 left-0 -z-1" />
 
 			{isContactPopupOpen && (
 				<Suspense fallback={null}>

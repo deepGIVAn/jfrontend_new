@@ -69,7 +69,7 @@ const WavingBot = ({ onNavigate }) => {
       </div>
       <div className="flex items-center gap-2 justify-center">
         <Button text="Chat" size="small" onClick={onNavigate} customclassName="!py-3 !px-5" />
-        <img src="/images/dp-80.avif" alt="Dr. Jerome Joseph AI Twin - Professional Brand Consultant" title="Dr. Jerome Joseph AI Twin - Professional Brand Consultant" width={80} height={80} className="w-10 h-10 rounded-full border border-white object-cover" />
+        <img loading="lazy" decoding="async" src="/images/dp-80.avif" alt="Dr. Jerome Joseph AI Twin - Professional Brand Consultant" title="Dr. Jerome Joseph AI Twin - Professional Brand Consultant" width={80} height={80} className="w-10 h-10 rounded-full border border-white object-cover" />
       </div>
       <style>{`
         @keyframes wave {

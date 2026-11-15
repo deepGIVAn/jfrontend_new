@@ -5,9 +5,29 @@ import ExploreMasterClass from '../components/masterclass/ExploreMasterClass';
 import MasterHeroSection from '../components/masterclass/MasterHeroSection';
 import MasterIntro from '../components/masterclass/MasterIntro';
 // import Motivate from '../components/masterclass/Motivate';
+import RelatedLinks from '../components/common/RelatedLinks';
 import WebLayout from '../layouts/WebLayout';
 import { useSearchParams } from "@remix-run/react";
 import { useLenis } from '../components/LenisProvider';
+
+const trainingLinkGroups = [
+  {
+    heading: "Programmes",
+    links: [
+      { title: "AI training", link: "/ai-training" },
+      { title: "Sales training", link: "/sales-training" },
+      { title: "Corporate training in Singapore", link: "/corporate-training-singapore" },
+    ],
+  },
+  {
+    heading: "For your team",
+    links: [
+      { title: "Sales training in Singapore", link: "/sales-training-singapore" },
+      { title: "Sales training for financial services", link: "/sales-training-for-financial-services" },
+      { title: "AI training for insurance agents", link: "/ai-training-for-insurance-agents" },
+    ],
+  },
+];
 
 const Masterclasspage = () => {
   const lenis = useLenis();
@@ -61,6 +81,11 @@ const Masterclasspage = () => {
         {/* <MasterBrand /> */}
         {/* <Motivate /> */}
         <ExploreMasterClass />
+        <RelatedLinks
+          title="Training programmes"
+          intro="Go deeper into the programme that fits your team."
+          groups={trainingLinkGroups}
+        />
         <JeromeInAction />
       </div>
     </WebLayout>

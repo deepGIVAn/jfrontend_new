@@ -2,6 +2,7 @@ import { useRef, useState, useEffect, lazy, Suspense } from "react";
 import Button from "../Button";
 import { IconPlayerPlayFilled } from "@tabler/icons-react";
 import PopupOverlay from "../common/PopupOverlay";
+import useAfterPageLoad from "../../hooks/useAfterPageLoad";
 import { useLenis } from "../LenisProvider";
 
 const ContactPopup = lazy(() => import("../ContactPopup"));
@@ -21,6 +22,8 @@ export default function HeroSection() {
 	const [canUnmute, setCanUnmute] = useState(false);
 	const nextVdRef = useRef(null);
 	const popupVideoRef = useRef(null);
+		// Showreel is held back until the page has loaded so it does not delay the hero text and image
+		const videoReady = useAfterPageLoad();
 	const [currentVideoPopup, setCurrentVideoPopup] = useState(null);
 
 	useEffect(() => {
@@ -69,6 +72,7 @@ export default function HeroSection() {
 	const getVideoSrc = (index) => `/media/reel_new_${index}.webm`;
 
 	useEffect(() => {
+		if (!videoReady) return;
 		let videoTimer;
 		if (currentIndex == 1) {
 			videoTimer = setTimeout(() => {
@@ -85,7 +89,7 @@ export default function HeroSection() {
 		}
 
 		return () => clearTimeout(videoTimer);
-	}, [currentIndex]);
+	}, [currentIndex, videoReady]);
 
 	const safeUnmute = async (videoElement) => {
 		if (!videoElement || !canUnmute) return false;
@@ -236,11 +240,12 @@ export default function HeroSection() {
 									<video
 										ref={nextVdRef}
 										key={`hero_reel_${currentIndex}`}
-										src={getVideoSrc(currentIndex)}
+										src={videoReady ? getVideoSrc(currentIndex) : undefined}
+											poster="/images/reel-poster-720.avif"
 										loop={false}
 										autoPlay
 										muted
-										preload="auto"
+										preload="none"
 										playsInline
 										onMouseEnter={async () => {
 											if (nextVdRef.current && canUnmute) {

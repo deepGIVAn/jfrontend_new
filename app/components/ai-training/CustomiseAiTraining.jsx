@@ -53,7 +53,7 @@ export default function CustomiseAiTraining() {
 				aria-hidden="true"
 				className="pointer-events-none absolute inset-y-0 right-0 hidden md:block w-[62%] lg:w-[58%] xl:w-[54%] z-0"
 			>
-				<img
+				<img loading="lazy" decoding="async"
 					src={imageSrc}
 					alt=""
 					className="absolute inset-0 w-full h-full object-cover object-bottom"

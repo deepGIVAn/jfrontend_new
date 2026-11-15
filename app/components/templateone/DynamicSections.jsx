@@ -39,9 +39,7 @@ const DynamicSections = ({ page }) => {
             <motion.div
               key={index}
               variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-100px" }}
+              initial={false}
               className={`flex flex-col md:flex-row items-center gap-12 md:gap-24 ${
                 !isImageLeft ? 'md:flex-row-reverse' : ''
               }`}
@@ -55,7 +53,7 @@ const DynamicSections = ({ page }) => {
                 <div className="absolute -inset-4 bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-[2rem] blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
                 
                 <div className="relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden border border-white/10 shadow-2xl z-10">
-                  <motion.img
+                  <motion.img loading="lazy" decoding="async"
                     whileHover={{ scale: 1.05 }}
                     transition={{ duration: 1.2, ease: "easeOut" }}
                     src={section.imageUrl || "/images/placeholder.jpg"}

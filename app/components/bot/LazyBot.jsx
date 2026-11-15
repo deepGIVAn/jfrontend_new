@@ -62,7 +62,7 @@ export default function LazyBot() {
 								"linear-gradient(215deg, #3B4F75 12.73%, #1B253E 40.36%, #101012 64.91%)",
 						}}
 					>
-						<img
+						<img loading="lazy" decoding="async"
 							src="/svg/chat.svg"
 							alt=""
 							aria-hidden="true"

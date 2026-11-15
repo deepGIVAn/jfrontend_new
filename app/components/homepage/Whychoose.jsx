@@ -10,31 +10,31 @@ const Features = [
   {
     title: "Global Expertise",
     description: "30 years working with over 1,000 brands in 41 countries, from a Singapore base.",
-    icon: <img src="/svg/vaadin_globe.svg" alt="Dr. Jerome Joseph - Global Corporate Branding Trainer Singapore" title="Dr. Jerome Joseph - Global Corporate Branding Trainer Singapore" width={72} height={72} className="w-18 aspect-square" />,
+    icon: <img loading="lazy" decoding="async" src="/svg/vaadin_globe.svg" alt="Dr. Jerome Joseph - Global Corporate Branding Trainer Singapore" title="Dr. Jerome Joseph - Global Corporate Branding Trainer Singapore" width={72} height={72} className="w-18 aspect-square" />,
   },
   {
     title: "Thought Leadership",
     description:
       "Author of 14 best-selling books shaping the future of branding.",
-    icon: <img src="/svg/books.svg" alt="Dr. Jerome Joseph - Best Selling Author on Branding and Leadership" title="Dr. Jerome Joseph - Best Selling Author on Branding and Leadership" width={88} height={88} className="w-22 h-22 aspect-square" />,
+    icon: <img loading="lazy" decoding="async" src="/svg/books.svg" alt="Dr. Jerome Joseph - Best Selling Author on Branding and Leadership" title="Dr. Jerome Joseph - Best Selling Author on Branding and Leadership" width={88} height={88} className="w-22 h-22 aspect-square" />,
   },
   {
     title: "Dynamic Speaker",
     description:
       "Captivating audiences with compelling stories and actionable insights.",
-    icon: <img src="/svg/lsicon_microphone-filled.svg" alt="Dr. Jerome Joseph - Expert Conference Keynote Speaker Singapore" title="Dr. Jerome Joseph - Expert Conference Keynote Speaker Singapore" width={72} height={72} className="w-18 aspect-square" />,
+    icon: <img loading="lazy" decoding="async" src="/svg/lsicon_microphone-filled.svg" alt="Dr. Jerome Joseph - Expert Conference Keynote Speaker Singapore" title="Dr. Jerome Joseph - Expert Conference Keynote Speaker Singapore" width={72} height={72} className="w-18 aspect-square" />,
   },
   {
     title: "AI Innovator",
     description:
       "Pioneering AI-driven solutions in branding, sales, and marketing.",
-    icon: <img src="/svg/ri_speak-ai-fill.svg" alt="Dr. Jerome Joseph - AI Innovation and Digital Branding Speaker" title="Dr. Jerome Joseph - AI Innovation and Digital Branding Speaker" width={72} height={72} className="w-18 aspect-square" />,
+    icon: <img loading="lazy" decoding="async" src="/svg/ri_speak-ai-fill.svg" alt="Dr. Jerome Joseph - AI Innovation and Digital Branding Speaker" title="Dr. Jerome Joseph - AI Innovation and Digital Branding Speaker" width={72} height={72} className="w-18 aspect-square" />,
   },
   {
     title: "Real Transformation",
     description: "Over 1.2 million lives impacted through his programs.",
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/svg/fluent_people-team-32-filled.svg"
         alt="Dr. Jerome Joseph - Motivational and Inspirational Corporate Speaker"
         title="Dr. Jerome Joseph - Motivational and Inspirational Corporate Speaker"
@@ -45,7 +45,7 @@ const Features = [
     title: "Hall of Fame Speaker",
     description: "Delivering high-impact, unforgettable presentations.",
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/svg/material-symbols_award-star-rounded.svg"
         alt="Dr. Jerome Joseph - Hall of Fame Famous Keynote Speaker Singapore"
         title="Dr. Jerome Joseph - Hall of Fame Famous Keynote Speaker Singapore"
@@ -57,7 +57,7 @@ const Features = [
     description:
       "Former CEO of a publicly-listed agency, bridging strategy with execution.",
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/svg/fluent_arrow-growth-20-filled.svg"
         alt="Dr. Jerome Joseph - Top Corporate Branding Trainer in Singapore"
         title="Dr. Jerome Joseph - Top Corporate Branding Trainer in Singapore"
@@ -69,7 +69,7 @@ const Features = [
     description:
       "Doctoral thesis revolutionising brand, leadership and culture.",
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/svg/streamline_graduation-cap-solid.svg"
         alt="Dr. Jerome Joseph - Global Leadership Speaker Singapore and Malaysia"
         title="Dr. Jerome Joseph - Global Leadership Speaker Singapore and Malaysia"
@@ -83,8 +83,7 @@ const Whychoose = ({discoverMore = true}) => {
 
   return (
     <motion.div 
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
+      initial={false}
       transition={{ duration: 0.8 }}
       className="bg-dark-100 text-white relative"
     >
@@ -118,8 +117,8 @@ const Whychoose = ({discoverMore = true}) => {
           </div>
         }
       </div>
-      <img src="/images/star_1.png" alt="" className="absolute z-0 right-0 top-[40%]" />
-      <img src="/images/star_2.png" alt="" className="absolute z-0 left-0 top-[10%]" />
+      <img loading="lazy" decoding="async" src="/images/star_1.png" alt="" className="absolute z-0 right-0 top-[40%]" />
+      <img loading="lazy" decoding="async" src="/images/star_2.png" alt="" className="absolute z-0 left-0 top-[10%]" />
     </motion.div>
   );
 };
@@ -132,8 +131,7 @@ const FeaturesSection = () => {
       {Features.map((feature, index) => (
         <motion.div
           key={`index_${index}`}
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={false}
           transition={{ 
             duration: 0.5,
             delay: index * 0.1,

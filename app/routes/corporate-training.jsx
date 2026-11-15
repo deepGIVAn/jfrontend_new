@@ -1,4 +1,5 @@
 import Masterclasspage from "../pages/Masterclasspage";
+import { buildServiceSchema } from "../utils/schema";
 
 export const meta = () => {
   const title = "Corporate Training in AI & Branding | Dr. Jerome Joseph";
@@ -22,6 +23,15 @@ export const meta = () => {
 export default function CorporateTraining() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildServiceSchema({
+          name: "Corporate Training and Masterclasses by Dr Jerome Joseph",
+          serviceType: "Corporate Training",
+          description: "Corporate training and masterclasses in AI, branding, sales and culture transformation for leaders and teams.",
+          url: "https://jeromejoseph.com/corporate-training",
+        })) }}
+      />
       <Masterclasspage />
     </>
   );
