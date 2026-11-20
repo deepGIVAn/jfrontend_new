@@ -338,13 +338,14 @@ export function generateWebsiteSchema() {
 	return {
 		"@context": "https://schema.org",
 		"@type": "WebSite",
-		"name": "Dr. Jerome Joseph - Official Website",
-		"url": "https://jeromejoseph.com",
-		"description": "Official website of Dr. Jerome Joseph - Branding Expert, Business Consultant, and Author of 14 best-selling books",
-		"author": {
-			"@type": "Person",
-			"name": "Dr. Jerome Joseph"
-		}
+		"@id": "https://jeromejoseph.com/#website",
+		"name": "Dr. Jerome Joseph",
+		"alternateName": ["Jerome Joseph", "Dr Jerome Joseph", "Dr. Jerome Joseph - Official Website"],
+		"url": "https://jeromejoseph.com/",
+		"description": "Official website of Dr. Jerome Joseph, global keynote speaker, brand strategist and AI trainer based in Singapore, ranked No. 2 Global Brand Thought Leader.",
+		"inLanguage": "en",
+		"publisher": { "@id": "https://jeromejoseph.com/#person" },
+		"author": { "@id": "https://jeromejoseph.com/#person" }
 	};
 }
 

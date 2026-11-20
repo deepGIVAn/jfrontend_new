@@ -5,7 +5,7 @@ import { toBlogListItems } from "../utils/blogListing";
 
 export const meta = () => {
   const title = "Dr Jerome Joseph | Keynote Speaker Singapore & AI Trainer";
-  const description = "Book Dr Jerome Joseph, Hall of Fame keynote speaker in Singapore. 1,000+ brands, 41 countries. Check availability for your event date.";
+  const description = "Dr Jerome Joseph is a Hall of Fame keynote speaker and AI trainer based in Singapore, ranked #2 Global Brand Thought Leader. 1,000+ brands, 41 countries.";
   return [
     { title },
     { name: "description", content: description },
