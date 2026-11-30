@@ -28,6 +28,7 @@ const footerTrainingLinks = [
   { title: "Corporate Training Singapore", link: "/corporate-training-singapore" },
   { title: "Sales Training for Financial Services", link: "/sales-training-for-financial-services" },
   { title: "AI Training for Insurance Agents", link: "/ai-training-for-insurance-agents" },
+  { title: "Global Sales Academy", link: "https://theglobalsalesacademy.com/", external: true },
 ];
 
 export default function Footer() {
@@ -97,7 +98,13 @@ export default function Footer() {
                 <div className="text-md md:text-lg font-bold">Training</div>
                 <ul className="flex flex-col mt-[20px] text-sm md:text-sm gap-[10px] md:gap-[16px] xl:whitespace-nowrap">
                   {footerTrainingLinks.map((item) => (
-                    <li key={item.link}><Link to={item.link} className="opacity-70 hover:opacity-100">{item.title}</Link></li>
+                    <li key={item.link}>
+                      {item.external ? (
+                        <a href={item.link} className="opacity-70 hover:opacity-100">{item.title}</a>
+                      ) : (
+                        <Link to={item.link} className="opacity-70 hover:opacity-100">{item.title}</Link>
+                      )}
+                    </li>
                   ))}
                 </ul>
               </div>

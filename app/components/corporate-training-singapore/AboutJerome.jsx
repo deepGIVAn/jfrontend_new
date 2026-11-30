@@ -73,6 +73,10 @@ export default function AboutJerome() {
 							>
 								Global Brand Academy
 							</a>
+							{" "}and{" "}
+							<a href="https://theglobalsalesacademy.com/" className={linkClass}>
+								Global Sales Academy
+							</a>
 							. Selected GBA programmes can also be licensed so your own
 							facilitators deliver them internally, with certification and licence
 							terms agreed separately from a booking with{" "}
