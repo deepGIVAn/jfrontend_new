@@ -4,7 +4,7 @@ import { API_URL } from "../env";
 
 const PAGE_URL = "https://jeromejoseph.com/corporate-training-singapore";
 const PAGE_TITLE =
-	"Corporate Training Singapore | Brand, Sales & AI | Dr. Jerome Joseph";
+	"Corporate Training Singapore | Sales & AI | Dr Jerome Joseph";
 const PAGE_DESCRIPTION =
 	"Plan corporate training in Singapore for leaders, sales teams and staff. Explore sales, leadership, AI, culture and brand programmes by Dr Jerome Joseph.";
 const PAGE_IMAGE = "https://jeromejoseph.com/images/og-image.png";

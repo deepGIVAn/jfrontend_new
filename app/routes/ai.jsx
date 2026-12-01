@@ -4,7 +4,7 @@ import Aipage from "../pages/Aipage";
 
 export const meta = () => {
   const title = "Dr. Jerome Joseph AI Twin | Brand & Business Insights";
-  const description = "Meet Dr. Jerome Joseph AI - your guide to leadership, branding, and business success. Discover expert insights from Singapore’s top speaker.";
+  const description = "Meet Dr Jerome Joseph's AI Twin. Ask about branding, sales, leadership and AI and get insights from a Hall of Fame keynote speaker.";
   return [
     { title },
     { name: "description", content: description },

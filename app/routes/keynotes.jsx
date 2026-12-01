@@ -3,7 +3,7 @@ import { generateKeynoteServiceSchema } from "../utils/schema";
 
 export const meta = () => {
   const title = "Global Keynote Speaker on AI & Branding | Dr. Jerome Joseph";
-  const description = "Book Dr. Jerome Joseph, a top global keynote speaker in Singapore. Expert in branding, leadership, and business success to inspire your next event.";
+  const description = "Book Dr Jerome Joseph, Hall of Fame keynote speaker based in Singapore. Keynotes on AI, personal branding, leadership and sales for your next event.";
   return [
     { title },
     { name: "description", content: description },

@@ -2,7 +2,7 @@ import Aboutpage from "../pages/Aboutpage";
 
 export const meta = () => {
   const title = "About Dr. Jerome Joseph | AI Speaker & Brand Thought Leader";
-  const description = "Discover Dr. Jerome Joseph – Singapore's top keynote speaker specializing in branding, leadership, and business growth. Learn more about him today.";
+  const description = "Dr Jerome Joseph is a Hall of Fame keynote speaker ranked #2 Global Brand Thought Leader. 1,000+ brands, 41 countries. Read his story.";
   return [
     { title },
     { name: "description", content: description },

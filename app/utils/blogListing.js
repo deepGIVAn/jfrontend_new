@@ -1,7 +1,7 @@
 export const BLOGS_PAGE_SIZE = 9;
 export const BLOGS_LISTING_TITLE = "AI, Branding, Sales & Culture Insights | Dr. Jerome Joseph";
 export const BLOGS_LISTING_DESCRIPTION =
-	"Explore blogs by Dr. Jerome Joseph. Learn expert tips on branding, leadership, and business growth from Singapore's top keynote speaker.";
+	"Insights on AI, branding, sales, culture and business transformation from Dr Jerome Joseph, Hall of Fame keynote speaker.";
 
 export function parsePositiveInt(value, fallback = 1) {
 	const n = parseInt(value, 10);

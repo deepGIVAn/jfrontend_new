@@ -4,7 +4,7 @@ import { getSession } from "../sessions.server";
 
 export const meta = () => {
   const title = "Online AI, Branding & Sales Courses | Dr. Jerome Joseph";
-  const description = "Join Dr. Jerome Joseph’s online academy to master leadership, branding, and business skills with expert guidance from Singapore’s top speaker.";
+  const description = "Join Dr Jerome Joseph's online academy for courses in AI, branding, sales and personal branding, led by a Hall of Fame speaker.";
   return [
     { title },
     { name: "description", content: description },
