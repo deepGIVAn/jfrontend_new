@@ -37,7 +37,7 @@ const AboutHeroSection = () => {
 						<h1 className="uppercase heading-class sf-inter-heading text-2xl md:text-3xl 2xl:text-4xl font-bold md:leading-[42px] max-w-4xl"
 							style={headingShadowSecondStyle}
 						>
-							About Dr. Jerome Joseph - Global AI Keynote Speaker, AI Innovator and Global Brand Thought Leader
+							About Dr. Jerome Joseph - Global AI Keynote Speaker, AI Innovator and Global Brand Guru
 						</h1>
 						<div className="text-sm md:text-xl text-white/60 font-normal max-w-[60rem]">
 							Global Brand Expert | Hall of Fame Speaker | Author of 14 Bestsellers

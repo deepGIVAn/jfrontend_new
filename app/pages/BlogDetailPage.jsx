@@ -515,10 +515,10 @@ export default function BlogDetailPage({blog, blogs}) {
 											>brand strategist</Link>, AI and business transformation expert, and best-selling author.
 										</p>
 										<p>
-											With more than 30 years of experience, he has worked with over 1,000 brands across 41 countries, helping leaders, organisations and professionals strengthen their brands, embrace AI and improve business performance.
+											With 30+ years of experience, he has worked with 1,000+ brands across 41 countries, helping leaders, organisations and professionals strengthen their brands, embrace AI and improve business performance.
 										</p>
 										<p>
-											Ranked No. 2 in the world as a Global Brand Thought Leader in 2020 and 2022, Dr. Jerome is a former CEO and Board Member of a publicly listed brand agency, the author of 
+											Ranked No. 2 in the world as a Global Brand Guru in 2020 and 2022, Dr. Jerome is a former CEO and Board Member of a publicly listed brand agency, the author of 
 											{" "}<Link to={Routespath.books}
 												className="text-[#1E5AAD] underline font-medium hover:text-blue-800 transition-colors"
 											>14 books</Link>
@@ -559,7 +559,7 @@ export default function BlogDetailPage({blog, blogs}) {
 
 									{/* Headline */}
 									<h3 className="text-gray-900 text-[16px] md:text-[22px] font-bold leading-snug relative z-10">
-										Global brand thought leader and award-winning keynote speaker,{" "}
+										Global Brand Guru and award-winning keynote speaker,{" "}
 										<span className="text-gray-500 font-normal">
 											helping brands thrive in the age of AI.
 										</span>
@@ -567,7 +567,7 @@ export default function BlogDetailPage({blog, blogs}) {
 
 									{/* Subtitle / Credential */}
 									<p className="text-[13px] text-gray-600 leading-relaxed relative z-10">
-										Ranked No. 2 globally, with 30+ years of experience across 41 countries.
+										Ranked No. 2 globally (2020 & 2022), with 30+ years of experience across 41 countries.
 									</p>
 
 									{/* Video Thumbnail */}

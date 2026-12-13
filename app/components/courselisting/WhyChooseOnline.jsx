@@ -6,7 +6,7 @@ const Program = [
 	{
 		icon: <img loading="lazy" decoding="async" src="/svg/fluent-person-filled.svg" className="h-10" alt="Expert Guidance Icon" title="Expert Guidance Icon" />,
 		title: "Expert Guidance",
-		description: "Learn directly from Dr. Jerome Joseph, a globally recognized global brand thought leader.",
+		description: "Learn directly from Dr. Jerome Joseph, ranked #2 Global Brand Guru (2020 & 2022).",
 	},
 	{
 		icon: <img loading="lazy" decoding="async" src="/svg/program_books.svg" className="h-10" alt="Flexible Learning Icon" title="Flexible Learning Icon" />,
