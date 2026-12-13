@@ -12,7 +12,7 @@ const Brands = () => {
               className="uppercase text-white sf-inter-heading text-center text-3xl md:text-5xl font-bold mb-4"
             />
             <div className="text-sm md:text-lg text-white/60 font-medium text-center mb-6 md:mb-10">
-              Dr. Jerome Joseph has empowered over 1000+  brands globally to achieve lasting impact, inspire loyalty, and lead with purpose in a global marketplace.
+              Dr. Jerome Joseph has empowered 1,000+ brands globally to achieve lasting impact, inspire loyalty, and lead with purpose in a global marketplace.
             </div>
         </div>
       </div>

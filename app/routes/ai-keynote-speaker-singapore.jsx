@@ -14,7 +14,7 @@ const faqSchema = {
       "name": "What makes Dr. Jerome Joseph one of Singapore's top AI keynote speakers?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Dr. Jerome Joseph brings over 30 years of experience as a brand strategist and business leader, combined with deep practical expertise in AI applications for business. He is ranked No. 2 Global Brand Thought Leader by Global Gurus and inducted into the Speaker Hall of Fame. His AI keynotes are built around real business use cases — not theory — and are consistently described by L&D directors and event organisers as the session that moves audiences from AI curiosity to AI capability, with practical tools and frameworks participants can apply immediately."
+        "text": "Dr. Jerome Joseph brings 30+ years of experience as a brand strategist and business leader, combined with deep practical expertise in AI applications for business. He is ranked No. 2 Global Brand Guru (2020 and 2022) and inducted into the Speaker Hall of Fame. His AI keynotes are built around real business use cases — not theory — and are consistently described by L&D directors and event organisers as the session that moves audiences from AI curiosity to AI capability, with practical tools and frameworks participants can apply immediately."
       }
     },
     {
@@ -38,7 +38,7 @@ const faqSchema = {
       "name": "Has Dr. Jerome Joseph spoken at major conferences and events in Singapore?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Dr. Jerome Joseph has delivered keynotes and training across Singapore and in over 41 countries to more than 1.2 million people. His Singapore engagements span financial services firms including Prudential Singapore and AIA, technology companies including TikTok, telecommunications leaders including Singtel, pharmaceutical organisations, government-linked bodies and major industry association conferences. He has delivered AI keynotes to audiences of over 3,000 professionals at regional events."
+        "text": "Yes. Dr. Jerome Joseph has delivered keynotes and training across Singapore and in 41 countries to more than 1.2 million people. His Singapore engagements span financial services firms including Prudential Singapore and AIA, technology companies including TikTok, telecommunications leaders including Singtel, pharmaceutical organisations, government-linked bodies and major industry association conferences. He has delivered AI keynotes to audiences of over 3,000 professionals at regional events."
       }
     },
     {

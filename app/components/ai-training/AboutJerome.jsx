@@ -46,10 +46,10 @@ export default function AboutJerome() {
 								Dr. Jerome Joseph
 							</Link>{" "}
 							is a global brand strategist, corporate trainer and strategic
-							advisor with more than{" "}
-							<span className={highlightClass}>30 years</span> of professional
-							experience. He has worked with over{" "}
-							<span className={highlightClass}>1,000 brands</span> and delivered
+							advisor with{" "}
+							<span className={highlightClass}>30+ years</span> of professional
+							experience. He has worked with{" "}
+							<span className={highlightClass}>1,000+ brands</span> and delivered
 							programmes in{" "}
 							<span className={highlightClass}>41 countries</span>. His
 							programmes have impacted more than{" "}

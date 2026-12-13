@@ -46,8 +46,8 @@ export default function AboutJerome() {
 							<Link to={Routespath.about} prefetch="intent" className={linkClass}>
 								Dr. Jerome Joseph
 							</Link>
-							. He has worked with more than{" "}
-							<span className={highlightClass}>1,000 brands</span> and previously
+							. He has worked with{" "}
+							<span className={highlightClass}>1,000+ brands</span> and previously
 							served as CEO of a publicly listed brand agency. His training
 							connects the skills people use at work with the organisation&apos;s{" "}
 							<Link
@@ -60,7 +60,7 @@ export default function AboutJerome() {
 							and business goals.
 						</p>
 						<p>
-							He brings more than 30 years of experience, with programmes
+							He brings 30+ years of experience, with programmes
 							delivered in 41 countries. He is a Certified Speaking Professional, a
 							Global Speaking Fellow and a 2022 inductee into the Asia Professional
 							Speakers Singapore Hall of Fame, the author of 14 books including The

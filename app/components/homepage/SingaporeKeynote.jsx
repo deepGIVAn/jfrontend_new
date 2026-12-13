@@ -69,7 +69,7 @@ export default function SingaporeKeynote() {
 					<p className="text-sm md:text-lg text-white/80 font-medium leading-7 md:leading-8 mb-6">
 						Looking for a keynote speaker in Singapore? Dr Jerome Joseph speaks at corporate conferences,
 						leadership summits, sales kick-offs and annual company events. He is the youngest-ever inductee into
-						the Asia Speaker Hall of Fame, was ranked the No. 2 Global Brand Thought Leader in 2020 and 2022, and
+						the Asia Speaker Hall of Fame, was ranked the No. 2 Global Brand Guru in 2020 and 2022, and
 						is the author of 14 best-selling books.
 					</p>
 					<p className="text-sm md:text-lg text-white/80 font-medium leading-7 md:leading-8 mb-8">

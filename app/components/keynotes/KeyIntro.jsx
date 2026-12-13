@@ -8,7 +8,7 @@ import AnimatedText from "../common/AnimatedText"
 
 const KeyIntro = () => {
   const para1 = [
-    "Experience the power of a transformative keynote with Dr. Jerome Joseph, the award-winning brand strategist who has guided over 1,000 brands globally. Known for his engaging storytelling and actionable insights, Jerome's keynotes connect deeply with audiences, energizing them to take action. Whether you're looking to enhance brand strategy, embrace AI, or build an unforgettable customer experience, these sessions are crafted to spark new perspectives and deliver measurable impact."
+    "Experience the power of a transformative keynote with Dr. Jerome Joseph, the award-winning brand strategist who has guided 1,000+ brands globally. Known for his engaging storytelling and actionable insights, Jerome's keynotes connect deeply with audiences, energizing them to take action. Whether you're looking to enhance brand strategy, embrace AI, or build an unforgettable customer experience, these sessions are crafted to spark new perspectives and deliver measurable impact."
   ];
   const isVisible = true; 
 

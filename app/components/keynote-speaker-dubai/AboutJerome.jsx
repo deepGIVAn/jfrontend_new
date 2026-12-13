@@ -46,8 +46,8 @@ export default function AboutJerome() {
 					<div className="max-w-6xl m-auto space-y-5 md:space-y-6 text-sm md:text-lg text-white/70 font-medium text-center mb-10">
 						<p>
 							Dr. Jerome Joseph is a global brand strategist, keynote speaker,
-							corporate trainer and strategic advisor with more than{" "}
-							<span className={highlightClass}>30 years</span> of professional
+							corporate trainer and strategic advisor with{" "}
+							<span className={highlightClass}>30+ years</span> of professional
 							experience. He helps leaders and teams with branding, sales,
 							leadership, customer experience and AI. He is based in Singapore
 							and travels for events.

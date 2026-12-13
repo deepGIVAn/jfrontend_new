@@ -1,8 +1,8 @@
 import Aboutpage from "../pages/Aboutpage";
 
 export const meta = () => {
-  const title = "About Dr. Jerome Joseph | AI Speaker & Brand Thought Leader";
-  const description = "Dr Jerome Joseph is a Hall of Fame keynote speaker ranked #2 Global Brand Thought Leader. 1,000+ brands, 41 countries. Read his story.";
+  const title = "About Dr. Jerome Joseph | AI Speaker & Global Brand Guru";
+  const description = "Dr Jerome Joseph is a Hall of Fame keynote speaker ranked #2 Global Brand Guru. 1,000+ brands, 41 countries. Read his story.";
   return [
     { title },
     { name: "description", content: description },

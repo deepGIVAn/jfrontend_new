@@ -11,7 +11,7 @@ import AnimatedText from "../common/AnimatedText"
 const PersonalIntro = () => {
   // const about_je = getCldImage('images/aboutjerome_ktckyv',2500);
   const para1 = [
-    "In today's fast-paced, digital-first business landscape, a strong personal brand isn't just an asset—it's a necessity. Personal branding isn't about who you are; it's about how the world perceives you. Dr. Jerome Joseph, ranked #2 Global Brand Thought Leader, brings 30 years of experience working with over 1,000 brands across 41 countries. The first Asian to author a book on personal branding in 2007 (Turn Me ON), Dr. Jerome is also the author of the groundbreaking Personal Branding in the Age of AI. His programs have reached over 1.2 million participants globally and have empowered 300+ executives, CEOs, entrepreneurs, and sales professionals to achieve transformative success through 1 on 1 Coaching."
+    "In today's fast-paced, digital-first business landscape, a strong personal brand isn't just an asset—it's a necessity. Personal branding isn't about who you are; it's about how the world perceives you. Dr. Jerome Joseph, ranked #2 Global Brand Guru (2020 and 2022), brings 30+ years of experience working with 1,000+ brands across 41 countries. The first Asian to author a book on personal branding in 2007 (Turn Me ON), Dr. Jerome is also the author of the groundbreaking Personal Branding in the Age of AI. His programs have reached over 1.2 million participants globally and have empowered 300+ executives, CEOs, entrepreneurs, and sales professionals to achieve transformative success through 1 on 1 Coaching."
   ];
   const isVisible = true; 
 

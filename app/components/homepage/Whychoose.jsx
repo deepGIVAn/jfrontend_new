@@ -9,7 +9,7 @@ import { Routespath } from "../../lib/routes";
 const Features = [
   {
     title: "Global Expertise",
-    description: "30 years working with over 1,000 brands in 41 countries, from a Singapore base.",
+    description: "30+ years working with 1,000+ brands in 41 countries, from a Singapore base.",
     icon: <img loading="lazy" decoding="async" src="/svg/vaadin_globe.svg" alt="Dr. Jerome Joseph - Global Corporate Branding Trainer Singapore" title="Dr. Jerome Joseph - Global Corporate Branding Trainer Singapore" width={72} height={72} className="w-18 aspect-square" />,
   },
   {

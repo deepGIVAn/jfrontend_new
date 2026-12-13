@@ -9,7 +9,7 @@ const ContactPopup = lazy(() => import("../ContactPopup"));
 
 const REEL_POSTER = "/images/reel-poster-720.avif";
 const HERO_HEADING =
-	"Dr. Jerome Joseph - Global Keynote Speaker based in Singapore, Ranked #2 Global Brand Thought Leader.";
+	"Dr. Jerome Joseph - Global Keynote Speaker based in Singapore, Ranked #2 Global Brand Guru.";
 
 export default function Herosection() {
 	const [currentIndex, setCurrentIndex] = useState(1);

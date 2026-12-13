@@ -7,7 +7,7 @@ export function generatePersonSchema() {
 		"alternateName": ["Jerome Joseph", "Dr Jerome Joseph", "The Brand Guru"],
 		"url": "https://jeromejoseph.com",
 		"image": "https://jeromejoseph.com/images/og-image.png",
-		"description": "Dr. Jerome Joseph is a globally recognised keynote speaker, brand strategist, AI thought leader, corporate trainer and bestselling author based in Singapore. He is ranked No. 2 Global Brand Thought Leader by Global Gurus (2020 and 2022), inducted into the Speaker Hall of Fame by Asia Professional Speakers Singapore, and has delivered keynotes and masterclasses in over 41 countries to more than 1.2 million people.",
+		"description": "Dr. Jerome Joseph is a globally recognised keynote speaker, brand strategist, AI thought leader, corporate trainer and bestselling author based in Singapore. He is ranked No. 2 Global Brand Guru (2020 and 2022), inducted into the Speaker Hall of Fame by Asia Professional Speakers Singapore, and has delivered keynotes and masterclasses in 41 countries to more than 1.2 million people.",
 		"jobTitle": "Global Keynote Speaker, Brand Strategist & AI Thought Leader",
 		"honorificPrefix": "Dr.",
 		"nationality": {
@@ -74,7 +74,7 @@ export function generatePersonSchema() {
 		],
 		"award": [
 			"Speaker Hall of Fame Lifetime Achievement Award — Asia Professional Speakers Singapore (2022)",
-			"No. 2 Global Brand Thought Leader — Global Gurus (2020 and 2022)",
+			"No. 2 Global Brand Guru (2020 and 2022)",
 			"Top 30 Global Gurus in Branding — Global Gurus (2018)",
 			"Best Personal Brand Award — Marketing Institute of Singapore (2017)",
 			"President's Award — Asia Professional Speakers Singapore (2017)",
@@ -342,7 +342,7 @@ export function generateWebsiteSchema() {
 		"name": "Dr. Jerome Joseph",
 		"alternateName": ["Jerome Joseph", "Dr Jerome Joseph", "Dr. Jerome Joseph - Official Website"],
 		"url": "https://jeromejoseph.com/",
-		"description": "Official website of Dr. Jerome Joseph, global keynote speaker, brand strategist and AI trainer based in Singapore, ranked No. 2 Global Brand Thought Leader.",
+		"description": "Official website of Dr. Jerome Joseph, global keynote speaker, brand strategist and AI trainer based in Singapore, ranked No. 2 Global Brand Guru.",
 		"inLanguage": "en",
 		"publisher": { "@id": "https://jeromejoseph.com/#person" },
 		"author": { "@id": "https://jeromejoseph.com/#person" }
@@ -406,7 +406,7 @@ export function generateFAQSchema() {
 				"name": "What makes Dr. Jerome Joseph a top AI keynote speaker in Singapore?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Dr. Jerome Joseph combines over 30 years of experience, authorship of 14 best-selling books, and proven impact in branding, leadership, culture and AI innovation. He delivers inspiring, actionable keynotes that elevate brands and audiences in Singapore and globally."
+					"text": "Dr. Jerome Joseph combines 30+ years of experience, authorship of 14 best-selling books, and proven impact in branding, leadership, culture and AI innovation. He delivers inspiring, actionable keynotes that elevate brands and audiences in Singapore and globally."
 				}
 			},
 			{

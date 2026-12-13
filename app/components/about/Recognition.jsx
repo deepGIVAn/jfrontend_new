@@ -36,7 +36,7 @@ const RecognitionData = [
 	{
 		icon : <img loading="lazy" decoding="async" src="/svg/ggb.avif" alt="Dr. Jerome Joseph - Top 30 Global Gurus in Branding Ranking" title="Dr. Jerome Joseph - Top 30 Global Gurus in Branding Ranking" className="h-14 md:h-16" />,
 		title:"Top 30 Global Gurus in Branding",
-		description : "In 2018, he was recognised as one of the Top 30 Global Gurus in Branding, and in both 2020 and 2021, he was ranked No. 2 in the world."
+		description : "In 2018, he was recognised as one of the Top 30 Global Gurus in Branding, and in both 2020 and 2022, he was ranked No. 2 Global Brand Guru in the world."
 	},
 ]
 
