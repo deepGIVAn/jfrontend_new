@@ -9,11 +9,35 @@ import { API_URL } from "../../env";
 
 export default function AdminEnquiresPage() {
 	// Define enquiry type arrays first
-	const enquiryAll = ['default', 'enquiry', 'keynotes_form', 'masterclass_form', 'coaching_form', 'advisory_form', 'ultimate_brand_checklist', 'personal_brand_blueprint', 'ai_use_cases', 'ai_use_cases_landing', 'ultimate_personal_brand_checklist', 'ultimate_personal_brand_checklist_landing'];
+	const enquiryAll = ['default', 'enquiry', 'keynotes_form', 'masterclass_form', 'coaching_form', 'advisory_form', 'ultimate_brand_checklist', 'personal_brand_blueprint', 'ai_use_cases', 'ai_use_cases_landing', 'ultimate_personal_brand_checklist', 'ultimate_personal_brand_checklist_landing', 'cara_chat'];
 	const enquiryContact = ['default'];
 	const enquiryMetting = ['enquiry'];
 	const enquiryCaraAi = ['keynotes_form', 'masterclass_form', 'coaching_form', 'advisory_form'];
 	const enquiryFreeGifts = ['ultimate_brand_checklist', 'personal_brand_blueprint', 'ai_use_cases', 'ai_use_cases_landing', 'ultimate_personal_brand_checklist', 'ultimate_personal_brand_checklist_landing'];
+	const enquiryCaraChat = ['cara_chat'];
+
+	// Readable labels for stored enquiry types (unknown types fall back to the raw value with spaces)
+	const ENQUIRY_TYPE_LABELS = {
+		default: 'Contact',
+		enquiry: 'Meeting Planner',
+		keynotes_form: 'CARA Keynotes Form',
+		masterclass_form: 'CARA Masterclass Form',
+		coaching_form: 'CARA Coaching Form',
+		advisory_form: 'CARA Advisory Form',
+		all_forms: 'All Forms',
+		ultimate_brand_checklist: 'Ultimate Brand Checklist',
+		personal_brand_blueprint: 'Personal Brand Blueprint',
+		personal_brand_checklist: 'Personal Brand Checklist',
+		ai_use_cases: 'AI Use Cases',
+		ai_use_cases_landing: 'AI Use Cases (Landing)',
+		ultimate_personal_brand_checklist: 'Ultimate Personal Brand Checklist',
+		ultimate_personal_brand_checklist_landing: 'Ultimate Personal Brand Checklist (Landing)',
+		cara_chat: 'CARA Chat Sign-up',
+	};
+	const getEnquiryTypeLabel = (type) => {
+		if (!type) return 'General';
+		return ENQUIRY_TYPE_LABELS[type.toLowerCase().trim()] || type.replace(/_/g, ' ');
+	};
 
 	const LIMIT = 10;
 
@@ -70,6 +94,7 @@ export default function AdminEnquiresPage() {
 		{ value: enquiryMetting, label: "Meeting Planner Enquiries" },
 		{ value: enquiryCaraAi, label: "Cara AI Enquiries" },
 		{ value: enquiryFreeGifts, label: "Free Gifts Enquiries" },
+		{ value: enquiryCaraChat, label: "CARA Chat Sign-ups" },
 	];
 
 	// Date filter options
@@ -212,7 +237,8 @@ export default function AdminEnquiresPage() {
 			"ai_use_cases": "bg-blue-100 text-blue-800",
 			"ai_use_cases_landing": "bg-amber-100 text-amber-800",
 			"ultimate_personal_brand_checklist": "bg-blue-100 text-blue-800",
-			"ultimate_personal_brand_checklist_landing": "bg-amber-100 text-amber-800"
+			"ultimate_personal_brand_checklist_landing": "bg-amber-100 text-amber-800",
+			"cara_chat": "bg-rose-100 text-rose-800"
 		};
 		return colors[type?.toLowerCase()] || "bg-gray-100 text-gray-800";
 	};
@@ -453,7 +479,7 @@ export default function AdminEnquiresPage() {
 												"inline-flex px-2 py-1 text-xs font-semibold rounded-full",
 												getEnquiryTypeColor(enquiry.type)
 											)}>
-												{enquiry.type || 'General'}
+												{getEnquiryTypeLabel(enquiry.type)}
 											</span>
 										</td>
 										<td className="px-6 py-4">
@@ -549,7 +575,7 @@ export default function AdminEnquiresPage() {
 									"inline-flex px-3 py-1 text-sm font-semibold rounded-full",
 									getEnquiryTypeColor(selectedEnquiry.type)
 								)}>
-									{selectedEnquiry.type}
+									{getEnquiryTypeLabel(selectedEnquiry.type)}
 								</span>
 								<span className="text-sm text-gray-500">
 									{formatDate(selectedEnquiry.createdAt || selectedEnquiry.date)}

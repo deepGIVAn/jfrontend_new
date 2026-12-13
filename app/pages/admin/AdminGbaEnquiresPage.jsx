@@ -8,7 +8,7 @@ import { format, parseISO, startOfDay, endOfDay, startOfWeek, endOfWeek, startOf
 import { API_URL } from "../../env";
 
 export default function AdminGbaEnquiresPage() {
-	const formTypeAll = ['brand_mastery', 'contact', 'ai_driven_digital', 'future_of_leadership', 'ai_sales_mastery', 'ai_infused_content', 'corporate_training_singapore', 'sales_training_singapore'];
+	const formTypeAll = ['brand_mastery', 'contact', 'ai_driven_digital', 'future_of_leadership', 'ai_sales_mastery', 'ai_infused_content', 'corporate_training_singapore', 'sales_training_singapore', 'lara_chat', 'lara_chat_enquiry'];
 	const formTypeBrandMastery = ['brand_mastery'];
 	const formTypeContact = ['contact'];
 	const formTypeAiDrivenDigital = ['ai_driven_digital'];
@@ -17,6 +17,18 @@ export default function AdminGbaEnquiresPage() {
 	const formTypeAiInfusedContent = ['ai_infused_content'];
 	const formTypeCorporateTrainingSingapore = ['corporate_training_singapore'];
 	const formTypeSalesTrainingSingapore = ['sales_training_singapore'];
+	const formTypeLaraChat = ['lara_chat'];
+	const formTypeLaraChatEnquiry = ['lara_chat_enquiry'];
+
+	// Readable labels for stored form types (unknown types fall back to the raw value with spaces)
+	const FORM_TYPE_LABELS = {
+		lara_chat: 'LARA Chat Sign-up',
+		lara_chat_enquiry: 'LARA Chat Enquiry',
+	};
+	const getFormTypeLabel = (type) => {
+		if (!type) return 'N/A';
+		return FORM_TYPE_LABELS[type.toLowerCase().trim()] || type.replace(/_/g, ' ');
+	};
 
 	const LIMIT = 10;
 
@@ -76,6 +88,8 @@ export default function AdminGbaEnquiresPage() {
 		{ value: formTypeAiInfusedContent, label: "AI Infused Content" },
 		{ value: formTypeCorporateTrainingSingapore, label: "Corporate Training Singapore" },
 		{ value: formTypeSalesTrainingSingapore, label: "Sales Training Singapore" },
+		{ value: formTypeLaraChat, label: "LARA Chat Sign-ups" },
+		{ value: formTypeLaraChatEnquiry, label: "LARA Chat Enquiries" },
 	];
 
 	const dateFilterOptions = [
@@ -172,7 +186,9 @@ export default function AdminGbaEnquiresPage() {
 			"ai_sales_mastery": "bg-orange-100 text-orange-800",
 			"ai_infused_content": "bg-indigo-100 text-indigo-800",
 			"corporate_training_singapore": "bg-emerald-100 text-emerald-800",
-			"sales_training_singapore": "bg-sky-100 text-sky-800"
+			"sales_training_singapore": "bg-sky-100 text-sky-800",
+			"lara_chat": "bg-rose-100 text-rose-800",
+			"lara_chat_enquiry": "bg-pink-100 text-pink-800"
 		};
 		return colors[type?.toLowerCase()] || "bg-gray-100 text-gray-800";
 	};
@@ -425,7 +441,7 @@ export default function AdminGbaEnquiresPage() {
 												"inline-flex px-2 py-1 text-xs font-semibold rounded-full capitalize",
 												getFormTypeColor(enquiry.form_type)
 											)}>
-												{enquiry.form_type ? enquiry.form_type.replace(/_/g, ' ') : 'N/A'}
+												{getFormTypeLabel(enquiry.form_type)}
 											</span>
 										</td>
 										<td className="px-6 py-4 whitespace-nowrap">
@@ -523,7 +539,7 @@ export default function AdminGbaEnquiresPage() {
 									"inline-flex px-3 py-1 text-sm font-semibold rounded-full capitalize",
 									getFormTypeColor(selectedEnquiry.form_type)
 								)}>
-									{selectedEnquiry.form_type ? selectedEnquiry.form_type.replace(/_/g, ' ') : 'N/A'}
+									{getFormTypeLabel(selectedEnquiry.form_type)}
 								</span>
 								{selectedEnquiry.inquiryType && (
 								<span className={clsx(

@@ -64,6 +64,7 @@ const Main = () => {
 	// const { initializeChat, addUser, getChats } = useBotService();
 	const user = useSelector((state) => state.user) || null;
 	const inputRef = useRef(null);
+	const { createContact: createChatLead } = useContactService();
 
 	const [chatWindowVisible, setChatWindowVisible] = useState(false);
 	const chatWindowVisibleRef = useRef(false);
@@ -334,6 +335,14 @@ const Main = () => {
 		const response = await res.json();
 		console.log(response);
 		if (response?.success == true) {
+			// Capture the chat sign-up as a lead in the enquiries list (admin panel).
+			// Not awaited so a slow backend never delays the chat.
+			createChatLead({
+				fullName: name,
+				email: email,
+				type: 'cara_chat',
+				message: 'Started a chat with CARA (AI assistant) on jeromejoseph.com.',
+			});
 			dispatch(setUser({
 				name: response?.data?.name,
 				email: response?.data?.email,
@@ -933,6 +942,7 @@ const BotResponse = ({ content, play0511, openPopup, name, email, syntaxStyle })
 	const user = useSelector((state) => state.user) || null;
 
 	const [isSubmitting, setIsSubmitting] = useState(false);
+	const [submitError, setSubmitError] = useState("");
 	const [showKeynoteSuccess, setShowKeynoteSuccess] = useState(user?.keynoteFormsubmitted || false);
 	const [showMasterclassSuccess, setShowMasterclassSuccess] = useState(user?.masterclassFormsubmitted || false);
 	const [showAdvisorySuccess, setShowAdvisorySuccess] = useState(user?.advisoryFormsubmitted || false);
@@ -1168,9 +1178,8 @@ const BotResponse = ({ content, play0511, openPopup, name, email, syntaxStyle })
 			phoneNumber: formData.phoneNumber,
 			helpType: formData.helpType,
 		}
-		await createContact(formData2);
-		// console.log(response);
-		return;
+		const res = await createContact(formData2);
+		return Boolean(res?.data?.success);
 	}
 
 	const handleSubmitKeynote = async (e) => {
@@ -1178,8 +1187,13 @@ const BotResponse = ({ content, play0511, openPopup, name, email, syntaxStyle })
 		
 		if (validateKeynoteForm()) {
 			setIsSubmitting(true);
-			await sendDatatoContact('keynotes_form')
+			setSubmitError("");
+			const saved = await sendDatatoContact('keynotes_form')
 			setIsSubmitting(false);
+			if (!saved) {
+				setSubmitError("Sorry, we couldn't send your enquiry. Please try again or email jerome@jeromejoseph.com.");
+				return;
+			}
 			setShowKeynoteSuccess(true);
 			dispatch(setUser({
 				keynoteFormsubmitted: true,
@@ -1192,8 +1206,13 @@ const BotResponse = ({ content, play0511, openPopup, name, email, syntaxStyle })
 
 		if (validateKeynoteForm()) {
 			setIsSubmitting(true);
-			await sendDatatoContact('masterclass_form')
+			setSubmitError("");
+			const saved = await sendDatatoContact('masterclass_form')
 			setIsSubmitting(false);
+			if (!saved) {
+				setSubmitError("Sorry, we couldn't send your enquiry. Please try again or email jerome@jeromejoseph.com.");
+				return;
+			}
 			setShowMasterclassSuccess(true);
 			dispatch(setUser({
 				masterclassFormsubmitted: true,
@@ -1206,8 +1225,13 @@ const BotResponse = ({ content, play0511, openPopup, name, email, syntaxStyle })
 
 		if (validateAdvisoryForm()) {
 			setIsSubmitting(true);
-			await sendDatatoContact('advisory_form')
+			setSubmitError("");
+			const saved = await sendDatatoContact('advisory_form')
 			setIsSubmitting(false);
+			if (!saved) {
+				setSubmitError("Sorry, we couldn't send your enquiry. Please try again or email jerome@jeromejoseph.com.");
+				return;
+			}
 			setShowAdvisorySuccess(true);
 			dispatch(setUser({
 				advisoryFormsubmitted: true,
@@ -1220,8 +1244,13 @@ const BotResponse = ({ content, play0511, openPopup, name, email, syntaxStyle })
 
 		if (validateCoachingForm()) {
 			setIsSubmitting(true);
-			await sendDatatoContact('coaching_form')
+			setSubmitError("");
+			const saved = await sendDatatoContact('coaching_form')
 			setIsSubmitting(false);
+			if (!saved) {
+				setSubmitError("Sorry, we couldn't send your enquiry. Please try again or email jerome@jeromejoseph.com.");
+				return;
+			}
 			setShowCoachingSuccess(true);
 			dispatch(setUser({
 				coachingFormsubmitted: true,
@@ -1233,8 +1262,13 @@ const BotResponse = ({ content, play0511, openPopup, name, email, syntaxStyle })
 		e.preventDefault();
 		if (validateAllForm()) {
 			setIsSubmitting(true);
-			await sendDatatoContact('all_forms')
+			setSubmitError("");
+			const saved = await sendDatatoContact('all_forms')
 			setIsSubmitting(false);
+			if (!saved) {
+				setSubmitError("Sorry, we couldn't send your enquiry. Please try again or email jerome@jeromejoseph.com.");
+				return;
+			}
 			setShowAllFormSuccess(true);
 			dispatch(setUser({
 				// allFormsubmitted: true,
@@ -1349,6 +1383,7 @@ const BotResponse = ({ content, play0511, openPopup, name, email, syntaxStyle })
 								/>
 								{errors.duration && <p className="text-red-500 text-xs mt-1">{errors.duration}</p>}
 							</div>
+							{submitError && <p className="text-red-500 text-xs mt-1">{submitError}</p>}
 							<Button 
 								size="small" 
 								onClick={handleSubmitKeynote}
@@ -1470,6 +1505,7 @@ const BotResponse = ({ content, play0511, openPopup, name, email, syntaxStyle })
 								/>
 								{errors.duration && <p className="text-red-500 text-xs mt-1">{errors.duration}</p>}
 							</div>
+							{submitError && <p className="text-red-500 text-xs mt-1">{submitError}</p>}
 							<Button 
 								size="small" 
 								onClick={handleSubmitMasterclass}
@@ -1575,6 +1611,7 @@ const BotResponse = ({ content, play0511, openPopup, name, email, syntaxStyle })
 									/>
 									{errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
 								</div>
+								{submitError && <p className="text-red-500 text-xs mt-1">{submitError}</p>}
 								<Button 
 									size="small" 
 									onClick={handleSubmitCoaching}
@@ -1666,6 +1703,7 @@ const BotResponse = ({ content, play0511, openPopup, name, email, syntaxStyle })
 									</div>
 									{errors.engagement_type && <p className="text-red-500 text-xs mt-1">{errors.engagement_type}</p>}
 								</div>
+								{submitError && <p className="text-red-500 text-xs mt-1">{submitError}</p>}
 								<Button 
 									size="small" 
 									onClick={handleSubmitAdvisory}
@@ -1779,6 +1817,7 @@ const BotResponse = ({ content, play0511, openPopup, name, email, syntaxStyle })
 								></textarea>
 								{errors.coaching_goal && <p className="text-red-500 text-xs mt-1">{errors.coaching_goal}</p>}
 							</div>
+							{submitError && <p className="text-red-500 text-xs mt-1">{submitError}</p>}
 							<Button 
 								size="small" 
 								onClick={handleSubmitAllForm}
