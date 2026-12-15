@@ -576,7 +576,7 @@ export default function BlogDetailPage({blog, blogs}) {
 										className="w-full rounded-xl overflow-hidden relative group cursor-pointer border border-gray-100 shadow-sm bg-black z-10"
 									>
 										<img
-											src="/images/contact-card.jpeg"
+											src="/images/ai-training/youtube-xB7gQ0tNQEo.jpg"
 											alt="Dr. Jerome Joseph Showreel - #2 Global Brand Guru and Hall of Fame Speaker"
 											title="Watch Dr. Jerome Joseph Showreel"
 											className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
@@ -736,15 +736,15 @@ export default function BlogDetailPage({blog, blogs}) {
 			>
 				<div className="w-full p-1 flex items-center justify-center">
 					<div className="max-w-4xl aspect-video w-[90vw] md:w-[80vw]">
-						<video
-							src="https://www.backend.jeromejoseph.com/uploads/reels/Branding, AI, Leadership & Sales Keynote Speaker Dr Jerome Joseph Global Speaker Showreel.mp4"
-							controls
-							autoPlay
-							playsInline
-							className="h-full w-full object-contain rounded-xl"
-							preload="metadata"
-							crossOrigin="anonymous"
-						/>
+						{isVideoPopupOpen && (
+							<iframe
+								src="https://www.youtube.com/embed/xB7gQ0tNQEo?autoplay=1"
+								title="Dr. Jerome Joseph Showreel"
+								className="h-full w-full rounded-xl"
+								allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+								allowFullScreen
+							/>
+						)}
 					</div>
 				</div>
 			</PopupOverlay>

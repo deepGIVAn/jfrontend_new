@@ -1050,3 +1050,32 @@ input[type="date"]::-moz-calendar-picker-indicator {
 		animation: none;
 	}
 }
+/* "In the moment. On stage. Impact." image marquee (StageImages).
+   Pure CSS so it still runs inside <MotionConfig reducedMotion="always">,
+   which freezes framer-motion transform animations site-wide. */
+.stage-marquee {
+	display: flex;
+	overflow: hidden;
+}
+
+.stage-marquee-track {
+	display: flex;
+	flex-shrink: 0;
+	width: max-content;
+	animation: stage-marquee 30s linear infinite;
+	will-change: transform;
+}
+
+.stage-marquee-set {
+	display: flex;
+	flex-shrink: 0;
+}
+
+@keyframes stage-marquee {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(-50%);
+	}
+}

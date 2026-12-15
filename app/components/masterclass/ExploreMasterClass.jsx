@@ -452,9 +452,9 @@ const ExploreMasterClass = () => {
 								<div className="grid grid-cols-1 md:grid-cols-5 gap-3 xl:gap-4">
 									<div className="md:col-span-3">
 										<BorderWrapper>
-											<img loading="lazy" decoding="async" src="/images/jerome_action_one.jpg" alt="Dr. Jerome Joseph Showreel - Masterclass Highlights" title="Dr. Jerome Joseph Showreel - Masterclass Highlights" className="h-full w-full rounded-xl object-cover" />
+											<img loading="lazy" decoding="async" src="/images/ai-training/youtube-xB7gQ0tNQEo.jpg" alt="Dr. Jerome Joseph Showreel - Masterclass Highlights" title="Dr. Jerome Joseph Showreel - Masterclass Highlights" className="h-full w-full rounded-xl object-cover" />
 											<div className="absolute top-[50%] left-[50%] transform translate-x-[-50%] translate-y-[-50%]">
-											<button className="rounded-full bg-white p-3.5 hover:bg-[#f1f1f1]" onClick={()=>openVideoPopup('https://www.backend.jeromejoseph.com/uploads/reels/DR._JEROME_JOSEPH_SHOWREEL_20231_f8igp4.mp4')} >
+											<button className="rounded-full bg-white p-3.5 hover:bg-[#f1f1f1]" onClick={()=>openVideoPopup('https://www.youtube.com/embed/xB7gQ0tNQEo?autoplay=1')} >
 												<IconPlayerPlayFilled className="text-black" size={20}/>
 											</button>
 											</div>
@@ -492,17 +492,27 @@ const ExploreMasterClass = () => {
 				
 				<PopupOverlay isOpen={isVideoPopupOpen} onClose={() => closeVideoPopup()} >
 					<div className="w-full p-1 flex items-center justify-center">
-							<div className="max-w-4xl aspect-video">
-								<video
-									src={isVideoPopupOpen}
-									controls
-									autoPlay
-									className="h-full w-full object-contain"
-									// preload="metadata"
-									// crossOrigin="anonymous"
-								>
-									<track kind="captions" />
-								</video>
+							<div className="max-w-4xl aspect-video w-[90vw] md:w-[80vw]">
+								{typeof isVideoPopupOpen === "string" && isVideoPopupOpen.includes("youtube.com/embed/") ? (
+									<iframe
+										src={isVideoPopupOpen}
+										title="Dr. Jerome Joseph Showreel"
+										className="h-full w-full rounded-lg"
+										allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+										allowFullScreen
+									/>
+								) : (
+									<video
+										src={isVideoPopupOpen}
+										controls
+										autoPlay
+										className="h-full w-full object-contain"
+										// preload="metadata"
+										// crossOrigin="anonymous"
+									>
+										<track kind="captions" />
+									</video>
+								)}
 							</div>
 						</div>
 				</PopupOverlay>

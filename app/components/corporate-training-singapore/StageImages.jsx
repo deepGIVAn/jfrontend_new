@@ -1,7 +1,6 @@
 import Button from "../Button";
 import { useLenis } from "../LenisProvider";
 import SectionTitle from "../SectionTitle";
-import { motion } from "framer-motion"
 
 export default function StageImages() {
 	const heroTitle = "Corporate Training Singapore";
@@ -111,18 +110,18 @@ const Marquee = () => {
 	]
 	
   return (
-    <div>
-      <div className="flex">
-        <motion.div initial={{x:0}} animate={{x:"-100%"}} transition={{duration:30, repeat:Infinity, ease:"linear"}} className="flex flex-shrink-0">
+    <div className="stage-marquee">
+      <div className="stage-marquee-track">
+        <div className="stage-marquee-set">
           {upperMarquee.map((image, index) => (
             <img src={image.src} className="h-72 w-64 object-cover mx-2 rounded-xl" alt={image.alt} loading="lazy" decoding="async" key={index} />
           ))}
-        </motion.div>
-        <motion.div initial={{x:0}} animate={{x:"-100%"}} transition={{duration:30, repeat:Infinity, ease:"linear"}} className="flex flex-shrink-0">
+        </div>
+        <div className="stage-marquee-set" aria-hidden="true">
           {upperMarquee.map((image, index) => (
             <img src={image.src} className="h-72 w-64 object-cover mx-2 rounded-xl" alt={image.alt} loading="lazy" decoding="async" key={`dup-${index}`} />
           ))}
-        </motion.div>
+        </div>
       </div>
     </div>
   );

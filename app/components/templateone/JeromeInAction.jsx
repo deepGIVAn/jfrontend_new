@@ -31,9 +31,9 @@ const JeromeInAction = () => {
 				<div className="pt-[1rem] md:pt-[2rem] px-4 xl:px-0">
 					<div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
 						<BorderWrapper>
-							<img src="/images/jerome_action_one.jpg" alt="AI Keynote Speaker - Dr. Jerome Joseph in Action" title="AI Keynote Speaker - Dr. Jerome Joseph in Action" className="h-full w-full rounded-lg md:rounded-xl object-cover" loading="lazy" decoding="async" />
+							<img src="/images/ai-training/youtube-xB7gQ0tNQEo.jpg" alt="AI Keynote Speaker - Dr. Jerome Joseph in Action" title="AI Keynote Speaker - Dr. Jerome Joseph in Action" className="h-full w-full rounded-lg md:rounded-xl object-cover" loading="lazy" decoding="async" />
 							<div className="absolute top-[50%] left-[50%] transform translate-x-[-50%] translate-y-[-50%]">
-								<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-4 md:p-5" onClick={()=>openPopup('https://www.backend.jeromejoseph.com/uploads/reels/DR._JEROME_JOSEPH_SHOWREEL_20231_f8igp4.mp4')} >
+								<button className="rounded-full bg-white hover:bg-[#f1f1f1] p-4 md:p-5" onClick={()=>openPopup('https://www.youtube.com/embed/xB7gQ0tNQEo?autoplay=1')} >
 									<IconPlayerPlayFilled className="text-black hidden md:block" size={24} />
 									<IconPlayerPlayFilled className="text-black block md:hidden" size={18} />
 								</button>
@@ -138,17 +138,27 @@ const JeromeInAction = () => {
 			</div>
 			<PopupOverlay isOpen={isVideoPopupOpen} onClose={() => closeVideoPopup()} >
 				<div className="w-full p-1 flex items-center justify-center">
-						<div className="max-w-4xl aspect-video">
-							<video
-								src={isVideoPopupOpen}
-								controls
-								autoPlay
-								className="h-full w-full object-contain"
-								preload="metadata"
-								crossOrigin="anonymous"
-							>
-								<track kind="captions" src="" label="English" srcLang="en" default />
-							</video>
+						<div className="max-w-4xl aspect-video w-[90vw] md:w-[80vw]">
+							{typeof isVideoPopupOpen === "string" && isVideoPopupOpen.includes("youtube.com/embed/") ? (
+								<iframe
+									src={isVideoPopupOpen}
+									title="Dr. Jerome Joseph Showreel"
+									className="h-full w-full rounded-lg"
+									allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+									allowFullScreen
+								/>
+							) : (
+								<video
+									src={isVideoPopupOpen}
+									controls
+									autoPlay
+									className="h-full w-full object-contain"
+									preload="metadata"
+									crossOrigin="anonymous"
+								>
+									<track kind="captions" src="" label="English" srcLang="en" default />
+								</video>
+							)}
 						</div>
 					</div>
 			</PopupOverlay>

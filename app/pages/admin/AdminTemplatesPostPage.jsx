@@ -6,6 +6,7 @@ import { Routespath } from "../../lib/routes";
 import { useTemplateService } from "../../services/templateService";
 import { SimpleEditor } from "@/components/tiptap-templates/simple/simple-editor";
 import FieldCharCount from "../../components/admin/FieldCharCount";
+import StageImagesEditor, { appendStageImages, toStageImageRows } from "../../components/admin/StageImagesEditor";
 
 export default function AdminTemplatesPostPage({ template = null }) {
   const isEdit = template && template._id ? true : false;
@@ -61,6 +62,9 @@ export default function AdminTemplatesPostPage({ template = null }) {
 
   // Dynamic Sections states
   const [sections, setSections] = useState(template?.sections || [{ title: "", description: "", imageUrl: "", imageAlt: "" }]);
+
+  // Stage images ("In the moment. On stage. Impact.")
+  const [stageImages, setStageImages] = useState(() => toStageImageRows(template?.stageImages));
 
   const [articleSchema, setArticleSchema] = useState(template?.articleSchema || "");
   const [faqSchema, setFaqSchema] = useState(template?.faqSchema || "");
@@ -155,6 +159,9 @@ export default function AdminTemplatesPostPage({ template = null }) {
           formData[`section_images_${index}`] = section.image;
         }
       });
+
+      // Add stage images data
+      appendStageImages(formData, stageImages);
 
       const response = await createPage({data: formData, user});
 
@@ -769,6 +776,9 @@ export default function AdminTemplatesPostPage({ template = null }) {
             </div>
           ))}
         </div>
+
+        {/* Stage Images */}
+        <StageImagesEditor rows={stageImages} setRows={setStageImages} />
 
         {/* Dynamic Sections */}
         <div className="border border-gray-200 rounded-lg p-6">

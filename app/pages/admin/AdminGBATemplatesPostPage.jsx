@@ -5,6 +5,7 @@ import { useNavigate, useRouteLoaderData } from "@remix-run/react";
 import { Routespath } from "../../lib/routes";
 import { useGbaTemplateService } from "../../services/gbaTemplateService";
 import FieldCharCount from "../../components/admin/FieldCharCount";
+import StageImagesEditor, { appendStageImages, toStageImageRows } from "../../components/admin/StageImagesEditor";
 
 const emptyProgramme = () => ({ imageUrl: "", title: "", subtitle: "", description: "" });
 const emptySection = () => ({ title: "", description: "", imageUrl: "" });
@@ -49,6 +50,9 @@ export default function AdminGBATemplatesPostPage({ template = null }) {
 	const [sections, setSections] = useState(
 		template?.sections?.length ? template.sections : [emptySection()]
 	);
+
+	// Stage images ("In the moment. On stage. Impact.")
+	const [stageImages, setStageImages] = useState(() => toStageImageRows(template?.stageImages));
 
 	const [articleSchema, setArticleSchema] = useState(template?.articleSchema || "");
 	const [faqSchema, setFaqSchema] = useState(template?.faqSchema || "");
@@ -156,6 +160,8 @@ export default function AdminGBATemplatesPostPage({ template = null }) {
 				.forEach((pt, index) => {
 					formData[`afterPoints[${index}]`] = pt;
 				});
+
+			appendStageImages(formData, stageImages);
 
 			const response = await createPage({
 				data: formData,
@@ -644,6 +650,8 @@ export default function AdminGBATemplatesPostPage({ template = null }) {
 						</div>
 					</div>
 				</div>
+
+				<StageImagesEditor rows={stageImages} setRows={setStageImages} />
 
 				<div className="border border-gray-200 rounded-lg p-6">
 					<div className="flex items-center justify-between mb-4">
