@@ -518,7 +518,7 @@ export default function BlogDetailPage({blog, blogs}) {
 											With 30+ years of experience, he has worked with 1,000+ brands across 41 countries, helping leaders, organisations and professionals strengthen their brands, embrace AI and improve business performance.
 										</p>
 										<p>
-											Ranked No. 2 in the world as a Global Brand Guru in 2020 and 2022, Dr. Jerome is a former CEO and Board Member of a publicly listed brand agency, the author of 
+											Ranked No. 2 in the world as a Global Brand Guru in 2020 and 2022, Dr. Jerome Joseph is a former CEO and Board Member of a publicly listed brand agency, the author of 
 											{" "}<Link to={Routespath.books}
 												className="text-[#1E5AAD] underline font-medium hover:text-blue-800 transition-colors"
 											>14 books</Link>
