@@ -11,6 +11,7 @@ import {
 	buildFaqSchema,
 	buildLandingServiceSchema,
 	buildWebPageSchema,
+	jsonLd,
 	parseStructuredDataSchema,
 	schemaHasType,
 } from "../utils/schema";
@@ -155,7 +156,7 @@ function TemplatePageSchema({ blogData, pathname }) {
 	].filter(Boolean);
 
 	return schemas.map((schema) => (
-		<script key={schema["@type"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+		<script key={schema["@type"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
 	));
 }
 

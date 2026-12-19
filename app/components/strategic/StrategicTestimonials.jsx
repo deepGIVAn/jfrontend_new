@@ -1,4 +1,5 @@
 import  { useMemo, useRef } from "react";
+import { sanitizeHtml } from "../../utils/sanitizeHtml";
 import Button from "../Button";
 import gsap from "../../lib/gsap";
 import { useGSAP } from "@gsap/react";
@@ -78,7 +79,7 @@ const VerticalMarquee = ({ isReversed = false, className, ELEMENTS }) => {
               </div>
 							<div
 								className="relative z-20 text-sm leading-[1.6] text-white font-medium"
-								dangerouslySetInnerHTML={{ __html: item?.review }}
+								dangerouslySetInnerHTML={{ __html: sanitizeHtml(item?.review) }}
 							/>
               <div className="my-5 border-t border-white/25"></div>
               <div className="relative z-20 mt-6 flex flex-col">

@@ -1,5 +1,5 @@
 import { useRouteLoaderData } from "react-router";
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, useRef } from "react";
 import {
 	IconEye,
 	IconFilter,
@@ -55,10 +55,35 @@ export default function AdminGsaEnquiriesPage() {
 	const [currentPage, setCurrentPage] = useState(1);
 	const [paginationInfo, setPaginationInfo] = useState({ total: 0, totalPages: 0 });
 
+	// The date filter and the search box have to look at every enquiry, not only the rows
+	// of the current page, so while one is active the full list is loaded and paged here.
+	const isFiltered = dateFilter !== 'all' || searchTerm.trim() !== '';
+	const loadedAllRef = useRef(null);
+
+	async function fetchEveryEnquiry() {
+		const all = [];
+		for (let page = 1; page <= 200; page += 1) {
+			const response = await getAllGsaEnquiries({ user, page, limit: 100, form_type: formTypeFilter });
+			const rows = response?.data?.data;
+			if (response?.status !== 200 || !Array.isArray(rows) || rows.length === 0) break;
+			all.push(...rows);
+			if (page >= (response.data.pagination?.totalPages ?? 1)) break;
+		}
+		return all;
+	}
+
 	useEffect(() => {
 		async function fetchEnquiries() {
+			// Already holding the full list for this form type: no new request needed.
+			if (isFiltered && loadedAllRef.current === formTypeFilter) return;
 			setIsLoading(true);
 			try {
+				if (isFiltered) {
+					setEnquiries(await fetchEveryEnquiry());
+					loadedAllRef.current = formTypeFilter;
+					return;
+				}
+				loadedAllRef.current = null;
 				const response = await getAllGsaEnquiries({
 					user,
 					page: currentPage,
@@ -87,7 +112,7 @@ export default function AdminGsaEnquiriesPage() {
 		}
 
 		fetchEnquiries();
-	}, [currentPage, formTypeFilter]);
+	}, [currentPage, formTypeFilter, isFiltered]);
 
 	useEffect(() => {
 		setCurrentPage(1);
@@ -162,7 +187,7 @@ export default function AdminGsaEnquiriesPage() {
 		}
 	};
 
-	const filteredEnquiries = useMemo(() => {
+	const matchingEnquiries = useMemo(() => {
 		if (!Array.isArray(enquiries)) return [];
 
 		return enquiries.filter((enquiry) => {
@@ -188,6 +213,13 @@ export default function AdminGsaEnquiriesPage() {
 			return typeMatch && dateMatch && searchMatch;
 		});
 	}, [enquiries, formTypeFilter, dateFilter, searchTerm]);
+
+	const filteredEnquiries = isFiltered
+		? matchingEnquiries.slice((currentPage - 1) * LIMIT, currentPage * LIMIT)
+		: matchingEnquiries;
+	const pageInfo = isFiltered
+		? { total: matchingEnquiries.length, totalPages: Math.ceil(matchingEnquiries.length / LIMIT) }
+		: paginationInfo;
 
 	const handleViewDetails = (enquiry) => {
 		setSelectedEnquiry(enquiry);
@@ -228,7 +260,7 @@ export default function AdminGsaEnquiriesPage() {
 	};
 
 	const getPageNumbers = () => {
-		const { totalPages } = paginationInfo;
+		const { totalPages } = pageInfo;
 		if (totalPages <= 7) return Array.from({ length: totalPages }, (_, i) => i + 1);
 		if (currentPage <= 4) return [1, 2, 3, 4, 5, '...', totalPages];
 		if (currentPage >= totalPages - 3) return [1, '...', totalPages - 4, totalPages - 3, totalPages - 2, totalPages - 1, totalPages];
@@ -412,7 +444,7 @@ export default function AdminGsaEnquiriesPage() {
 					<div className="flex items-center justify-between">
 						<div>
 							<p className="text-xs font-semibold uppercase tracking-wider text-gray-500">Filtered Results</p>
-							<p className="text-3xl font-bold text-gray-900 mt-1">{filteredEnquiries.length}</p>
+							<p className="text-3xl font-bold text-gray-900 mt-1">{matchingEnquiries.length}</p>
 						</div>
 						<div className="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center">
 							<IconFilter size={24} />
@@ -561,10 +593,10 @@ export default function AdminGsaEnquiriesPage() {
 					</div>
 
 					{/* Pagination Footer */}
-					{paginationInfo.totalPages > 1 && (
+					{pageInfo.totalPages > 1 && (
 						<div className="flex flex-col sm:flex-row items-center justify-between px-6 py-4 border-t border-gray-200 bg-gray-50 gap-3">
 							<p className="text-sm text-gray-600">
-								Showing <span className="font-semibold">{((currentPage - 1) * LIMIT) + 1}</span>–<span className="font-semibold">{Math.min(currentPage * LIMIT, paginationInfo.total)}</span> of <span className="font-semibold">{paginationInfo.total}</span> enquiries
+								Showing <span className="font-semibold">{((currentPage - 1) * LIMIT) + 1}</span>–<span className="font-semibold">{Math.min(currentPage * LIMIT, pageInfo.total)}</span> of <span className="font-semibold">{pageInfo.total}</span> enquiries
 							</p>
 							<div className="flex items-center gap-1">
 								<button
@@ -595,8 +627,8 @@ export default function AdminGsaEnquiriesPage() {
 									)
 								)}
 								<button
-									onClick={() => setCurrentPage((p) => Math.min(paginationInfo.totalPages, p + 1))}
-									disabled={currentPage === paginationInfo.totalPages}
+									onClick={() => setCurrentPage((p) => Math.min(pageInfo.totalPages, p + 1))}
+									disabled={currentPage === pageInfo.totalPages}
 									className="px-3 py-1.5 text-sm bg-white border border-gray-300 rounded-md disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors font-medium text-gray-700"
 								>
 									Next

@@ -124,19 +124,6 @@ export default function Header({user, profile, setProfile}) {
   //   setIsProfileMenuOpen(false);
   // };
 
-  // Toggle notification box
-  const toggleNotification = () => {
-    setIsNotificationOpen(!isNotificationOpen);
-    // Close profile menu if open
-    if (isProfileMenuOpen) {
-      setIsProfileMenuOpen(false);
-    }
-  };
-
-  // Close notification box
-  const closeNotification = () => {
-    setIsNotificationOpen(false);
-  };
 
 	useEffect(() => {
 		// Store the current lenis reference to avoid closure issues
@@ -175,14 +162,6 @@ export default function Header({user, profile, setProfile}) {
       if (profileMenuRef.current && !profileMenuRef.current.contains(event.target) &&
           !event.target.closest(".profile-button")) {
         setIsProfileMenuOpen(false);
-      }
-
-      // Close notification box when clicking outside
-      // Note: We don't need to check for notification box ref here because
-      // the NotificationBox component handles its own click outside logic
-      if (!event.target.closest(".notification-bell") &&
-          !event.target.closest(".notification-box")) {
-        setIsNotificationOpen(false);
       }
     };
 

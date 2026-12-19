@@ -68,7 +68,8 @@ export function Layout({ children }) {
 
 				{location.pathname.startsWith('/admin') ||
 				location.pathname.startsWith('/dashboard') ||
-				['/signin', '/signup', '/forgot-password', '/reset-password', '/thank-you', '/logout'].includes(location.pathname) ||
+				['/signin', '/signup', '/forgot-password', '/thank-you', '/logout'].includes(location.pathname) ||
+				location.pathname.startsWith('/reset-password') ||
 				location.pathname.startsWith('/order/') ||
 				location.pathname.startsWith('/payment-') ||
 				location.pathname.startsWith('/read-book/') ||

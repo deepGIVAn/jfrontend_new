@@ -1,4 +1,5 @@
 import MuxPlayer from "@mux/mux-player-react";
+import { sanitizeHtml } from "../utils/sanitizeHtml";
 import { useState, useEffect } from "react";
 import { Link, useParams } from "react-router";
 import WebLayout from "../layouts/WebLayout";
@@ -354,7 +355,7 @@ export default function LearningPage({active_product, user}) {
 								<>
 									<div 
 										className="mb-4"
-										dangerouslySetInnerHTML={{ __html: currentLesson.synopsis }}
+										dangerouslySetInnerHTML={{ __html: sanitizeHtml(currentLesson.synopsis) }}
 									>
 									</div>
 								</>:

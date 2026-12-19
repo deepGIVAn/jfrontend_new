@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { sanitizeHtml } from "../../utils/sanitizeHtml";
 import { IconEdit, IconPlus, IconSearch, IconFilter } from "@tabler/icons-react";
 import PopupOverlayWhite from "../../components/common/PopupOverlayWhite";
 import { Link, useRouteLoaderData } from "react-router";
@@ -186,7 +187,7 @@ export default function AdminTesttimonialsPage() {
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">{t.designation || '-'}</td>
                       <td
                         className="px-6 py-4 whitespace-nowrap text-sm text-gray-700 max-w-xs truncate"
-                        dangerouslySetInnerHTML={{ __html: t.review || '-' }}
+                        dangerouslySetInnerHTML={{ __html: sanitizeHtml(t.review) || '-' }}
                       />
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
                         {t.type ? (

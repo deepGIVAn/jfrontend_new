@@ -1,3 +1,9 @@
+// JSON-LD goes inside a <script> tag, so "<" is escaped: text such as "</script>" in a
+// title or FAQ answer can then never close the tag early.
+export function jsonLd(schema) {
+	return JSON.stringify(schema).replace(/</g, "\\u003c");
+}
+
 export function generatePersonSchema() {
 	return {
 		"@context": "https://schema.org",

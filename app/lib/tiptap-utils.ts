@@ -1,4 +1,5 @@
 import { API_URL } from "@/env"
+import { getSessionUser } from "../utils/clientSession"
 import type { Attrs, Node } from "@tiptap/pm/model"
 import type { Editor } from "@tiptap/react"
 
@@ -164,8 +165,11 @@ export const handleImageUpload = async (
     onProgress?.({ progress: 0 })
 
     // Make the upload request
+    // Send the signed-in admin's token so the backend can refuse anonymous uploads.
+    const token = getSessionUser()?.token
     const response = await fetch(`${API_URL}/blogs/editor/upload`, {
       method: 'POST',
+      headers: token ? { Authorization: `Bearer ${token}` } : undefined,
       body: formData,
       signal: abortSignal,
     })
@@ -176,7 +180,6 @@ export const handleImageUpload = async (
 
     const data = await response.json()
     
-    console.log(data, "here");
     
     
     // Report completion

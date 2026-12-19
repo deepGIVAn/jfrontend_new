@@ -1,4 +1,4 @@
-import { parseStructuredDataSchema } from "../../utils/schema";
+import { jsonLd, parseStructuredDataSchema } from "../../utils/schema";
 
 export default function StructuredDataScripts({ articleSchema, faqSchema, howToSchema }) {
 	const schemas = [articleSchema, faqSchema, howToSchema]
@@ -13,7 +13,7 @@ export default function StructuredDataScripts({ articleSchema, faqSchema, howToS
 				<script
 					key={index}
 					type="application/ld+json"
-					dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+					dangerouslySetInnerHTML={{ __html: jsonLd(schema) }}
 				/>
 			))}
 		</>
