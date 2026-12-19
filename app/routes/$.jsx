@@ -1,4 +1,4 @@
-import { redirect, useLoaderData, useLocation } from "react-router";
+import { useLoaderData, useLocation } from "react-router";
 import NotFoundPage from "../pages/NotFoundPage";
 import { API_URL } from "../env";
 import TemplatePageOne from "../pages/TemplatePageOne";
@@ -120,13 +120,7 @@ export async function loader({ request }) {
 
 // In the browser: pre-rendered pages load their saved data file. Any other URL has no
 // data file, which means the page does not exist.
-export async function clientLoader({ request, serverLoader }) {
-	// Page addresses are lowercase; /About-Us style links are sent to the real page.
-	const { pathname, search } = new URL(request.url);
-	if (pathname !== pathname.toLowerCase()) {
-		return redirect(pathname.toLowerCase() + search);
-	}
-
+export async function clientLoader({ serverLoader }) {
 	try {
 		return await serverLoader();
 	} catch {
