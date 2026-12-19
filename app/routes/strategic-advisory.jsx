@@ -20,23 +20,20 @@ export const meta = () => {
   ];
 };
 
+// Loaders run at build time: a failed API call must stop the build, not bake in an empty section.
 export async function loader() {
   let testimonials = [];
 
-  try {
-    const response2 = await fetch(`${API_URL}/courses/get-testis/strategicadvisory`, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
-    const data2 = await response2.json();
-    testimonials = data2?.data || [];
-  } catch (error) {
-    console.log("Error fetching testimonials:", error);
-  }
+  const response2 = await fetch(`${API_URL}/courses/get-testis/strategicadvisory`, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  const data2 = await response2.json();
+  testimonials = data2?.data || [];
 
-  return Response.json({ testimonials: testimonials });
+  return ({ testimonials: testimonials });
 }
 
 export default function StrategicadvisoryPage() {

@@ -1,12 +1,12 @@
 import { redirect, useLoaderData } from "react-router";
 import ReadingPage from "../pages/ReadingPage";
-import { getSession } from "../sessions.server";
+import { getSession } from "../utils/clientSession";
 import { Routespath } from "../lib/routes";
 import { API_URL } from "../env";
 
-export async function loader({params, request}) {
+export async function clientLoader({params, request}) {
 	const { id } = params;
-	const session = await getSession(request.headers.get("Cookie"));
+	const session = getSession();
 
 	if (!session.has("user")) {
 		return redirect(`${Routespath.signin}`);
@@ -25,7 +25,7 @@ export async function loader({params, request}) {
 		if (!data?.success || data?.data?.productType != "book") {
 			return redirect(`${Routespath.dashboard}`);
 		}
-		return Response.json({active_product:data?.data, user: user})
+		return ({active_product:data?.data, user: user})
 	} catch (error) {
 		return redirect(`${Routespath.dashboard}`);
 	}

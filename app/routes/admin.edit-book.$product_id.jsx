@@ -2,7 +2,7 @@ import { useLoaderData } from "react-router";
 import AdminBookPage from "../pages/admin/AdminBookPage";
 // import { API_URL } from "../env";
 
-export async function loader({ params }) {
+export async function clientLoader({ params }) {
 	const { product_id } = params;
 
 	let book = null;
@@ -24,7 +24,7 @@ export async function loader({ params }) {
 	// 	throw new Response("Book not found", { status: 404 });
 	// }
 
-	return Response.json({ book });
+	return ({ book });
 }
 
 

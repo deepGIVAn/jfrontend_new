@@ -2,7 +2,7 @@ import { isRouteErrorResponse, useLoaderData, useRouteError } from "react-router
 import BlogPage from "../pages/BlogPage";
 import NotFoundPage from "../pages/NotFoundPage";
 import { blogListingMeta, blogsPagePath, parsePositiveInt } from "../utils/blogListing";
-import { loadBlogListing } from "../utils/blogListing.server";
+import { loadBlogListing } from "../utils/blogListingData";
 
 export const meta = blogListingMeta;
 

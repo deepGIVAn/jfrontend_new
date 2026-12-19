@@ -3,7 +3,6 @@ import BlogDetailPage from "../pages/BlogDetailPage";
 import { useLoaderData, isRouteErrorResponse, useRouteError } from "react-router";
 import NotFoundPage from "../pages/NotFoundPage";
 import StructuredDataScripts from "../components/common/StructuredDataScripts";
-import { loadRedirects } from "../utils/redirects";
 import { toBlogListItems } from "../utils/blogListing";
 import { fixRedirectedLinks } from "../utils/internalLinks.server";
 
@@ -35,54 +34,33 @@ export const meta = ({ data }) => {
 	];
 };
 
-export async function loader({ request, params }) {
+// Loaders run at build time: a failed API call must stop the build, not bake in an empty section.
+export async function loader({ params }) {
 	const { blog_slug } = params;
-	const url = new URL(request.url);
-	const pathname = url.pathname.replace(/\/+/g, "/");
-	const cleanPath = pathname.toLowerCase().replace(/\/$/, "");
-
-	const redirects = await loadRedirects();
-	if (redirects[cleanPath] !== undefined && redirects[cleanPath] !== pathname) {
-		return new Response(null, {
-			status: 301,
-			headers: {
-				Location: redirects[cleanPath] + url.search,
-			},
-		});
-	}
-
 	let blog = null;
 	let blogs = [];
 
-	try {
-		const response = await fetch(`${API_URL}/blogs/getbyslug/${blog_slug}`, {
-			method: "GET",
-			headers: {
-				"Content-Type": "application/json",
-			},
-		});
-		const data = await response.json();
-		blog = await fixRedirectedLinks(data?.data || null);
-	} catch (error) {
-		console.log("Error fetching blogs:", error);
-	}
+	const response = await fetch(`${API_URL}/blogs/getbyslug/${blog_slug}`, {
+		method: "GET",
+		headers: {
+			"Content-Type": "application/json",
+		},
+	});
+	const data = await response.json();
+	blog = await fixRedirectedLinks(data?.data || null);
 
 	if (!blog) {
 		throw new Response("Blog not found", { status: 404 });
 	}
 
-	try {
-		const response = await fetch(`${API_URL}/blogs/getforhome`, {
-			method: "GET",
-			headers: {
-				"Content-Type": "application/json",
-			},
-		});
-		const data = await response.json();
-		blogs = toBlogListItems(data?.data || []);
-	} catch (error) {
-		console.log("Error fetching blogs:", error);
-	}
+	const listResponse = await fetch(`${API_URL}/blogs/getforhome`, {
+		method: "GET",
+		headers: {
+			"Content-Type": "application/json",
+		},
+	});
+	const listData = await listResponse.json();
+	blogs = toBlogListItems(listData?.data || []);
 
 	return { blog, blogs };
 }

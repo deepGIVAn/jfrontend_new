@@ -26,29 +26,26 @@ export const links = () => [
   { rel: "preload", as: "image", type: "image/avif", href: "/images/reel-poster-720.avif", media: "(min-width: 1024px)" },
 ];
 
+// Loaders run at build time: a failed API call must stop the build, not bake in an empty section.
 export async function loader() {
   let blogs = [];
   let testimonials = [];
 
-  try {
-    const [response, response2] = await Promise.all([
-      fetch(`${API_URL}/blogs/getforhome`, {
-        method: "GET",
-        headers: { "Content-Type": "application/json" },
-      }),
-      fetch(`${API_URL}/courses/get-testis/homepage`, {
-        method: "GET",
-        headers: { "Content-Type": "application/json" },
-      }),
-    ]);
-    const [data, data2] = await Promise.all([response.json(), response2.json()]);
-    blogs = toBlogListItems(data?.data || []);
-    testimonials = data2?.data || [];
-  } catch (error) {
-    console.log("Error fetching blogs:", error);
-  }
+  const [response, response2] = await Promise.all([
+    fetch(`${API_URL}/blogs/getforhome`, {
+      method: "GET",
+      headers: { "Content-Type": "application/json" },
+    }),
+    fetch(`${API_URL}/courses/get-testis/homepage`, {
+      method: "GET",
+      headers: { "Content-Type": "application/json" },
+    }),
+  ]);
+  const [data, data2] = await Promise.all([response.json(), response2.json()]);
+  blogs = toBlogListItems(data?.data || []);
+  testimonials = data2?.data || [];
 
-  return Response.json({ blogs: blogs, testimonials: testimonials });
+  return ({ blogs: blogs, testimonials: testimonials });
 }
 
 export default function Index() {

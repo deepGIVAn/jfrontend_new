@@ -1,10 +1,10 @@
 import { redirect, useLoaderData } from "react-router";
 import { Routespath } from "../lib/routes";
 import AdminLayout from "../pages/admin/AdminLayout";
-import { getSession } from "../sessions.server";
+import { getSession } from "../utils/clientSession";
 
-export async function loader({ request }) {
-	const session = await getSession(request.headers.get("Cookie"));
+export async function clientLoader({ request }) {
+	const session = getSession();
 
 	if (!session.has("user")) {
 		return redirect(Routespath.signin);
@@ -14,14 +14,16 @@ export async function loader({ request }) {
 
 	const url = new URL(request.url);
 	const pathname = url.pathname;
-	if (user && user?.role == "seo" && (pathname.includes("admin/seo"))) {
-		console.log("SEO User");
-	} else if (user && user?.role != "admin") {
+	const isSeoArea = user?.role == "seo" && pathname.includes("admin/seo");
+	if (!isSeoArea && user?.role != "admin") {
 		return redirect(Routespath.dashboard);
 	}
 
-	return Response.json({ user: user });
+	return ({ user: user });
 }
+
+// The guard must run again when moving between admin pages, not only on first load.
+export const shouldRevalidate = () => true;
 
 export default function Admin() {
 	const { user } = useLoaderData();

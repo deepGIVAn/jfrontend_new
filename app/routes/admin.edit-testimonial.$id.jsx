@@ -2,7 +2,7 @@ import { API_URL } from "../env";
 import { useLoaderData } from "react-router";
 import AdminAddTestiPage from "../pages/admin/AdminAddTestiPage";
 
-export async function loader({ params }) {
+export async function clientLoader({ params }) {
 	const { id } = params;
 	let testimonial = null;
 	
@@ -23,7 +23,7 @@ export async function loader({ params }) {
 		throw new Response("Testimonial not found", { status: 404 });
 	}
 	
-	return Response.json({ testimonial });
+	return ({ testimonial });
 }
 
 export default function AdminEditTestimonialId() {

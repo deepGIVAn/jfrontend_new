@@ -1,6 +1,6 @@
-import { useLoaderData } from "react-router";
+import { useEffect, useState } from "react";
 import CourseListingPage from "../pages/CourseListingPage";
-import { getSession } from "../sessions.server";
+import { getSessionUser } from "../utils/clientSession";
 
 export const meta = () => {
   const title = "Online AI, Branding & Sales Courses | Dr. Jerome Joseph";
@@ -20,18 +20,12 @@ export const meta = () => {
   ];
 };
 
-export async function loader({ request }) {
-    const session = await getSession(request.headers.get("Cookie"));
-
-    if (!session.has("user")) {
-      return Response.json({ user: null });
-    }
-
-    return Response.json({ user: session.get("user") });
-}
-
 export default function Onlineacademy() {
-  const { user } = useLoaderData();
+  // The page is pre-rendered signed-out; the signed-in user is picked up in the browser.
+  const [user, setUser] = useState(null);
+  useEffect(() => {
+    setUser(getSessionUser());
+  }, []);
 
   return (
     <>

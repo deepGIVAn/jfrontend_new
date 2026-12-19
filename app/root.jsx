@@ -122,6 +122,12 @@ export function Layout({ children }) {
 	);
 }
 
+// Client-only pages (dashboard, admin, checkout...) run their guard in the browser first.
+// Nothing is shown until it finishes, so a signed-out visitor never sees a flash of the page.
+export function HydrateFallback() {
+	return null;
+}
+
 export default function App() {
 	return <Outlet />;
 }

@@ -2,7 +2,7 @@ import { useLoaderData } from "react-router";
 import AdminBlogPostPage from "../pages/admin/AdminBlogPostPage";
 import { API_URL } from "../env";
 
-export async function loader({ params }) {
+export async function clientLoader({ params }) {
 	const { blog_id } = params;
 	
 	let blog = null;
@@ -25,7 +25,7 @@ export async function loader({ params }) {
 		throw new Response("Blog not found", { status: 404 });
 	}
 
-	return Response.json({ blog });
+	return ({ blog });
 }
 
 export default function AdminBlogPostEdit() {

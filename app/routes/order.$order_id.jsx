@@ -4,14 +4,14 @@ import { useEffect } from "react";
 import CheckoutPage from "../pages/CheckoutPage";
 import { useLoaderData, useNavigate } from "react-router";
 import { API_URL } from "../env";
-import { getSession } from "../sessions.server";
+import { getSession } from "../utils/clientSession";
 import { Routespath } from "../lib/routes";
 import { redirect } from "react-router";
 import { toast } from "sonner";
 
-export async function loader({params, request}) {
+export async function clientLoader({params, request}) {
 	// first check if user is logined or not
-	const session = await getSession(request.headers.get("Cookie"));
+	const session = getSession();
 
 	if (!session.has("user")) {
 		const url = new URL(request.url);
@@ -31,7 +31,7 @@ export async function loader({params, request}) {
 	// const courseExists = CourseListData.some(course => course._id === order_id);
 
 	// if (!bookExists && !courseExists) {
-	// 	return Response.json({ order_id:null, order: null, user: null, productexists: false });
+	// 	return ({ order_id:null, order: null, user: null, productexists: false });
 	// }
 
 	// if (bookExists) {
@@ -57,13 +57,13 @@ export async function loader({params, request}) {
 				productexists = true;
 			}
 		} else {
-			return Response.json({ order_id:null, order: null, user: null, productexists: false });
+			return ({ order_id:null, order: null, user: null, productexists: false });
 		}
 	} catch (error) {
-		return Response.json({ order_id:null, order: null, user: null, productexists: false });
+		return ({ order_id:null, order: null, user: null, productexists: false });
 	}
 
-	return Response.json({ order_id: order_id, order: order, user: user, productexists: productexists });
+	return ({ order_id: order_id, order: order, user: user, productexists: productexists });
 }
 
 export default function Checkout() {
