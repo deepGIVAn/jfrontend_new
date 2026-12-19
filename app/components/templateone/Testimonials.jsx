@@ -4,7 +4,7 @@ import { useGSAP } from "@gsap/react";
 import clsx from "clsx";
 import AnimatedTitle from "../AnimatedTitle";
 import gsap from "../../lib/gsap";
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import { Routespath } from "../../lib/routes";
 import SectionTitleH4 from "../SectionTitleH4";
 

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { IconBook, IconExternalLink, IconCheck, IconX, IconEdit, IconPlus, IconTrash } from "@tabler/icons-react";
 import PopupOverlayWhite from "../../components/common/PopupOverlayWhite";
-import { Link, useNavigate } from "@remix-run/react";
+import { Link, useNavigate } from "react-router";
 import { Routespath } from "../../lib/routes";
 
 // Sample book data with sequence

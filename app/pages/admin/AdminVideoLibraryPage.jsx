@@ -1,4 +1,4 @@
-import { useRouteLoaderData } from "@remix-run/react";
+import { useRouteLoaderData } from "react-router";
 
 export default function AdminVideoLibraryPage() {
 	const { user } = useRouteLoaderData("routes/admin");

@@ -1,4 +1,4 @@
-import { redirect } from "@remix-run/node";
+import { redirect } from "react-router";
 import VlogPage from "../pages/VlogPage";
 
 export async function loader({ request }) {

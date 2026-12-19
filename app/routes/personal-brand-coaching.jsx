@@ -1,6 +1,6 @@
 // import React from 'react'
 import { buildServiceSchema } from "../utils/schema";
-import { useLoaderData } from "@remix-run/react";
+import { useLoaderData } from "react-router";
 import Personalbrandcoaching from "../pages/Personalbrandcoaching";
 import { API_URL } from "../env";
 

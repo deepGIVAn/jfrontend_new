@@ -4,7 +4,7 @@ import clsx from "clsx";
 import { useBlogService } from "../../services/blogService";
 import PopupOverlayWhite from "../../components/common/PopupOverlayWhite";
 import { format, parseISO } from "date-fns";
-import { Link, useRouteLoaderData } from "@remix-run/react";
+import { Link, useRouteLoaderData } from "react-router";
 import { Routespath } from "../../lib/routes";
 import { STSBlogCategories, formatCategoryName } from "../../utils/utils";
 

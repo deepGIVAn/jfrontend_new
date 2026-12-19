@@ -2,7 +2,7 @@
 // import { getCldImage } from "../../lib/cloud"
 import Button from "../Button";
 import { headingShadowSecondStyle } from "../../lib/utils";
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import { Routespath } from "../../lib/routes";
 
 const AboutHeroSection = () => {

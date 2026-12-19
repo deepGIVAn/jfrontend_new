@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-// import { useNavigate } from '@remix-run/react';
+// import { useNavigate } from 'react-router';
 import { IconCamera, IconEye, IconEyeOff, IconX } from '@tabler/icons-react';
 import clsx from 'clsx';
 import 'react-phone-number-input/style.css';
@@ -8,7 +8,7 @@ import { inputFloatingClasses, labelFloatingClasses } from '../../../lib/utils';
 import Button from '../../Button';
 import { useAuthService } from '../../../services/authService';
 import { toast } from 'sonner';
-import { Form } from '@remix-run/react'; // if using Remix
+import { Form } from 'react-router'; // if using Remix
 import PopupOverlayWhite from '../../common/PopupOverlayWhite';
 
 export default function SettingsPage({user, profile, setProfile}) {

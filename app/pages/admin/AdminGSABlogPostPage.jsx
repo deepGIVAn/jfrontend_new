@@ -3,7 +3,7 @@ import clsx from "clsx";
 import { IconUpload, IconFileText, IconCategory, IconChevronDown, IconPlus, IconTrash, IconVideo, IconLayoutColumns, IconSpeakerphone } from "@tabler/icons-react";
 import { SimpleEditor } from "@/components/tiptap-templates/simple/simple-editor";
 import { useBlogService } from "../../services/blogService";
-import { useNavigate, useRouteLoaderData } from "@remix-run/react";
+import { useNavigate, useRouteLoaderData } from "react-router";
 import { Routespath } from "../../lib/routes";
 import FieldCharCount from "../../components/admin/FieldCharCount";
 import { GSABlogCategories } from "../../utils/utils";

@@ -1,4 +1,4 @@
-import { useLoaderData } from "@remix-run/react";
+import { useLoaderData } from "react-router";
 import SiteIndexPage from "../pages/SiteIndexPage";
 import { loadSiteIndexGroups } from "../utils/siteIndex";
 

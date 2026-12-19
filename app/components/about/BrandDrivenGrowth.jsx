@@ -1,5 +1,5 @@
 // import React from 'react'
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import useDeviceType from "../../lib/device";
 import Button from "../Button"
 import SectionTitle from "../SectionTitle"

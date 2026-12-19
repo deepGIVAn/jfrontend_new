@@ -5,7 +5,7 @@ import { useBlogService } from "../../services/blogService";
 import { BlogCategories, formatCategoryName } from "../../utils/utils";
 import PopupOverlayWhite from "../../components/common/PopupOverlayWhite";
 import { format, parseISO } from "date-fns";
-import { Link, useRouteLoaderData } from "@remix-run/react";
+import { Link, useRouteLoaderData } from "react-router";
 import { Routespath } from "../../lib/routes";
 
 export default function AdminBlogsPage() {

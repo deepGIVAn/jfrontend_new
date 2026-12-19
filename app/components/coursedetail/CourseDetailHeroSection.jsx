@@ -1,7 +1,7 @@
 import { IconBrandFacebookFilled, IconBrandParsinta, IconBrandWhatsappFilled, IconBrandXFilled, IconChevronDown, IconCircleCheckFilled, IconClockHour3, IconCopy, IconDeviceDesktop, IconFileDescription, IconLanguage, IconMailFilled } from "@tabler/icons-react"
 import Button from "../Button"
 import { headingShadowSecondStyle } from "../../lib/utils"
-import { Link, useLocation } from "@remix-run/react"
+import { Link, useLocation } from "react-router"
 import { useState } from "react"
 import { CourseListData } from "../../data/courses"
 import { restartLenis, useLenis } from "../LenisProvider"

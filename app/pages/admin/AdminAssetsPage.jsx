@@ -4,7 +4,7 @@ import { IconPlus, IconSearch, IconTrash, IconCopy, IconQrcode } from "@tabler/i
 import PopupOverlayWhite from "../../components/common/PopupOverlayWhite";
 import clsx from "clsx";
 import { useAdminService } from "../../services/adminService";
-import { useRouteLoaderData } from "@remix-run/react";
+import { useRouteLoaderData } from "react-router";
 
 export default function AdminAssetsPage() {
 	const { user } = useRouteLoaderData("routes/admin");

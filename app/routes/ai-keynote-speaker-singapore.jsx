@@ -1,4 +1,4 @@
-import { useLoaderData, isRouteErrorResponse, useRouteError } from "@remix-run/react";
+import { useLoaderData, isRouteErrorResponse, useRouteError } from "react-router";
 import { buildServiceSchema } from "../utils/schema";
 import { API_URL } from "../env";
 import TemplatePageOne from "../pages/TemplatePageOne";

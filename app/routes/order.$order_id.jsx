@@ -2,11 +2,11 @@ import { useEffect } from "react";
 // import { BooksData } from "../data/books";
 // import { CourseListData } from "../data/courses";
 import CheckoutPage from "../pages/CheckoutPage";
-import { useLoaderData, useNavigate } from "@remix-run/react";
+import { useLoaderData, useNavigate } from "react-router";
 import { API_URL } from "../env";
 import { getSession } from "../sessions.server";
 import { Routespath } from "../lib/routes";
-import { redirect } from "@remix-run/node";
+import { redirect } from "react-router";
 import { toast } from "sonner";
 
 export async function loader({params, request}) {

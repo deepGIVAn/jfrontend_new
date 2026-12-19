@@ -6,7 +6,7 @@ import Button from "../Button"
 import SectionTitle from "../SectionTitle"
 import { IconChevronLeft, IconChevronRight, IconCircleChevronDownFilled } from '@tabler/icons-react';
 import { useEffect, useRef, useState } from 'react';
-import { Link } from '@remix-run/react';
+import { Link } from 'react-router';
 import { Routespath } from '../../lib/routes';
 
 const Packages = () => {

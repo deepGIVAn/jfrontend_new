@@ -1,4 +1,4 @@
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import WebLayout from "../layouts/WebLayout";
 import { useEffect, useRef, useState, lazy, Suspense } from "react";
 import { Swiper, SwiperSlide } from 'swiper/react';

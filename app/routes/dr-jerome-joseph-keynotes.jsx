@@ -1,4 +1,4 @@
-import { redirect } from "@remix-run/react";
+import { redirect } from "react-router";
 import Keynotespage from "../pages/Keynotespage";
 
 export const meta = () => {

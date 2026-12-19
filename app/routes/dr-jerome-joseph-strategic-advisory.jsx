@@ -1,5 +1,5 @@
-// import { redirect, useLoaderData } from "@remix-run/react";
-import { redirect } from "@remix-run/react";
+// import { redirect, useLoaderData } from "react-router";
+import { redirect } from "react-router";
 // import { API_URL } from "../env";
 // import Strategicadvisory from "../pages/Strategicadvisory";
 

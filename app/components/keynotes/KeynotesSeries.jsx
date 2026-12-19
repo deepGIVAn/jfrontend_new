@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLenis } from "../LenisProvider";
 import PopupOverlay from "../common/PopupOverlay";
 import BorderWrapper from "../common/BorderWrapper";
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import { Routespath } from "../../lib/routes";
 
 const KeynotesSeries = () => {

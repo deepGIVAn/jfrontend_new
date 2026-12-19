@@ -1,4 +1,4 @@
-import { useLoaderData } from "@remix-run/react";
+import { useLoaderData } from "react-router";
 import KeynoteSpeakerDubai from "../pages/KeynoteSpeakerDubai";
 import { API_URL } from "../env";
 import {

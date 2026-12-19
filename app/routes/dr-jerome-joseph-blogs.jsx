@@ -1,4 +1,4 @@
-import { redirect } from "@remix-run/node";
+import { redirect } from "react-router";
 import { Routespath } from "../lib/routes";
 
 export const meta = () => {

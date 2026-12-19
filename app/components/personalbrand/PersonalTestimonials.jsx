@@ -5,7 +5,7 @@ import { useGSAP } from "@gsap/react";
 import clsx from "clsx";
 import SectionTitle from "../SectionTitle";
 import AnimatedTitle from "../AnimatedTitle";
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import { Routespath } from "../../lib/routes";
 
 const VerticalMarquee = ({ isReversed = false, className, ELEMENTS }) => {

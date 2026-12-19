@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { IconSearch, IconEdit, IconPlus, IconTemplate, IconCopy } from "@tabler/icons-react";
 import PopupOverlayWhite from "../../components/common/PopupOverlayWhite";
 import { format, parseISO } from "date-fns";
-import { Link, useRouteLoaderData } from "@remix-run/react";
+import { Link, useRouteLoaderData } from "react-router";
 import { Routespath } from "../../lib/routes";
 import service from "../../utils/httpservice";
 

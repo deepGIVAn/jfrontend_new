@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useLocation } from "@remix-run/react";
+import { useLocation } from "react-router";
 
 /**
  * DeferredAnalytics - Delays loading of heavy third-party tracking scripts

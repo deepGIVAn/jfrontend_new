@@ -1,7 +1,7 @@
-import { useLoaderData } from "@remix-run/react";
+import { useLoaderData } from "react-router";
 import { Routespath } from "../lib/routes";
 import CourseDetailPage from "../pages/CourseDetailPage";
-import { redirect } from "@remix-run/node";
+import { redirect } from "react-router";
 
 const COURSE_META = {
 	"brand-playbook-course": {

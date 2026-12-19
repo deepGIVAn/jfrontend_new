@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { IconEdit, IconPlus, IconSearch, IconFilter } from "@tabler/icons-react";
 import PopupOverlayWhite from "../../components/common/PopupOverlayWhite";
-import { Link, useRouteLoaderData } from "@remix-run/react";
+import { Link, useRouteLoaderData } from "react-router";
 import { Routespath } from "../../lib/routes";
 import { useAdminService } from "../../services/adminService";
 import { TestiPages } from "../../utils/utils";

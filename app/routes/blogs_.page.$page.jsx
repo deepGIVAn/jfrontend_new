@@ -1,4 +1,4 @@
-import { isRouteErrorResponse, useLoaderData, useRouteError } from "@remix-run/react";
+import { isRouteErrorResponse, useLoaderData, useRouteError } from "react-router";
 import BlogPage from "../pages/BlogPage";
 import NotFoundPage from "../pages/NotFoundPage";
 import { blogListingMeta, blogsPagePath, parsePositiveInt } from "../utils/blogListing";

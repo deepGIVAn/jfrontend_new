@@ -1,5 +1,5 @@
 // import React from 'react'
-import { redirect, useLoaderData } from "@remix-run/react";
+import { redirect, useLoaderData } from "react-router";
 import Personalbrandcoaching from "../pages/Personalbrandcoaching";
 // import { API_URL } from "../env";
 

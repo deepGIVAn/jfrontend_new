@@ -1,7 +1,7 @@
 import { useState } from "react";
 import clsx from "clsx";
 import { IconTemplate, IconPlus, IconTrash } from "@tabler/icons-react";
-import { useNavigate, useRouteLoaderData } from "@remix-run/react";
+import { useNavigate, useRouteLoaderData } from "react-router";
 import { Routespath } from "../../lib/routes";
 import { useTemplateService } from "../../services/templateService";
 import { SimpleEditor } from "@/components/tiptap-templates/simple/simple-editor";

@@ -1,4 +1,4 @@
-import { redirect } from "@remix-run/node";
+import { redirect } from "react-router";
 import { destroySession, getSession } from "../sessions.server";
 import { Routespath } from "../lib/routes";
 

@@ -1,6 +1,6 @@
 import { API_URL } from "../env";
 import BlogDetailPage from "../pages/BlogDetailPage";
-import { useLoaderData, isRouteErrorResponse, useRouteError } from "@remix-run/react";
+import { useLoaderData, isRouteErrorResponse, useRouteError } from "react-router";
 import NotFoundPage from "../pages/NotFoundPage";
 import StructuredDataScripts from "../components/common/StructuredDataScripts";
 import { loadRedirects } from "../utils/redirects";

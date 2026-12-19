@@ -5,7 +5,7 @@ import SectionTitle from "../SectionTitle";
 // import { getCldImageURL } from "../../lib/cloud";
 import useDeviceType from "../../lib/device";
 import { Routespath } from "../../lib/routes";
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 
 const Expertise = () => {
 	const { isDesktop } =  useDeviceType();

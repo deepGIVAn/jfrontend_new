@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { IconArrowBarToDown, IconChevronRight } from "@tabler/icons-react";
 import Button from "../../Button";
-// import { Link } from "@remix-run/react";
+// import { Link } from "react-router";
 import { BooksData } from "../../../data/books";
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import { API_URL } from "../../../env";
 // import { useProductService } from "../../../services/productService";
 // import { useEffect, useState } from "react";

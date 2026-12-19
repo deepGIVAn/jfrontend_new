@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import Lenis from '@studio-freight/lenis'
-import { useLocation } from "@remix-run/react";
+import { useLocation } from "react-router";
 
 const LenisContext = createContext(null);
 

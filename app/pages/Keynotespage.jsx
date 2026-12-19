@@ -6,7 +6,7 @@ import KeynotesSeries from '../components/keynotes/KeynotesSeries';
 // import KeyTransformation from '../components/keynotes/KeyTransformation';
 import RelatedLinks from '../components/common/RelatedLinks';
 import WebLayout from '../layouts/WebLayout';
-import { useSearchParams } from "@remix-run/react";
+import { useSearchParams } from "react-router";
 import { useLenis } from '../components/LenisProvider';
 
 const keynoteLinkGroups = [

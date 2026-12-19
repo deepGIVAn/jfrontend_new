@@ -1,5 +1,5 @@
 import PaymentSuccesspage from "../pages/PaymentSuccesspage";
-import { redirect, useLoaderData } from "@remix-run/react";
+import { redirect, useLoaderData } from "react-router";
 import { Routespath } from "../lib/routes";
 import { getSession } from "../sessions.server";
 

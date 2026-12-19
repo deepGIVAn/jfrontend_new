@@ -3,7 +3,7 @@ import clsx from "clsx";
 import SectionTitle from "../SectionTitle";
 import { inputFloatingClasses, labelFloatingClasses } from "../../lib/utils";
 import { IconChevronLeft, IconChevronRight, IconSearch } from "@tabler/icons-react";
-import { Link, useFetcher } from "@remix-run/react";
+import { Link, useFetcher } from "react-router";
 import { BlogCategories } from "../../utils/utils";
 import { blogsPagePath } from "../../utils/blogListing";
 

@@ -1,4 +1,4 @@
-import { useRouteLoaderData } from "@remix-run/react";
+import { useRouteLoaderData } from "react-router";
 import { useEffect, useState, useMemo } from "react";
 import {
 	IconEye,

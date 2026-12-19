@@ -11,7 +11,7 @@ import { useEffect, useRef, useState } from 'react';
 import useDeviceType from '../../lib/device';
 import { BooksData } from '../../data/books';
 import { CourseListData } from '../../data/courses';
-import { Link } from '@remix-run/react';
+import { Link } from 'react-router';
 import PopupOverlay from '../common/PopupOverlay';
 import BookDescriptionPopup from '../common/BookDescriptionPopup';
 import DownloadAiBookModal from '../common/DownloadAiBookModal';

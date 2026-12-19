@@ -3,7 +3,7 @@
 // import { AdvancedImage } from '@cloudinary/react';
 import { useState, lazy, Suspense } from 'react';
 import { headingShadowSecondStyle } from '../../lib/utils';
-// import { Link } from '@remix-run/react';
+// import { Link } from 'react-router';
 import Button from '../Button';
 import { useLenis } from '../LenisProvider';
 // import { Routespath } from '../../lib/routes';

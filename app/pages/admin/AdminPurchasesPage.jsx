@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { IconCreditCard, IconShoppingCart, IconCheck, IconX, IconSearch } from "@tabler/icons-react";
 import clsx from "clsx";
 import { usePurchaseService } from "../../services/purchaseService";
-import { useRouteLoaderData } from "@remix-run/react";
+import { useRouteLoaderData } from "react-router";
 import { API_URL } from "../../env";
 
 function formatDate(dateString) {

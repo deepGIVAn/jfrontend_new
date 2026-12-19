@@ -1,4 +1,4 @@
-import { redirect } from "@remix-run/node";
+import { redirect } from "react-router";
 import { commitSession, getSession } from "../sessions.server";
 import { API_URL } from "../env";
 import { Routespath } from "../lib/routes";

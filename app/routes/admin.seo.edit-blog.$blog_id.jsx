@@ -1,4 +1,4 @@
-import { useLoaderData } from "@remix-run/react";
+import { useLoaderData } from "react-router";
 import AdminBlogPostPage from "../pages/admin/AdminBlogPostPage";
 import { API_URL } from "../env";
 

@@ -1,6 +1,6 @@
 // import React from 'react'
 // import Casestudies from "../components/meeting/Casestudies"
-import { useSearchParams } from "@remix-run/react"
+import { useSearchParams } from "react-router"
 import { useLenis } from "../components/LenisProvider"
 import Checklist from "../components/meeting/Checklist"
 import Downloadable from "../components/meeting/Downloadable"

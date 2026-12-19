@@ -5,7 +5,7 @@ import AnimatedTitle from '../AnimatedTitle'
 import Button from '../Button'
 import { useEffect, useRef, useState } from 'react';
 import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
-import { Link } from '@remix-run/react';
+import { Link } from 'react-router';
 import { Routespath } from '../../lib/routes';
 
 const PersonalBranding = () => {

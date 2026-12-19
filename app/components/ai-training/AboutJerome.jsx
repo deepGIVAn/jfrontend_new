@@ -1,5 +1,5 @@
 import { useState, lazy, Suspense } from "react";
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import AnimatedTitle from "../AnimatedTitle";
 import SectionTitle from "../SectionTitle";
 import Button from "../Button";

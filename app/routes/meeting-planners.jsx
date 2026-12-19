@@ -1,5 +1,5 @@
 // import React from 'react'
-import { useLoaderData } from "@remix-run/react";
+import { useLoaderData } from "react-router";
 import { API_URL } from "../env";
 import Meetingpage from "../pages/Meetingpage";
 

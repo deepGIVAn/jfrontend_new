@@ -1,4 +1,4 @@
-import { useRouteLoaderData } from "@remix-run/react";
+import { useRouteLoaderData } from "react-router";
 import { useEffect, useState } from "react";
 import { IconEye, IconFilter, IconChevronDown, IconMail, IconPhone, IconUser, IconCalendar, IconMessageCircle, IconBriefcase } from "@tabler/icons-react";
 import PopupOverlayWhite from "../../components/common/PopupOverlayWhite";

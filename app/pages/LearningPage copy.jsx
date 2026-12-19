@@ -1,6 +1,6 @@
 // import React from 'react'
 import { useState, useEffect } from "react";
-import { useParams } from "@remix-run/react";
+import { useParams } from "react-router";
 import MuxPlayer from "@mux/mux-player-react";
 
 export default function LearningPage() {

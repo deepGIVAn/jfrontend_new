@@ -1,5 +1,5 @@
 import { API_URL } from "../env";
-import { useLoaderData } from "@remix-run/react";
+import { useLoaderData } from "react-router";
 import AdminAddTestiPage from "../pages/admin/AdminAddTestiPage";
 
 export async function loader({ params }) {

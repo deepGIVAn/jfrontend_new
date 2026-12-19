@@ -1,6 +1,6 @@
 import MuxPlayer from "@mux/mux-player-react";
 import { useState, useEffect } from "react";
-import { Link, useParams } from "@remix-run/react";
+import { Link, useParams } from "react-router";
 import WebLayout from "../layouts/WebLayout";
 import { IconArrowNarrowLeft, IconArrowNarrowRight, IconChevronLeft, IconVideo } from "@tabler/icons-react";
 import { useLessonService } from "../services/lessonService";

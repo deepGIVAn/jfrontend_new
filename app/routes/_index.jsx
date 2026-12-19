@@ -1,4 +1,4 @@
-import { useLoaderData } from "@remix-run/react";
+import { useLoaderData } from "react-router";
 import Homepage from "../pages/Homepage";
 import { API_URL } from "../env";
 import { toBlogListItems } from "../utils/blogListing";

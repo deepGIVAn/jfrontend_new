@@ -1,4 +1,4 @@
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import { IconChevronRight } from "@tabler/icons-react";
 // import { useProductService } from "../../../services/productService";
 // import { restartLenis, useLenis } from "../../LenisProvider";

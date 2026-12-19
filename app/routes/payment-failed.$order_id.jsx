@@ -1,4 +1,4 @@
-import { redirect, useLoaderData } from "@remix-run/react";
+import { redirect, useLoaderData } from "react-router";
 import { Routespath } from "../lib/routes";
 import Paymentfailedpage from "../pages/Paymentfailedpage";
 import { getSession } from "../sessions.server";

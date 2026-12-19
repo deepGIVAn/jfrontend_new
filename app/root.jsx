@@ -5,7 +5,7 @@ import {
 	Scripts,
 	useLocation,
 	// Remove ScrollRestoration as we're handling it with Lenis
-} from "@remix-run/react";
+} from "react-router";
 import LenisProvider from "./components/LenisProvider";
 import ReduxProvider from "./components/ReduxProvider";
 import APIInitializer from "./components/APIInitializer";
