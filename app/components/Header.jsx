@@ -176,14 +176,6 @@ export default function Header({user, profile, setProfile}) {
           !event.target.closest(".profile-button")) {
         setIsProfileMenuOpen(false);
       }
-
-      // Close notification box when clicking outside
-      // Note: We don't need to check for notification box ref here because
-      // the NotificationBox component handles its own click outside logic
-      if (!event.target.closest(".notification-bell") &&
-          !event.target.closest(".notification-box")) {
-        setIsNotificationOpen(false);
-      }
     };
 
     document.addEventListener("click", handleClickOutside);

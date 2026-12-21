@@ -8,6 +8,7 @@ const footerExpertiseLinks = [
   { title: "Masterclasses", link: "/corporate-training" },
   { title: "Personal Brand Coaching", link: "/personal-brand-coaching" },
   { title: "Strategic Advisory", link: "/strategic-advisory" },
+  { title: "5 Branding Trends for 2027", link: "/future-of-branding" },
 ];
 
 const footerSpeakingLinks = [

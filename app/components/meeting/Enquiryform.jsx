@@ -8,7 +8,7 @@ import { useLocation, useNavigate } from "@remix-run/react";
 import { IconPaperclip, IconCheck } from '@tabler/icons-react'
 import { useContactService } from '../../services/contactService'
 
-const Enquiryform = ({ title = "Event enquiry form" }) => {
+const Enquiryform = ({ title = "Event enquiry form", defaultPhone = "+65", submitLabel = "Submit inquiry" }) => {
     const navigate = useNavigate();
     const location = useLocation();
     const { createMeetingEnquiry } = useContactService();
@@ -36,7 +36,7 @@ const Enquiryform = ({ title = "Event enquiry form" }) => {
         fullName: '',
         organisation: '',
         email: '',
-        phoneNumber: '+65',
+        phoneNumber: defaultPhone,
         projectDetails: '',
         helpType: '',
         message: '',
@@ -250,7 +250,7 @@ const Enquiryform = ({ title = "Event enquiry form" }) => {
                     fullName: '',
                     organisation: '',
                     email: '',
-                    phoneNumber: '+65',
+                    phoneNumber: defaultPhone,
                     projectDetails: '',
                     helpType: '',
                     message: '',
@@ -281,10 +281,10 @@ const Enquiryform = ({ title = "Event enquiry form" }) => {
         <div className="text-white bg-dark-100 relative" id="enquiry-form">
             <div className="max-w-6xl 2xl:max-w-[1440px] m-auto py-[40px] px-4 xl:px-0">
                 <div className="max-w-6xl 2xl:max-w-[1440px] m-auto">
-                    <SectionTitle
+                    {title && <SectionTitle
                         text={title}
                         className="uppercase text-white sf-inter-heading text-center text-3xl md:text-5xl font-bold mb-4"
-                    />
+                    />}
                 </div>
                 <div className="mt-8 md:mt-12 max-w-5xl 2xl:max-w-6xl m-auto p-0.5 pb-0 rounded-2xl md:rounded-3xl bg-gradient-to-t from-[rgba(55,58,77,0.12)] to-[#86B6FF]/30">
                     <div className="rounded-2xl md:rounded-3xl p-8 md:p-10 bg-dark-100 bg-gradient-to-t from-[rgba(55,58,77,0.6)] to-dark-100">
@@ -461,7 +461,7 @@ const Enquiryform = ({ title = "Event enquiry form" }) => {
                                             </svg>
                                             Processing...
                                         </>
-                                    ) : "Submit inquiry"}
+                                    ) : submitLabel}
                                 </button>
                             </div>
                         </form>

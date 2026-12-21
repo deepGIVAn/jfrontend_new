@@ -3,6 +3,8 @@ import fs from "fs";
 import path from "path";
 
 import { API_URL } from "../env";
+import { SITEMAP_IMAGES as MALAYSIA_IMAGES } from "../components/keynote-speaker-malaysia/pageImages";
+import { SITEMAP_IMAGES as BRANDING_TRENDS_IMAGES } from "../components/branding-trends/trendsData";
 import { BLOGS_PAGE_SIZE } from "./blogListing";
 import { parseCsvRows, parseCsvSlugs } from "./csvSlugs";
 import { loadRedirects } from "./redirects";
@@ -28,6 +30,8 @@ const MAIN_SITEMAP_PATHS = [
 	"/corporate-training-singapore",
 	"/keynotes",
 	"/keynote-speaker-dubai",
+	"/best-keynote-speaker-in-malaysia",
+	"/future-of-branding",
 	"/meeting-planners",
 	"/online-academy",
 	"/personal-brand-coaching",
@@ -224,7 +228,19 @@ export function formatLastmod(value) {
 	return date.toISOString().slice(0, 10);
 }
 
+// Photos listed for Google Images, by page
+const PAGE_IMAGES = {
+	[`${SITE_ORIGIN}/best-keynote-speaker-in-malaysia`]: MALAYSIA_IMAGES,
+	[`${SITE_ORIGIN}/future-of-branding`]: BRANDING_TRENDS_IMAGES,
+};
+
 export function sitemapUrlXml(loc, lastmod) {
+	const images = PAGE_IMAGES[loc];
+	if (images) {
+		const tags = images.map((url) => `    <image:image><image:loc>${url}</image:loc></image:image>`).join("\n");
+		const date = lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : "";
+		return `  <url>\n    <loc>${loc}</loc>\n${date}${tags}\n  </url>`;
+	}
 	if (lastmod) {
 		return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`;
 	}
