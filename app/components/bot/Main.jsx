@@ -754,7 +754,7 @@ const Main = () => {
 									style={{background: 'linear-gradient(225deg, #EBF8FC 8.33%, #7FB8EF 28.88%, #5142F1 48.46%, #1D1D29 77.96%)'}}
 							>
 							</div>
-							<div className="min-w-[136px] 2xl:min-w-[160px] h-[47px] 2xl:h-[58.75px] px-1 flex-shrink-0 flex justify-center items-center
+							<div className="md:min-w-[136px] 2xl:min-w-[160px] h-[47px] 2xl:h-[58.75px] px-1 flex-shrink-0 flex justify-center items-center
 								rounded-lg border border-white/50 overflow-hidden relative z-2
 								shadow-md backdrop-blur-[39px]"
 									style={{
@@ -768,7 +768,7 @@ const Main = () => {
 								>
 									<img loading="lazy" decoding="async" src="/svg/chat.svg" alt="CARA AI - Talk to Dr. Jerome Joseph AI Assistant" title="CARA AI - Talk to Dr. Jerome Joseph AI Assistant" className='w-6 2xl:w-7 h-auto flex-shrink-0 object-contain' />
 								<div 
-									className='text-sm md:text-base 2xl:text-xl font-bold whitespace-nowrap leading-none'
+									className='max-md:hidden text-sm md:text-base 2xl:text-xl font-bold whitespace-nowrap leading-none'
 									style={{
 										background: "linear-gradient(180deg, #ECF9FD 12.87%, #516DB1 86.63%)",
 										WebkitBackgroundClip: "text",

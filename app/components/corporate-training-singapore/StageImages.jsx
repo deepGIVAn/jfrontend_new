@@ -26,7 +26,7 @@ export default function StageImages() {
 						</div>
 				</div>
 			</div>
-			<img loading="lazy" decoding="async" src="/images/about_brand.png" alt="" className="absolute right-0 -top-52" />
+			<img loading="lazy" decoding="async" src="/images/about_brand.png" alt="" className="pointer-events-none absolute right-0 -top-52" />
 			<div className="py-0 md:py-[1rem] overflow-x-hidden">
 				<Marquee />
 			</div>

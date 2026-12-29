@@ -3,10 +3,14 @@ import Button from "../Button";
 import { IconPlayerPlayFilled } from "@tabler/icons-react";
 import { motion } from "framer-motion";
 import PopupOverlay from "../common/PopupOverlay";
+import WatchReelButton from "../common/WatchReelButton";
+import useDeviceType from "../../lib/device";
 import useAfterPageLoad from "../../hooks/useAfterPageLoad";
 import { useLenis } from "../LenisProvider";
 // import { Link } from "react-router";
 // import { Routespath } from "../../lib/routes";
+
+const PHONE_PHOTO = [480, 828, 1200].map((w) => `/images/branding-trends/hero-phone-${w}.avif ${w}w`).join(", ");
 
 export default function HeroSection({ page }) {
 		const [currentIndex, setCurrentIndex] = useState(1);
@@ -15,7 +19,10 @@ export default function HeroSection({ page }) {
 		const nextVdRef = useRef(null);
 		const popupVideoRef = useRef(null);
 		// Showreel is held back until the page has loaded so it does not delay the hero text and image
-		const videoReady = useAfterPageLoad();
+		const { isMobile } = useDeviceType();
+		const pageLoaded = useAfterPageLoad();
+		// Phones show a play button instead of the preview card, so the preview is not loaded there
+		const videoReady = pageLoaded && !isMobile;
 
 		const [currentVideoPopup, setCurrentVideoPopup] = useState(null);
 
@@ -131,11 +138,16 @@ export default function HeroSection({ page }) {
 			}
 		};
 	
+		// Started from the tap itself, which iPhones need to play with sound
+		useEffect(() => {
+			if (isVideoPopupOpen) popupVideoRef.current?.play()?.catch(() => {});
+		}, [isVideoPopupOpen]);
+
 		const closeVideoPopup = () => {
 			setIsVideoPopupOpen(false);
 			setCurrentVideoPopup(null);
 			// Resume the preview video when popup closes
-			if (nextVdRef.current) {
+			if (nextVdRef.current && !isMobile) {
 				nextVdRef.current.play();
 			}
 			// Reset the popup video
@@ -187,35 +199,40 @@ export default function HeroSection({ page }) {
 		}
 		
 		return (
-			<div className="min-h-[100vh] relative bg-[#090B10]">
+			<div className="md:min-h-[100vh] relative bg-[#090B10] [--photo:min(110vw,48svh)]">
 				<div className="w-full h-full overflow-hidden">
-					<div className="relative w-full min-h-screen">
+					<div className="relative w-full md:min-h-screen">
 						<motion.div
 							initial={false}
 							animate={{ opacity: 1 }}
 							transition={{ duration: 1.2, ease: "easeOut" }}
-							className="absolute inset-0 w-full h-full z-0"
+							className="absolute inset-x-0 top-0 w-full h-[var(--photo)] md:h-full z-0"
 						>
 							<picture>
+								<source media="(max-width: 767px)" type="image/avif" srcSet={PHONE_PHOTO} sizes="100vw" />
 								<source srcSet="/images/1a_obl8fe.avif" type="image/avif" />
 								<img
 									src="/images/1a_obl8fe.jpg"
 									alt={page?.heroImageAlt || "Dr. Jerome Joseph - Global Keynote Speaker & Corporate Trainer"}
 									title={page?.heroImageAlt || "Dr. Jerome Joseph - Global Keynote Speaker & Corporate Trainer"}
-									className="w-full h-full object-cover"
+									className="w-full h-full object-cover max-md:object-top"
 									fetchPriority="high"
 									decoding="async"
 								/>
 							</picture>
+							<div
+								aria-hidden="true"
+								className="md:hidden absolute inset-0 bg-[linear-gradient(to_top,#090B10_0%,rgba(9,11,16,0.8)_18%,rgba(9,11,16,0)_45%)]"
+							/>
 						</motion.div>
 						
-						<div className="w-full max-w-6xl 2xl:max-w-[1440px] m-auto text-white min-h-screen relative z-[15]">
-							<div className="w-full min-h-screen flex justify-between items-center flex-col md:flex-row gap-24 md:gap-0 bg-transparent px-0 md:px-6 xl:px-0">
+						<div className="w-full max-w-6xl 2xl:max-w-[1440px] m-auto text-white md:min-h-screen relative z-[15]">
+							<div className="w-full md:min-h-screen flex justify-between items-center flex-col md:flex-row bg-transparent px-0 md:px-6 xl:px-0">
 								<motion.div 
 									variants={containerVariants}
 									initial={false}
 									animate="visible"
-									className="min-h-[76vh] flex flex-col gap-4 md:gap-8 mt-28 justify-end md:justify-center px-4 xl:px-0"
+									className="w-full md:w-auto md:min-h-[76vh] flex flex-col gap-4 md:gap-8 mt-[calc(var(--photo)_-_3rem)] md:mt-28 md:justify-center px-4 pb-12 md:pb-0 xl:px-0"
 								>
 									<motion.div 
 										variants={itemVariants}
@@ -252,19 +269,20 @@ export default function HeroSection({ page }) {
 	
 									<motion.div 
 										variants={itemVariants}
-										className="text-sm md:text-lg 2xl:text-xl text-white/60 font-medium max-w-[62%]"
+										className="text-sm md:text-lg 2xl:text-xl text-white/75 md:text-white/60 font-medium md:max-w-[62%]"
 									>
 										{page?.heroSubtitle || ''}
 									</motion.div>
 	
 									<motion.div
 										variants={itemVariants}
-										className="flex gap-4"
+										className="flex flex-wrap md:flex-nowrap gap-3 md:gap-4"
 									>
 										<Button text="Schedule a Call" size="large" onClick={gotoContact} />
 										<a href={`https://web.whatsapp.com/send?phone=+6592716973&text=${encodeURIComponent(page?.heroTitle || '')}`} target='_blank' rel="noreferrer" className=""><Button text="WhatsApp Inquiry" size="large" /></a>
 										<a href={`https://mail.google.com/mail/?view=cm&fs=1&to=jerome@jeromejoseph.com&su=${encodeURIComponent(page?.heroTitle || '')}`} target='_blank' rel="noreferrer" className="text-[#8DC8FF]"><Button text="Email Us" size="large" /></a>
 									</motion.div>
+									<WatchReelButton onClick={() => handlePlayClick(1)} />
 								</motion.div>
 								<motion.div
 									initial={false}
@@ -279,7 +297,7 @@ export default function HeroSection({ page }) {
 											bounce: 0.6
 										}
 									}}
-									className="relative w-full md:w-auto px-6 md:px-0 bg-[#090B10] md:bg-transparent"
+									className="hidden md:block relative md:w-auto"
 								>
 									<motion.div
 										whileHover={{ scale: 1.02 }}
@@ -375,7 +393,7 @@ export default function HeroSection({ page }) {
 				{/* Video Popup */}
 				<PopupOverlay isOpen={isVideoPopupOpen} onClose={() => closeVideoPopup()} >
 					<div className="w-full flex items-center justify-center">
-						<div className="max-w-4xl aspect-video">
+						<div className="max-w-4xl aspect-video max-md:w-[min(80vw,60svh)] max-md:aspect-[3/4]">
 							<video
 								ref={popupVideoRef}
 								src={currentVideoPopup}
@@ -383,6 +401,7 @@ export default function HeroSection({ page }) {
 								autoPlay
 								className="h-full w-full object-contain"
 								preload="metadata"
+								playsInline
 								crossOrigin="anonymous"
 							>
 								<track kind="captions" srcLang="en" label="English" default />

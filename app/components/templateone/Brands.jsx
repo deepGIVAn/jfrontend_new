@@ -69,7 +69,7 @@ const Brands = ({ page }) => {
             </div>
         </div>
       </div>
-      <img src="/images/about_brand.png" alt="" className="absolute right-0 -top-52" loading="lazy" decoding="async" />
+      <img src="/images/about_brand.png" alt="" className="pointer-events-none absolute right-0 -top-52" loading="lazy" decoding="async" />
       <div className="py-0 pb-[40px] md:pb-[80px] md:pt-[1rem] overflow-x-hidden opacity-60">
         <Marquee />
       </div>

@@ -2,6 +2,8 @@ import { useRef, useState, useEffect } from "react";
 import { IconPlayerPlayFilled } from "@tabler/icons-react";
 import { motion } from "framer-motion";
 import PopupOverlay from "../common/PopupOverlay";
+import WatchReelButton from "../common/WatchReelButton";
+import useDeviceType from "../../lib/device";
 import useAfterPageLoad from "../../hooks/useAfterPageLoad";
 
 export const PHONE_PHOTO = [480, 828, 1200].map((w) => `/images/keynote-speaker-malaysia/hero-phone-${w}.avif ${w}w`).join(", ");
@@ -14,7 +16,10 @@ export default function HeroSection({ page, actions }) {
 		const nextVdRef = useRef(null);
 		const popupVideoRef = useRef(null);
 		// Showreel is held back until the page has loaded so it does not delay the hero text and image
-		const videoReady = useAfterPageLoad();
+		const { isMobile } = useDeviceType();
+		const pageLoaded = useAfterPageLoad();
+		// Phones show a play button instead of the preview card, so the preview is not loaded there
+		const videoReady = pageLoaded && !isMobile;
 
 		const [currentVideoPopup, setCurrentVideoPopup] = useState(null);
 
@@ -128,11 +133,16 @@ export default function HeroSection({ page, actions }) {
 			}
 		};
 	
+		// Started from the tap itself, which iPhones need to play with sound
+		useEffect(() => {
+			if (isVideoPopupOpen) popupVideoRef.current?.play()?.catch(() => {});
+		}, [isVideoPopupOpen]);
+
 		const closeVideoPopup = () => {
 			setIsVideoPopupOpen(false);
 			setCurrentVideoPopup(null);
 			// Resume the preview video when popup closes
-			if (nextVdRef.current) {
+			if (nextVdRef.current && !isMobile) {
 				nextVdRef.current.play();
 			}
 			// Reset the popup video
@@ -177,9 +187,9 @@ export default function HeroSection({ page, actions }) {
 		return (
 			// Phones: photo on top (--photo is its height), text below it.
 			// Tablets: text left, reel right, speaker in between. All sized in vw, so nothing overlaps or leaves gaps.
-			<div className="min-h-[100vh] md:max-lg:min-h-0 relative bg-[#090B10] [--photo:min(125vw,60svh)]">
+			<div className="lg:min-h-[100vh] relative bg-[#090B10] [--photo:min(125vw,60svh)]">
 				<div className="w-full h-full overflow-hidden">
-					<div className="relative w-full min-h-screen md:max-lg:min-h-0">
+					<div className="relative w-full lg:min-h-screen">
 						<motion.div
 							initial={false}
 							animate={{ opacity: 1 }}
@@ -204,13 +214,13 @@ export default function HeroSection({ page, actions }) {
 							/>
 						</motion.div>
 						
-						<div className="w-full max-w-6xl 2xl:max-w-[1440px] m-auto text-white min-h-screen md:max-lg:min-h-0 relative z-[15]">
-							<div className="w-full min-h-screen md:max-lg:min-h-0 md:max-lg:h-[76vw] flex justify-between items-center flex-col md:flex-row gap-12 md:gap-0 bg-transparent px-0 md:max-lg:px-[4vw] md:max-lg:pt-[7vw] lg:px-6 xl:px-0">
+						<div className="w-full max-w-6xl 2xl:max-w-[1440px] m-auto text-white lg:min-h-screen relative z-[15]">
+							<div className="w-full lg:min-h-screen md:max-lg:h-[76vw] flex justify-between items-center flex-col md:flex-row gap-12 md:gap-0 bg-transparent px-0 md:max-lg:px-[4vw] md:max-lg:pt-[7vw] lg:px-6 xl:px-0">
 								<motion.div 
 									variants={containerVariants}
 									initial={false}
 									animate="visible"
-									className="w-full md:w-[47vw] lg:w-auto lg:min-h-[76vh] flex flex-col gap-4 md:gap-5 lg:gap-8 mt-[calc(var(--photo)_-_4.5rem)] md:mt-0 lg:mt-28 lg:justify-center px-4 md:px-0"
+									className="w-full md:w-[47vw] lg:w-auto lg:min-h-[76vh] flex flex-col gap-4 md:gap-5 lg:gap-8 mt-[calc(var(--photo)_-_4.5rem)] md:mt-0 lg:mt-28 lg:justify-center px-4 max-md:pb-12 md:px-0"
 								>
 									<motion.div 
 										variants={itemVariants}
@@ -258,6 +268,7 @@ export default function HeroSection({ page, actions }) {
 									>
 										{actions}
 									</motion.div>
+									<WatchReelButton onClick={() => handlePlayClick(1)} />
 								</motion.div>
 								<motion.div
 									initial={false}
@@ -272,7 +283,7 @@ export default function HeroSection({ page, actions }) {
 											bounce: 0.6
 										}
 									}}
-									className="relative w-full md:w-auto px-6 md:px-0 bg-[#090B10] md:bg-transparent"
+									className="hidden md:block relative md:w-auto"
 								>
 									<motion.div
 										whileHover={{ scale: 1.02 }}

@@ -2,8 +2,9 @@
 import fs from "fs";
 import path from "path";
 
-import { API_URL } from "../env";
 import { SITEMAP_IMAGES as MALAYSIA_IMAGES } from "../components/keynote-speaker-malaysia/pageImages";
+import { SITEMAP_IMAGES as BRANDING_TRENDS_IMAGES } from "../components/branding-trends/trendsData";
+import { API_URL } from "../env";
 import { BLOGS_PAGE_SIZE } from "./blogListing";
 import { parseCsvRows, parseCsvSlugs } from "./csvSlugs";
 import { loadRedirects } from "./redirects";
@@ -29,6 +30,7 @@ const MAIN_SITEMAP_PATHS = [
 	"/corporate-training-singapore",
 	"/keynotes",
 	"/keynote-speaker-dubai",
+	"/future-of-branding",
 	"/best-keynote-speaker-in-malaysia",
 	"/meeting-planners",
 	"/online-academy",
@@ -228,6 +230,7 @@ export function formatLastmod(value) {
 
 // Photos listed for Google Images, by page
 const PAGE_IMAGES = {
+	[`${SITE_ORIGIN}/future-of-branding`]: BRANDING_TRENDS_IMAGES,
 	[`${SITE_ORIGIN}/best-keynote-speaker-in-malaysia`]: MALAYSIA_IMAGES,
 };
 

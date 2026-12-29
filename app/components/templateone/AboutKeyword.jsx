@@ -155,7 +155,7 @@ export default function AboutKeyword({ page }) {
 					</a>
 				</div>
 			</div>
-			<img loading="lazy" decoding="async" src="/images/about_brand.png" alt="" className="absolute right-0 -top-52" />
+			<img loading="lazy" decoding="async" src="/images/about_brand.png" alt="" className="pointer-events-none absolute right-0 -top-52" />
 		</div>
 	)
 }

@@ -3,10 +3,14 @@ import Button from "../Button";
 import { IconPlayerPlayFilled } from "@tabler/icons-react";
 import { motion } from "framer-motion";
 import PopupOverlay from "../common/PopupOverlay";
+import WatchReelButton from "../common/WatchReelButton";
+import useDeviceType from "../../lib/device";
 import useAfterPageLoad from "../../hooks/useAfterPageLoad";
 import { useLenis } from "../LenisProvider";
 
 const ContactPopup = lazy(() => import("../ContactPopup"));
+
+const PHONE_PHOTO = [480, 828, 1200].map((w) => `/images/branding-trends/hero-phone-${w}.avif ${w}w`).join(", ");
 
 export default function HeroSection() {
 	const heroEyebrow = "30+ YEARS EXPERIENCE | 1,000+ BRANDS | 41 COUNTRIES | 1.2M+ PEOPLE IMPACTED";
@@ -25,7 +29,10 @@ export default function HeroSection() {
 	const nextVdRef = useRef(null);
 	const popupVideoRef = useRef(null);
 		// Showreel is held back until the page has loaded so it does not delay the hero text and image
-		const videoReady = useAfterPageLoad();
+		const { isMobile } = useDeviceType();
+		const pageLoaded = useAfterPageLoad();
+		// Phones show a play button instead of the preview card, so the preview is not loaded there
+		const videoReady = pageLoaded && !isMobile;
 	const [currentVideoPopup, setCurrentVideoPopup] = useState(null);
 
 	useEffect(() => {
@@ -120,10 +127,15 @@ export default function HeroSection() {
 		}
 	};
 
+	// Started from the tap itself, which iPhones need to play with sound
+	useEffect(() => {
+		if (isVideoPopupOpen) popupVideoRef.current?.play()?.catch(() => {});
+	}, [isVideoPopupOpen]);
+
 	const closeVideoPopup = () => {
 		setIsVideoPopupOpen(false);
 		setCurrentVideoPopup(null);
-		if (nextVdRef.current) {
+		if (nextVdRef.current && !isMobile) {
 			nextVdRef.current.play();
 		}
 		if (popupVideoRef.current) {
@@ -176,38 +188,33 @@ export default function HeroSection() {
 	};
 
 	return (
-		<div className="min-h-[100vh] relative bg-[#090B10] overflow-x-clip">
+		<div className="md:min-h-[100vh] relative bg-[#090B10] overflow-x-clip [--photo:min(110vw,48svh)]">
 			<div className="w-full h-full">
-				<div className="relative w-full min-h-screen">
+				<div className="relative w-full md:min-h-screen">
 					<motion.div
 						initial={false}
 						animate={{ opacity: 1 }}
 						transition={{ duration: 1.2, ease: "easeOut" }}
-						className="absolute inset-0 w-full h-full z-0 overflow-hidden"
+						className="absolute inset-x-0 top-0 w-full h-[var(--photo)] md:h-full z-0 overflow-hidden"
 					>
-						<picture className="absolute inset-0 block w-full h-full md:static">
+						<picture className="block w-full h-full">
+							<source media="(max-width: 767px)" type="image/avif" srcSet={PHONE_PHOTO} sizes="100vw" />
 							<source srcSet="/images/ai-training/1a_obl8fe.avif" type="image/avif" />
 							<img
 								src="/images/ai-training/1a_obl8fe.jpg"
 								alt={heroImageAlt}
 								title={heroImageAlt}
-								className="absolute left-0 top-0 w-full h-[145%] object-cover object-[center_28%] -translate-y-[22%] md:relative md:inset-auto md:h-full md:translate-y-0 md:object-center"
+								className="relative w-full h-full object-cover object-top md:object-center"
 								fetchPriority="high"
 								decoding="async"
 							/>
 						</picture>
+						<div
+							aria-hidden="true"
+							className="md:hidden absolute inset-0 bg-[linear-gradient(to_top,#090B10_0%,rgba(9,11,16,0.8)_18%,rgba(9,11,16,0)_45%)]"
+						/>
 					</motion.div>
 
-					{/* Mobile hero bottom→top gradient (full bleed, above image) */}
-					<div
-						aria-hidden="true"
-						className="pointer-events-none absolute inset-x-0 bottom-0 z-[8] max-md:block hidden"
-						style={{
-							height: "55%",
-							background:
-								"linear-gradient(to top, #090B10 0%, rgba(9,11,16,0.97) 18%, rgba(9,11,16,0.75) 42%, rgba(9,11,16,0.35) 68%, rgba(9,11,16,0) 100%)",
-						}}
-					/>
 
 					<img
 						src="/svg/home_hero_btm.svg"
@@ -218,23 +225,14 @@ export default function HeroSection() {
 						decoding="async"
 					/>
 
-					<div className="w-full max-w-6xl 2xl:max-w-[1440px] m-auto text-white min-h-screen relative z-[15]">
-						<div className="w-full min-h-screen flex justify-between items-stretch md:items-center flex-col md:flex-row gap-0 md:gap-4 lg:gap-0 bg-transparent px-0 md:px-6 xl:px-0 min-w-0">
+					<div className="w-full max-w-6xl 2xl:max-w-[1440px] m-auto text-white md:min-h-screen relative z-[15]">
+						<div className="w-full md:min-h-screen flex justify-between items-stretch md:items-center flex-col md:flex-row gap-0 md:gap-4 lg:gap-0 bg-transparent px-0 md:px-6 xl:px-0 min-w-0">
 							<motion.div
 								variants={containerVariants}
 								initial={false}
 								animate="visible"
-								className="relative min-h-[100svh] md:min-h-[76vh] w-full md:max-w-[52%] xl:max-w-[50%] min-w-0 flex flex-col gap-4 md:gap-8 mt-0 md:mt-28 justify-end md:justify-center px-4 xl:px-0 pt-[46vh] md:pt-0 pb-8 md:pb-0 md:overflow-hidden"
+								className="relative md:min-h-[76vh] w-full md:max-w-[52%] xl:max-w-[50%] min-w-0 flex flex-col gap-4 md:gap-8 mt-[calc(var(--photo)_-_3rem)] md:mt-28 md:justify-center px-4 xl:px-0 pb-12 md:pb-0 md:overflow-hidden"
 							>
-								{/* Mobile: gradient tied to text block so it always shows under copy */}
-								<div
-									aria-hidden="true"
-									className="pointer-events-none absolute inset-x-0 bottom-0 top-[38%] z-0 max-md:block hidden"
-									style={{
-										background:
-											"linear-gradient(to top, #090B10 0%, rgba(9,11,16,0.92) 35%, rgba(9,11,16,0.45) 70%, rgba(9,11,16,0) 100%)",
-									}}
-								/>
 								{/* Desktop only: soft blur wash behind text */}
 								<div
 									aria-hidden="true"
@@ -289,7 +287,7 @@ export default function HeroSection() {
 
 									<motion.div
 										variants={itemVariants}
-										className="flex flex-col gap-3 md:gap-4 text-sm md:text-lg 2xl:text-xl text-white/60 font-medium max-w-2xl"
+										className="flex flex-col gap-3 md:gap-4 text-sm md:text-lg 2xl:text-xl text-white/75 md:text-white/60 font-medium max-w-2xl"
 									>
 										{heroParagraphs.map((paragraph) => (
 											<p key={paragraph.slice(0, 32)}>{paragraph}</p>
@@ -298,7 +296,7 @@ export default function HeroSection() {
 
 									<motion.div
 										variants={itemVariants}
-										className="flex flex-wrap items-center gap-4"
+										className="flex flex-wrap items-center gap-3 md:gap-4"
 									>
 										<Button
 											text="Schedule a Call"
@@ -309,6 +307,7 @@ export default function HeroSection() {
 											<Button text="Explore the Keynote Series" size="large" />
 										</a>
 									</motion.div>
+									<WatchReelButton onClick={() => handlePlayClick(1)} />
 								</div>
 							</motion.div>
 							<motion.div
@@ -321,7 +320,7 @@ export default function HeroSection() {
 										ease: "easeOut",
 									},
 								}}
-								className="relative z-20 w-full md:w-auto md:shrink-0 min-w-0 px-4 md:px-0 bg-[#090B10] md:bg-transparent"
+								className="hidden md:block relative z-20 md:w-auto md:shrink-0 min-w-0"
 							>
 								{/* Fixed frame so reel swaps never change card size/position */}
 								<div
@@ -431,7 +430,7 @@ export default function HeroSection() {
 
 			<PopupOverlay isOpen={isVideoPopupOpen} onClose={() => closeVideoPopup()}>
 				<div className="w-full flex items-center justify-center">
-					<div className="max-w-4xl aspect-video">
+					<div className="max-w-4xl aspect-video max-md:w-[min(80vw,60svh)] max-md:aspect-[3/4]">
 						<video
 							ref={popupVideoRef}
 							src={currentVideoPopup}
@@ -439,6 +438,7 @@ export default function HeroSection() {
 							autoPlay
 							className="h-full w-full object-contain"
 							preload="metadata"
+							playsInline
 							crossOrigin="anonymous"
 						>
 							<track kind="captions" srcLang="en" label="English" default />

@@ -48,7 +48,7 @@ export default function LazyBot() {
 					}}
 				/>
 				<div
-					className="min-w-[136px] 2xl:min-w-[160px] h-[47px] 2xl:h-[58.75px] px-1 flex-shrink-0 flex justify-center items-center rounded-lg border border-white/50 overflow-hidden relative z-2 shadow-md backdrop-blur-[39px]"
+					className="md:min-w-[136px] 2xl:min-w-[160px] h-[47px] 2xl:h-[58.75px] px-1 flex-shrink-0 flex justify-center items-center rounded-lg border border-white/50 overflow-hidden relative z-2 shadow-md backdrop-blur-[39px]"
 					style={{
 						background:
 							"linear-gradient(229deg, rgba(121, 174, 231, 0.70) 7.02%, rgba(73, 96, 167, 0.70) 25%, rgba(16, 16, 18, 0.70) 61.26%)",
@@ -69,7 +69,7 @@ export default function LazyBot() {
 							className="w-6 2xl:w-7 h-auto flex-shrink-0 object-contain"
 						/>
 						<div 
-							className="text-sm md:text-base 2xl:text-xl font-bold whitespace-nowrap leading-none"
+							className="max-md:hidden text-sm md:text-base 2xl:text-xl font-bold whitespace-nowrap leading-none"
 							style={{
 								background: "linear-gradient(180deg, #ECF9FD 12.87%, #516DB1 86.63%)",
 								WebkitBackgroundClip: "text",
