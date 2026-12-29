@@ -4,6 +4,7 @@
 import { useState, lazy, Suspense } from 'react';
 import { headingShadowSecondStyle } from '../../lib/utils';
 import Button from '../Button';
+import PhoneHeroPhoto from '../common/PhoneHeroPhoto';
 // import SectionTitle from '../SectionTitle'
 
 const ContactPopup = lazy(() => import('../ContactPopup'));
@@ -15,7 +16,8 @@ const StrategicHeroSection = () => {
   const [isContactPopupOpen, setIsContactPopupOpen] = useState(false);
 
   return (
-  <div className="h-[100vh] w-full bg-dark-100 relative !overflow-hidden">
+  <div className="md:h-[100vh] w-full bg-dark-100 relative [--photo:min(110vw,48svh)] !overflow-hidden">
+    <PhoneHeroPhoto src="/images/hero-phone/strategic-advisory.avif" alt="Corporate Trainer & Brand Management Course Singapore" />
     <img src="/svg/about_svg.svg" alt="" className="absolute !z-10 w-[120vh] hidden xl:block" />
     <img src="/svg/about1.svg" alt="" className="absolute !z-20 top-[9vh] w-[20%] hidden xl:block"  />
     <img src="/svg/about2.svg" alt="" className="absolute !z-20 w-[15%] hidden xl:block" />
@@ -24,19 +26,18 @@ const StrategicHeroSection = () => {
   
     {/* <img src="/images/2_1_qq7jft.avif" alt="" className="absolute !z-0 !top-0 object-cover xl:object-cover !right-0  min-h-[90vh] max-h-[100vh] hidden md:block" /> */}
     <img src="/images/strategic_desktop.avif" alt="Dr. Jerome Joseph - Strategic Advisory for Brand Excellence & Marketing Keynote Speaker" title="Dr. Jerome Joseph - Strategic Advisory for Brand Excellence & Marketing Keynote Speaker" className="absolute !z-0 !top-0 object-cover xl:object-cover !right-0  min-h-[90vh] max-h-[100vh] hidden md:block" />
-    <img src="/images/strategic_mobile.avif" alt="Corporate Trainer & Brand Management Course Singapore" title="Corporate Trainer & Brand Management Course Singapore" className="absolute !z-0 !top-0 object-cover xl:object-contain !right-0 min-h-[90vh] max-h-[100vh] md:hidden" />
   
     <img src="/svg/about_left_down.svg" alt="" className="absolute !z-20 left-0 bottom-0 w-[90%] translate-y-[40%]" />
     <img src="/svg/about_right_down.svg" alt="" className="absolute !z-20 xl:right-[-40rem] 2xl:right-[-40rem] bottom-0 w-[92%] h-auto translate-y-[50%]" />
-    <div className="relative !z-30 max-w-6xl 2xl:max-w-[1440px] m-auto text-white h-screen">
-      <div className="flex justify-between items-end md:items-center h-screen px-4 xl:px-0">
-        <div className="flex flex-col gap-[16px] md:gap-8 mb-12 md:mb-0">
+    <div className="relative !z-30 max-w-6xl 2xl:max-w-[1440px] m-auto text-white md:h-screen">
+      <div className="flex justify-between items-end md:items-center md:h-screen px-4 xl:px-0">
+        <div className="flex flex-col gap-[16px] md:gap-8 mt-[calc(var(--photo)_-_3rem)] mb-12 md:my-0">
           <h1 className="uppercase heading-class sf-inter-heading text-2xl md:text-3xl 2xl:text-4xl font-bold md:leading-[42px] max-w-2xl"
             style={headingShadowSecondStyle}
           >
             Strategic Advisory for Brand Growth, AI Transformation, Sales and Culture
           </h1>
-          <div className="text-sm md:text-xl text-white/60 font-normal">
+          <div className="text-sm md:text-xl text-white/75 md:text-white/60 font-normal">
             Accelerating Success Through Strategic Vision and <br/> Expertise.
           </div>
           <div className="flex flex-wrap items-center gap-4">

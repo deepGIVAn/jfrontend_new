@@ -38,10 +38,7 @@ const KeyIntro = () => {
             <div>
               <div className='relative block md:hidden'>
                 <img loading="lazy" decoding="async" src="/images/key_intro.png" alt="Dr. Jerome Joseph - AI Keynote Speaker Singapore" title="Dr. Jerome Joseph - AI Keynote Speaker Singapore" className='w-full' />
-                <img loading="lazy" decoding="async" src="/svg/ecs_top.svg" alt="" className='absolute top-0 -translate-y-1/2' />
-                <img loading="lazy" decoding="async" src="/svg/ecs_bottom.svg" alt="" className='absolute bottom-0 translate-y-1/2' />
-                <img loading="lazy" decoding="async" src="/svg/ecs_left.svg" alt="" className='absolute left-0 -translate-y-1/2 -translate-x-1/3' />
-                <img loading="lazy" decoding="async" src="/svg/ecs_right.svg" alt="" className='absolute right-0 -translate-y-1/2' />
+                <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-dark-100 to-transparent" />
               </div>
             </div>
             <div className="w-[100%] !text-justify md:w-[50%] mt-16 md:mt-40 mb-8 md:mb-0 px-4 xl:px-0">

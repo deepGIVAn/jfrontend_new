@@ -36,11 +36,8 @@ const MasterIntro = () => {
         <div className="max-w-6xl 2xl:max-w-[1440px] m-auto h-auto xl:h-full relative z-[20] flex justify-between flex-col md:flex-row text-white">
             <div>
               <div className='relative block md:hidden'>
-                  <img loading="lazy" decoding="async" src="/images/ai_intro.png" alt="Dr. Jerome Joseph - AI and Branding Masterclasses Singapore" title="Dr. Jerome Joseph - AI and Branding Masterclasses Singapore" className='w-full' />
-                  <img loading="lazy" decoding="async" src="/svg/ecs_top.svg" alt="" className='absolute top-0 -translate-y-1/2' />
-                  <img loading="lazy" decoding="async" src="/svg/ecs_bottom.svg" alt="" className='absolute bottom-0 translate-y-1/2' />
-                  <img loading="lazy" decoding="async" src="/svg/ecs_left.svg" alt="" className='absolute left-0 -translate-y-1/2 -translate-x-1/3' />
-                  <img loading="lazy" decoding="async" src="/svg/ecs_right.svg" alt="" className='absolute right-0 -translate-y-1/2' />
+                  <img loading="lazy" decoding="async" src="/images/ai_intro.png" alt="Dr. Jerome Joseph - AI and Branding Masterclasses Singapore" title="Dr. Jerome Joseph - AI and Branding Masterclasses Singapore" className='w-[106%] max-w-none' />
+                  <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-dark-100 to-transparent" />
                 </div>
               </div>
             <div className="w-[100%] !text-justify md:w-[50%] mt-16 md:mt-40 px-4 xl:px-0">
