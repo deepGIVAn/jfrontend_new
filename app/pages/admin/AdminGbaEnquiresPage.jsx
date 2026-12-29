@@ -1,5 +1,5 @@
-import { useRouteLoaderData } from "@remix-run/react";
-import { useEffect, useState } from "react";
+import { useRouteLoaderData } from "react-router";
+import { useEffect, useState, useRef } from "react";
 import { IconEye, IconFilter, IconChevronDown, IconMail, IconPhone, IconUser, IconCalendar, IconMessageCircle, IconBriefcase } from "@tabler/icons-react";
 import PopupOverlayWhite from "../../components/common/PopupOverlayWhite";
 import clsx from "clsx";
@@ -46,10 +46,35 @@ export default function AdminGbaEnquiresPage() {
 	const [currentPage, setCurrentPage] = useState(1);
 	const [paginationInfo, setPaginationInfo] = useState({ total: 0, totalPages: 0 });
 
+	// A type or date filter has to look at every enquiry, not only the 10 rows of the
+	// current page, so while one is active the full list is loaded and paged in the browser.
+	const isFiltered = JSON.stringify(filterType) !== JSON.stringify(formTypeAll) || dateFilter !== 'all';
+	const loadedAllRef = useRef(false);
+
+	async function fetchEveryEnquiry() {
+		const all = [];
+		for (let page = 1; page <= 200; page += 1) {
+			const response = await getAllGbaEnquiries({ user, page, limit: 100 });
+			const rows = response?.data?.data;
+			if (response?.status !== 200 || !Array.isArray(rows) || rows.length === 0) break;
+			all.push(...rows);
+			if (page >= (response.data.pagination?.totalPages ?? 1)) break;
+		}
+		return all;
+	}
+
 	useEffect(() => {
 		async function getEnq() {
+			// Already holding the full list: changing page or filter needs no new request.
+			if (isFiltered && loadedAllRef.current) return;
 			setIsLoading(true);
 			try {
+				if (isFiltered) {
+					setEnquiries(await fetchEveryEnquiry());
+					loadedAllRef.current = true;
+					return;
+				}
+				loadedAllRef.current = false;
 				const response = await getAllGbaEnquiries({ user, page: currentPage, limit: LIMIT });
 				if (response?.status === 200) {
 					const data = response?.data;
@@ -72,7 +97,7 @@ export default function AdminGbaEnquiresPage() {
 			}
 		}
 		getEnq();
-	}, [currentPage]);
+	}, [currentPage, isFiltered]);
 
 	useEffect(() => {
 		setCurrentPage(1);
@@ -149,7 +174,7 @@ export default function AdminGbaEnquiresPage() {
 		}
 	};
 
-	const filteredEnquiries = Array.isArray(enquiries) ? enquiries.filter(enquiry => {
+	const matchingEnquiries = Array.isArray(enquiries) ? enquiries.filter(enquiry => {
 		let typeMatch = true;
 		if (JSON.stringify(filterType) !== JSON.stringify(formTypeAll)) {
 			const enquiryType = enquiry.form_type || '';
@@ -161,6 +186,12 @@ export default function AdminGbaEnquiresPage() {
 		
 		return typeMatch && dateMatch;
 	}) : [];
+	const filteredEnquiries = isFiltered
+		? matchingEnquiries.slice((currentPage - 1) * LIMIT, currentPage * LIMIT)
+		: matchingEnquiries;
+	const pageInfo = isFiltered
+		? { total: matchingEnquiries.length, totalPages: Math.ceil(matchingEnquiries.length / LIMIT) }
+		: paginationInfo;
 
 	const handleViewDetails = (enquiry) => {
 		setSelectedEnquiry(enquiry);
@@ -203,7 +234,7 @@ export default function AdminGbaEnquiresPage() {
 	};
 
 	const getPageNumbers = () => {
-		const { totalPages } = paginationInfo;
+		const { totalPages } = pageInfo;
 		if (totalPages <= 7) return Array.from({ length: totalPages }, (_, i) => i + 1);
 		if (currentPage <= 4) return [1, 2, 3, 4, 5, '...', totalPages];
 		if (currentPage >= totalPages - 3) return [1, '...', totalPages - 4, totalPages - 3, totalPages - 2, totalPages - 1, totalPages];
@@ -360,7 +391,7 @@ export default function AdminGbaEnquiresPage() {
 					<div className="flex items-center justify-between">
 						<div>
 							<p className="text-sm text-gray-600">Filtered Results</p>
-							<p className="text-2xl font-bold text-gray-900">{filteredEnquiries.length}</p>
+							<p className="text-2xl font-bold text-gray-900">{matchingEnquiries.length}</p>
 						</div>
 						<IconFilter className="text-green-500" size={24} />
 					</div>
@@ -487,10 +518,10 @@ export default function AdminGbaEnquiresPage() {
 				</div>
 			</div>
 
-			{paginationInfo.totalPages > 1 && (
+			{pageInfo.totalPages > 1 && (
 				<div className="flex flex-col sm:flex-row items-center justify-between px-6 py-4 border-t border-gray-200 bg-white rounded-b-lg gap-3">
 					<p className="text-sm text-gray-700">
-						Showing <span className="font-medium">{((currentPage - 1) * LIMIT) + 1}</span>–<span className="font-medium">{Math.min(currentPage * LIMIT, paginationInfo.total)}</span> of <span className="font-medium">{paginationInfo.total}</span> results
+						Showing <span className="font-medium">{((currentPage - 1) * LIMIT) + 1}</span>–<span className="font-medium">{Math.min(currentPage * LIMIT, pageInfo.total)}</span> of <span className="font-medium">{pageInfo.total}</span> results
 					</p>
 					<div className="flex items-center gap-1">
 						<button
@@ -519,8 +550,8 @@ export default function AdminGbaEnquiresPage() {
 							)
 						))}
 						<button
-							onClick={() => setCurrentPage(p => Math.min(paginationInfo.totalPages, p + 1))}
-							disabled={currentPage === paginationInfo.totalPages}
+							onClick={() => setCurrentPage(p => Math.min(pageInfo.totalPages, p + 1))}
+							disabled={currentPage === pageInfo.totalPages}
 							className="px-3 py-1.5 text-sm border border-gray-300 rounded-md disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors"
 						>
 							Next

@@ -5,4 +5,5 @@ node_modules
 .env
 deploy.sh
 deployq.sh
-# app/env.js
+# app/env.js.react-router
+/out

@@ -66,19 +66,27 @@ export function useMultipleScrollVisibility(elementIds = [], options = {}, onVis
   const [visibilityMap, setVisibilityMap] = useState({});
   const observersRef = useRef({});
 
+  // Callers usually pass a fresh array / object / function on every render. Observers are
+  // only rebuilt when the ids or option values really change; otherwise each render would
+  // recreate them and their first callback would trigger yet another render.
+  const idsKey = elementIds.join('|');
+  const optionsKey = JSON.stringify(options);
+  const callbackRef = useRef(onVisibilityChange);
+  callbackRef.current = onVisibilityChange;
+
   useEffect(() => {
     const defaultOptions = {
       root: null,
       rootMargin: '0px',
       threshold: 0.1,
-      ...options
+      ...JSON.parse(optionsKey)
     };
 
     // Clean up existing observers
     Object.values(observersRef.current).forEach(observer => observer?.disconnect());
     observersRef.current = {};
 
-    elementIds.forEach(elementId => {
+    (idsKey ? idsKey.split('|') : []).forEach(elementId => {
       const element = document.getElementById(elementId);
       if (!element) return;
 
@@ -86,13 +94,12 @@ export function useMultipleScrollVisibility(elementIds = [], options = {}, onVis
         ([entry]) => {
           const isVisible = entry.isIntersecting;
           
-          setVisibilityMap(prev => ({
-            ...prev,
-            [elementId]: isVisible
-          }));
+          setVisibilityMap(prev => (
+            prev[elementId] === isVisible ? prev : { ...prev, [elementId]: isVisible }
+          ));
 
-          if (onVisibilityChange) {
-            onVisibilityChange(elementId, isVisible, entry);
+          if (callbackRef.current) {
+            callbackRef.current(elementId, isVisible, entry);
           }
         },
         defaultOptions
@@ -104,7 +111,7 @@ export function useMultipleScrollVisibility(elementIds = [], options = {}, onVis
     return () => {
       Object.values(observersRef.current).forEach(observer => observer?.disconnect());
     };
-  }, [elementIds, onVisibilityChange, options]);
+  }, [idsKey, optionsKey]);
 
   return { visibilityMap };
 }

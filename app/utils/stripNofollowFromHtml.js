@@ -1,3 +1,5 @@
+import { sanitizeHtml } from "./sanitizeHtml";
+
 /**
  * Determines whether a URL is an internal link for jeromejoseph.com.
  */
@@ -36,7 +38,7 @@ export const isInternalHref = (href) => {
 export function stripNofollowFromHtml(html) {
 	if (!html || typeof html !== "string") return html || "";
 
-	return html.replace(/<a\b([^>]*)>/gi, (full, attrs = "") => {
+	return sanitizeHtml(html).replace(/<a\b([^>]*)>/gi, (full, attrs = "") => {
 		const hrefMatch = attrs.match(/\shref\s*=\s*(["'])(.*?)\1/i);
 		const href = hrefMatch ? hrefMatch[2] : "";
 

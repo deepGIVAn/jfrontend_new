@@ -1,6 +1,6 @@
 // import Testimonials from '../components/homepage/Testimonials';
 // import ExploreCoaching from '../components/personalbrand/ExploreCoaching';
-import { useSearchParams } from '@remix-run/react';
+import { useSearchParams } from 'react-router';
 import { useLenis } from '../components/LenisProvider';
 import DownloadUltimatePersonalBrand from '../components/personalbrand/DownloadUltimatePersonalBrand';
 import KeyAreas from '../components/personalbrand/KeyAreas';

@@ -1,5 +1,5 @@
 import { headingShadowSecondStyle } from "../../lib/utils";
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 
 function FeaturedCard({ blog }) {
 	if (!blog?.slug) return null;

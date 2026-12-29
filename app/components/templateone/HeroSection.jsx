@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import PopupOverlay from "../common/PopupOverlay";
 import useAfterPageLoad from "../../hooks/useAfterPageLoad";
 import { useLenis } from "../LenisProvider";
-// import { Link } from "@remix-run/react";
+// import { Link } from "react-router";
 // import { Routespath } from "../../lib/routes";
 
 export default function HeroSection({ page }) {

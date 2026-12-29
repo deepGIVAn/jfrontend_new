@@ -1,8 +1,8 @@
-import { useLoaderData } from "@remix-run/react";
+import { useLoaderData } from "react-router";
 import { API_URL } from "../env";
 import AdminGBATemplatesTwoPostPage from "../pages/admin/AdminGBATemplatesTwoPostPage";
 
-export async function loader({ params }) {
+export async function clientLoader({ params }) {
 	const { id } = params;
 
 	if (!id) {
@@ -30,7 +30,7 @@ export async function loader({ params }) {
 			throw new Response("Template not found", { status: 404 });
 		}
 
-		return Response.json({ template: data.data });
+		return ({ template: data.data });
 	} catch (error) {
 		console.error("Error fetching GBA template:", error);
 		throw new Response("Failed to load template", { status: 500 });

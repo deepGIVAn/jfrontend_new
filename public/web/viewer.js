@@ -14416,10 +14416,18 @@ initCom(PDFViewerApplication);
       if (HOSTED_VIEWER_ORIGINS.includes(viewerOrigin)) {
         return;
       }
-      // const fileOrigin = new URL(file, window.location.href).origin;
-      // if (fileOrigin !== viewerOrigin) {
-      //   throw new Error("file origin does not match viewer's");
-      // }
+      // Only PDFs from this site or its own backend may be opened, so the viewer cannot be
+      // used to show someone else's document under this domain.
+      const ALLOWED_FILE_ORIGINS = [
+        viewerOrigin,
+        "https://www.backend.jeromejoseph.com",
+        "https://backend.jeromejoseph.com",
+        "http://localhost:5000",
+      ];
+      const fileOrigin = new URL(file, window.location.href).origin;
+      if (!ALLOWED_FILE_ORIGINS.includes(fileOrigin)) {
+        throw new Error("file origin does not match viewer's");
+      }
     } catch (ex) {
       PDFViewerApplication._documentError("pdfjs-loading-error", {
         message: ex.message,

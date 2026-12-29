@@ -1,4 +1,4 @@
-import { useLoaderData } from "@remix-run/react";
+import { useLoaderData } from "react-router";
 import Contactpage from "../pages/Contactpage";
 import { API_URL } from "../env";
 
@@ -20,23 +20,20 @@ export const meta = () => {
 	];
 };
 
+// Loaders run at build time: a failed API call must stop the build, not bake in an empty section.
 export async function loader() {
 	let faqs = [];
 
-	try {
-		const response = await fetch(`${API_URL}/courses/get-faqs/contact`, {
-			method: "GET",
-			headers: {
-				"Content-Type": "application/json",
-			},
-		});
-		const data = await response.json();
-		faqs = data?.data || [];
-	} catch (error) {
-		console.log("Error fetching faqs:", error);
-	}
+	const response = await fetch(`${API_URL}/courses/get-faqs/contact`, {
+		method: "GET",
+		headers: {
+			"Content-Type": "application/json",
+		},
+	});
+	const data = await response.json();
+	faqs = data?.data || [];
 
-	return Response.json({ faqs: faqs });
+	return ({ faqs: faqs });
 }
 
 export default function Contactus() {

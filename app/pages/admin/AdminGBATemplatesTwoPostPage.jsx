@@ -2,7 +2,7 @@
 import { useState } from "react";
 import clsx from "clsx";
 import { IconTemplate, IconPlus, IconTrash } from "@tabler/icons-react";
-import { useNavigate, useRouteLoaderData } from "@remix-run/react";
+import { useNavigate, useRouteLoaderData } from "react-router";
 import { Routespath } from "../../lib/routes";
 import { useGbaTemplateService } from "../../services/gbaTemplateService";
 import { SimpleEditor } from "../../components/tiptap-templates/simple/simple-editor";
@@ -250,15 +250,18 @@ export default function AdminGBATemplatesTwoPostPage({ template = null }) {
 			});
 
 			// Add Programmes
+			// Pair each programme with its chosen image before dropping blank ones, so the
+			// image stays with its own programme when an earlier row is empty.
 			programmes
-				.filter(p => p.title?.trim())
-				.forEach((prog, index) => {
+				.map((prog, originalIndex) => ({ prog, imageFile: programmeImageFiles[originalIndex] }))
+				.filter(({ prog }) => prog.title?.trim())
+				.forEach(({ prog, imageFile }, index) => {
 					formData[`programmes[${index}][title]`] = prog.title;
 					formData[`programmes[${index}][description]`] = prog.description;
 					formData[`programmes[${index}][imageUrl]`] = prog.imageUrl || "";
 					
-					if (programmeImageFiles[index]) {
-						formData[`programme_images_${index}`] = programmeImageFiles[index];
+					if (imageFile) {
+						formData[`programme_images_${index}`] = imageFile;
 					} else if (!prog.imageUrl) {
 						formData[`remove_programme_image_${index}`] = "1";
 					}

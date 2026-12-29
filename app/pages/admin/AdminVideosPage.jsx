@@ -3,7 +3,7 @@ import { IconPlus, IconSearch, IconTrash } from "@tabler/icons-react";
 import PopupOverlayWhite from "../../components/common/PopupOverlayWhite";
 import clsx from "clsx";
 import { useAdminService } from "../../services/adminService";
-import { useRouteLoaderData } from "@remix-run/react";
+import { useRouteLoaderData } from "react-router";
 
 const typeOptions = [
 	{ value: "reels", label: "Reels" },

@@ -4,7 +4,7 @@ import clsx from "clsx"
 import { inputFloatingClasses, labelFloatingClasses, isValidEmail, isValidName } from "../../lib/utils"
 import SectionTitle from "../SectionTitle"
 import { useState, useRef, useEffect } from "react";
-import { useLocation, useNavigate } from "@remix-run/react";
+import { useLocation, useNavigate } from "react-router";
 import { IconPaperclip, IconCheck } from '@tabler/icons-react'
 import { useContactService } from '../../services/contactService'
 

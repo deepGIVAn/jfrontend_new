@@ -6,6 +6,8 @@
  * covers what the browser actually follows in the meantime.
  * Do not rewrite http://aikeynotespeakertrainer.com until HTTPS is confirmed live.
  */
+import { sanitizeHtml } from "./sanitizeHtml";
+
 const HTTPS_HOSTS = new Set([
 	"jasper.ai",
 	"www.jasper.ai",
@@ -56,7 +58,7 @@ function upgradeUrl(raw) {
 export function sanitizeHttpLinks(html) {
 	if (!html || typeof html !== "string") return html || "";
 
-	return html.replace(/\b(href|src)\s*=\s*(["'])([^"']+)\2/gi, (full, attr, quote, url) => {
+	return sanitizeHtml(html).replace(/\b(href|src)\s*=\s*(["'])([^"']+)\2/gi, (full, attr, quote, url) => {
 		const upgraded = upgradeUrl(url);
 		if (upgraded === url) return full;
 		return `${attr}=${quote}${upgraded}${quote}`;

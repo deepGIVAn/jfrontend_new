@@ -1,6 +1,6 @@
-import { Outlet } from "@remix-run/react";
+import { Outlet } from "react-router";
 import WebLayout from "../../layouts/WebLayout";
-import { Form, NavLink } from "@remix-run/react";
+import { Form, NavLink } from "react-router";
 import { IconBook2, IconBrandBlogger, IconBrandParsinta, IconBrandYoutube, IconChevronLeft, IconFileText, IconHome, IconLogout2, IconMail, IconMessageChatbot, IconMessageQuestion, IconShoppingBag, IconTemplate, IconUsers } from "@tabler/icons-react";
 import clsx from "clsx";
 import { useEffect, useState } from "react";

@@ -29,7 +29,8 @@ export const headingShadowSecondStyle = {
 
 // Helper functions for validation
 export function isValidName(name) {
-  const nameRegex = /^[a-zA-Z\s]{2,}$/; // Allows letters and spaces, minimum 2 chars
+  // Letters from any language, plus spaces, apostrophes, hyphens and dots (O'Brien, José, Dr. Tan)
+  const nameRegex = /^[\p{L}\p{M}\s.'’-]{2,}$/u;
   return nameRegex.test(name.trim());
 }
 

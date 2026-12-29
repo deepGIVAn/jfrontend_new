@@ -1,8 +1,8 @@
-import { useLoaderData } from "@remix-run/react";
+import { useLoaderData } from "react-router";
 import { API_URL } from "../env";
 import AdminTemplatesPostPage from "../pages/admin/AdminTemplatesPostPage";
 
-export async function loader({ params, request }) {
+export async function clientLoader({ params, request }) {
     const { id } = params;
     
     if (!id) {
@@ -30,7 +30,7 @@ export async function loader({ params, request }) {
             throw new Response("Template not found", { status: 404 });
         }
 
-        return Response.json({ template: data.data });
+        return ({ template: data.data });
     } catch (error) {
         console.error("Error fetching template:", error);
         throw new Response("Failed to load template", { status: 500 });

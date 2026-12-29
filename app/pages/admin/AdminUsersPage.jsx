@@ -1,4 +1,4 @@
-import { useRouteLoaderData } from "@remix-run/react";
+import { useRouteLoaderData } from "react-router";
 import { useEffect, useState } from "react";
 import { IconSearch, IconUser, IconMail, IconPhone, IconBuilding, IconUsers, IconUserCheck, IconUserX, IconClock } from "@tabler/icons-react";
 import clsx from "clsx";

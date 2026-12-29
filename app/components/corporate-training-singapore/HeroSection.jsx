@@ -4,7 +4,7 @@ import { IconPlayerPlayFilled } from "@tabler/icons-react";
 import { motion } from "framer-motion";
 import PopupOverlay from "../common/PopupOverlay";
 import useAfterPageLoad from "../../hooks/useAfterPageLoad";
-// import { Link } from "@remix-run/react";
+// import { Link } from "react-router";
 // import { Routespath } from "../../lib/routes";
 
 const ContactPopup = lazy(() => import("../ContactPopup"));

@@ -1,10 +1,9 @@
-import { useLoaderData, useLocation } from "@remix-run/react";
+import { useLoaderData, useLocation } from "react-router";
 import NotFoundPage from "../pages/NotFoundPage";
 import { API_URL } from "../env";
 import TemplatePageOne from "../pages/TemplatePageOne";
 import StructuredDataScripts from "../components/common/StructuredDataScripts";
 import WebLayout from "../layouts/WebLayout";
-import { loadRedirects } from "../utils/redirects";
 import { fixRedirectedLinks } from "../utils/internalLinks.server";
 import {
 	buildBreadcrumbSchema,
@@ -12,10 +11,10 @@ import {
 	buildFaqSchema,
 	buildLandingServiceSchema,
 	buildWebPageSchema,
+	jsonLd,
 	parseStructuredDataSchema,
 	schemaHasType,
 } from "../utils/schema";
-import { isSearchCrawler } from "../utils/isSearchCrawler";
 import fs from "fs/promises";
 import path from "path";
 
@@ -76,93 +75,57 @@ async function getLocalHtmlPage(slug) {
 	return null;
 }
 
+// Runs at build time only, once per pre-rendered slug (CMS landing pages and local HTML
+// pages). Redirects and slash normalising are handled by .htaccess on the static host.
 export async function loader({ request }) {
 	const url = new URL(request.url);
-	const pathname = url.pathname;
+	const slug = url.pathname.replace(/^\/+/, '').replace(/\/$/, '');
 
-	// Normalize pathname: replace multiple slashes with a single slash
-	const normalizedPathname = pathname.replace(/\/+/g, '/');
-	if (normalizedPathname !== pathname) {
-		return new Response(null, {
-			status: 301,
-			headers: {
-				Location: normalizedPathname + url.search,
-			},
-		});
-	}
-
-	const cleanPath = normalizedPathname.toLowerCase().replace(/\/$/, '');
-	const redirects = await loadRedirects();
-
-	if (redirects[cleanPath] !== undefined && redirects[cleanPath] !== normalizedPathname) {
-		return new Response(null, {
-			status: 301,
-			headers: {
-				Location: redirects[cleanPath] + url.search,
-			},
-		});
-	}
-	
-	// Extract potential slug from pathname (e.g., /some-blog-post -> some-blog-post)
-	const slug = pathname.replace(/^\/+/, '');
-	
-	// 1. Check if this could be a CMS dynamic page
+	// 1. CMS dynamic page
 	if (slug) {
-		try {
-			const apiResponse = await fetch(`${API_URL}/blogs/page/${slug}`);
-			
-			if (apiResponse.ok) {
-				const data = await apiResponse.json();
-				const blogData = await fixRedirectedLinks(data?.data);
-				
-				const response2 = await fetch(`${API_URL}/courses/get-testis/homepage`, {
-					method: "GET",
-					headers: {
-						"Content-Type": "application/json",
-					},
-				});
-				const data2 = await response2.json();
-				const testimonials = data2?.data || [];
-				const faqs = [];
-				
-				return Response.json(
-					{ 
-						url: request.url,
-						type: 'blog',
-						blogData,
-						testimonials,
-						faqs,
-						isCrawler: isSearchCrawler(request),
-					},
-					{ status: 200 }
-				);
-			}
-		} catch (error) {
-			console.error('Error checking blog availability:', error);
+		// A network or server failure must stop the build, never ship a "not found" page.
+		const apiResponse = await fetch(`${API_URL}/blogs/page/${slug}`);
+		if (!apiResponse.ok && apiResponse.status !== 404) {
+			throw new Error(`[build] /blogs/page/${slug} returned HTTP ${apiResponse.status}`);
+		}
+
+		if (apiResponse.ok) {
+			const data = await apiResponse.json();
+			const blogData = await fixRedirectedLinks(data?.data);
+
+			const response2 = await fetch(`${API_URL}/courses/get-testis/homepage`, {
+				method: "GET",
+				headers: {
+					"Content-Type": "application/json",
+				},
+			});
+			const data2 = await response2.json();
+			const testimonials = data2?.data || [];
+			const faqs = [];
+
+			return { type: 'blog', blogData, testimonials, faqs };
 		}
 	}
 
-	// 2. Check if a local static HTML page exists in public folder
+	// 2. Local static HTML page in the public folder
 	if (slug) {
 		const localHtml = await getLocalHtmlPage(slug);
 		if (localHtml) {
-			return Response.json(
-				{
-					url: request.url,
-					type: 'local-html',
-					htmlData: localHtml,
-					slug,
-				},
-				{ status: 200 }
-			);
+			return { type: 'local-html', htmlData: localHtml, slug };
 		}
 	}
 
-	// If not a blog or local page doesn't exist, return 404
-	return Response.json(
-		{ url: request.url, type: 'not-found' },
-		{ status: 404, statusText: "Not Found" }
-	);
+	throw new Error(`[build] No CMS page or local HTML page found for "/${slug}"`);
+}
+
+// In the browser: pre-rendered pages load their saved data file. Any other URL has no
+// data file, which means the page does not exist.
+export async function clientLoader({ serverLoader }) {
+	try {
+		return await serverLoader();
+	} catch {
+		return { type: 'not-found' };
+	}
 }
 
 function TemplatePageSchema({ blogData, pathname }) {
@@ -187,7 +150,7 @@ function TemplatePageSchema({ blogData, pathname }) {
 	].filter(Boolean);
 
 	return schemas.map((schema) => (
-		<script key={schema["@type"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+		<script key={schema["@type"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
 	));
 }
 
@@ -208,7 +171,7 @@ export default function NotFound() {
 					howToSchema={data.blogData?.howToSchema}
 				/>
 				<TemplatePageSchema blogData={data.blogData} pathname={location.pathname} />
-				<TemplatePageOne pageData={data.blogData} testimonials={data.testimonials} faqs={data.faqs} isCrawler={data.isCrawler} />
+				<TemplatePageOne pageData={data.blogData} testimonials={data.testimonials} faqs={data.faqs} />
 			</>
 		);
 	}
@@ -224,7 +187,7 @@ export default function NotFound() {
 		);
 	}
 
-	return <NotFoundPage url={data.url} />;
+	return <NotFoundPage />;
 }
 
 export function meta({ data }) {

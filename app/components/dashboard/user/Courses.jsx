@@ -1,6 +1,6 @@
 // import React from 'react'
 
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import { IconChevronRight } from "@tabler/icons-react";
 import Button from "../../Button";
 import { CourseListData } from "../../../data/courses";

@@ -1,4 +1,4 @@
-import { useLoaderData } from "@remix-run/react";
+import { useLoaderData } from "react-router";
 import AITraining from "../pages/AITraining";
 import { API_URL } from "../env";
 import {
@@ -223,21 +223,18 @@ export const meta = () => {
 	];
 };
 
+// Loaders run at build time: a failed API call must stop the build, not bake in an empty section.
 export async function loader() {
 	let testimonials = [];
 
-	try {
-		const response = await fetch(`${API_URL}/courses/get-testis/homepage`, {
-			method: "GET",
-			headers: { "Content-Type": "application/json" },
-		});
-		const data = await response.json();
-		testimonials = data?.data || [];
-	} catch (error) {
-		console.log("Error fetching testimonials:", error);
-	}
+	const response = await fetch(`${API_URL}/courses/get-testis/homepage`, {
+		method: "GET",
+		headers: { "Content-Type": "application/json" },
+	});
+	const data = await response.json();
+	testimonials = data?.data || [];
 
-	return Response.json({ testimonials });
+	return ({ testimonials });
 }
 
 export default function AITrainingRoute() {

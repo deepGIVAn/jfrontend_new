@@ -1,11 +1,11 @@
-import { redirect, useLoaderData } from "@remix-run/react";
+import { redirect, useLoaderData } from "react-router";
 import { Routespath } from "../lib/routes";
 import ResetPasswordPage from "../pages/ResetPasswordPage";
-import { getSession } from "../sessions.server";
+import { getSession } from "../utils/clientSession";
 import { API_URL } from "../env";
 
-export async function loader({params, request }) {
-	const session = await getSession(request.headers.get("Cookie"));
+export async function clientLoader({params, request }) {
+	const session = getSession();
 	if (session && session.has("user")) {
 		return redirect(Routespath.dashboard);
 	}
@@ -31,7 +31,7 @@ export async function loader({params, request }) {
 		return redirect(Routespath.signin);
 	}
 	
-	return Response.json({ token });
+	return ({ token });
 }
 
 export default function ResetPassword() {

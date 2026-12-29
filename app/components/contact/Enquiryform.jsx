@@ -2,7 +2,7 @@ import 'react-phone-number-input/style.css'
 import SectionTitle from "../SectionTitle"
 import PhoneInput from 'react-phone-number-input'
 import { useState, useRef, useEffect } from 'react'
-import { useNavigate } from "@remix-run/react"
+import { useNavigate } from "react-router"
 import clsx from 'clsx'
 import { inputFloatingClasses, labelFloatingClasses, isValidEmail, isValidName } from '../../lib/utils'
 import { IconPaperclip, IconCheck } from '@tabler/icons-react'

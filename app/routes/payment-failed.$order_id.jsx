@@ -1,17 +1,17 @@
-import { redirect, useLoaderData } from "@remix-run/react";
+import { redirect, useLoaderData } from "react-router";
 import { Routespath } from "../lib/routes";
 import Paymentfailedpage from "../pages/Paymentfailedpage";
-import { getSession } from "../sessions.server";
+import { getSession } from "../utils/clientSession";
 
-export async function loader({ request, params }) {
+export async function clientLoader({ request, params }) {
     const { order_id } = params;
-    const session = await getSession(request.headers.get("Cookie"));
+    const session = getSession();
 
     if (!session.has("user")) {
       return redirect(Routespath.signin);
     }
 
-    return Response.json({ user: session.get("user"), order_id });
+    return ({ user: session.get("user"), order_id });
 }
 
 export default function PaymentFailed() {

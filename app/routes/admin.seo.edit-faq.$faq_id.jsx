@@ -1,8 +1,8 @@
-import { useLoaderData } from "@remix-run/react";
+import { useLoaderData } from "react-router";
 import AdminFaqPage from "../pages/admin/AdminFaqPage";
 import { API_URL } from "../env";
 
-export async function loader({ params }) {
+export async function clientLoader({ params }) {
 	const { faq_id } = params;
 
 	let faq = null;
@@ -24,7 +24,7 @@ export async function loader({ params }) {
 		throw new Response("FAQ not found", { status: 404 });
 	}
 
-	return Response.json({ faq });
+	return ({ faq });
 }
 
 export default function AdminFaqEdit() {

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { IconCreditCard, IconShoppingCart, IconCheck, IconX, IconSearch } from "@tabler/icons-react";
 import clsx from "clsx";
 import { usePurchaseService } from "../../services/purchaseService";
-import { useRouteLoaderData } from "@remix-run/react";
+import { useRouteLoaderData } from "react-router";
 import { API_URL } from "../../env";
 
 function formatDate(dateString) {
@@ -48,7 +48,7 @@ export default function AdminPurchasesPage() {
 
 	// Top cards calculations
 	const totalOrders = orders.length;
-	const totalRevenue = orders.filter(o => o.paymentStatus == "completed").reduce((sum, o) => sum + o?.price, 0);
+	const totalRevenue = orders.filter(o => o.paymentStatus == "completed").reduce((sum, o) => sum + (Number(o?.price) || 0), 0);
 	const completedOrders = orders.filter(o => o.paymentStatus == "completed").length;
 	const failedOrders = orders.filter(o => o.paymentStatus == "failed" || o.paymentStatus == "pending").length;
 
@@ -57,10 +57,10 @@ export default function AdminPurchasesPage() {
 	if (!search.trim()) return true;
 	const s = search.trim().toLowerCase();
 	return (
-		order?.orderId.toLowerCase().includes(s) ||
-		order?.user?.name.toLowerCase().includes(s) ||
-		order?.user?.email.toLowerCase().includes(s) ||
-		order?.product?.title.toLowerCase().includes(s)
+		order?.orderId?.toLowerCase().includes(s) ||
+		order?.user?.name?.toLowerCase().includes(s) ||
+		order?.user?.email?.toLowerCase().includes(s) ||
+		order?.product?.title?.toLowerCase().includes(s)
 	);
 	});
 	

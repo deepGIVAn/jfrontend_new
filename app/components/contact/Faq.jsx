@@ -4,7 +4,7 @@ import { useState } from "react";
 import SectionTitle from "../SectionTitle"
 import { IconChevronDown } from "@tabler/icons-react";
 import { stripNofollowFromHtml } from "../../utils/stripNofollowFromHtml";
-// import { Link } from "@remix-run/react";
+// import { Link } from "react-router";
 // import { Routespath } from "../../lib/routes";
 
 const Faq = ({ faqs }) => {

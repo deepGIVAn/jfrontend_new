@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { IconChevronRight, IconFolderOpen } from '@tabler/icons-react';
-import { useSearchParams, Link } from '@remix-run/react';
+import { useSearchParams, Link } from 'react-router';
 import SettingsPage from './user/SettingsPage';
 import { useLenis, restartLenis } from '../LenisProvider';
 import PopupOverlay from '../common/PopupOverlay';

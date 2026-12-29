@@ -7,7 +7,7 @@ import MasterIntro from '../components/masterclass/MasterIntro';
 // import Motivate from '../components/masterclass/Motivate';
 import RelatedLinks from '../components/common/RelatedLinks';
 import WebLayout from '../layouts/WebLayout';
-import { useSearchParams } from "@remix-run/react";
+import { useSearchParams } from "react-router";
 import { useLenis } from '../components/LenisProvider';
 
 const trainingLinkGroups = [

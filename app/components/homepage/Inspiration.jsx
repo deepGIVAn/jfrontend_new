@@ -11,7 +11,7 @@ import 'swiper/css/autoplay';
 // import { AdvancedImage, AdvancedVideo, lazyload } from "@cloudinary/react";
 import { useEffect, useRef, useState } from "react";
 import useDeviceType from "../../lib/device";
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import { Routespath } from "../../lib/routes";
 import { formatCategoryName } from "../../utils/utils";
 // import { BlogsData } from "../../data/blogs";

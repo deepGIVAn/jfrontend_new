@@ -6,7 +6,7 @@ import { useLenis } from "../LenisProvider";
 import { useEffect, useRef, useState } from "react";
 import PopupOverlay from "../common/PopupOverlay";
 import BorderWrapper from "../common/BorderWrapper";
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import { Routespath } from "../../lib/routes";
 
 const ExploreMasterClass = () => {
@@ -125,7 +125,7 @@ const ExploreMasterClass = () => {
 						</div>
 						<div className="absolute top-[46%] left-[1%] md:left-[8%] 2xl:left-[16%]">
 							<AnimatedBorderWrapper rayColor="#FFFFFF">
-								<button className="text-center bg-[radial-gradient(90.79%_92.39%_at_63.06%_110.8%,_#2C2F3D_0%,_#121319_100%)] py-2 xl:py-4 px-3 xl:px-8 rounded-2xl cursor-pointer" onClick={()=>(buttonClicked(2))}>
+								<button className="text-center bg-[radial-gradient(90.79%_92.39%_at_63.06%_110.8%,_#2C2F3D_0%,_#121319_100%)] py-2 xl:py-4 px-3 xl:px-8 rounded-2xl cursor-pointer" onClick={()=>(buttonClicked(1))}>
 										<div className="font-semibold text-[10px] md:text-lg mb-1 md:mb-3">AI & Digital</div>
 										<div className="text-white/60 text-[8px] md:text-sm">Harness AI for the Future</div>
 								</button>
@@ -133,7 +133,7 @@ const ExploreMasterClass = () => {
 						</div>
 						<div className="absolute top-[72%] left-[21%] 2xl:left-[26%]">
 							<AnimatedBorderWrapper rayColor="#71A3EE">
-								<button className="text-center bg-[radial-gradient(90.79%_92.39%_at_63.06%_110.8%,_#2C2F3D_0%,_#121319_100%)] py-2 xl:py-4 px-3 xl:px-8 rounded-2xl cursor-pointer" onClick={()=>(buttonClicked(7))}>
+								<button className="text-center bg-[radial-gradient(90.79%_92.39%_at_63.06%_110.8%,_#2C2F3D_0%,_#121319_100%)] py-2 xl:py-4 px-3 xl:px-8 rounded-2xl cursor-pointer" onClick={()=>(buttonClicked(6))}>
 										<div className="font-semibold text-[10px] md:text-lg mb-1 md:mb-3">Customer Experience </div>
 										<div className="text-white/60 text-[8px] md:text-sm">Turning Ordinary into<br/>Extraordinary Experiences</div>
 								</button>

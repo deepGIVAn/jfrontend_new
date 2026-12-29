@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import Cta, { ENQUIRY_ID } from "./Cta";
 import Photo from "./Photo";
 import Section, { INLINE_LINK } from "./Section";

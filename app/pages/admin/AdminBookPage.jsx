@@ -4,7 +4,7 @@ import { SimpleEditor } from "@/components/tiptap-templates/simple/simple-editor
 import clsx from "clsx";
 import { IconBook, IconLink, IconCurrencyDollar, IconCheck, IconX } from "@tabler/icons-react";
 // import { useBookService } from "../../services/bookService"; // Uncomment when service is available
-// import { useNavigate, useRouteLoaderData } from "@remix-run/react";
+// import { useNavigate, useRouteLoaderData } from "react-router";
 
 // Dummy service for now
 const useBookService = () => ({

@@ -3,7 +3,7 @@ import clsx from "clsx";
 import { IconFileText, IconChevronDown, IconEdit } from "@tabler/icons-react";
 import { SimpleEditor } from "@/components/tiptap-templates/simple/simple-editor";
 import { useAdminService } from "../../services/adminService";
-import { useNavigate, useRouteLoaderData } from "@remix-run/react";
+import { useNavigate, useRouteLoaderData } from "react-router";
 import { Routespath } from "../../lib/routes";
 import { TestiPages } from "../../utils/utils";
 

@@ -1,4 +1,5 @@
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
+import { sanitizeHtml } from "../utils/sanitizeHtml";
 import WebLayout from "../layouts/WebLayout";
 import { useEffect, useRef, useState, lazy, Suspense } from "react";
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -192,7 +193,7 @@ export default function BlogDetailPage({blog, blogs}) {
 								initial={false}
 								transition={{ duration: 0.8, ease: "easeOut" }}
 								className="w-full text-[24px] md:text-[40px] font-bold uppercase heading-class leading-[1.2]"
-								dangerouslySetInnerHTML={{ __html: blog.title }}
+								dangerouslySetInnerHTML={{ __html: sanitizeHtml(blog.title) }}
 							/>
 						</div>
 

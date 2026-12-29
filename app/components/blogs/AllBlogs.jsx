@@ -3,7 +3,8 @@ import clsx from "clsx";
 import SectionTitle from "../SectionTitle";
 import { inputFloatingClasses, labelFloatingClasses } from "../../lib/utils";
 import { IconChevronLeft, IconChevronRight, IconSearch } from "@tabler/icons-react";
-import { Link, useFetcher } from "@remix-run/react";
+import { Link } from "react-router";
+import { loadBlogListing } from "../../utils/blogListingData";
 import { BlogCategories } from "../../utils/utils";
 import { blogsPagePath } from "../../utils/blogListing";
 
@@ -39,19 +40,37 @@ function getVisiblePageItems(current, total) {
 export default function AllBlogs({ blogs: initialBlogs, pagination: initialPagination }) {
 	const [selectedFilters, setSelectedFilters] = useState([]);
 	const [searchTerm, setSearchTerm] = useState("");
-	const fetcher = useFetcher();
+	// Filtered results are loaded straight from the API in the browser (the site is static).
+	const [filtered, setFiltered] = useState({ data: null, loading: false });
+	const requestId = useRef(0);
+	const loadFiltered = (query) => {
+		const params = new URLSearchParams(query);
+		const id = ++requestId.current;
+		setFiltered((prev) => ({ ...prev, loading: true }));
+		loadBlogListing({
+			page: Number(params.get("page")) || 1,
+			search: params.get("search") || "",
+			categories: params.get("categories") || "",
+		})
+			.then((data) => {
+				if (id === requestId.current) setFiltered({ data, loading: false });
+			})
+			.catch(() => {
+				if (id === requestId.current) setFiltered((prev) => ({ ...prev, loading: false }));
+			});
+	};
 	const dropdownRef = useRef(null);
 	const activeSearchRef = useRef("");
 	const isInitialMount = useRef(true);
 
 	const categories = BlogCategories;
 	const isFiltered = Boolean(searchTerm.trim() || selectedFilters.length > 0);
-	const blogs = (isFiltered && fetcher.data?.blogs) || initialBlogs || [];
+	const blogs = (isFiltered && filtered.data?.blogs) || initialBlogs || [];
 	const pagination =
-		(isFiltered && fetcher.data?.pagination) || initialPagination || { total: 0, page: 1, pages: 1, limit: 9 };
+		(isFiltered && filtered.data?.pagination) || initialPagination || { total: 0, page: 1, pages: 1, limit: 9 };
 	const currentPage = Number(pagination.page) || 1;
 	const totalPages = Number(pagination.pages) || 1;
-	const isLoading = fetcher.state === "loading";
+	const isLoading = filtered.loading;
 
 	useEffect(() => {
 		if (isInitialMount.current) {
@@ -63,7 +82,7 @@ export default function AllBlogs({ blogs: initialBlogs, pagination: initialPagin
 			const params = new URLSearchParams({ page: 1 });
 			if (searchTerm) params.set("search", searchTerm);
 			if (selectedFilters.length > 0) params.set("categories", selectedFilters.join(","));
-			fetcher.load(`/blogs?${params.toString()}`);
+			loadFiltered(params.toString());
 		}, 400);
 		return () => clearTimeout(timer);
 	}, [searchTerm]);
@@ -87,7 +106,7 @@ export default function AllBlogs({ blogs: initialBlogs, pagination: initialPagin
 		const params = new URLSearchParams({ page: 1 });
 		if (activeSearchRef.current) params.set("search", activeSearchRef.current);
 		if (newFilters.length > 0) params.set("categories", newFilters.join(","));
-		fetcher.load(`/blogs?${params.toString()}`);
+		loadFiltered(params.toString());
 	};
 
 	const getFilteredItems = () => {
@@ -100,7 +119,7 @@ export default function AllBlogs({ blogs: initialBlogs, pagination: initialPagin
 		const params = new URLSearchParams({ page });
 		if (activeSearchRef.current) params.set("search", activeSearchRef.current);
 		if (selectedFilters.length > 0) params.set("categories", selectedFilters.join(","));
-		fetcher.load(`/blogs?${params.toString()}`);
+		loadFiltered(params.toString());
 	};
 
 	const filteredItems = getFilteredItems();

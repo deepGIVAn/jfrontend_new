@@ -1,4 +1,4 @@
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import WebLayout from "../layouts/WebLayout";
 
 export default function SiteIndexPage({ groups }) {

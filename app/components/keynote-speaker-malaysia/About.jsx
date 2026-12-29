@@ -1,4 +1,4 @@
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import SectionTitle from "../SectionTitle";
 import Cta from "./Cta";
 import { CONTAINER, HIGHLIGHT, INLINE_LINK, SECTION_TITLE } from "./Section";

@@ -3,7 +3,7 @@ import AnimatedTitle from "../AnimatedTitle";
 import SectionTitle from "../SectionTitle";
 import { motion } from "framer-motion";
 import useDeviceType from "../../lib/device";
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import { Routespath } from "../../lib/routes";
 
 const Features = [

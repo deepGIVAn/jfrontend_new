@@ -1,15 +1,15 @@
-import { redirect } from "@remix-run/node";
+import { redirect } from "react-router";
 import Dashboard from "../pages/Dashboard";
-import { getSession } from "../sessions.server";
+import { getSession } from "../utils/clientSession";
 import { Routespath } from "../lib/routes";
-import { useLoaderData, useNavigate } from "@remix-run/react";
+import { useLoaderData, useNavigate } from "react-router";
 import { useState, useEffect, useRef } from "react";
 // import { useDispatch, useSelector } from "react-redux";
 // import { clearReturnPath } from "../store/slices/helperSlice";
 import { clearReturnPath, getReturnPath } from "../utils/localStorage";
 
-export async function loader({ request }) {
-    const session = await getSession(request.headers.get("Cookie"));
+export async function clientLoader({ request }) {
+    const session = getSession();
 
     if (!session.has("user")) {
       return redirect(Routespath.signin);
@@ -22,7 +22,7 @@ export async function loader({ request }) {
       return redirect(Routespath.adminFaqs);
     }
 
-    return Response.json({ user: user });
+    return ({ user: user });
 }
 
 export default function DashboardPage() {

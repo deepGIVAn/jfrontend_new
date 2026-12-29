@@ -1,17 +1,13 @@
-import { redirect } from "@remix-run/node";
-import { destroySession, getSession } from "../sessions.server";
+import { redirect } from "react-router";
+import { clearSessionUser } from "../utils/clientSession";
 import { Routespath } from "../lib/routes";
 
-export async function action({ request }) {
-  const session = await getSession(request.headers.get("Cookie"));
-  return redirect(Routespath.signin, {
-    headers: {
-      "Set-Cookie": await destroySession(session),
-    },
-  });
+export async function clientAction() {
+  clearSessionUser();
+  return redirect(Routespath.signin);
 }
 
-export async function loader() {
+export async function clientLoader() {
   return redirect(Routespath.signin);
 }
 
@@ -25,5 +21,3 @@ export default function Logout() {
     </div>
   )
 }
-
-

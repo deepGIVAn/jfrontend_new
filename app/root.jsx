@@ -5,7 +5,7 @@ import {
 	Scripts,
 	useLocation,
 	// Remove ScrollRestoration as we're handling it with Lenis
-} from "@remix-run/react";
+} from "react-router";
 import LenisProvider from "./components/LenisProvider";
 import ReduxProvider from "./components/ReduxProvider";
 import APIInitializer from "./components/APIInitializer";
@@ -68,7 +68,8 @@ export function Layout({ children }) {
 
 				{location.pathname.startsWith('/admin') ||
 				location.pathname.startsWith('/dashboard') ||
-				['/signin', '/signup', '/forgot-password', '/reset-password', '/thank-you', '/logout'].includes(location.pathname) ||
+				['/signin', '/signup', '/forgot-password', '/thank-you', '/logout'].includes(location.pathname) ||
+				location.pathname.startsWith('/reset-password') ||
 				location.pathname.startsWith('/order/') ||
 				location.pathname.startsWith('/payment-') ||
 				location.pathname.startsWith('/read-book/') ||
@@ -120,6 +121,12 @@ export function Layout({ children }) {
 			</body>
 		</html>
 	);
+}
+
+// Client-only pages (dashboard, admin, checkout...) run their guard in the browser first.
+// Nothing is shown until it finishes, so a signed-out visitor never sees a flash of the page.
+export function HydrateFallback() {
+	return null;
 }
 
 export default function App() {

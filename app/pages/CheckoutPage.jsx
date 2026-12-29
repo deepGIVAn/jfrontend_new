@@ -1,5 +1,5 @@
 import { IconExclamationCircle, IconLockFilled, IconX, IconCreditCard } from "@tabler/icons-react";
-import { useNavigate } from "@remix-run/react";
+import { useNavigate } from "react-router";
 import WebLayout from "../layouts/WebLayout";
 import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
 import { PAYPAL_CLIENT_ID } from "../env";

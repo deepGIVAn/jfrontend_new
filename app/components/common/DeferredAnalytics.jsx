@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useLocation } from "@remix-run/react";
+import { useLocation } from "react-router";
 
 /**
  * DeferredAnalytics - Delays loading of heavy third-party tracking scripts
@@ -143,7 +143,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       );
       injectScript(
         "gtag-src-salestraining",
-        "https://www.googletagmanager.com/googletag/js?id=G-65J5EZ7BNH"
+        "https://www.googletagmanager.com/gtag/js?id=G-65J5EZ7BNH"
       );
       injectScript(
         "gtag-inline-salestraining",

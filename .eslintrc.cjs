@@ -19,7 +19,7 @@ module.exports = {
     commonjs: true,
     es6: true,
   },
-  ignorePatterns: ["!**/.server", "!**/.client"],
+  ignorePatterns: ["!**/.server", "!**/.client", "public/", "out/", "build/", ".react-router/"],
 
   // Base config
   extends: ["eslint:recommended"],
@@ -50,7 +50,25 @@ module.exports = {
       },
     },
 
-    // Node
+    // TypeScript (the Tiptap editor code): parse it so it is actually linted
+    {
+      files: ["**/*.{ts,tsx}"],
+      parser: "@typescript-eslint/parser",
+      plugins: ["@typescript-eslint"],
+      rules: {
+        // Type names look like undefined variables to the plain JS rule.
+        "no-undef": "off",
+        "no-unused-vars": "off",
+      },
+    },
+
+    // Node (build scripts and config)
+    {
+      files: ["scripts/**/*.mjs", "*.config.js"],
+      env: {
+        node: true,
+      },
+    },
     {
       files: [".eslintrc.cjs"],
       env: {

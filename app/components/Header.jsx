@@ -2,7 +2,7 @@ import { IconCircleChevronDownFilled, IconArrowUpRight, IconMenu2, IconX, IconUs
 import { useEffect, useState, useRef } from "react";
 import { Routespath } from "../lib/routes";
 import { useLenis } from "./LenisProvider";
-import { Form, Link, useLocation } from "@remix-run/react";
+import { Form, Link, useLocation } from "react-router";
 import Button from "./Button";
 // import NotificationBox from "./NotificationBox";
 import { useAuthService } from "../services/authService";
@@ -124,19 +124,6 @@ export default function Header({user, profile, setProfile}) {
   //   setIsProfileMenuOpen(false);
   // };
 
-  // Toggle notification box
-  const toggleNotification = () => {
-    setIsNotificationOpen(!isNotificationOpen);
-    // Close profile menu if open
-    if (isProfileMenuOpen) {
-      setIsProfileMenuOpen(false);
-    }
-  };
-
-  // Close notification box
-  const closeNotification = () => {
-    setIsNotificationOpen(false);
-  };
 
 	useEffect(() => {
 		// Store the current lenis reference to avoid closure issues

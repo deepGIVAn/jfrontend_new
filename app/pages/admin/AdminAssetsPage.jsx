@@ -1,10 +1,10 @@
-import { useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import { format, parseISO } from "date-fns";
 import { IconPlus, IconSearch, IconTrash, IconCopy, IconQrcode } from "@tabler/icons-react";
 import PopupOverlayWhite from "../../components/common/PopupOverlayWhite";
 import clsx from "clsx";
 import { useAdminService } from "../../services/adminService";
-import { useRouteLoaderData } from "@remix-run/react";
+import { useRouteLoaderData } from "react-router";
 
 export default function AdminAssetsPage() {
 	const { user } = useRouteLoaderData("routes/admin");
@@ -40,9 +40,9 @@ export default function AdminAssetsPage() {
 		}
 	};
 
-	// Commented out to keep dummy data
-	useState(() => {
+	useEffect(() => {
 		fetchAssets();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
 	// Add Brochure

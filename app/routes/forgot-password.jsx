@@ -1,5 +1,6 @@
-import { redirect } from "@remix-run/react";
-import { getSession } from "../sessions.server";
+import { redirect } from "react-router";
+import { getSession } from "../utils/clientSession";
+import { useRedirectIfSignedIn } from "../hooks/useRedirectIfSignedIn";
 import { Routespath } from "../lib/routes";
 import ForgotPasswordPage from "../pages/ForgotPasswordPage";
 
@@ -11,8 +12,13 @@ export const meta = () => {
 };
 
 
-export async function loader({ request }) {
-	const session = await getSession(request.headers.get("Cookie"));
+// Pre-rendered at build with no session; the signed-in check runs in the browser.
+export async function loader() {
+	return null;
+}
+
+export async function clientLoader() {
+	const session = getSession();
 	if (session && session.has("user")) {
 		return redirect(Routespath.dashboard);
 	}
@@ -20,6 +26,7 @@ export async function loader({ request }) {
 }
 
 export default function ForgotPassword() {
+	useRedirectIfSignedIn();
 	return (
 		<>
 			<ForgotPasswordPage />

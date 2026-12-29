@@ -4,7 +4,7 @@ import { Autoplay, EffectCoverflow } from "swiper/modules";
 import { useEffect, useRef, useState } from "react";
 import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
 // import { SwiperCard } from "./Inspiration";
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import VideoCard from "../VideoCard";
 import { Routespath } from "../../lib/routes";
 import "swiper/css";

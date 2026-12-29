@@ -1,253 +1,33 @@
-ssh-keygen -t ed25519 -C "ec2-access-jerome-frontend" -f ~/.ssh/repo-jerome-frontend-key
+# jeromejoseph.com frontend
 
-cat ~/.ssh/repo-jerome-frontend-key.pub
+The source is React (React Router 7, Vite, Tailwind). The live site is a **static HTML export**: the build writes one `.html` file per page into `out/`, and that folder is uploaded to the host. No Node server runs in production; `.htaccess` handles clean URLs, redirects, the 404 page and caching.
 
-nano ~/.ssh/config
+## Commands
 
-Host github.com-jerome-frontend
-  HostName github.com
-  User git
-  IdentityFile ~/.ssh/repo-jerome-frontend-key
-  IdentitiesOnly yes
+| Command | What it does |
+|---|---|
+| `npm install --legacy-peer-deps` | Install dependencies |
+| `npm run dev` | Local development server at http://localhost:5173 |
+| `npm run build:html` | Build the static site into `out/` |
+| `npm run lint` | ESLint |
 
-git clone git@github.com-jerome-frontend:deepgivan/jfrontend_new.git
+## Publishing
 
-<!-- frontend.conf -->
+1. `npm run build:html`
+2. Upload the **contents** of `out/` (including the hidden `.htaccess`) to the site's `public_html` folder on Hostinger, replacing what is there.
 
-sudo nano /etc/nginx/conf.d/frontend.conf
+The build reads blog posts, CMS landing pages, FAQs and testimonials from the backend API **at build time**. Content published in the admin panel appears on the site after the next build and upload. If the API cannot be reached, the build stops with an error instead of producing a broken site.
 
-# Temporary HTTP-only configuration for certificate generation
-server {
-    listen 80;
-    server_name deepgivan.com www.deepgivan.com;
-    
-    # Reverse proxy to your app on port 3000
-    location / {
-        proxy_pass http://127.0.0.1:3000;
-        proxy_http_version 1.1;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection 'upgrade';
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_cache_bypass $http_upgrade;
-        
-        # Timeout settings
-        proxy_connect_timeout 60s;
-        proxy_send_timeout 60s;
-        proxy_read_timeout 60s;
-    }
-    
-    # Allow Certbot to validate domain
-    location /.well-known/acme-challenge/ {
-        root /var/www/html;
-    }
-    
-    # Basic security headers
-    add_header X-Frame-Options "SAMEORIGIN" always;
-    add_header X-XSS-Protection "1; mode=block" always;
-    add_header X-Content-Type-Options "nosniff" always;
-    
-    # Gzip compression
-    gzip on;
-    gzip_vary on;
-    gzip_min_length 1024;
-    gzip_types text/plain text/css text/xml text/javascript application/javascript application/xml+rss application/json;
-    
-    # Logs
-    access_log /var/log/nginx/deepgivan_access.log;
-    error_log /var/log/nginx/deepgivan_error.log;
-}
+## How it fits together
 
-sudo nginx -t
-sudo systemctl status nginx
-sudo systemctl restart nginx
-sudo systemctl reload nginx
+- `react-router.config.js` turns on the static export (`ssr: false` + `prerender`).
+- `scripts/prerender-paths.mjs` lists every page to write out: fixed routes, course pages, each blog post, each blog listing page and each CMS landing page.
+- `scripts/build-static.mjs` runs after the build: it generates `.htaccess` and moves the result to `out/`.
+- `app/data/redirects.csv` is the single list of permanent redirects (`from,to`). It becomes `RewriteRule` lines in `.htaccess`; rebuild after editing it. `node scripts/validate-redirects.mjs` checks it.
+- Signed-in areas (`/dashboard`, `/admin/*`, `/order/*`, `/learning/*`, `/read-book/*`, payment pages, `/reset-password/*`) are not pre-rendered. They are served from `out/__spa-fallback.html` and rendered in the browser.
+- The signed-in user is kept in the browser (`app/utils/clientSession.js`). Route guards (`clientLoader` in `app/routes/`) only control navigation; the backend API is what protects data, so every protected endpoint must check the token itself.
+- An address with no page is answered with HTTP 404 and the site's not-found page.
 
-sudo dnf update
-sudo dnf install certbot python3-certbot-nginx
+## Configuration
 
-sudo certbot --nginx -d deepgivan.com -d www.deepgivan.com
-
-# Test renewal
-sudo certbot renew --dry-run
-
-# Add to crontab for automatic renewal
-sudo crontab -e
-
-# Add this line to check for renewal twice daily
-0 12 * * * /usr/bin/certbot renew --quiet
-
--------------------------------------------------------------------------------------------------------
-
-sudo nano /etc/nginx/sites-available/frontend.jeromejoseph.com
-
-server {
-    listen 80;
-    listen [::]:80;
-    server_name jeromejoseph.com www.jeromejoseph.com;
-
-    # Reverse proxy to your app on port 3000
-    location / {
-        proxy_pass http://127.0.0.1:3000;
-        proxy_http_version 1.1;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection 'upgrade';
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_cache_bypass $http_upgrade;
-        
-        # Timeout settings
-        proxy_connect_timeout 60s;
-        proxy_send_timeout 60s;
-        proxy_read_timeout 60s;
-    }
-
-    # Allow Certbot to validate domain
-    location /.well-known/acme-challenge/ {
-        root /var/www/html;
-    }
-
-    # Basic security headers
-    add_header X-Frame-Options "SAMEORIGIN" always;
-    add_header X-XSS-Protection "1; mode=block" always;
-    add_header X-Content-Type-Options "nosniff" always;
-
-    # Gzip compression
-    gzip on;
-    gzip_vary on;
-    gzip_min_length 1024;
-    gzip_types text/plain text/css text/xml text/javascript application/javascript application/xml+rss application/json;
-
-    # Logs
-    access_log /var/log/nginx/deepgivan_access.log;
-    error_log /var/log/nginx/deepgivan_error.log;
-}
-
-sudo ln -s /etc/nginx/sites-available/frontend.jeromejoseph.com /etc/nginx/sites-enabled/
-
-sudo certbot --nginx -d jeromejoseph.com -d www.jeromejoseph.com
-
----------------------------------------------
-
-# Redirect www to non-www (HTTPS)
-server {
-    listen 443 ssl;
-    listen [::]:443 ssl;
-    server_name www.jeromejoseph.com;
-
-    ssl_certificate /etc/letsencrypt/live/jeromejoseph.com/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/jeromejoseph.com/privkey.pem;
-    include /etc/letsencrypt/options-ssl-nginx.conf;
-    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
-
-    return 301 https://jeromejoseph.com$request_uri;
-}
-
-server {
-    server_name jeromejoseph.com;
-
-    # Reverse proxy to your app on port 3000
-    location / {
-        proxy_pass http://127.0.0.1:3000;
-        proxy_http_version 1.1;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection 'upgrade';
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_cache_bypass $http_upgrade;
-
-        # Timeout settings
-        proxy_connect_timeout 60s;
-        proxy_send_timeout 60s;
-        proxy_read_timeout 60s;
-    }
-
-    # Proxy to WordPress site - passes everything through
-    location /personalbrandingbook {
-        proxy_pass https://palevioletred-coyote-413497.hostingersite.com/;
-        proxy_ssl_server_name on;
-        proxy_set_header Host palevioletred-coyote-413497.hostingersite.com;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_redirect off;
-    }
-
-    # Allow Certbot to validate domain
-    location /.well-known/acme-challenge/ {
-        root /var/www/html;
-    }
-
-    # Basic security headers
-    add_header X-Frame-Options "SAMEORIGIN" always;
-    add_header X-XSS-Protection "1; mode=block" always;
-    add_header X-Content-Type-Options "nosniff" always;
-
-    # Gzip compression
-    gzip on;
-    gzip_vary on;
-    gzip_min_length 1024;
-    gzip_types text/plain text/css text/xml text/javascript application/javascript application/xml+rss application/json;
-
-    # Logs
-    access_log /var/log/nginx/deepgivan_access.log;
-    error_log /var/log/nginx/deepgivan_error.log;
-
-    listen [::]:443 ssl; # managed by Certbot
-    listen 443 ssl; # managed by Certbot
-    ssl_certificate /etc/letsencrypt/live/jeromejoseph.com/fullchain.pem; # managed by Certbot
-    ssl_certificate_key /etc/letsencrypt/live/jeromejoseph.com/privkey.pem; # managed by Certbot
-    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
-    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
-
-
-}
-server {
-    listen 80;
-    listen [::]:80;
-    server_name jeromejoseph.com www.jeromejoseph.com;
-
-    # Redirect all HTTP traffic to HTTPS non-www
-    return 301 https://jeromejoseph.com$request_uri;
-}
-
----------------------------------------
-
-server {
-    listen 80;
-    listen [::]:80;
-    server_name salestraining.jeromejoseph.com;
-
-    location / {
-        proxy_pass http://127.0.0.1:3000/sales-training/;
-        proxy_http_version 1.1;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection 'upgrade';
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_cache_bypass $http_upgrade;
-        
-        proxy_connect_timeout 60s;
-        proxy_send_timeout 60s;
-        proxy_read_timeout 60s;
-    }
-
-    access_log /var/log/nginx/salestraining_access.log;
-    error_log /var/log/nginx/salestraining_error.log;
-}
-
-sudo ln -s /etc/nginx/sites-available/salestraining.jeromejoseph.com /etc/nginx/sites-enabled/
-
-sudo certbot --nginx -d salestraining.jeromejoseph.com -d www.salestraining.jeromejoseph.com
-
--------------------------------------------------
-
-deploy test
+`app/env.js` holds the API, chat API, avatar and PayPal client settings. Set `DEV = true` there to point a local build at local services.

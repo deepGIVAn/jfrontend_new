@@ -1,5 +1,5 @@
-import { redirect } from "@remix-run/node";
-import { commitSession, getSession } from "../sessions.server";
+import { redirect } from "react-router";
+import { getSession, setSessionUser } from "../utils/clientSession";
 import { API_URL } from "../env";
 import { Routespath } from "../lib/routes";
 
@@ -10,8 +10,8 @@ export const meta = () => {
 	];
 };
 
-export async function loader({ request }) {
-		const session = await getSession(request.headers.get("Cookie"));
+export async function clientLoader({ request }) {
+		const session = getSession();
 
 		if (session.has("user")) {
 			return redirect(Routespath.dashboard);
@@ -36,14 +36,9 @@ export async function loader({ request }) {
 				}
 		
 				const user = await response.json();
-				const session = await getSession();
-				session.set("user", user);
-				
-				return redirect(Routespath.dashboard, {
-					headers: {
-						"Set-Cookie": await commitSession(session),
-					},
-				});
+				setSessionUser(user);
+
+				return redirect(Routespath.dashboard);
 				
 			} catch (error) {
 				console.error("Authentication failed:", error);
